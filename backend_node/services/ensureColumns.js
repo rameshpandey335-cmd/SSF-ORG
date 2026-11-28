@@ -108,6 +108,19 @@ const COLUMNS = [
   { table: 'ImsCommunications', column: 'trackingNo', type: 'VARCHAR(128)' },
   { table: 'ImsCommunications', column: 'externalRef', type: 'VARCHAR(255)' },
   { table: 'ImsCommunications', column: 'attachments', type: 'JSONB DEFAULT \'[]\'::jsonb' },
+  // Office-file workflow, responsibility, approval and closure metadata.
+  { table: 'ImsCommunications', column: 'threadId', type: 'VARCHAR(512)' },
+  { table: 'ImsCommunications', column: 'gmailUrl', type: 'TEXT' },
+  { table: 'ImsCommunications', column: 'fileNo', type: 'VARCHAR(128)' },
+  { table: 'ImsCommunications', column: 'assignedTo', type: 'VARCHAR(255)' },
+  { table: 'ImsCommunications', column: 'assignedToName', type: 'VARCHAR(255)' },
+  { table: 'ImsCommunications', column: 'dueDate', type: 'DATE' },
+  { table: 'ImsCommunications', column: 'actionStatus', type: 'VARCHAR(32)' },
+  { table: 'ImsCommunications', column: 'approvalStatus', type: 'VARCHAR(32)' },
+  { table: 'ImsCommunications', column: 'approvedBy', type: 'VARCHAR(255)' },
+  { table: 'ImsCommunications', column: 'approvedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'ImsCommunications', column: 'closedAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'ImsCommunications', column: 'closureRemarks', type: 'TEXT' },
 ];
 
 // Values added to an existing Postgres ENUM. `sequelize.sync()` will not extend
