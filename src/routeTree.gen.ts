@@ -96,12 +96,14 @@ import { Route as ImsMembershipContributionsRouteImport } from './routes/ims/mem
 import { Route as ImsMembersRouteImport } from './routes/ims/members'
 import { Route as ImsMeetingsRouteImport } from './routes/ims/meetings'
 import { Route as ImsManagingCommitteeRouteImport } from './routes/ims/managing-committee'
+import { Route as ImsLoginRouteImport } from './routes/ims/login'
 import { Route as ImsLetterheadRouteImport } from './routes/ims/letterhead'
 import { Route as ImsLearningCertificatesRouteImport } from './routes/ims/learning-certificates'
 import { Route as ImsKnowledgeRouteImport } from './routes/ims/knowledge'
 import { Route as ImsIntegrityRouteImport } from './routes/ims/integrity'
 import { Route as ImsImpactRouteImport } from './routes/ims/impact'
 import { Route as ImsHistoryRouteImport } from './routes/ims/history'
+import { Route as ImsEntryRouteImport } from './routes/ims/entry'
 import { Route as ImsDownloadCenterRouteImport } from './routes/ims/download-center'
 import { Route as ImsDonorSlipsRouteImport } from './routes/ims/donor-slips'
 import { Route as ImsDataRouteImport } from './routes/ims/data'
@@ -568,6 +570,11 @@ const ImsManagingCommitteeRoute = ImsManagingCommitteeRouteImport.update({
   path: '/ims/managing-committee',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsLoginRoute = ImsLoginRouteImport.update({
+  id: '/ims/login',
+  path: '/ims/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsLetterheadRoute = ImsLetterheadRouteImport.update({
   id: '/ims/letterhead',
   path: '/ims/letterhead',
@@ -596,6 +603,11 @@ const ImsImpactRoute = ImsImpactRouteImport.update({
 const ImsHistoryRoute = ImsHistoryRouteImport.update({
   id: '/ims/history',
   path: '/ims/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImsEntryRoute = ImsEntryRouteImport.update({
+  id: '/ims/entry',
+  path: '/ims/entry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImsDownloadCenterRoute = ImsDownloadCenterRouteImport.update({
@@ -825,12 +837,14 @@ export interface FileRoutesByFullPath {
   '/ims/data': typeof ImsDataRoute
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
+  '/ims/entry': typeof ImsEntryRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
   '/ims/letterhead': typeof ImsLetterheadRoute
+  '/ims/login': typeof ImsLoginRoute
   '/ims/managing-committee': typeof ImsManagingCommitteeRoute
   '/ims/meetings': typeof ImsMeetingsRoute
   '/ims/members': typeof ImsMembersRoute
@@ -947,12 +961,14 @@ export interface FileRoutesByTo {
   '/ims/data': typeof ImsDataRoute
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
+  '/ims/entry': typeof ImsEntryRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
   '/ims/letterhead': typeof ImsLetterheadRoute
+  '/ims/login': typeof ImsLoginRoute
   '/ims/managing-committee': typeof ImsManagingCommitteeRoute
   '/ims/meetings': typeof ImsMeetingsRoute
   '/ims/members': typeof ImsMembersRoute
@@ -1071,12 +1087,14 @@ export interface FileRoutesById {
   '/ims/data': typeof ImsDataRoute
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
+  '/ims/entry': typeof ImsEntryRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
   '/ims/letterhead': typeof ImsLetterheadRoute
+  '/ims/login': typeof ImsLoginRoute
   '/ims/managing-committee': typeof ImsManagingCommitteeRoute
   '/ims/meetings': typeof ImsMeetingsRoute
   '/ims/members': typeof ImsMembersRoute
@@ -1196,12 +1214,14 @@ export interface FileRouteTypes {
     | '/ims/data'
     | '/ims/donor-slips'
     | '/ims/download-center'
+    | '/ims/entry'
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
     | '/ims/letterhead'
+    | '/ims/login'
     | '/ims/managing-committee'
     | '/ims/meetings'
     | '/ims/members'
@@ -1318,12 +1338,14 @@ export interface FileRouteTypes {
     | '/ims/data'
     | '/ims/donor-slips'
     | '/ims/download-center'
+    | '/ims/entry'
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
     | '/ims/letterhead'
+    | '/ims/login'
     | '/ims/managing-committee'
     | '/ims/meetings'
     | '/ims/members'
@@ -1441,12 +1463,14 @@ export interface FileRouteTypes {
     | '/ims/data'
     | '/ims/donor-slips'
     | '/ims/download-center'
+    | '/ims/entry'
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
     | '/ims/letterhead'
+    | '/ims/login'
     | '/ims/managing-committee'
     | '/ims/meetings'
     | '/ims/members'
@@ -1561,12 +1585,14 @@ export interface RootRouteChildren {
   ImsDataRoute: typeof ImsDataRoute
   ImsDonorSlipsRoute: typeof ImsDonorSlipsRoute
   ImsDownloadCenterRoute: typeof ImsDownloadCenterRoute
+  ImsEntryRoute: typeof ImsEntryRoute
   ImsHistoryRoute: typeof ImsHistoryRoute
   ImsImpactRoute: typeof ImsImpactRoute
   ImsIntegrityRoute: typeof ImsIntegrityRoute
   ImsKnowledgeRoute: typeof ImsKnowledgeRoute
   ImsLearningCertificatesRoute: typeof ImsLearningCertificatesRoute
   ImsLetterheadRoute: typeof ImsLetterheadRoute
+  ImsLoginRoute: typeof ImsLoginRoute
   ImsManagingCommitteeRoute: typeof ImsManagingCommitteeRoute
   ImsMeetingsRoute: typeof ImsMeetingsRoute
   ImsMembersRoute: typeof ImsMembersRoute
@@ -2212,6 +2238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsManagingCommitteeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/login': {
+      id: '/ims/login'
+      path: '/ims/login'
+      fullPath: '/ims/login'
+      preLoaderRoute: typeof ImsLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/letterhead': {
       id: '/ims/letterhead'
       path: '/ims/letterhead'
@@ -2252,6 +2285,13 @@ declare module '@tanstack/react-router' {
       path: '/ims/history'
       fullPath: '/ims/history'
       preLoaderRoute: typeof ImsHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ims/entry': {
+      id: '/ims/entry'
+      path: '/ims/entry'
+      fullPath: '/ims/entry'
+      preLoaderRoute: typeof ImsEntryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ims/download-center': {
@@ -2561,12 +2601,14 @@ const rootRouteChildren: RootRouteChildren = {
   ImsDataRoute: ImsDataRoute,
   ImsDonorSlipsRoute: ImsDonorSlipsRoute,
   ImsDownloadCenterRoute: ImsDownloadCenterRoute,
+  ImsEntryRoute: ImsEntryRoute,
   ImsHistoryRoute: ImsHistoryRoute,
   ImsImpactRoute: ImsImpactRoute,
   ImsIntegrityRoute: ImsIntegrityRoute,
   ImsKnowledgeRoute: ImsKnowledgeRoute,
   ImsLearningCertificatesRoute: ImsLearningCertificatesRoute,
   ImsLetterheadRoute: ImsLetterheadRoute,
+  ImsLoginRoute: ImsLoginRoute,
   ImsManagingCommitteeRoute: ImsManagingCommitteeRoute,
   ImsMeetingsRoute: ImsMeetingsRoute,
   ImsMembersRoute: ImsMembersRoute,

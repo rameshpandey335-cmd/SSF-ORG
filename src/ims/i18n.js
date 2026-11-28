@@ -10,6 +10,8 @@ export const DICT = {
   main: { en: 'Main', hi: 'मुख्य' },
   updated: { en: 'Updated', hi: 'अद्यतन' },
 
+  quick_entry: { en: 'Quick Entry', hi: 'त्वरित प्रविष्टि' },
+  logout: { en: 'Logout', hi: 'लॉगआउट' },
   main_dashboard: { en: 'Main Dashboard', hi: 'मुख्य डैशबोर्ड' },
   organisation_dashboard: { en: 'Organisation Dashboard', hi: 'संस्था डैशबोर्ड' },
   governance_dashboard: { en: 'Governance Dashboard', hi: 'शासन डैशबोर्ड' },

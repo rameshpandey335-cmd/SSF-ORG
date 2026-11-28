@@ -22,6 +22,7 @@ export default function ImsLayout({ children, active }) {
   const [results, setResults] = useState(null);
   const [dbDown, setDbDown] = useState(false);
   const navigate = useNavigate();
+  const logout = () => { localStorage.removeItem('ssf_admin_token'); window.location.assign('/ims/login'); };
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const shellRef = useRef(null);
   const barRef = useRef(null);
@@ -156,6 +157,10 @@ export default function ImsLayout({ children, active }) {
               className="rounded-lg border border-white/25 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">
               {lang === 'en' ? 'हिंदी' : 'English'}
             </button>
+            <button onClick={logout} title={t('logout')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">
+              <Icons.LogOut size={14} /> <span className="hidden sm:inline">{t('logout')}</span>
+            </button>
             <DownloadCenter defaultResource={active} />
             <span className="hidden text-xs text-white/70 sm:block">{t('tagline')}</span>
           </div>
@@ -189,7 +194,7 @@ export default function ImsLayout({ children, active }) {
         >
           <nav className="space-y-5 p-3">
             {[
-              { title: 'Quick Access', hi: 'त्वरित पहुँच', keys: ['main_dashboard', 'global_search', 'notifications', 'complaint_grievance', 'social_publisher', 'volunteer_network'] },
+              { title: 'Quick Access', hi: 'त्वरित पहुँच', keys: ['quick_entry', 'main_dashboard', 'global_search', 'notifications', 'complaint_grievance', 'social_publisher', 'volunteer_network'] },
               { title: 'Organisation & Operations', hi: 'संस्था एवं संचालन', keys: ['organisation', 'governance', 'programmes', 'finance', 'resources'] },
               { title: 'Control & Records', hi: 'नियंत्रण एवं अभिलेख', keys: ['compliance', 'records', 'admin'] },
             ].map((group) => (

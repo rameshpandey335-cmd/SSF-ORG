@@ -9,7 +9,7 @@ export const Route = createFileRoute('/ims/correspondence')({
   validateSearch: (s) => ({ tab: clean(s && s.tab) }),
   beforeLoad: ({ location }) => {
     const token = localStorage.getItem(TOKEN_KEY) || '';
-    if (!token) throw redirect({ to: '/Admin', search: { redirect: location.href }, replace: true });
+    if (!token) throw redirect({ to: '/ims/login', search: { redirect: location.href }, replace: true });
   },
   component: () => <LangProvider><ImsCorrespondence /></LangProvider>,
 });

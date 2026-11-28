@@ -4,6 +4,7 @@
 export const NAV = [
   {
     group: 'main', items: [
+      { key: 'quick_entry', icon: 'Zap', path: '/ims/entry' },
       { key: 'main_dashboard', icon: 'LayoutDashboard', path: '/ims' },
       { key: 'global_search', icon: 'Search', path: '/ims/search' },
       { key: 'notifications', icon: 'Bell', path: '/ims/notifications' },

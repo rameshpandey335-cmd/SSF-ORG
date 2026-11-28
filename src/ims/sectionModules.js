@@ -270,6 +270,7 @@ export function sectionModuleCount(section) {
 // Which entry lights up is derived from the route (see sidebarKeyForPath), not
 // from a per-page label, so no `activeKey` bookkeeping is needed here.
 export const SIDEBAR = [
+  { key: 'quick_entry', icon: 'Zap', path: '/ims/entry' },
   { key: 'main_dashboard', icon: 'LayoutDashboard', path: '/ims' },
   { key: 'global_search', icon: 'Search', path: '/ims/search' },
   { key: 'notifications', icon: 'Bell', path: '/ims/sections/notifications' },

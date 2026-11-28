@@ -8,7 +8,7 @@ export const Route = createFileRoute('/ims/org-profile')({
   validateSearch: (search) => ({ tab: typeof search.tab === 'string' ? search.tab : undefined }),
   beforeLoad: ({ location }) => {
     const token = localStorage.getItem(TOKEN_KEY) || '';
-    if (!token) throw redirect({ to: '/Admin', search: { redirect: location.href }, replace: true });
+    if (!token) throw redirect({ to: '/ims/login', search: { redirect: location.href }, replace: true });
   },
   component: OrgProfileRoute,
 });

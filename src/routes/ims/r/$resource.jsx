@@ -10,7 +10,7 @@ export const Route = createFileRoute('/ims/r/$resource')({
   validateSearch: (s) => ({ open: clean(s && s.open), direction: clean(s && s.direction) }),
   beforeLoad: ({ location }) => {
     const token = localStorage.getItem(TOKEN_KEY) || '';
-    if (!token) throw redirect({ to: '/Admin', search: { redirect: location.href }, replace: true });
+    if (!token) throw redirect({ to: '/ims/login', search: { redirect: location.href }, replace: true });
   },
   component: () => <LangProvider><ImsResource /></LangProvider>,
 });
