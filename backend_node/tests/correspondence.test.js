@@ -56,6 +56,20 @@ async function main() {
   ok('followUpStatus defaults to not_due', created.followUpStatus === 'not_due', created.followUpStatus);
   const createdIn = await resource.create('communications', { direction: 'inward', correspondenceDate: '2026-11-15', subject: 'Inward auto' });
   ok('inward replyStatus defaults to not_required', createdIn.replyStatus === 'not_required', createdIn.replyStatus);
+
+  console.log('\\nReviewed Gmail import preserves conversation metadata:');
+  const gmailImport = require('../services/ims/gmailImport');
+  const imported = await gmailImport.importReviewed([{
+    direction: 'inward', messageId: '<gmail-message-001>', date: '2026-11-17T20:00:00Z',
+    subject: 'Imported Gmail message', gmailThreadId: 'gmail-thread-001',
+    bccEmails: 'archive@example.org',
+  }], {});
+  const importedRow = await Com.findOne({ where: { messageId: '<gmail-message-001>' } });
+  ok('Gmail row inserted', imported.inserted === 1, JSON.stringify(imported));
+  ok('Gmail thread ID preserved', importedRow.threadId === 'gmail-thread-001', importedRow.threadId);
+  ok('Gmail conversation URL generated', importedRow.gmailUrl.includes('gmail-thread-001'), importedRow.gmailUrl);
+  ok('BCC preserved on import', importedRow.bccEmails === 'archive@example.org', importedRow.bccEmails);
+
   ok('supplied referenceNo is respected', (await resource.create('communications', { direction: 'outward', correspondenceDate: '2026-11-14', subject: 'Manual', referenceNo: 'SSF/OUT/2026-27/900' })).referenceNo === 'SSF/OUT/2026-27/900');
 
   console.log('\nList filters:');
@@ -68,6 +82,16 @@ async function main() {
   ok('search matches department', byDept.total === 1, `total=${byDept.total}`);
   const byMode = await corr.list({ mode: 'email' });
   ok('mode filter works', byMode.records.every((x) => x.mode === 'email'), `n=${byMode.records.length}`);
+  await Com.create({
+    recordId: 'COM-FILE-001', direction: 'outward', correspondenceDate: '2026-11-18',
+    fileNo: 'SSF/FILE/2026/001', assignedTo: 'secretary', assignedToName: 'Secretary',
+    dueDate: '2020-01-01', actionStatus: 'pending', approvalStatus: 'pending',
+  });
+  ok('subject file number search works', (await corr.list({ fileNo: 'SSF/FILE/2026/001' })).total === 1);
+  ok('action status filter works', (await corr.list({ actionStatus: 'pending' })).total >= 1);
+  ok('approval status filter works', (await corr.list({ approvalStatus: 'pending' })).total >= 1);
+  ok('overdue action queue includes past-due work', (await corr.followUps({ scope: 'actions' })).records.some((x) => x.recordId === 'COM-FILE-001'));
+  ok('pending approval queue includes approvals', (await corr.followUps({ scope: 'approval' })).records.some((x) => x.recordId === 'COM-FILE-001'));
 
   console.log('\nDashboard counts:');
   const outward = await Com.create({ recordId: 'COM-000020', direction: 'outward', correspondenceDate: '2026-11-14', subject: 'dash outward' });
