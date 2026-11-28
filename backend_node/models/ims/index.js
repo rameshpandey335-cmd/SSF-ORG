@@ -223,6 +223,7 @@ const ImsMeetingAttendee = sequelize.define('ImsMeetingAttendee', {
 const ImsResolution = sequelize.define('ImsResolution', {
   ...idCols,
   meetingId: DataTypes.INTEGER,
+  resolutionDate: DataTypes.DATEONLY,
   resolutionNo: DataTypes.STRING,
   title: DataTypes.STRING,
   body: DataTypes.TEXT,

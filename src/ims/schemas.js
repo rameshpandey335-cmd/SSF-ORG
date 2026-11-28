@@ -79,6 +79,7 @@ export const SCHEMAS = {
     titleKey: 'resolutions', icon: 'Gavel',
     fields: [
       F('meetingId', 'General Body / Managing Committee Meeting', 'आम सभा / प्रबंध समिति बैठक', 'ref:meetings'),
+      F('resolutionDate', 'Resolution Date', 'संकल्प दिनांक', 'date'),
       F('resolutionNo', 'Resolution Number', 'संकल्प संख्या'),
       F('title', 'Resolution Title', 'संकल्प शीर्षक', 'text', { required: true }),
       F('body', 'Full Resolution Text & Legal Basis', 'संकल्प का पूरा पाठ एवं नियमगत आधार', 'textarea'),
