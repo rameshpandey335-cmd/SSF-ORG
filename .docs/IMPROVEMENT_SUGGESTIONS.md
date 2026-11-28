@@ -43,7 +43,7 @@ export const CONTACT_INFO = {
   
   // For legal/privacy pages
   dataProtectionOfficer: {
-    email: "privacy@swastiksrijan.in",
+    email: "info@swastiksrijan.org",
     phone: "+91 9718346691"
   }
 };
