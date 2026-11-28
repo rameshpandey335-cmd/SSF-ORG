@@ -342,6 +342,28 @@ export default function Home() {
                 </span>
               </div>
             </div>
+
+            {/* Mobile / tablet: same three-photo collage (desktop version is in the right column) */}
+            <div className="relative mt-8 w-[calc(100%+2.5rem)] -ml-5 lg:hidden">
+              <img
+                src={mediaPhoto1}
+                alt="SSF team distributing study material to school girls"
+                loading="lazy"
+                className="mr-auto aspect-[16/11] w-[76%] rounded-2xl object-cover shadow-[0_20px_45px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
+              />
+              <img
+                src={mediaPhoto2}
+                alt="Village community centre supported by SSF"
+                loading="lazy"
+                className="absolute left-0 top-1/2 h-24 w-24 -translate-y-1/2 -rotate-6 rounded-xl object-cover shadow-[0_16px_35px_-14px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
+              />
+              <img
+                src={mediaPhoto3}
+                alt="Children taking part in an SSF community programme"
+                loading="lazy"
+                className="absolute right-4 top-1/2 h-24 w-24 -translate-y-1/2 rotate-6 rounded-xl object-cover shadow-[0_16px_35px_-14px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
+              />
+            </div>
           </Motion.div>
 
           {/* Right-side trust card stays inside the hero grid on desktop. */}
