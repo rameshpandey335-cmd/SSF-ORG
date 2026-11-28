@@ -37,6 +37,9 @@ app.use(cors());
 app.use(express.json({ limit: '12mb' }));
 // Internship applications may contain personal data. Keep legacy internship files off the public static mount; authorised admins use the protected download route.
 app.use('/uploads/internships', (_req, res) => res.status(404).json({ message: 'Not found' }));
+// Correspondence files may contain official letters, personal details or CSR
+// documents. They are served only by the authenticated IMS download endpoint.
+app.use('/uploads/correspondence', (_req, res) => res.status(404).json({ message: 'Not found' }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const { databaseUnavailableMiddleware } = require('./services/dbHealth');
