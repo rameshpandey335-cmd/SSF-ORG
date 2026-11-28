@@ -51,3 +51,46 @@ Store = `services/ims/resource.js` → `applyRuleChecks()`: Rule 10 notice days
 1/2 for committee types, Rule 5 four statutory member categories
 (Guardian/Patron, Lifetime, Ordinary, Honorary). Legacy register labels are kept in
 `membership.data.legacyCategory` so old rows stay editable.
+
+## ⏭️ NEXT SESSION (kal ka kaam) — 28 Nov 2026 ke baad
+
+**Repo:** `/workspace/ssf-org`, branch `ims-login-quick-entry`, HEAD `142c4feb` → pushed to `main`.
+**Live:** frontend `swastiksrijan.org` (Vercel) · API `https://ssf-api-iyyj.onrender.com` (Render `ssf-api`, `srv-dc5inj95efls73fmhvag`).
+
+### 1. Sirf user ka data chahiye (main invent nahi karunga)
+| Kaam | Kahan daalna hai | User se kya chahiye |
+|---|---|---|
+| **AGM ki asli date** — calendar me **OVERDUE (30-04-2026)** dikh raha hai, aakhri AGM `MEET-2026-0002` (30-04-2025) | `MEET-2026-0014` (placeholder) me `meetingDate` set karo; 9 invitees already added, attendance blank | "AGM 15-12-2026" jaisi ek line |
+| **9 members ka membership fee** (fee register me 0 raseed) | `POST /api/ims/membershipContributions` — `memberId`, `amount`, `receiptNo`, `period` | member-wise amount + receipt no. |
+| **Attendance** mark karna | `attendees` rows (meeting `MEET-2026-0014`) me `attendance` = present/absent | kaun aaya |
+| **Policy §31 approvals** | `policies` record `POL-2026-0003` (SSF-POL-001 v1.0) me resolution no. + 3 naam | resolution/hastakshar |
+| **Registrar filing** ke acknowledgment | `compliance` rows me `acknowledgement` | Registrar receipt |
+
+### 2. Code jo bina data ke bach gaya (agar user bole "aage badho")
+- Meetings/attendance ke liye bulk import (Excel) — abhi ek-ek row.
+- `committeeMembers.toDate` register me khaali hai; calendar usko `fromDate + 3 years` se derive karta hai — data aane par actual date daal dena.
+- Duplicate-looking compliance rows (policy review + term end) — `data.ruleRef` se label aata hai, merge karne layak hain.
+
+### 3. Policy (SSF-POL-001) enforcement — kahan hai kya
+| Policy | Code |
+|---|---|
+| §2 priority, §31 approval blanks | `policies` record `POL-2026-0003` |
+| §4 term 3y + 6m | `applyRuleChecks()` (committees/committeeMembers) + calendar item |
+| §5/§6/§8 notice+quorum, adjournment | `applyRuleChecks()`; `data.adjournedFrom` ⇒ quorum warning off |
+| §9 Special GB 2/3 demand | `applyRuleChecks()` warning |
+| §12/§15 ₹5,000 / ₹4,500 | `applyRuleChecks()` |
+| §18/§28 approved minutes/resolution | `archive()` ⇒ 409; amendment hi rasta |
+| §19 resolution date | `ImsResolutions.resolutionDate` (model + `ensureColumns` migration + schema field) |
+| §20 actions | calendar me due-date items |
+| §21 filings | `compliance` register + 45-day item |
+| §22 property | registrar-permission check (assets) |
+| §26 backdated resolution | `create()` → resolution date < meeting date ⇒ `data.ruleWarnings` |
+| §29 governance calendar | `services/ims/governanceCalendar.js` → `GET /api/ims/governance-calendar` → `/ims/governance-calendar` |
+| §30 review | calendar item (effectiveDate + 1 year) |
+
+### 4. Deploy gotchas (inme pehle hi phas chuke hain)
+- **`git commit -am` nayi files commit NAHI karta** — naya file banao to `git add <file>` pehle, warna Render crash: `Cannot find module ...` (26 Nov ko 3 deploy isi wajah se fail hue).
+- Render logs: `GET https://api.render.com/v1/logs?ownerId=tea-dc58beou01pc73fqfhb0&resource=srv-dc5inj95efls73fmhvag&limit=60&direction=backward` (param name `resource`, not `serviceId`).
+- Render deploy retrigger: `POST /v1/services/<id>/deploys` **with empty body** (`-d '{"x":1}'` ⇒ "invalid JSON").
+- New DB column: sirf model me add karna kaafi nahi — `services/ensureColumns.js` ke `COLUMNS` me entry daalo (sync purani table alter nahi karta).
+- Screenshots me Hindi boxes dikhte hain — container ke Chromium me Devanagari font nahi hai, site ka bug nahi.
