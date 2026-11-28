@@ -576,7 +576,7 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
               <ul className="space-y-1">
                 {row.attachments.map((a, i) => (
                   <li key={i}>
-                    <a href={urlOf(a.url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176447] hover:underline">
+                    <a href={urlOf(a.url)} onClick={(e) => downloadAttachment(e, a)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176447] hover:underline">
                       <Icons.Download size={14} /> {a.name || a.url}
                     </a>
                   </li>
@@ -776,7 +776,7 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
               <ul className="mt-2 space-y-1">
                 {(form.attachments || []).map((a, i) => (
                   <li key={i} className="flex items-center justify-between rounded border border-slate-200 px-3 py-1.5 text-sm">
-                    <a href={urlOf(a.url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#176447] hover:underline"><Icons.Download size={14} /> {a.name}</a>
+                    <a href={urlOf(a.url)} onClick={(e) => downloadAttachment(e, a)} className="inline-flex items-center gap-1.5 text-[#176447] hover:underline"><Icons.Download size={14} /> {a.name}</a>
                     <button onClick={() => set('attachments', form.attachments.filter((_, j) => j !== i))} className="text-slate-400 hover:text-rose-500"><Icons.X size={15} /></button>
                   </li>
                 ))}
