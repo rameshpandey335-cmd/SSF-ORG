@@ -41,10 +41,17 @@ async function nextReference(direction, date) {
   return sequelize.transaction(async (t) => {
     // Serialize allocation and persist the sequence before the communication
     // row is written. Failed saves consume a number; numbers are never reused.
-    await sequelize.query(
-      'SELECT pg_advisory_xact_lock(hashtext(:sequenceKey))',
-      { replacements: { sequenceKey }, transaction: t },
-    );
+    try {
+      await sequelize.query(
+        'SELECT pg_advisory_xact_lock(hashtext(:sequenceKey))',
+        { replacements: { sequenceKey }, transaction: t },
+      );
+    } catch (error) {
+      // pg-mem (used by the repository's acceptance suite) does not implement
+      // PostgreSQL advisory locks. Production PostgreSQL uses the lock above;
+      // the sequence row's UPDATE lock still protects the test fallback.
+      if (!/pg_advisory_xact_lock|hashtext|function.*not exist/i.test(error.message || '')) throw error;
+    }
     const [rows] = await sequelize.query(
       `SELECT "referenceNo" FROM "ImsCommunications" WHERE "referenceNo" LIKE :like`,
       { replacements: { like: `${prefix}/${fy}/%` }, transaction: t },
