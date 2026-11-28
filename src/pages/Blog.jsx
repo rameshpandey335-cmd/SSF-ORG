@@ -143,73 +143,6 @@ Essential supplies, hygiene kits, and educational materials were distributed. Vo
   {
     id: 7,
     title: {
-      en: "Empowering Villages for a Stronger Nation",
-      hi: "एक मजबूत राष्ट्र के लिए गांवों का सशक्तिकरण"
-    },
-    date: "Aug 2023",
-    image: "/images/agriculture.png",
-    short: {
-      en: "True national strength lies in our villages. Developing them reduces migration and boosts the economy.",
-      hi: "असली राष्ट्रीय शक्ति हमारे गांवों में निहित है। उनका विकास पलायन को कम करता है और अर्थव्यवस्था को बढ़ावा देता है।"
-    },
-    full: {
-      en: `In today’s world, when we talk about the development and sustainability of our nation, we often focus only on cities. However, the true pillar of our strength lies in our villages. If we develop our villages in the right way, the entire country can become a better place.
-
-SSF focuses on opening new job opportunities in every village to curb migration. By promoting agriculture-based industries and vocational training, we ensure that people find employment within their communities. Furthermore, making agriculture sustainable and technologically advanced improves food security and increases farmer income.`,
-      hi: `आज की दुनिया में, जब हम राष्ट्र के विकास की बात करते हैं, तो अक्सर केवल शहरों पर ध्यान केंद्रित करते हैं। हालाँकि, हमारी ताकत का असली स्तंभ गांवों में है। यदि हम गांवों का सही विकास करें, तो पूरा देश बेहतर बन सकता है।
-
-SSF पलायन को रोकने के लिए हर गांव में रोजगार के नए अवसर खोलने पर ध्यान केंद्रित करता है। कृषि आधारित उद्योगों और व्यावसायिक प्रशिक्षण को बढ़ावा देकर, हम यह सुनिश्चित करते हैं कि लोगों को अपने समुदायों के भीतर रोजगार मिले। इसके अलावा, कृषि को टिकाऊ और तकनीकी रूप से उन्नत बनाने से खाद्य सुरक्षा में सुधार होता है और किसानों की आय बढ़ती है।`
-    }
-  },
-  {
-    id: 8,
-    title: {
-      en: "SSF: Greening India - Every Step a Blessing",
-      hi: "एसएसएफ: हरित भारत - हर कदम एक आशीर्वाद"
-    },
-    date: "Oct 2023",
-    image: "/images/uploads/tree-planting.jpg",
-    short: {
-      en: "Join the SSF Tree Plantation Movement. Trees are the lungs of our Earth and guardians of biodiversity.",
-      hi: "एसएसएफ वृक्षारोपण आंदोलन में शामिल हों। पेड़ हमारी पृथ्वी के फेफड़े और जैव विविधता के संरक्षक हैं।"
-    },
-    full: {
-      en: `In the heart of bustling India, a silent crisis unfolds - the depletion of our precious green cover. The SSF Greening India Initiative is a movement to transform India's landscape, one tree at a time.
-
-Trees are nature's silent warriors battling pollution and climate change. They purify the air, regulate climate, and provide habitat for countless species.
-
-We invite every individual, community, and institution to plant a tree, spread awareness, and embrace sustainable practices. Together, we can turn our nation into a verdant paradise.`,
-      hi: `हलचल भरे भारत के बीच, एक मूक संकट सामने आ रहा है - हमारे कीमती हरित आवरण का ह्रास। एसएसएफ ग्रीनिंग इंडिया पहल भारत के परिदृश्य को बदलने का एक आंदोलन है, एक समय में एक पेड़।
-
-पेड़ प्रदूषण और जलवायु परिवर्तन से लड़ने वाले प्रकृति के मूक योद्धा हैं। वे हवा को शुद्ध करते हैं, जलवायु को नियंत्रित करते हैं, और अनगिनत प्रजातियों को आवास प्रदान करते हैं।
-
-हम हर व्यक्ति, समुदाय और संस्था को एक पेड़ लगाने, जागरूकता फैलाने और टिकाऊ प्रथाओं को अपनाने के लिए आमंत्रित करते हैं। साथ मिलकर, हम अपने राष्ट्र को एक हरे-भरे स्वर्ग में बदल सकते हैं।`
-    }
-  },
-  {
-    id: 9,
-    title: {
-      en: "Education for All: Unveiling Commitment",
-      hi: "सभी के लिए शिक्षा: प्रतिबद्धता का अनावरण"
-    },
-    date: "Dec 2023",
-    image: "/images/real/office_banner.jpg",
-    short: {
-      en: "Education is a right, not a privilege. SSF bridges gaps through digital literacy and free coaching.",
-      hi: "शिक्षा एक अधिकार है, विशेषाधिकार नहीं। एसएसएफ डिजिटल साक्षरता और मुफ्त कोचिंग के माध्यम से अंतराल को पाटता है।"
-    },
-    full: {
-      en: `In a world where knowledge empowers, Swastik Srijan Foundation stands committed to ensuring education is a right for all. Prioritizing universal learning, we collaborate with government bodies and communities to make education accessible irrespective of socio-economic background.
-
-From providing computers to schools to bridging the digital divide, to running free coaching centers in cities for supplemental education, our initiatives are diverse. Our 'School Chalo Abhiyan' rallies children who haven't had the chance to attend school, ensuring no child is left behind.`,
-      hi: `ऐसी दुनिया में जहां ज्ञान सशक्त बनाता है, स्वास्तिक सृजन फाउंडेशन यह सुनिश्चित करने के लिए प्रतिबद्ध है कि शिक्षा सभी का अधिकार है। सार्वभौमिक शिक्षा को प्राथमिकता देते हुए, हम सामाजिक-आर्थिक पृष्ठभूमि की परवाह किए बिना शिक्षा को सुलभ बनाने के लिए सरकारी निकायों और समुदायों के साथ सहयोग करते हैं।
-
-डिजिटल अंतर को पाटने के लिए स्कूलों को कंप्यूटर प्रदान करने से लेकर शहरों में मुफ्त कोचिंग सेंटर चलाने तक, हमारी पहल विविध हैं। हमारा 'स्कूल चलो अभियान' उन बच्चों को रैलियों में शामिल करता है जिन्हें स्कूल जाने का मौका नहीं मिला है, यह सुनिश्चित करते हुए कि कोई भी बच्चा पीछे न रहे।`
-    }
-  },
-  {
-    id: 10,
-    title: {
       en: "Empowering Women: A Symphony of Change",
       hi: "महिला सशक्तिकरण: परिवर्तन की एक सिम्फनी"
     },
@@ -229,7 +162,7 @@ Our medical outreach programs focus on holistic well-being, while self-defense w
     }
   },
   {
-    id: 11,
+    id: 8,
     title: {
       en: "Direct Relief: Supporting Rural Women",
       hi: "प्रत्यक्ष सहायता: ग्रामीण महिलाओं का समर्थन"
@@ -250,7 +183,7 @@ This direct interaction helps us build a deeper bond with the community and unde
     }
   },
   {
-    id: 12,
+    id: 9,
     title: {
       en: "Mission Compassion: Local Animal Rescue",
       hi: "मिशन करुणा: स्थानीय पशु बचाव"
@@ -271,7 +204,7 @@ Our animal welfare wing works to protect strays and wildlife, providing medical 
     }
   },
   {
-    id: 13,
+    id: 10,
     title: {
       en: "Fit Bharat: Promoting Physical Wellness",
       hi: "फिट भारत: शारीरिक स्वास्थ्य को बढ़ावा देना"
@@ -292,7 +225,7 @@ From yoga to group exercises, our students learn the importance of maintaining a
     }
   },
   {
-    id: 14,
+    id: 11,
     title: {
       en: "Virasat: Celebrating Cultural Roots",
       hi: "विरासत: सांस्कृतिक जड़ों का उत्सव"

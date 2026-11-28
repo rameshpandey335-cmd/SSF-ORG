@@ -18,9 +18,7 @@ name: SSF Daily Reel
 # never post the same reel twice.
 on:
   schedule:
-    - cron: '30 3 * * *'   # 09:00 IST — after the 08:00 image post
-    - cron: '0 9 * * *'    # 14:30 IST — midday slot
-    - cron: '45 16 * * *'  # 22:15 IST — night slot (watch it 2-3 weeks before fixing)
+    - cron: '30 6 * * *'   # 12:00 IST — the single daily post
   workflow_dispatch:
     inputs:
       post_id:

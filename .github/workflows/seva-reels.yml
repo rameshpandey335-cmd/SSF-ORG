@@ -12,8 +12,6 @@ name: SSF Seva Reels
 # drawn with the `qrcode` package. No API key, no stock footage, no licence.
 
 on:
-  schedule:
-    - cron: '30 6 * * *'   # 12:00 IST, between the 09:00 and 14:30 post reels
   workflow_dispatch:
     inputs:
       index:
