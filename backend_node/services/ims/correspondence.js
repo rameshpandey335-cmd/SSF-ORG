@@ -65,7 +65,8 @@ async function nextReference(direction, date) {
       by: 1, where: { prefix: sequenceKey }, transaction: t,
     });
     const sequence = await models.ImsIdSequence.findOne({ where: { prefix: sequenceKey }, transaction: t });
-    return `${prefix}/${fy}/${String(sequence.lastValue).padStart(3, '0')}`;;
+    return `${prefix}/${fy}/${String(sequence.lastValue).padStart(3, '0')}`;
+  });
 }
 
 const one = (v) => (v == null ? null : (Array.isArray(v) ? v[0] : v));
