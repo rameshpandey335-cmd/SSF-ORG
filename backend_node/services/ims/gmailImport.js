@@ -114,7 +114,7 @@ async function importReviewed(rows, req) {
         try {
           const outward = await models.ImsCommunication.findOne({
             where: { threadId: payload.threadId, direction: 'outward', status: { [require('sequelize').Op.ne]: 'archived' } },
-            order: [['correspondenceDate', 'ASC'], ['id', 'ASC']],
+            order: [['correspondenceDate', 'DESC'], ['id', 'DESC']],
           });
           if (outward) {
             const correspondence = require('./correspondence');
