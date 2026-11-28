@@ -10,6 +10,9 @@
 const sequelize = require('../config/database');
 
 const COLUMNS = [
+  // SSF-POL-001 §19: a resolution needs its own date so backdating can be
+  // detected against the linked meeting.
+  { table: 'ImsResolutions', column: 'resolutionDate', type: 'DATE' },
   // Internship applications gained an optional photo + identity document so an
   // intern ID card can be issued (the form already promises one on selection).
   { table: 'InternshipApplications', column: 'profilePhotoPath', type: 'VARCHAR(255)' },
