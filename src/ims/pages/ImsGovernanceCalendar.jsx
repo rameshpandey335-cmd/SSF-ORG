@@ -37,6 +37,7 @@ export default function ImsGovernanceCalendar() {
   }, []);
 
   const pick = (o) => (lang === 'hi' ? o.hi || o.en : o.en || o.hi);
+  const itemLabel = (it) => (lang === 'hi' ? it.titleHi || it.title : it.title || it.titleHi);
 
   return (
     <ImsLayout active="governance_calendar">
@@ -79,7 +80,7 @@ export default function ImsGovernanceCalendar() {
                 <tbody className="divide-y divide-slate-100">
                   {data.items.map((it) => (
                     <tr key={it.key} className="hover:bg-slate-50">
-                      <td className="px-4 py-2.5 font-medium text-slate-800">{pick(it)}</td>
+                      <td className="px-4 py-2.5 font-medium text-slate-800">{itemLabel(it)}</td>
                       <td className="px-4 py-2.5 text-xs text-slate-500">{it.rule}</td>
                       <td className="px-4 py-2.5 text-slate-700">{it.dueDate || '—'}</td>
                       <td className="px-4 py-2.5">
