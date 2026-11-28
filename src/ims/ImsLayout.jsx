@@ -205,6 +205,26 @@ export default function ImsLayout({ children, active }) {
           style={{ top: 'var(--ims-chrome-h)' }}
         >
           <nav className="space-y-5 p-3">
+            <section aria-label="Key pages">
+              <h2 className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                <span>{lang === 'en' ? 'Key Pages' : 'मुख्य पेज'}</span>
+              </h2>
+              <div className="space-y-1">
+                {KEY_PAGES.map((pg) => (
+                  <a key={pg.href} href={pg.href} onClick={() => setOpen(false)}
+                    className="group flex min-h-[50px] w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-left transition-all duration-150 hover:border-slate-200 hover:bg-slate-50">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 group-hover:bg-slate-200">
+                      <Icon name={pg.icon} size={17} className="text-slate-500" />
+                    </span>
+                    <span className="min-w-0 flex-1 leading-tight">
+                      <span className="block truncate text-[13px] font-semibold text-[#12345A]">{lang === 'en' ? pg.en : pg.hi}</span>
+                      <span className="mt-0.5 block truncate text-[11px] font-medium text-[#176447]">{lang === 'en' ? pg.hi : pg.en}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+
             {[
               { title: 'Quick Access', hi: 'त्वरित पहुँच', keys: ['quick_entry', 'main_dashboard', 'global_search', 'notifications', 'complaint_grievance', 'social_publisher', 'volunteer_network'] },
               { title: 'Organisation & Operations', hi: 'संस्था एवं संचालन', keys: ['organisation', 'governance', 'programmes', 'finance', 'resources'] },
@@ -240,26 +260,6 @@ export default function ImsLayout({ children, active }) {
                 </div>
               </section>
             ))}
-            <section aria-label="Key pages">
-              <h2 className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                <span>{lang === 'en' ? 'Key Pages' : 'मुख्य पेज'}</span>
-              </h2>
-              <div className="space-y-1">
-                {KEY_PAGES.map((pg) => (
-                  <a key={pg.href} href={pg.href} onClick={() => setOpen(false)}
-                    className="group flex min-h-[50px] w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-left transition-all duration-150 hover:border-slate-200 hover:bg-slate-50">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 group-hover:bg-slate-200">
-                      <Icon name={pg.icon} size={17} className="text-slate-500" />
-                    </span>
-                    <span className="min-w-0 flex-1 leading-tight">
-                      <span className="block truncate text-[13px] font-semibold text-[#12345A]">{lang === 'en' ? pg.en : pg.hi}</span>
-                      <span className="mt-0.5 block truncate text-[11px] font-medium text-[#176447]">{lang === 'en' ? pg.hi : pg.en}</span>
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </section>
-
             <section aria-label={t('back_to_admin_title')}>
               <a href="/admin"
                 className="flex min-h-[54px] w-full items-center gap-3 rounded-xl border border-[#F7A814]/50 bg-[#F7A814]/10 px-3 py-2 text-left transition-all duration-150 hover:border-[#F7A814] hover:bg-[#F7A814]/20">
