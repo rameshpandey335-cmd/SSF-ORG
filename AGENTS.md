@@ -34,3 +34,20 @@
 - Admin credentials live in the Render env vars `ADMIN_USERNAME` / `ADMIN_PASSWORD`; IMS portal token in `ADMIN_PORTAL_TOKEN` (sent as `Authorization: Bearer`).
 - Routes are matched case-insensitively (`caseSensitive: false` in `src/router.jsx`) so `/Admin` and `/admin` both open the admin portal.
 - Legacy backend `ngo-backend-03hq.onrender.com` and its database belong to another Render account and are no longer used.
+
+### Deploy (Nov 2026, verified)
+- **Frontend**: `npx vite build && npx --yes vercel@latest deploy --prod --token="$VERCEL_TOKEN" --yes`
+  (Vercel CLI is linked via `.vercel/project.json`; production alias `swastiksrijan.org`).
+- **Backend**: push to `main` → Render service `ssf-api` auto-builds (root `backend_node`).
+  A GitHub App token with `contents: read` cannot push (403 "Resource not accessible by
+  integration"); a classic PAT with `repo` scope is required, and the repo permissions API
+  (`permissions.push`) reflects the user's role, not the token grant.
+- Post-deploy check: `GET /api/ims/membershipContributions?limit=5` → 200 proves the new
+  model table was created by `sequelize.sync()`.
+
+### Niyamavali (MP Societies Act 1973) — encoded constants
+Store = `services/ims/resource.js` → `applyRuleChecks()`: Rule 10 notice days
+(GB/AGM/Special GB 15, Managing Committee/Committee Meeting 7), quorum 3/5 for GB types and
+1/2 for committee types, Rule 5 four statutory member categories
+(Guardian/Patron, Lifetime, Ordinary, Honorary). Legacy register labels are kept in
+`membership.data.legacyCategory` so old rows stay editable.

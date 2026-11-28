@@ -7,6 +7,6 @@ export const Route = createFileRoute('/ims/membership-contributions')({
   beforeLoad: ({ location }) => {
     const token = localStorage.getItem(TOKEN_KEY) || '';
     if (!token) throw redirect({ to: '/ims/login', search: { redirect: location.href }, replace: true });
-    throw redirect({ to: '/ims/r/$resource', params: { resource: 'donations' }, replace: true });
+    throw redirect({ to: '/ims/r/$resource', params: { resource: 'membershipContributions' }, replace: true });
   },
 });
