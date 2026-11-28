@@ -49,7 +49,7 @@ function normalise(input) {
     priority: clean(input.priority, 20) || 'normal',
     sender, senderEmail: clean(input.senderEmail, 320),
     recipient, recipientEmail: clean(input.recipientEmail, 320),
-    toEmails: clean(input.toEmails, 2000), ccEmails: clean(input.ccEmails, 2000),
+    toEmails: clean(input.toEmails, 2000), ccEmails: clean(input.ccEmails, 2000), bccEmails: clean(input.bccEmails, 2000),
     subject, message: clean(input.message || input.snippet, 12000),
     deliveryStatus: clean(input.deliveryStatus, 30) || (direction === 'outward' ? 'sent' : 'not_applicable'),
     sentAt: direction === 'outward' ? (input.sentAt || correspondenceDate) : null,
