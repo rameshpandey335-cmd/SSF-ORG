@@ -400,7 +400,7 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
   const markDone = async (r) => {
     try {
       const patch = scope === 'actions'
-        ? { actionStatus: 'completed', status: 'closed', closedAt: new Date().toISOString() }
+        ? { actionStatus: 'completed' }
         : { followUpStatus: 'follow_up_done' };
       await ims.update('communications', r.id, patch);
       setNonce((n) => n + 1); refresh && refresh();
