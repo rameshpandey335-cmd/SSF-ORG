@@ -243,7 +243,7 @@ export default function Home() {
           className="pointer-events-none absolute bottom-6 left-24 hidden h-44 w-44 rounded-full object-cover opacity-85 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.9)] ring-4 ring-white/15 min-[1850px]:block"
         />
 
-        <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.3fr)_24rem] lg:gap-10">
+        <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.25fr)_26rem] lg:gap-8">
           
           <Motion.div 
             initial={{ opacity: 0, y: 22 }} 
@@ -351,30 +351,33 @@ export default function Home() {
             transition={{ duration: 0.65, delay: 0.2 }} 
             className="relative hidden min-h-[520px] flex-col items-end justify-between lg:flex lg:self-stretch"
           >
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
-              <FaShieldAlt className="text-amber-400" /> Statutory Transparency
-            </div>
-
             {/* Recent media — big photo in the middle, two shots overlapping left and right */}
-            <div className="relative mt-6 w-full">
+            <div className="relative w-full">
               <img
                 src={mediaPhoto1}
                 alt="SSF team distributing study material to school girls"
                 loading="lazy"
-                className="mx-auto aspect-[16/11] w-[82%] rounded-2xl object-cover shadow-[0_22px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
+                className="mx-auto aspect-[16/11] w-[86%] rounded-2xl object-cover shadow-[0_22px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
               />
               <img
                 src={mediaPhoto2}
                 alt="Village community centre supported by SSF"
                 loading="lazy"
-                className="absolute left-0 top-1/2 h-32 w-32 -translate-y-1/2 -rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
+                className="absolute left-0 top-1/2 h-36 w-36 -translate-y-1/2 -rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
               />
               <img
                 src={mediaPhoto3}
                 alt="Children taking part in an SSF community programme"
                 loading="lazy"
-                className="absolute right-0 top-1/2 h-32 w-32 -translate-y-1/2 rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
+                className="absolute right-0 top-1/2 h-36 w-36 -translate-y-1/2 rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
               />
+            </div>
+
+
+            {/* Badge + mission card stay together at the bottom */}
+            <div className="flex w-full flex-col items-end gap-3">
+            <div className="mt-0 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
+              <FaShieldAlt className="text-amber-400" /> Statutory Transparency
             </div>
 
             {/* Mission and trust card */}
@@ -391,6 +394,7 @@ export default function Home() {
               <p className="mt-3 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-slate-300">
                 Community-focused work, responsible use of resources and clear records for every funded activity.
               </p>
+            </div>
             </div>
           </Motion.div>
 
