@@ -224,13 +224,20 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-48 -top-36 -z-10 h-[500px] w-[500px] rounded-full border border-amber-400/20 shadow-[0_0_90px_rgba(245,158,11,0.06)] md:h-[720px] md:w-[720px]" />
         <div className="pointer-events-none absolute -right-20 -bottom-24 -z-10 h-72 w-72 rounded-full border border-white/5" />
 
-        {/* Round field photo accent for wide screens (empty corner space) */}
+        {/* Field photos filling the empty left side of the hero photo */}
         <img
           aria-hidden="true"
-          src="/images/real/women_empowerment_tailoring.jpg"
+          src="/images/real/women_community_meeting.jpg"
           alt=""
           loading="lazy"
-          className="pointer-events-none absolute left-6 bottom-10 hidden h-32 w-32 rounded-full border-2 border-white/15 object-cover opacity-[0.5] shadow-2xl 2xl:block"
+          className="pointer-events-none absolute left-2 top-[26%] hidden h-64 w-64 rounded-full object-cover opacity-90 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.9)] ring-4 ring-white/20 min-[1850px]:block"
+        />
+        <img
+          aria-hidden="true"
+          src="/images/real/tree_planting_2.jpg"
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute bottom-6 left-24 hidden h-44 w-44 rounded-full object-cover opacity-85 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.9)] ring-4 ring-white/15 min-[1850px]:block"
         />
 
         <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.3fr)_22rem] lg:gap-14">
@@ -345,26 +352,23 @@ export default function Home() {
               <FaShieldAlt className="text-amber-400" /> Statutory Transparency
             </div>
 
-            {/* Field moments — fills the empty gap in the right column */}
-            <div className="mt-8 flex flex-col items-end gap-3 self-end">
-              <div className="flex -space-x-5">
-                {[
-                  { src: "/images/real/community-education-meeting.jpg", alt: "SSF team in a village meeting" },
-                  { src: "/images/real/midday-meal-gathering.jpg", alt: "Mid-day meal distribution" },
-                  { src: "/images/real/education_girls.jpg", alt: "Students supported by SSF" },
-                ].map((photo) => (
-                  <img
-                    key={photo.src}
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-24 w-24 rounded-full border-2 border-white/25 object-cover opacity-[0.6] shadow-[0_10px_25px_-12px_rgba(0,0,0,0.9)] transition duration-300 hover:opacity-100"
-                  />
-                ))}
-              </div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
+            {/* Large field collage — fills the right column space */}
+            <div className="relative mt-6 flex w-full max-w-[17rem] justify-end self-end">
+              <img
+                src="/images/real/community-rally-children.jpg"
+                alt="Children of an SSF-supported community raising their hands"
+                loading="lazy"
+                className="h-[20rem] w-[15rem] -rotate-2 rounded-[1.75rem] object-cover shadow-[0_30px_70px_-28px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
+              />
+              <img
+                src="/images/real/girls-group-learning-close.jpg"
+                alt="A learning session with village girls"
+                loading="lazy"
+                className="absolute -left-10 bottom-14 h-36 w-36 rounded-full object-cover shadow-[0_18px_40px_-14px_rgba(0,0,0,0.95)] ring-4 ring-[#0B2340]"
+              />
+              <span className="absolute -bottom-4 right-2 rounded-full border border-amber-300/40 bg-[#0B2340]/90 px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.18em] text-amber-300 backdrop-blur">
                 From our field work
-              </p>
+              </span>
             </div>
 
             {/* Mission and trust card */}
