@@ -33,6 +33,7 @@ export const NAV = [
   {
     group: 'governance', items: [
       { key: 'governance_dashboard', icon: 'LayoutDashboard', path: '/ims/sections/governance' },
+      { key: 'governance_calendar', icon: 'CalendarDays', path: '/ims/governance-calendar' },
       { key: 'persons', icon: 'UserRound', resource: 'persons' },
       { key: 'members', icon: 'IdCard', path: '/ims/members', resource: 'members' },
       { key: 'managing_committee', icon: 'UserTie', path: '/ims/managing-committee', resource: 'managingCommittee' },

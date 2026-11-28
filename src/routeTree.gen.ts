@@ -103,6 +103,7 @@ import { Route as ImsKnowledgeRouteImport } from './routes/ims/knowledge'
 import { Route as ImsIntegrityRouteImport } from './routes/ims/integrity'
 import { Route as ImsImpactRouteImport } from './routes/ims/impact'
 import { Route as ImsHistoryRouteImport } from './routes/ims/history'
+import { Route as ImsGovernanceCalendarRouteImport } from './routes/ims/governance-calendar'
 import { Route as ImsEntryRouteImport } from './routes/ims/entry'
 import { Route as ImsDownloadCenterRouteImport } from './routes/ims/download-center'
 import { Route as ImsDonorSlipsRouteImport } from './routes/ims/donor-slips'
@@ -605,6 +606,11 @@ const ImsHistoryRoute = ImsHistoryRouteImport.update({
   path: '/ims/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsGovernanceCalendarRoute = ImsGovernanceCalendarRouteImport.update({
+  id: '/ims/governance-calendar',
+  path: '/ims/governance-calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsEntryRoute = ImsEntryRouteImport.update({
   id: '/ims/entry',
   path: '/ims/entry',
@@ -838,6 +844,7 @@ export interface FileRoutesByFullPath {
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
+  '/ims/governance-calendar': typeof ImsGovernanceCalendarRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
@@ -962,6 +969,7 @@ export interface FileRoutesByTo {
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
+  '/ims/governance-calendar': typeof ImsGovernanceCalendarRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
@@ -1088,6 +1096,7 @@ export interface FileRoutesById {
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
+  '/ims/governance-calendar': typeof ImsGovernanceCalendarRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
@@ -1215,6 +1224,7 @@ export interface FileRouteTypes {
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
+    | '/ims/governance-calendar'
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
@@ -1339,6 +1349,7 @@ export interface FileRouteTypes {
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
+    | '/ims/governance-calendar'
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
@@ -1464,6 +1475,7 @@ export interface FileRouteTypes {
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
+    | '/ims/governance-calendar'
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
@@ -1586,6 +1598,7 @@ export interface RootRouteChildren {
   ImsDonorSlipsRoute: typeof ImsDonorSlipsRoute
   ImsDownloadCenterRoute: typeof ImsDownloadCenterRoute
   ImsEntryRoute: typeof ImsEntryRoute
+  ImsGovernanceCalendarRoute: typeof ImsGovernanceCalendarRoute
   ImsHistoryRoute: typeof ImsHistoryRoute
   ImsImpactRoute: typeof ImsImpactRoute
   ImsIntegrityRoute: typeof ImsIntegrityRoute
@@ -2287,6 +2300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/governance-calendar': {
+      id: '/ims/governance-calendar'
+      path: '/ims/governance-calendar'
+      fullPath: '/ims/governance-calendar'
+      preLoaderRoute: typeof ImsGovernanceCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/entry': {
       id: '/ims/entry'
       path: '/ims/entry'
@@ -2602,6 +2622,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsDonorSlipsRoute: ImsDonorSlipsRoute,
   ImsDownloadCenterRoute: ImsDownloadCenterRoute,
   ImsEntryRoute: ImsEntryRoute,
+  ImsGovernanceCalendarRoute: ImsGovernanceCalendarRoute,
   ImsHistoryRoute: ImsHistoryRoute,
   ImsImpactRoute: ImsImpactRoute,
   ImsIntegrityRoute: ImsIntegrityRoute,

@@ -59,6 +59,7 @@ export const ims = {
     }).then(handle),
   meetingDossier: (id) => fetch(`${API_BASE_URL}/api/ims/meeting-dossier/${id}`, { headers: headers() }).then(handle),
   member360: (id) => fetch(`${API_BASE_URL}/api/ims/member360/${id}`, { headers: headers() }).then(handle),
+  governanceCalendar: () => fetch(`${API_BASE_URL}/api/ims/governance-calendar`, { headers: headers() }).then(handle),
 
   // ---- FINANCE: one entry point + professional accounting ----
   financeSeed: () => fetch(`${API_BASE_URL}/api/ims/finance/seed`, { method: 'POST', headers: headers() }).then(handle),

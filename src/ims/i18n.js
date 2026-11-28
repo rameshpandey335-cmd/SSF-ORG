@@ -15,6 +15,7 @@ export const DICT = {
   main_dashboard: { en: 'Main Dashboard', hi: 'मुख्य डैशबोर्ड' },
   organisation_dashboard: { en: 'Organisation Dashboard', hi: 'संस्था डैशबोर्ड' },
   governance_dashboard: { en: 'Governance Dashboard', hi: 'शासन डैशबोर्ड' },
+  governance_calendar: { en: 'Governance Calendar', hi: 'शासन कैलेंडर' },
   programmes_dashboard: { en: 'Programme Dashboard', hi: 'कार्यक्रम डैशबोर्ड' },
   resources_dashboard: { en: 'Resources Dashboard', hi: 'संसाधन डैशबोर्ड' },
   compliance_dashboard: { en: 'Compliance Dashboard', hi: 'अनुपालन डैशबोर्ड' },

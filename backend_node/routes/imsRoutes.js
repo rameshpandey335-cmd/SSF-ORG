@@ -9,6 +9,7 @@ const { person360 } = require('../services/ims/person360');
 const { meetingDossier, member360 } = require('../services/ims/workspaces');
 const { seedGovernance } = require('../services/ims/seed');
 const { seedMeetings } = require('../services/ims/meetingsSeed');
+const { governanceCalendar } = require('../services/ims/governanceCalendar');
 const { seedPolicy } = require('../services/ims/policySeed');
 const { seedOrgProfile } = require('../services/ims/orgProfileSeed');
 const { seedOfficeHistory } = require('../services/ims/officeHistorySeed');
@@ -37,6 +38,7 @@ const wrap = (fn) => (req, r) => fn(req, r).catch(e => {
 
 // ---- dashboards ------------------------------------------------------------
 router.get('/ims/main-dashboard', wrap(async (_req, r) => r.json(await mainDashboard())));
+router.get('/ims/governance-calendar', wrap(async (_req, r) => r.json(await governanceCalendar())));
 router.get('/ims/module-dashboard/:module', wrap(async (req, r) => r.json(await moduleDashboard(req.params.module))));
 // Pan-India volunteer network: chapters, leadership ladder, tasks and funds.
 router.get('/ims/volunteer-network', wrap(async (_req, r) => r.json(await volunteerDashboard())));
