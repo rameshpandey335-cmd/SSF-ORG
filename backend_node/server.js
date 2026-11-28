@@ -1,5 +1,20 @@
 require('dotenv').config();
+const crypto = require('crypto');
 const express = require('express');
+
+// Fail closed. This repository is public, so the placeholder admin credentials
+// that downstream routes fall back to ('admin' / 'admin123' / the shared portal
+// token) are public knowledge too. In production, replace any missing admin
+// secret with a random per-process value: the placeholders stop working and the
+// admin portal stays locked until the operator configures real values.
+if (process.env.NODE_ENV === 'production') {
+    for (const key of ['ADMIN_PORTAL_TOKEN', 'ADMIN_PASSWORD', 'ADMIN_USERNAME']) {
+        if (!process.env[key]) {
+            process.env[key] = crypto.randomBytes(24).toString('hex');
+            console.warn(`⚠️ ${key} is not configured — using a random single-run value. Admin login stays locked until it is set.`);
+        }
+    }
+}
 const cors = require('cors');
 const path = require('path');
 const { Op } = require('sequelize');
