@@ -33,6 +33,14 @@ async function nextReference(direction, date) {
   const prefix = direction === 'inward' ? IN : OUT;
   const fy = fyLabel(date || new Date());
   return sequelize.transaction(async (t) => {
+    // Serialize number allocation for this direction + financial year. Unlike
+    // SELECT MAX alone, the advisory transaction lock also protects the first
+    // insert when no matching reference rows exist yet.
+    const sequenceKey = `${prefix}/${fy}`;
+    await sequelize.query(
+      'SELECT pg_advisory_xact_lock(hashtext(:sequenceKey))',
+      { replacements: { sequenceKey }, transaction: t },
+    );
     const [rows] = await sequelize.query(
       `SELECT "referenceNo" FROM "ImsCommunications" WHERE "referenceNo" LIKE :like`,
       { replacements: { like: `${prefix}/${fy}/%` }, transaction: t },
@@ -66,6 +74,20 @@ async function list(query = {}) {
   if (replyStatus) where.replyStatus = replyStatus;
   const followUpStatus = one(query.followUpStatus);
   if (followUpStatus) where.followUpStatus = followUpStatus;
+  const actionStatus = one(query.actionStatus);
+  if (actionStatus) where.actionStatus = actionStatus;
+  const approvalStatus = one(query.approvalStatus);
+  if (approvalStatus) where.approvalStatus = approvalStatus;
+  const priority = one(query.priority);
+  if (priority) where.priority = priority;
+  const departmentCategory = one(query.departmentCategory);
+  if (departmentCategory) where.departmentCategory = departmentCategory;
+  const fileNo = one(query.fileNo);
+  if (fileNo) where.fileNo = { [Op.iLike]: `%${fileNo}%` };
+  if (one(query.overdueOnly) === 'true' || one(query.overdueOnly) === true) {
+    where.dueDate = { [Op.lt]: startOfToday() };
+    where.actionStatus = { [Op.notIn]: ['completed', 'cancelled'] };
+  }
 
   const from = one(query.fromDate);
   const to = one(query.toDate);
@@ -82,6 +104,8 @@ async function list(query = {}) {
       { referenceNo: like }, { subject: like }, { department: like },
       { recipient: like }, { sender: like }, { recipientEmail: like },
       { senderEmail: like }, { toEmails: like }, { ccEmails: like },
+      { messageId: like }, { threadId: like }, { fileNo: like },
+      { assignedTo: like }, { assignedToName: like }, { externalRef: like },
       { recordId: like },
     ];
   }
@@ -94,7 +118,15 @@ async function list(query = {}) {
   return { records: rows, total: count };
 }
 
-const startOfToday = () => new Date().toISOString().slice(0, 10);
+// Date-only queues follow the Foundation's operating timezone, not UTC.
+function todayInIndia() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+const startOfToday = todayInIndia;
 
 // A DATEONLY column comes back as 'YYYY-MM-DD' from Postgres but as a Date from
 // some drivers; normalise before any string comparison.
@@ -111,7 +143,7 @@ async function dashboard() {
   const live = { status: { [Op.ne]: 'archived' } };
   const count = (w) => M.count({ where: { ...live, ...w } });
   const today = startOfToday();
-  const [total, outward, inward, awaiting, received, failed, followUpDue, closed] = await Promise.all([
+  const [total, outward, inward, awaiting, received, failed, followUpDue, closed, overdueActions, pendingApproval] = await Promise.all([
     count({}),
     count({ direction: 'outward' }),
     count({ direction: 'inward' }),
@@ -121,8 +153,10 @@ async function dashboard() {
     count({ deliveryStatus: { [Op.in]: ['failed', 'returned'] } }),
     count({ followUpDate: { [Op.lte]: today }, followUpStatus: { [Op.notIn]: ['closed', 'follow_up_done', 'not_required'] } }),
     count({ status: 'closed' }),
+    count({ dueDate: { [Op.lt]: today }, actionStatus: { [Op.notIn]: ['completed', 'cancelled'] } }),
+    count({ approvalStatus: 'pending' }),
   ]);
-  return { total, outward, inward, awaitingReplies: awaiting, repliesReceived: received, failed, followUpDue, closed };
+  return { total, outward, inward, awaitingReplies: awaiting, repliesReceived: received, failed, followUpDue, closed, overdueActions, pendingApproval };
 }
 
 /** Follow-up / pending-reply queue. `overdue` = past the follow-up date. */
