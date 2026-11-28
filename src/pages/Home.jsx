@@ -352,12 +352,12 @@ export default function Home() {
             className="relative hidden min-h-[520px] flex-col items-end justify-between lg:flex lg:self-stretch"
           >
             {/* Recent media — big photo in the middle, two shots overlapping left and right */}
-            <div className="relative w-full">
+            <div className="relative w-[calc(100%+10rem)] -ml-10">
               <img
                 src={mediaPhoto1}
                 alt="SSF team distributing study material to school girls"
                 loading="lazy"
-                className="mx-auto aspect-[16/11] w-[86%] rounded-2xl object-cover shadow-[0_22px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
+                className="mr-auto aspect-[16/11] w-[78%] rounded-2xl object-cover shadow-[0_22px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
               />
               <img
                 src={mediaPhoto2}
@@ -369,7 +369,7 @@ export default function Home() {
                 src={mediaPhoto3}
                 alt="Children taking part in an SSF community programme"
                 loading="lazy"
-                className="absolute right-0 top-1/2 h-36 w-36 -translate-y-1/2 rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
+                className="absolute right-2 top-1/2 h-36 w-36 -translate-y-1/2 rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
               />
             </div>
 
