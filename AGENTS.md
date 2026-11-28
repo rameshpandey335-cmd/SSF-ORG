@@ -94,3 +94,9 @@ Store = `services/ims/resource.js` → `applyRuleChecks()`: Rule 10 notice days
 - Render deploy retrigger: `POST /v1/services/<id>/deploys` **with empty body** (`-d '{"x":1}'` ⇒ "invalid JSON").
 - New DB column: sirf model me add karna kaafi nahi — `services/ensureColumns.js` ke `COLUMNS` me entry daalo (sync purani table alter nahi karta).
 - Screenshots me Hindi boxes dikhte hain — container ke Chromium me Devanagari font nahi hai, site ka bug nahi.
+
+## Navigation & audit (28 Nov 2026, later same day)
+- Admin console chrome (`src/components/dashboard/AdminTopBar.jsx`) has three exits: **Website**, **SSF OneOffice (IMS)** `/ims`, **नियमावली** `/ims/registers`; the same trio repeats inside `AdminDashboard.jsx` (mobile card, desktop bar, settings).
+- IMS sidebar order is fixed in `src/ims/ImsLayout.jsx`: `KEY_PAGES` anchors (direct page links, top) → **Dashboard** → **Departments** → **More tools** → Admin. `SIDEBAR` in `sectionModules.js` only holds module keys, so a page-level link must be added to `KEY_PAGES`, not to a `keys: [...]` group (an unknown key renders nothing).
+- `src/ims/pages/ImsPageDirectory.jsx` (mounted at the top of the IMS dashboard) is the "all pages" index — add any new screen there too.
+- Full-site audit (Playwright, 28 Nov): 65 public routes + 49 IMS routes → 0 real errors. Notes: audit immediately after `vercel deploy` can show transient `/assets/*.js` 404s while the edge swaps files; and `NaN` regexes match "Gover**nan**ce" — use `\bNaN\b`.
