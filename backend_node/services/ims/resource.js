@@ -148,6 +148,8 @@ async function create(key, payload, req, opts = {}) {
     }
     if (!payload.replyStatus) payload.replyStatus = payload.direction === 'inward' ? 'not_required' : 'awaiting_reply';
     if (!payload.followUpStatus) payload.followUpStatus = 'not_due';
+    if (!payload.actionStatus) payload.actionStatus = 'pending';
+    if (!payload.approvalStatus) payload.approvalStatus = 'not_required';
   }
   const row = await r.model.create({
     ...payload,
