@@ -753,7 +753,19 @@ const ImsCommunication = sequelize.define('ImsCommunication', {
   bccEmails: DataTypes.TEXT,
   subject: DataTypes.STRING,
   message: DataTypes.TEXT,
-  messageId: DataTypes.STRING, // original email Message-ID, for future Gmail dedup
+  messageId: DataTypes.STRING, // original email Message-ID, for safe Gmail dedup
+  threadId: DataTypes.STRING, // Gmail conversation/thread identity (not unique)
+  gmailUrl: DataTypes.TEXT, // direct Gmail conversation link when supplied
+  fileNo: DataTypes.STRING, // office subject-file number; many letters may share one file
+  assignedTo: DataTypes.STRING, // responsible officer/user identifier
+  assignedToName: DataTypes.STRING,
+  dueDate: DataTypes.DATEONLY, // action completion deadline
+  actionStatus: DataTypes.STRING, // pending/in_progress/completed/on_hold
+  approvalStatus: DataTypes.STRING, // not_required/pending/approved/rejected
+  approvedBy: DataTypes.STRING,
+  approvedAt: DataTypes.DATE,
+  closedAt: DataTypes.DATE,
+  closureRemarks: DataTypes.TEXT,
   relatedType: DataTypes.STRING,
   relatedId: DataTypes.INTEGER,
   deliveryStatus: DataTypes.STRING,

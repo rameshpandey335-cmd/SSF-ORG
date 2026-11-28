@@ -58,6 +58,8 @@ const FOLLOWUP = [
   ['closed', 'Closed', 'बंद'], ['not_required', 'Not Required', 'आवश्यक नहीं'],
 ];
 const PRIORITY = [['normal', 'Normal', 'सामान्य'], ['important', 'Important', 'महत्वपूर्ण'], ['urgent', 'Urgent', 'अत्यावश्यक']];
+const ACTION_STATUS = [['pending', 'Pending', 'लंबित'], ['in_progress', 'In Progress', 'प्रगतिरत'], ['completed', 'Completed', 'पूर्ण'], ['on_hold', 'On Hold', 'स्थगित']];
+const APPROVAL_STATUS = [['not_required', 'Not Required', 'आवश्यक नहीं'], ['pending', 'Pending Approval', 'अनुमोदन लंबित'], ['approved', 'Approved', 'अनुमोदित'], ['rejected', 'Rejected', 'अस्वीकृत']];
 
 const labelOf = (list, value, lang) => {
   const f = list.find((x) => x[0] === value);
@@ -86,7 +88,7 @@ export default function ImsCorrespondence() {
   const [gmailImportSummary, setGmailImportSummary] = useState('');
   const [gmailImportErrors, setGmailImportErrors] = useState([]);
 
-  const [filters, setFilters] = useState({ search: '', fromDate: '', toDate: '', direction: '', deliveryStatus: '', replyStatus: '' });
+  const [filters, setFilters] = useState({ search: '', fromDate: '', toDate: '', direction: '', deliveryStatus: '', replyStatus: '', fileNo: '', actionStatus: '', overdueOnly: '' });
   const direction = tab === 'outward' ? 'outward' : tab === 'inward' ? 'inward' : '';
 
   const [nonce, setNonce] = useState(0);
@@ -144,6 +146,9 @@ export default function ImsCorrespondence() {
     { id: 'inward', en: 'Inward Register', hi: 'आवक रजिस्टर', count: stats && stats.inward },
     { id: 'pending', en: 'Pending Replies', hi: 'प्रतीक्षित उत्तर', count: stats && stats.awaitingReplies },
     { id: 'followup', en: 'Follow-up', hi: 'अनुसरण', count: stats && stats.followUpDue },
+    { id: 'actions', en: 'Action Deadlines', hi: 'कार्य की समय-सीमा', count: stats && stats.overdueActions },
+    { id: 'approvals', en: 'Pending Approvals', hi: 'लंबित अनुमोदन', count: stats && stats.pendingApproval },
+    { id: 'files', en: 'Subject Files', hi: 'विषय फाइलें' },
     { id: 'reports', en: 'Reports', hi: 'रिपोर्ट' },
   ];
 
@@ -194,10 +199,11 @@ export default function ImsCorrespondence() {
           }}
         />
       )}
-      {['pending', 'followup'].includes(tab) && (
-        <FollowUp scope={tab === 'pending' ? 'pending' : 'due'} lang={lang}
+      {['pending', 'followup', 'actions', 'approvals'].includes(tab) && (
+        <FollowUp scope={tab === 'pending' ? 'pending' : tab === 'actions' ? 'actions' : tab === 'approvals' ? 'approval' : 'due'} lang={lang}
           onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} refresh={refresh} />
       )}
+      {tab === 'files' && <SubjectFiles key={nonce} lang={lang} onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} />}
       {tab === 'reports' && <Reports lang={lang} />}
 
       {drawer && (
@@ -228,12 +234,14 @@ function Dashboard({ stats, onOpen, lang }) {
     ['failed', 'Failed / Bounced', 'विफल / बाउंस', 'AlertTriangle', 'red'],
     ['followUpDue', 'Follow-up Due', 'अनुसरण देय', 'BellRing', 'amber'],
     ['closed', 'Closed', 'बंद', 'CheckCircle2', 'slate'],
+    ['overdueActions', 'Overdue Actions', 'अवधि-पार कार्य', 'AlertTriangle', 'red'],
+    ['pendingApproval', 'Pending Approval', 'अनुमोदन लंबित', 'ClipboardCheck', 'amber'],
   ];
   if (!stats) return <Spinner />;
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map(([key, en, hi, icon, tone]) => (
-        <button key={key} className="text-left" onClick={() => onOpen(key === 'total' ? 'all' : key === 'outward' ? 'outward' : key === 'inward' ? 'inward' : key === 'awaitingReplies' ? 'pending' : key === 'followUpDue' ? 'followup' : 'all')}>
+        <button key={key} className="text-left" onClick={() => onOpen(key === 'total' ? 'all' : key === 'outward' ? 'outward' : key === 'inward' ? 'inward' : key === 'awaitingReplies' ? 'pending' : key === 'followUpDue' ? 'followup' : key === 'overdueActions' ? 'actions' : key === 'pendingApproval' ? 'approvals' : 'all')}>
           <Kpi icon={icon} tone={tone} label={lang === 'hi' ? hi : en} value={stats[key] ?? 0} />
         </button>
       ))}
@@ -275,6 +283,15 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
             <option value="">{lang === 'hi' ? 'उत्तर स्थिति' : 'Reply Status'}</option>
             {REPLY.map((o) => <option key={o[0]} value={o[0]}>{lang === 'hi' ? o[2] : o[1]}</option>)}
           </select>
+          <input value={filters.fileNo || ''} onChange={(e) => set('fileNo', e.target.value)} placeholder={L('Subject File No.', 'विषय फाइल क्रमांक')} className={inputCls} />
+          <select value={filters.actionStatus || ''} onChange={(e) => set('actionStatus', e.target.value)} className={inputCls}>
+            <option value="">{L('Action Status', 'कार्य स्थिति')}</option>
+            {ACTION_STATUS.map((o) => <option key={o[0]} value={o[0]}>{lang === 'hi' ? o[2] : o[1]}</option>)}
+          </select>
+          <select value={filters.overdueOnly || ''} onChange={(e) => set('overdueOnly', e.target.value)} className={inputCls}>
+            <option value="">{L('All due dates', 'सभी नियत तिथियाँ')}</option>
+            <option value="true">{L('Overdue actions only', 'केवल अवधि-पार कार्य')}</option>
+          </select>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{L('Year', 'वर्ष')}</span>
@@ -293,6 +310,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                 <tr className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500">
                   <th className="px-3 py-2.5 font-semibold">S.No.</th>
                   <th className="px-3 py-2.5 font-semibold">Reference No.</th>
+                  <th className="px-3 py-2.5 font-semibold">File No.</th>
                   <th className="px-3 py-2.5 font-semibold">Date</th>
                   <th className="px-3 py-2.5 font-semibold">Direction</th>
                   <th className="px-3 py-2.5 font-semibold">Department / Organization</th>
@@ -312,6 +330,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                   <tr key={r.id} className="hover:bg-slate-50">
                     <td className="px-3 py-2.5 text-slate-500">{page * pageSize + i + 1}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.referenceNo || r.recordId}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.fileNo || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.correspondenceDate || '—'}</td>
                     <td className="px-3 py-2.5"><Badge status={r.direction} label={labelOf(DIRECTION, r.direction, lang)} /></td>
                     <td className="px-3 py-2.5 text-slate-700">{r.department || r.recipient || '—'}</td>
@@ -375,8 +394,13 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
   }, [scope, nonce]);
 
   const markDone = async (r) => {
-    try { await ims.update('communications', r.id, { followUpStatus: 'follow_up_done' }); setNonce((n) => n + 1); refresh && refresh(); }
-    catch (e) { setErr(e.message); }
+    try {
+      const patch = scope === 'actions'
+        ? { actionStatus: 'completed' }
+        : { followUpStatus: 'follow_up_done' };
+      await ims.update('communications', r.id, patch);
+      setNonce((n) => n + 1); refresh && refresh();
+    } catch (e) { setErr(e.message); }
   };
 
   return (
@@ -390,8 +414,8 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
             <table className="w-full min-w-[900px] text-sm">
               <thead><tr className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase text-slate-500">
                 <th className="px-3 py-2.5">Reference</th><th className="px-3 py-2.5">Department</th>
-                <th className="px-3 py-2.5">Subject</th><th className="px-3 py-2.5">Follow-up Date</th>
-                <th className="px-3 py-2.5">Reply Status</th><th className="px-3 py-2.5 text-right">Action</th>
+                <th className="px-3 py-2.5">Subject</th><th className="px-3 py-2.5">{scope === 'actions' ? 'Action Due Date' : scope === 'approval' ? 'Assigned To' : 'Follow-up Date'}</th>
+                <th className="px-3 py-2.5">{scope === 'actions' ? 'Action Status' : scope === 'approval' ? 'Approval Status' : 'Reply Status'}</th><th className="px-3 py-2.5 text-right">Action</th>
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {rows.map((r) => (
@@ -400,13 +424,19 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
                     <td className="px-3 py-2.5">{r.department || r.recipient || '—'}</td>
                     <td className="max-w-[300px] px-3 py-2.5"><span className="line-clamp-2">{r.subject || '—'}</span></td>
                     <td className="whitespace-nowrap px-3 py-2.5">
-                      {r.followUpDate || '—'} {r.overdue && <span className="ml-1 rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700">Overdue</span>}
+                      {(scope === 'actions' ? r.dueDate : scope === 'approval' ? (r.assignedToName || r.assignedTo) : r.followUpDate) || '—'} {r.overdue && <span className="ml-1 rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700">Overdue</span>}
                     </td>
-                    <td className="px-3 py-2.5"><Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} /></td>
+                    <td className="px-3 py-2.5">
+                      {scope === 'actions'
+                        ? <Badge status={r.actionStatus} label={labelOf(ACTION_STATUS, r.actionStatus, lang)} />
+                        : scope === 'approval'
+                          ? <Badge status={r.approvalStatus} label={labelOf(APPROVAL_STATUS, r.approvalStatus, lang)} />
+                          : <Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} />}
+                    </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
                       <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Icons.Eye size={16} /></button>
                       <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title="Edit"><Icons.Pencil size={16} /></button>
-                      <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title="Mark follow-up done"><Icons.CheckCheck size={16} /></button>
+                      {scope !== 'approval' && <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title={scope === 'actions' ? 'Mark action completed' : 'Mark follow-up done'}><Icons.CheckCheck size={16} /></button>}
                     </td>
                   </tr>
                 ))}
@@ -419,13 +449,75 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
   );
 }
 
+// ---- Subject-file register (many letters can share one office file) -------
+function SubjectFiles({ lang, onView, onEdit }) {
+  const [rows, setRows] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let alive = true;
+    ims.corrList({ limit: 1000 }).then((d) => {
+      if (alive) { setRows(d.records || []); setErr(''); }
+    }).catch((e) => {
+      if (alive) { setRows([]); setErr(e.message || 'Could not load subject files.'); }
+    });
+    return () => { alive = false; };
+  }, []);
+
+  const grouped = new Map();
+  (rows || []).filter((r) => r.fileNo).forEach((r) => {
+    if (!grouped.has(r.fileNo)) grouped.set(r.fileNo, []);
+    grouped.get(r.fileNo).push(r);
+  });
+  const files = [...grouped.entries()].map(([fileNo, records]) => ({
+    fileNo,
+    records: records.sort((a, b) => String(b.correspondenceDate || '').localeCompare(String(a.correspondenceDate || ''))),
+  })).sort((a, b) => String(b.records[0]?.correspondenceDate || '').localeCompare(String(a.records[0]?.correspondenceDate || '')));
+
+  return (
+    <>
+      {err && <Card className="mb-3 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{err}</Card>}
+      {!rows && <Spinner />}
+      {rows && files.length === 0 && <Card><Empty label={lang === 'hi' ? 'अभी किसी पत्र को विषय फाइल क्रमांक नहीं दिया गया है। पत्र संपादित करके एक ही फाइल क्रमांक कई पत्रों में दर्ज करें।' : 'No subject files yet. Edit a communication and reuse the same file number to group related letters.'} /></Card>}
+      {files.length > 0 && (
+        <div className="grid gap-3 lg:grid-cols-2">
+          {files.map((file) => (
+            <Card key={file.fileNo} className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-mono text-sm font-bold text-[#12345A]">{file.fileNo}</p>
+                  <p className="mt-1 text-xs text-slate-500">{file.records.length} {lang === 'hi' ? 'पत्र / प्रविष्टियाँ' : 'communications'} · {file.records[0]?.correspondenceDate || '—'}</p>
+                </div>
+                <Badge status="active" label={lang === 'hi' ? 'सक्रिय फाइल' : 'Subject File'} />
+              </div>
+              <div className="divide-y divide-slate-100">
+                {file.records.map((record) => (
+                  <div key={record.id} className="flex items-center justify-between gap-2 py-2">
+                    <button onClick={() => onView(record)} className="min-w-0 flex-1 text-left">
+                      <span className="block truncate text-xs font-mono text-slate-500">{record.referenceNo || record.recordId} · {record.correspondenceDate || '—'}</span>
+                      <span className="block truncate text-sm font-medium text-slate-800">{record.subject || '—'}</span>
+                      <span className="block truncate text-xs text-slate-500">{record.department || record.recipient || record.sender || '—'}</span>
+                    </button>
+                    <button onClick={() => onEdit(record)} className="rounded p-2 text-slate-500 hover:bg-slate-100" title={lang === 'hi' ? 'संपादित करें' : 'Edit'}>
+                      <Icons.Pencil size={15} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 // ---- Reports ---------------------------------------------------------------
 function Reports({ lang }) {
   const [dept, setDept] = useState(null);
   useEffect(() => { ims.corrDepartmentWise().then((d) => setDept(d.records || [])).catch(() => setDept([])); }, []);
 
   const fetchRows = async (params) => (await ims.corrList({ limit: 1000, ...params })).records || [];
-  const COLS = ['referenceNo', 'correspondenceDate', 'direction', 'department', 'senderEmail', 'toEmails', 'subject', 'mode', 'deliveryStatus', 'replyStatus', 'followUpDate'];
+  const COLS = ['referenceNo', 'fileNo', 'correspondenceDate', 'direction', 'department', 'senderEmail', 'toEmails', 'subject', 'mode', 'deliveryStatus', 'replyStatus', 'assignedToName', 'dueDate', 'actionStatus', 'approvalStatus', 'followUpDate'];
   const run = async (kind, label, params) => {
     const records = await fetchRows(params);
     if (!records.length) { alert(lang === 'hi' ? 'कोई अभिलेख नहीं' : 'No records'); return; }
@@ -488,8 +580,17 @@ function Reports({ lang }) {
 // ---- View drawer -----------------------------------------------------------
 function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
   const [linking, setLinking] = useState(false);
+  const [history, setHistory] = useState(null);
   const [candidates, setCandidates] = useState(null);
   const [q, setQ] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    ims.history('communications', row.id)
+      .then((d) => { if (alive) setHistory(d.history || []); })
+      .catch(() => { if (alive) setHistory([]); });
+    return () => { alive = false; };
+  }, [row.id]);
 
   const searchCandidates = async (term) => {
     setCandidates(null);
@@ -535,12 +636,37 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
             <Field2 label={lang === 'hi' ? 'प्रेषण क्रमांक' : 'Dispatch No.'} value={row.dispatchNo} />
             <Field2 label={lang === 'hi' ? 'ट्रैकिंग क्रमांक' : 'Tracking No.'} value={row.trackingNo} />
             <Field2 label={lang === 'hi' ? 'संदेश आईडी' : 'Message ID'} value={row.messageId} />
+            <Field2 label="Gmail Thread ID" value={row.threadId || row.externalRef} />
+            <Field2 label={lang === 'hi' ? 'विषय फाइल क्रमांक' : 'Subject File No.'} value={row.fileNo} />
+            <Field2 label={lang === 'hi' ? 'जिम्मेदार अधिकारी' : 'Assigned To'} value={row.assignedToName || row.assignedTo} />
+            <Field2 label={lang === 'hi' ? 'कार्य अंतिम तिथि' : 'Action Due Date'} value={row.dueDate} />
+            <Field2 label={lang === 'hi' ? 'कार्य स्थिति' : 'Action Status'} value={labelOf(ACTION_STATUS, row.actionStatus, lang)} />
+            <Field2 label={lang === 'hi' ? 'अनुमोदन स्थिति' : 'Approval Status'} value={labelOf(APPROVAL_STATUS, row.approvalStatus, lang)} />
+            <Field2 label={lang === 'hi' ? 'अनुमोदनकर्ता' : 'Approved By'} value={row.approvedBy} />
             <Field2 label={lang === 'hi' ? 'संबंधित संदर्भ' : 'Linked Reference'} value={row.direction === 'inward' ? row.linkedOutwardRef : (row.replyCount ? `${row.replyCount}` : null)} />
           </div>
 
           <div>
             <p className="mb-1 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'विषय' : 'Subject'}</p>
             <p className="text-sm text-slate-800">{row.subject || '—'}</p>
+            {row.gmailUrl && <a href={row.gmailUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-semibold text-[#176447] hover:underline">{lang === 'hi' ? 'Gmail वार्तालाप खोलें' : 'Open Gmail conversation'} ↗</a>}
+          </div>
+          {row.closureRemarks && <Field2 label={lang === 'hi' ? 'समापन टिप्पणी' : 'Closure Remarks'} value={row.closureRemarks} />}
+          <div className="rounded-lg border border-slate-200 p-3">
+            <p className="mb-2 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'कार्यवाही एवं ऑडिट इतिहास' : 'Action & Audit History'}</p>
+            {!history && <Spinner />}
+            {history && history.length === 0 && <p className="text-sm text-slate-400">{lang === 'hi' ? 'इतिहास उपलब्ध नहीं' : 'No history available'}</p>}
+            {history && history.length > 0 && (
+              <div className="space-y-2">
+                {history.map((entry) => (
+                  <div key={entry.id} className="border-l-2 border-slate-200 pl-3">
+                    <p className="text-sm font-semibold text-slate-700">{entry.action || 'update'}</p>
+                    <p className="text-xs text-slate-500">{entry.actor || 'system'} · {entry.createdAt ? new Date(entry.createdAt).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN') : '—'}</p>
+                    {entry.reason && <p className="text-xs text-slate-500">{entry.reason}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
           <div>
             <p className="mb-1 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'पूरा संदेश' : 'Full Message'}</p>
@@ -552,7 +678,7 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
               <ul className="space-y-1">
                 {row.attachments.map((a, i) => (
                   <li key={i}>
-                    <a href={urlOf(a.url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176447] hover:underline">
+                    <a href={a.url ? urlOf(a.url) : row.gmailUrl || '#'} onClick={a.url ? (e) => downloadAttachment(e, a) : undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#176447] hover:underline">
                       <Icons.Download size={14} /> {a.name || a.url}
                     </a>
                   </li>
@@ -752,7 +878,7 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
               <ul className="mt-2 space-y-1">
                 {(form.attachments || []).map((a, i) => (
                   <li key={i} className="flex items-center justify-between rounded border border-slate-200 px-3 py-1.5 text-sm">
-                    <a href={urlOf(a.url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#176447] hover:underline"><Icons.Download size={14} /> {a.name}</a>
+                    <a href={a.url ? urlOf(a.url) : form.gmailUrl || '#'} onClick={a.url ? (e) => downloadAttachment(e, a) : undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#176447] hover:underline"><Icons.Download size={14} /> {a.name}</a>
                     <button onClick={() => set('attachments', form.attachments.filter((_, j) => j !== i))} className="text-slate-400 hover:text-rose-500"><Icons.X size={15} /></button>
                   </li>
                 ))}
@@ -760,8 +886,21 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
             )}
           </Section>
 
-          {/* E. Status & follow-up */}
-          <Section title={L('E. Status & Follow-up', 'ङ. स्थिति एवं अनुसरण')}>
+          {/* E. Office file, responsibility and workflow */}
+          <Section title={L('E. Office File & Action Workflow', 'ङ. कार्यालयीन फाइल एवं कार्यवाही') }>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Input label={L('Subject File No.', 'विषय फाइल क्रमांक')} value={form.fileNo} onChange={(v) => set('fileNo', v)} placeholder="SSF/FILE/2026/001" />
+              <Input label={L('Assigned To (name / user ID)', 'जिम्मेदार अधिकारी')} value={form.assignedToName || form.assignedTo} onChange={(v) => { set('assignedToName', v); set('assignedTo', v); }} />
+              <Input label={L('Action Due Date', 'कार्य की अंतिम तिथि')} type="date" value={form.dueDate} onChange={(v) => set('dueDate', v)} />
+              <Select label={L('Action Status', 'कार्य स्थिति')} value={form.actionStatus} onChange={(v) => set('actionStatus', v)} options={ACTION_STATUS} lang={lang} />
+              <Select label={L('Approval Status', 'अनुमोदन स्थिति')} value={form.approvalStatus} onChange={(v) => set('approvalStatus', v)} options={APPROVAL_STATUS} lang={lang} />
+              <Input label={L('Approved By', 'अनुमोदनकर्ता')} value={form.approvedBy} onChange={(v) => set('approvedBy', v)} />
+            </div>
+            <Textarea label={L('Closure Remarks', 'समापन टिप्पणी')} value={form.closureRemarks} onChange={(v) => set('closureRemarks', v)} rows={2} />
+          </Section>
+
+          {/* F. Status & follow-up */}
+          <Section title={L('F. Status & Follow-up', 'च. स्थिति एवं अनुसरण')}>
             <div className="grid gap-3 sm:grid-cols-2">
               <Select label={L('Reply Status', 'उत्तर स्थिति')} value={form.replyStatus} onChange={(v) => set('replyStatus', v)} options={REPLY} lang={lang} />
               <Select label={L('Follow-up Status', 'अनुसरण स्थिति')} value={form.followUpStatus} onChange={(v) => set('followUpStatus', v)} options={FOLLOWUP} lang={lang} />
@@ -863,6 +1002,30 @@ function badEmails(v) {
 function urlOf(u) {
   if (!u) return '#';
   return /^https?:\/\//.test(u) ? u : `${API_BASE_URL}${u}`;
+}
+async function downloadAttachment(event, attachment) {
+  event.preventDefault();
+  try {
+    const raw = String(attachment && attachment.url || '');
+    const filename = decodeURIComponent(raw.split('/').pop() || '');
+    if (!filename) throw new Error('Attachment name is missing.');
+    const token = localStorage.getItem('ssf_admin_token') || '';
+    const response = await fetch(`${API_BASE_URL}/api/ims/correspondence/files/${encodeURIComponent(filename)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) throw new Error('Attachment download failed. Please sign in again.');
+    const blob = await response.blob();
+    const objectUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = (attachment && attachment.name) || filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(objectUrl);
+  } catch (error) {
+    alert(error.message || 'Attachment download failed.');
+  }
 }
 function toLocalInput(v) {
   if (!v) return '';

@@ -135,12 +135,21 @@ async function create(key, payload, req, opts = {}) {
   // out of the box.
   if (key === 'communications') {
     const corr = require('./correspondence');
-    if (!payload.referenceNo) {
-      try { payload.referenceNo = await corr.nextReference(payload.direction, payload.correspondenceDate); }
-      catch { /* a DB hiccup must not block the entry; the number can be set later */ }
+    if (!['inward', 'outward'].includes(payload.direction)) {
+      const e = new Error('Direction must be inward or outward.'); e.status = 400; throw e;
+    }
+    if (!payload.correspondenceDate) {
+      const e = new Error('Correspondence date is required.'); e.status = 400; throw e;
+    }
+    if (!payload.referenceNo) payload.referenceNo = await corr.nextReference(payload.direction, payload.correspondenceDate);
+    const duplicateRef = await r.model.findOne({ where: { referenceNo: payload.referenceNo } });
+    if (duplicateRef) {
+      const e = new Error('This correspondence reference number already exists.'); e.status = 409; throw e;
     }
     if (!payload.replyStatus) payload.replyStatus = payload.direction === 'inward' ? 'not_required' : 'awaiting_reply';
     if (!payload.followUpStatus) payload.followUpStatus = 'not_due';
+    if (!payload.actionStatus) payload.actionStatus = 'pending';
+    if (!payload.approvalStatus) payload.approvalStatus = 'not_required';
   }
   const row = await r.model.create({
     ...payload,

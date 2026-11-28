@@ -453,13 +453,21 @@ const corrUpload = multer({
     ? cb(null, true)
     : cb(new Error('Only PDF, DOC, DOCX, JPG and PNG files are allowed.'))),
 });
+router.get('/ims/correspondence/files/:filename', wrap(async (req, r) => {
+  const filename = path.basename(String(req.params.filename || ''));
+  if (!filename || filename !== req.params.filename) return r.status(400).json({ message: 'Invalid attachment name.' });
+  const filePath = path.join(corrUploadDir, filename);
+  if (!fs.existsSync(filePath)) return r.status(404).json({ message: 'Attachment not found.' });
+  return r.download(filePath, filename);
+}));
+
 router.post('/ims/correspondence/upload', (req, res, next) => {
   // multer calls back with an error for a rejected type / oversize file; turn it
   // into a clear 400 instead of the generic 500 the last-resort handler returns.
   corrUpload.array('files', 5)(req, res, (err) => {
     if (err) return res.status(400).json({ status: 'error', message: err.message });
     const files = (req.files || []).map((f) => ({
-      name: f.originalname, url: `/uploads/correspondence/${f.filename}`, type: f.mimetype, size: f.size,
+      name: f.originalname, url: `/api/ims/correspondence/files/${f.filename}`, type: f.mimetype, size: f.size,
     }));
     res.status(201).json({ files });
   });

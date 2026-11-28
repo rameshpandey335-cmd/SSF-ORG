@@ -7,10 +7,51 @@ const { logAudit } = require('./audit');
 
 const clean = (v, max = 10000) => (v == null ? '' : String(v)).trim().slice(0, max);
 const dateOnly = (v) => {
-  const s = clean(v, 40);
+  const s = clean(v, 80);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
   const d = new Date(s);
-  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+  if (Number.isNaN(d.getTime())) return null;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(d);
+  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
 };
+
+function gmailConversationUrl(value, threadId) {
+  const supplied = clean(value, 2000);
+  if (supplied) {
+    try {
+      const u = new URL(supplied);
+      if (u.protocol === 'https:' && u.hostname === 'mail.google.com') return u.toString();
+    } catch { /* reject malformed / non-Gmail links */ }
+  }
+  return threadId ? `https://mail.google.com/mail/u/0/#all/${encodeURIComponent(threadId)}` : '';
+}
+
+function normaliseGmailAttachments(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 30).map((item) => {
+    const a = item || {};
+    const suppliedUrl = clean(a.url, 2000);
+    let url = '';
+    if (suppliedUrl.startsWith('/uploads/correspondence/')) url = suppliedUrl;
+    else if (suppliedUrl) {
+      try {
+        const u = new URL(suppliedUrl);
+        if (u.protocol === 'https:' && u.hostname === 'mail.google.com') url = u.toString();
+      } catch { /* only trusted Gmail or local correspondence links are retained */ }
+    }
+    return {
+      name: clean(a.name || a.filename, 255),
+      type: clean(a.type || a.mimeType, 128),
+      size: Math.max(0, Number(a.size) || 0),
+      gmailAttachmentId: clean(a.gmailAttachmentId || a.attachmentId, 512),
+      url,
+      source: 'gmail',
+    };
+  }).filter((a) => a.name || a.gmailAttachmentId);
+}
 
 function normalise(input) {
   const direction = clean(input.direction, 12).toLowerCase();
@@ -32,22 +73,31 @@ function normalise(input) {
     priority: clean(input.priority, 20) || 'normal',
     sender, senderEmail: clean(input.senderEmail, 320),
     recipient, recipientEmail: clean(input.recipientEmail, 320),
-    toEmails: clean(input.toEmails, 2000), ccEmails: clean(input.ccEmails, 2000),
+    toEmails: clean(input.toEmails, 2000), ccEmails: clean(input.ccEmails, 2000), bccEmails: clean(input.bccEmails, 2000),
     subject, message: clean(input.message || input.snippet, 12000),
     deliveryStatus: clean(input.deliveryStatus, 30) || (direction === 'outward' ? 'sent' : 'not_applicable'),
     sentAt: direction === 'outward' ? (input.sentAt || correspondenceDate) : null,
     receivedAt: direction === 'inward' ? (input.receivedAt || correspondenceDate) : null,
     replyStatus: direction === 'outward' ? 'awaiting_reply' : 'not_required',
     followUpStatus: 'not_due',
-    externalRef: clean(input.gmailThreadId, 100),
-    remarks: 'Imported from Gmail after review. Gmail thread ID: ' + clean(input.gmailThreadId, 100),
+    threadId: clean(input.gmailThreadId || input.threadId, 512),
+    externalRef: clean(input.gmailThreadId || input.threadId, 512),
+    gmailUrl: gmailConversationUrl(input.gmailUrl, input.gmailThreadId || input.threadId),
+    attachments: normaliseGmailAttachments(input.attachments),
+    fileNo: clean(input.fileNo, 128),
+    assignedTo: clean(input.assignedTo, 255),
+    assignedToName: clean(input.assignedToName, 255),
+    dueDate: dateOnly(input.dueDate),
+    actionStatus: clean(input.actionStatus, 32) || 'pending',
+    approvalStatus: clean(input.approvalStatus, 32) || 'not_required',
+    remarks: 'Imported from Gmail after review. Gmail thread ID: ' + clean(input.gmailThreadId || input.threadId, 512),
     status: 'active',
   };
 }
 
 async function importReviewed(rows, req) {
   if (!Array.isArray(rows) || !rows.length) { const e = new Error('Provide reviewed rows to import.'); e.status = 400; throw e; }
-  if (rows.length > 200) { const e = new Error('Import is limited to 200 rows per batch.'); e.status = 400; throw e; }
+  if (rows.length > 500) { const e = new Error('Import is limited to 500 rows per batch. Split the file into smaller batches.'); e.status = 400; throw e; }
   const result = { inserted: 0, skipped: 0, failed: 0, linkFailed: 0, records: [], errors: [] };
   for (let i = 0; i < rows.length; i += 1) {
     try {
@@ -60,11 +110,11 @@ async function importReviewed(rows, req) {
       // When an inward reply shares a Gmail thread with an existing outward
       // message, link it automatically; never guess across different threads.
       // A link failure must not misreport the already-created record as failed.
-      if (payload.direction === 'inward' && payload.externalRef) {
+      if (payload.direction === 'inward' && payload.threadId) {
         try {
           const outward = await models.ImsCommunication.findOne({
-            where: { externalRef: payload.externalRef, direction: 'outward', status: { [require('sequelize').Op.ne]: 'archived' } },
-            order: [['correspondenceDate', 'ASC'], ['id', 'ASC']],
+            where: { threadId: payload.threadId, direction: 'outward', status: { [require('sequelize').Op.ne]: 'archived' } },
+            order: [['correspondenceDate', 'DESC'], ['id', 'DESC']],
           });
           if (outward) {
             const correspondence = require('./correspondence');
