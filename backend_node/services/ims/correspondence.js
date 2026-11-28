@@ -185,6 +185,11 @@ async function followUps({ scope = 'due' } = {}) {
   else if (scope === 'due') {
     where.followUpDate = { [Op.lte]: startOfToday() };
     where.followUpStatus = { [Op.notIn]: ['closed', 'follow_up_done', 'not_required'] };
+  } else if (scope === 'actions') {
+    where.dueDate = { [Op.lte]: startOfToday() };
+    where.actionStatus = { [Op.notIn]: ['completed', 'cancelled'] };
+  } else if (scope === 'approval') {
+    where.approvalStatus = 'pending';
   }
   const rows = await models.ImsCommunication.findAll({
     where, order: [['followUpDate', 'ASC'], ['id', 'DESC']], limit: 500,
@@ -193,7 +198,9 @@ async function followUps({ scope = 'due' } = {}) {
   return {
     records: rows.map((r) => ({
       ...r.toJSON(),
-      overdue: !!(dateOnly(r.followUpDate) && dateOnly(r.followUpDate) < today),
+      overdue: scope === 'actions'
+        ? !!(dateOnly(r.dueDate) && dateOnly(r.dueDate) < today)
+        : !!(dateOnly(r.followUpDate) && dateOnly(r.followUpDate) < today),
     })),
   };
 }
