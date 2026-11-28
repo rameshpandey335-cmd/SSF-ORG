@@ -152,6 +152,32 @@ function applyRuleChecks(key, payload) {
     warnings.push(`Rule 5: "${payload.category}" is not one of the four statute categories (${MEMBER_CATEGORIES.join(', ')})`);
   }
 
+
+  // Rule 17(4): the Secretary may spend up to Rs 5,000 at a time.
+  // Rule 20: daily expense float with the Treasurer is capped at Rs 4,500.
+  if (key === 'transactions' || key === 'vouchers') {
+    const amt = Number(payload.amount || 0);
+    const mode = String(payload.paymentMode || '').toLowerCase();
+    if (payload.direction === 'out' || payload.transactionType === 'expense') {
+      if (amt > 5000) warnings.push('Rule 17(4): single payment above Rs 5,000 needs Managing Committee approval (Secretary limit)');
+      if (amt > 4500 && mode === 'cash') warnings.push('Rule 20: cash payment above Rs 4,500 exceeds the Treasurer float limit');
+    }
+    if (payload.bankAccountId && !payload.chequeNo && !payload.referenceNo && !(payload.data && payload.data.jointSignatories)) {
+      warnings.push('Rule 20: bank withdrawal needs joint signatures of President/Secretary and Treasurer');
+    }
+  }
+
+  // Rules 14(7) and 24: immovable property cannot be acquired or transferred
+  // without the Registrar's written permission.
+  if (key === 'assets') {
+    const immovable = String(payload.assetType || (payload.data && payload.data.assetType) || '').toLowerCase();
+    if (immovable.includes('immovable') || immovable.includes('land') || immovable.includes('building')) {
+      if (!(payload.data && payload.data.registrarPermissionRef)) {
+        warnings.push('Rule 24: immovable property needs the Registrar written permission reference');
+      }
+    }
+  }
+
   if (warnings.length) payload.data = { ...(payload.data || {}), ruleWarnings: warnings };
   return payload;
 }
