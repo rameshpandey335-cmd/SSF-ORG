@@ -73,7 +73,25 @@ export default function ImsMeetings() {
 
   const meetingCols = [
     { key: 'recordId', en: 'ID', hi: 'आईडी', render: (r) => <span className="font-mono text-xs text-slate-500">{r.recordId}</span> },
-    { key: 'title', en: 'Meeting', hi: 'बैठक', render: (r) => <span className="font-semibold text-[#12345A]">{r.title || '—'}</span> },
+    {
+      key: 'title', en: 'Meeting', hi: 'बैठक',
+      render: (r) => {
+        const w = (r.data && r.data.ruleWarnings) || [];
+        return (
+          <span className="font-semibold text-[#12345A]">
+            {r.title || '—'}
+            {w.length > 0 && (
+              <span
+                title={w.join('\n')}
+                className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800 align-middle"
+              >
+                ⚠ {w.length} rule
+              </span>
+            )}
+          </span>
+        );
+      },
+    },
     { key: 'meetingType', en: 'Type', hi: 'प्रकार', render: (r) => r.meetingType || '—' },
     { key: 'meetingDate', en: 'Date', hi: 'दिनांक', render: (r) => r.meetingDate || '—' },
     { key: 'mode', en: 'Mode', hi: 'माध्यम', render: (r) => <Badge status={r.mode} /> },
