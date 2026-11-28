@@ -51,7 +51,7 @@ async function nextReference(direction, date) {
     );
     let maxExisting = 0;
     for (const row of rows) {
-      const match = String(row.referenceNo || '').match(/(\\d+)$/);
+      const match = String(row.referenceNo || '').match(/(\d+)$/);
       if (match) maxExisting = Math.max(maxExisting, parseInt(match[1], 10));
     }
     const sequence = await models.ImsIdSequence.findOne({
