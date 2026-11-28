@@ -153,7 +153,12 @@ function dateOnly(v) {
   if (!v) return null;
   if (typeof v === 'string') return v.slice(0, 10);
   const d = v instanceof Date ? v : new Date(v);
-  return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+  if (isNaN(d.getTime())) return null;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(d);
+  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
 }
 
 /** Real, database-backed dashboard counts. */
