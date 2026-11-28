@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { FaBuilding, FaHeartbeat, FaMicrochip, FaMapMarkedAlt, FaFilePdf, FaDownload, FaCheckCircle, FaArrowRight, FaHeart } from "react-icons/fa";
 import { CONTACT_INFO } from "../config/contact";
-import profilePdf from "../assets/Swastik Srijan Profile 2026.pdf";
+import profilePdf from "../assets/Swastik-Srijan-Profile-2026.pdf";
 
 
 import PageHero from "../components/PageHero";
