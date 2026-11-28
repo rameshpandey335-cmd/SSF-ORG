@@ -30,6 +30,7 @@ export default function ImsMeetings() {
   const [dossier, setDossier] = useState(null);
   const [openId, setOpenId] = useState(null);
   const [drawer, setDrawer] = useState(false);
+  const [editRow, setEditRow] = useState(null);
   const [saving, setSaving] = useState(false);
 
   const byMeeting = useMemo(() => {
@@ -57,8 +58,17 @@ export default function ImsMeetings() {
 
   const create = async (form) => {
     setSaving(true);
-    try { await ims.create('meetings', form); setDrawer(false); reload(); }
-    finally { setSaving(false); }
+    try {
+      if (editRow) await ims.update('meetings', editRow.id, form);
+      else await ims.create('meetings', form);
+      setDrawer(false); setEditRow(null); reload();
+    } finally { setSaving(false); }
+  };
+
+  const archiveMeeting = async (row) => {
+    if (!confirm(`${t('archive')}: ${row.title || row.recordId}?`)) return;
+    await ims.archive('meetings', row.id, 'archived from meeting register');
+    reload();
   };
 
   const meetingCols = [
@@ -74,12 +84,21 @@ export default function ImsMeetings() {
       const n = (b.attendees[r.id]?.length || 0) + (b.resolutions[r.id]?.length || 0) + (b.actions[r.id]?.length || 0) + (b.notices[r.id]?.length || 0);
       return <span className="text-xs text-slate-500">{n}</span>;
     } },
+    {
+      key: '__actions', en: 'Actions', hi: 'कार्रवाई', align: 'right',
+      render: (r) => (
+        <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+          <button onClick={() => { setEditRow(r); setDrawer(true); }} className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-[#176447]" title={t('edit')}><Icons.Pencil size={16} /></button>
+          <button onClick={() => archiveMeeting(r)} className="rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600" title={t('archive')}><Icons.Archive size={16} /></button>
+        </div>
+      ),
+    },
   ];
 
   return (
     <ImsLayout active="meetings">
       <SectionHero title={t('meetings')} hi="बैठकें एवं निर्णय" eyebrow={t('governance')} icon="CalendarClock"
-        actions={<Button variant="hero" icon="Plus" onClick={() => setDrawer(true)}>{t('new_record')}</Button>} />
+        actions={<Button variant="hero" icon="Plus" onClick={() => { setEditRow(null); setDrawer(true); }}>{t('new_record')}</Button>} />
 
       <Tabs tabs={TABS.map((tb) => ({ ...tb, count: tb.id === 'meetings' ? counts.meetings : counts[tb.id] }))} value={tab} onChange={setTab} />
 
@@ -159,8 +178,8 @@ export default function ImsMeetings() {
 
       <MeetingDossier open={!!openId} onClose={() => { setOpenId(null); setDossier(null); }} dossier={dossier} t={t} />
 
-      <FormDrawer open={drawer} title={t('new_record')} schema={schemaFor('meetings')} initial={{}} saving={saving}
-        onClose={() => setDrawer(false)} onSubmit={create} />
+      <FormDrawer open={drawer} title={editRow ? t('edit') : t('new_record')} schema={schemaFor('meetings')} initial={editRow || {}} saving={saving}
+        onClose={() => { setDrawer(false); setEditRow(null); }} onSubmit={create} />
     </ImsLayout>
   );
 }

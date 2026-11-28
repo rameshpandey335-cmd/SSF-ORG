@@ -8,6 +8,7 @@ const { logAudit, link, relationsOf } = require('./audit');
 const RESOURCES = {
   persons:      { model: models.ImsPerson,        prefix: 'PERSON',  name: 'fullName', dup: ['mobile', 'email'] },
   members:      { model: models.ImsMembership,    prefix: 'MEM',     name: 'memberNo', dup: [] },
+  membershipContributions: { model: models.ImsMembershipContribution, prefix: 'MFEE', name: 'receiptNo', dup: [] },
   organisations:{ model: models.ImsOrganisation,  prefix: 'ORG',     name: 'name', dup: [] },
   orgProfile:   { model: models.ImsOrgProfile,    prefix: 'ORGP',    name: 'organizationName', dup: [] },
   committees:   { model: models.ImsCommittee,     prefix: 'CMT',     name: 'name', dup: [] },
@@ -120,8 +121,44 @@ function flatColumns(r, payload) {
   return out;
 }
 
+
+// ---- Niyamavali (MP Societies Act 1973 bye-laws) rule checks ---------------
+// Rule 5: the four statutory membership categories. Legacy labels raised by the
+// old registers are flagged instead of rejected so existing rows stay editable.
+const MEMBER_CATEGORIES = ['Guardian/Patron', 'Lifetime', 'Ordinary', 'Honorary'];
+// Rule 10: notice period and quorum differ by meeting type.
+const GB_TYPES = ['General Body', 'AGM', 'Special General Body'];
+const NOTICE_DAYS = { 'General Body': 15, AGM: 15, 'Special General Body': 15, 'Managing Committee': 7, 'Committee Meeting': 7 };
+
+function applyRuleChecks(key, payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  const warnings = Array.isArray(payload.data && payload.data.ruleWarnings) ? payload.data.ruleWarnings.slice() : [];
+
+  if (key === 'meetings') {
+    const type = payload.meetingType;
+    const isGB = GB_TYPES.includes(type);
+    if (!payload.quorumRequired && (isGB || NOTICE_DAYS[type])) payload.quorumRequired = isGB ? '3/5' : '1/2';
+    const need = NOTICE_DAYS[type];
+    if (payload.noticeDate && payload.meetingDate && need) {
+      const gap = Math.round((Date.parse(payload.meetingDate) - Date.parse(payload.noticeDate)) / 86400000);
+      if (gap < need) warnings.push(`Rule 10: notice given ${gap} day(s), ${need} day(s) required`);
+    }
+    if (!payload.noticeDate && payload.meetingDate && need) {
+      warnings.push(`Rule 10: notice date not recorded (${need} days required)`);
+    }
+  }
+
+  if (key === 'members' && payload.category && !MEMBER_CATEGORIES.includes(payload.category)) {
+    warnings.push(`Rule 5: "${payload.category}" is not one of the four statute categories (${MEMBER_CATEGORIES.join(', ')})`);
+  }
+
+  if (warnings.length) payload.data = { ...(payload.data || {}), ruleWarnings: warnings };
+  return payload;
+}
+
 async function create(key, payload, req, opts = {}) {
   const r = getResource(key);
+  applyRuleChecks(key, payload);
   const dupes = opts.skipDuplicateCheck ? [] : await findDuplicates(key, payload);
   if (dupes.length && !opts.allowDuplicate) {
     const err = new Error('Possible existing record found.');
@@ -169,6 +206,7 @@ async function update(key, idOrRecordId, payload, req) {
   const row = await r.model.findOne({ where });
   if (!row) { const e = new Error('Record not found'); e.status = 404; throw e; }
   const before = row.toJSON();
+  applyRuleChecks(key, payload);
   Object.assign(row, payload, flatColumns(r, payload));
   row.updatedBy = req && req.imsRole ? req.imsRole : 'system';
   await row.save();

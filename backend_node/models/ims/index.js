@@ -149,6 +149,21 @@ const ImsMembership = sequelize.define('ImsMembership', {
   signatureNote: DataTypes.STRING,
 }, S);
 
+// ---- 4b. Membership fee / contribution receipts (Rule 5, Rule 9) ----------
+const ImsMembershipContribution = sequelize.define('ImsMembershipContribution', {
+  ...idCols,
+  memberId: DataTypes.INTEGER,
+  receiptNo: DataTypes.STRING,
+  receiptDate: DataTypes.DATEONLY,
+  periodFrom: DataTypes.DATEONLY,
+  periodTo: DataTypes.DATEONLY,
+  amount: DataTypes.DECIMAL(12, 2),
+  paymentMode: DataTypes.STRING,
+  categoryAtPayment: DataTypes.STRING,
+  referenceNo: DataTypes.STRING,
+  remarks: DataTypes.TEXT,
+}, S);
+
 // ---- 5. Committee ----------------------------------------------------------
 const ImsCommittee = sequelize.define('ImsCommittee', {
   ...idCols,
@@ -919,7 +934,7 @@ const ImsSubmissionNote = sequelize.define('ImsSubmissionNote', {
 
 const models = {
   ImsIdSequence, ImsPerson, ImsRole, ImsPersonRole, ImsOrganisation, ImsGovernanceRule,
-  ImsPolicy, ImsOrgProfile, ImsMembership, ImsCommittee, ImsCommitteeMember, ImsMeeting, ImsMeetingAttendee,
+  ImsPolicy, ImsOrgProfile, ImsMembership, ImsMembershipContribution, ImsCommittee, ImsCommitteeMember, ImsMeeting, ImsMeetingAttendee,
   ImsResolution, ImsAction, ImsNotice, ImsCase, ImsProgramme, ImsProject, ImsActivity,
   ImsBeneficiary, ImsFinancialYear, ImsFund, ImsCostCentre, ImsAccount, ImsParty,
   ImsBankAccount, ImsCashAccount, ImsTransaction, ImsVoucher, ImsLedgerEntry, ImsBudget,

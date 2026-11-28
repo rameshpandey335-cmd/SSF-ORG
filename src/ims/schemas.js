@@ -26,7 +26,7 @@ export const SCHEMAS = {
     titleKey: 'members', icon: 'IdCard',
     fields: [
       F('personId', 'Person (name, address, occupation)', 'व्यक्ति (नाम, पता, व्यवसाय)', 'ref:persons', { required: true }),
-      F('category', 'Membership Category (Rule 5)', 'सदस्यता श्रेणी (नियम 5)', 'select', { options: ['Guardian/Patron', 'Lifetime', 'Ordinary', 'Honorary'], required: true }),
+      F('category', 'Membership Category (Rule 5)', 'सदस्यता श्रेणी (नियम 5)', 'select', { options: ['Guardian/Patron', 'Lifetime', 'Ordinary', 'Honorary', 'Founder Member', 'Executive Member', 'General Member'], required: true }),
       F('admissionDate', 'Admission Date (Rule 9)', 'प्रवेश तिथि (नियम 9)', 'date'),
       F('receiptNumber', 'Admission / Contribution Receipt No. (Rule 9)', 'प्रवेश / अंशदान रसीद संख्या (नियम 9)'),
       F('feeAmount', 'Contribution Amount (₹)', 'अंशदान राशि (₹)', 'number'),
@@ -37,6 +37,21 @@ export const SCHEMAS = {
       F('approvalDate', 'Decision Date', 'निर्णय दिनांक', 'date'),
       F('terminationDate', 'Membership Termination Date (Rules 8–9)', 'सदस्यता समाप्ति तिथि (नियम 8–9)', 'date'),
       F('terminationReason', 'Termination Ground, Notice & Decision Reference', 'समाप्ति का आधार, सूचना एवं निर्णय संदर्भ', 'textarea'),
+    ],
+  },
+  membershipContributions: {
+    titleKey: 'membership_contributions', icon: 'ReceiptIndianRupee',
+    fields: [
+      F('memberId', 'Member (Rule 9 register)', 'सदस्य (नियम 9 पंजिका)', 'ref:members', { required: true }),
+      F('receiptNo', 'Receipt No. (Rule 9)', 'रसीद संख्या (नियम 9)'),
+      F('receiptDate', 'Receipt Date', 'रसीद दिनांक', 'date'),
+      F('periodFrom', 'Fee Period From', 'शुल्क अवधि से', 'date'),
+      F('periodTo', 'Fee Period To', 'शुल्क अवधि तक', 'date'),
+      F('amount', 'Amount Received (₹) (Rule 5)', 'प्राप्त राशि (₹) (नियम 5)', 'number'),
+      F('paymentMode', 'Payment Mode', 'भुगतान माध्यम', 'select', { options: ['cash', 'upi', 'bank', 'cheque', 'other'] }),
+      F('categoryAtPayment', 'Category at Time of Payment', 'भुगतान के समय श्रेणी', 'select', { options: ['Guardian/Patron', 'Lifetime', 'Ordinary', 'Honorary'] }),
+      F('referenceNo', 'UTR / Cheque / Reference No.', 'यूटीआर / चेक / संदर्भ संख्या'),
+      F('remarks', 'Remarks (arrears, instalment no.)', 'टिप्पणी (बकाया, किस्त संख्या)', 'textarea'),
     ],
   },
   meetings: {
