@@ -146,6 +146,8 @@ export default function ImsCorrespondence() {
     { id: 'inward', en: 'Inward Register', hi: 'आवक रजिस्टर', count: stats && stats.inward },
     { id: 'pending', en: 'Pending Replies', hi: 'प्रतीक्षित उत्तर', count: stats && stats.awaitingReplies },
     { id: 'followup', en: 'Follow-up', hi: 'अनुसरण', count: stats && stats.followUpDue },
+    { id: 'actions', en: 'Action Deadlines', hi: 'कार्य की समय-सीमा', count: stats && stats.overdueActions },
+    { id: 'approvals', en: 'Pending Approvals', hi: 'लंबित अनुमोदन', count: stats && stats.pendingApproval },
     { id: 'reports', en: 'Reports', hi: 'रिपोर्ट' },
   ];
 
@@ -196,8 +198,8 @@ export default function ImsCorrespondence() {
           }}
         />
       )}
-      {['pending', 'followup'].includes(tab) && (
-        <FollowUp scope={tab === 'pending' ? 'pending' : 'due'} lang={lang}
+      {['pending', 'followup', 'actions', 'approvals'].includes(tab) && (
+        <FollowUp scope={tab === 'pending' ? 'pending' : tab === 'actions' ? 'actions' : tab === 'approvals' ? 'approval' : 'due'} lang={lang}
           onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} refresh={refresh} />
       )}
       {tab === 'reports' && <Reports lang={lang} />}
@@ -237,7 +239,7 @@ function Dashboard({ stats, onOpen, lang }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map(([key, en, hi, icon, tone]) => (
-        <button key={key} className="text-left" onClick={() => onOpen(key === 'total' ? 'all' : key === 'outward' ? 'outward' : key === 'inward' ? 'inward' : key === 'awaitingReplies' ? 'pending' : key === 'followUpDue' ? 'followup' : 'all')}>
+        <button key={key} className="text-left" onClick={() => onOpen(key === 'total' ? 'all' : key === 'outward' ? 'outward' : key === 'inward' ? 'inward' : key === 'awaitingReplies' ? 'pending' : key === 'followUpDue' ? 'followup' : key === 'overdueActions' ? 'actions' : key === 'pendingApproval' ? 'approvals' : 'all')}>
           <Kpi icon={icon} tone={tone} label={lang === 'hi' ? hi : en} value={stats[key] ?? 0} />
         </button>
       ))}
@@ -335,7 +337,13 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                     <td className="max-w-[280px] px-3 py-2.5 text-slate-700"><span className="line-clamp-2">{r.subject || '—'}</span></td>
                     <td className="px-3 py-2.5 text-slate-600">{labelOf(MODES, r.mode, lang)}</td>
                     <td className="px-3 py-2.5"><Badge status={r.deliveryStatus} label={labelOf(DELIVERY, r.deliveryStatus, lang)} /></td>
-                    <td className="px-3 py-2.5"><Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} /></td>
+                    <td className="px-3 py-2.5">
+                      {scope === 'actions'
+                        ? <Badge status={r.actionStatus} label={labelOf(ACTION_STATUS, r.actionStatus, lang)} />
+                        : scope === 'approval'
+                          ? <Badge status={r.approvalStatus} label={labelOf(APPROVAL_STATUS, r.approvalStatus, lang)} />
+                          : <Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} />}
+                    </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.followUpDate || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">
                       {r.direction === 'outward'
@@ -390,8 +398,13 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
   }, [scope, nonce]);
 
   const markDone = async (r) => {
-    try { await ims.update('communications', r.id, { followUpStatus: 'follow_up_done' }); setNonce((n) => n + 1); refresh && refresh(); }
-    catch (e) { setErr(e.message); }
+    try {
+      const patch = scope === 'actions'
+        ? { actionStatus: 'completed', status: 'closed', closedAt: new Date().toISOString() }
+        : { followUpStatus: 'follow_up_done' };
+      await ims.update('communications', r.id, patch);
+      setNonce((n) => n + 1); refresh && refresh();
+    } catch (e) { setErr(e.message); }
   };
 
   return (
@@ -405,8 +418,8 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
             <table className="w-full min-w-[900px] text-sm">
               <thead><tr className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase text-slate-500">
                 <th className="px-3 py-2.5">Reference</th><th className="px-3 py-2.5">Department</th>
-                <th className="px-3 py-2.5">Subject</th><th className="px-3 py-2.5">Follow-up Date</th>
-                <th className="px-3 py-2.5">Reply Status</th><th className="px-3 py-2.5 text-right">Action</th>
+                <th className="px-3 py-2.5">Subject</th><th className="px-3 py-2.5">{scope === 'actions' ? 'Action Due Date' : scope === 'approval' ? 'Assigned To' : 'Follow-up Date'}</th>
+                <th className="px-3 py-2.5">{scope === 'actions' ? 'Action Status' : scope === 'approval' ? 'Approval Status' : 'Reply Status'}</th><th className="px-3 py-2.5 text-right">Action</th>
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {rows.map((r) => (
@@ -415,13 +428,13 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
                     <td className="px-3 py-2.5">{r.department || r.recipient || '—'}</td>
                     <td className="max-w-[300px] px-3 py-2.5"><span className="line-clamp-2">{r.subject || '—'}</span></td>
                     <td className="whitespace-nowrap px-3 py-2.5">
-                      {r.followUpDate || '—'} {r.overdue && <span className="ml-1 rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700">Overdue</span>}
+                      {(scope === 'actions' ? r.dueDate : scope === 'approval' ? (r.assignedToName || r.assignedTo) : r.followUpDate) || '—'} {r.overdue && <span className="ml-1 rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700">Overdue</span>}
                     </td>
                     <td className="px-3 py-2.5"><Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} /></td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
                       <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Icons.Eye size={16} /></button>
                       <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title="Edit"><Icons.Pencil size={16} /></button>
-                      <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title="Mark follow-up done"><Icons.CheckCheck size={16} /></button>
+                      {scope !== 'approval' && <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title={scope === 'actions' ? 'Mark action completed' : 'Mark follow-up done'}><Icons.CheckCheck size={16} /></button>}
                     </td>
                   </tr>
                 ))}
