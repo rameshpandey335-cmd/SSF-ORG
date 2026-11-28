@@ -66,7 +66,7 @@ export function AdminOverview({ onOpenModule }) {
         <StatCard tone="navy" label="Members pending" value={m.pending || 0} hint={`${m.realMembers || 0} membership records`} icon={FaIdCard} onClick={() => onOpenModule("applications")} />
         <StatCard tone="green" label="Volunteers pending" value={v.pending || 0} hint={`${v.approved || 0} approved · ${v.total || 0} total`} icon={FaHandsHelping} onClick={() => onOpenModule("applications")} />
         <StatCard tone="white" label="Internships" value={i.total || 0} hint={`${i.pending || 0} pending · ${i.selected || 0} selected`} icon={FaClipboardList} onClick={() => onOpenModule("applications")} />
-        <StatCard tone="white" label="Confirmed donations" value={formatINR(d.confirmedAmount)} hint={`${d.confirmed || 0} confirmed · ${d.pending || 0} pending`} icon={FaRupeeSign} onClick={() => onOpenModule("applications")} />
+        <StatCard tone="white" label="Website donations" value={formatINR(d.confirmedAmount)} hint={`${d.confirmed || 0} confirmed · ${d.pending || 0} pending · IMS receipts shown above`} icon={FaRupeeSign} onClick={() => onOpenModule("applications")} />
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

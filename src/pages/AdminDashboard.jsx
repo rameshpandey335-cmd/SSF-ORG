@@ -19,6 +19,8 @@ import AdminLearningCertificates from "../components/AdminLearningCertificates";
 import { AdminAuditLog, AdminOverview } from "../components/dashboard/AdminOverview";
 import { SectionCard } from "../components/dashboard/DashboardUI";
 import AdminPageHeader from "../components/dashboard/AdminPageHeader";
+import AdminTopBar from "../components/dashboard/AdminTopBar";
+import AdminImsSnapshot from "../components/dashboard/AdminImsSnapshot";
 import { ENDPOINTS } from "../config/api";
 
 const TOKEN_KEY = "ssf_admin_token";
@@ -61,12 +63,16 @@ export default function AdminDashboard() {
   const current = MODULES.find((m) => m.id === active) || MODULES[0];
 
   return (
-    <main className="min-h-screen bg-[#EAF0F6] pt-20 md:pt-[116px] pb-12">
+    <>
+      <AdminTopBar>
+        <button type="button" onClick={logout} className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 px-3 py-2 text-xs font-black text-red-600"><FaSignOutAlt /> Logout</button>
+      </AdminTopBar>
+      <main className="min-h-screen bg-[#EAF0F6] pb-12">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 pt-6">
         <div className="flex flex-col lg:flex-row gap-5">
           {/* Sidebar */}
           <aside className={`lg:w-72 shrink-0 ${navOpen ? "" : "hidden lg:block"}`}>
-            <div className="lg:sticky lg:top-32 space-y-4">
+            <div className="lg:sticky lg:top-24 space-y-4">
               <div className="rounded-3xl bg-[#12345A] text-white p-5 shadow-sm relative overflow-hidden">
                 <div className="absolute -right-14 -top-16 h-52 w-52 rounded-full bg-white/5" />
                 <div className="relative">
@@ -133,7 +139,11 @@ export default function AdminDashboard() {
               />
             </div>
 
-            {active === "overview" && <AdminOverview onOpenModule={open} />}
+            {active === "overview" && (<>
+              <AdminImsSnapshot />
+              <div className="h-5" />
+              <AdminOverview onOpenModule={open} />
+            </>)}
 
             {active === "applications" && <AdminApplicationDashboard />}
 
@@ -167,7 +177,8 @@ export default function AdminDashboard() {
           </div>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
 

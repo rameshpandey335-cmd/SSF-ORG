@@ -52,6 +52,11 @@ function RootChrome() {
   // SSF-IMS (OneOffice) is a standalone app with its own chrome; the public
   // site header/footer would overlap it, so they are hidden on /ims routes.
   const isIms = pathname === "/ims" || pathname.startsWith("/ims/");
+  // The admin console is its own app surface too: public nav, footer and chat
+  // widget would sit on top of it (and eat ~220px on a phone login screen).
+  const path = pathname.toLowerCase();
+  const isAdmin = path === "/admin" || path.startsWith("/admin/") || path === "/adminportal" || path.startsWith("/adminportal/");
+  const isConsole = isIms || isAdmin;
   return (
     <LanguageProvider>
       {/* `ssf-root-shell` is `overflow-x: clip`, NOT `hidden`. A hidden
@@ -61,14 +66,14 @@ function RootChrome() {
       <div className="ssf-root-shell min-h-screen w-full flex flex-col font-inria">
         <SeoManager />
         <AppManifest />
-        {!isIms && <Header />}
-        {!isIms && <ScrollToHash />}
-        {!isIms && <ScrollToTopButton />}
-        {!isIms && <SSFSupportChatPro />}
+        {!isConsole && <Header />}
+        {!isConsole && <ScrollToHash />}
+        {!isConsole && <ScrollToTopButton />}
+        {!isConsole && <SSFSupportChatPro />}
         <BlogHero />
         <Outlet />
-        {!isIms && <GlobalSupportBar />}
-        {!isIms && <FooterSection />}
+        {!isConsole && <GlobalSupportBar />}
+        {!isConsole && <FooterSection />}
       </div>
     </LanguageProvider>
   );

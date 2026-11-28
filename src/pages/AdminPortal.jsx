@@ -4,6 +4,7 @@ import { FaUsers, FaCheckCircle, FaTimesCircle, FaShieldAlt, FaDownload, FaLock,
 import { generateCertificate } from "../utils/generateCertificate";
 import { ENDPOINTS } from "../config/api";
 import AdminPageHeader from "../components/dashboard/AdminPageHeader";
+import AdminTopBar from "../components/dashboard/AdminTopBar";
 import InstallOfficeApp from "../components/InstallOfficeApp";
 
 const TOKEN_KEY = "ssf_admin_token";
@@ -118,8 +119,9 @@ export default function AdminPortal() {
     }), [members, applications]);
 
     if (!token) {
-        return <div className="min-h-screen bg-[#EAF0F6] pt-28 pb-24 px-4 sm:px-6">
-            <div className="max-w-3xl mx-auto">
+        return <div className="min-h-screen bg-[#EAF0F6] pb-24">
+            <AdminTopBar />
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8">
                 <AdminPageHeader
                     eyebrow="SSF Admin"
                     title="Secure Portal Access"
@@ -143,8 +145,11 @@ export default function AdminPortal() {
     }
 
     return (
-        <div className="min-h-screen bg-zinc-50 pt-32 pb-24 px-6">
-            <div className="max-w-7xl mx-auto space-y-8">
+        <div className="min-h-screen bg-zinc-50 pb-24">
+            <AdminTopBar>
+                <button onClick={handleLogout} className="rounded-xl border border-white/0 bg-red-50 px-3 py-2 text-xs font-black text-red-600">Logout</button>
+            </AdminTopBar>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
                 <AdminPageHeader
                     eyebrow="SSF Admin"
                     title="Volunteer + Member Management"
