@@ -63,12 +63,14 @@ async function main() {
     direction: 'inward', messageId: '<gmail-message-001>', date: '2026-11-17T20:00:00Z',
     subject: 'Imported Gmail message', gmailThreadId: 'gmail-thread-001',
     bccEmails: 'archive@example.org',
+    attachments: [{ name: 'reply.pdf', mimeType: 'application/pdf', size: 1234, attachmentId: 'gmail-attach-001' }],
   }], {});
   const importedRow = await Com.findOne({ where: { messageId: '<gmail-message-001>' } });
   ok('Gmail row inserted', imported.inserted === 1, JSON.stringify(imported));
   ok('Gmail thread ID preserved', importedRow.threadId === 'gmail-thread-001', importedRow.threadId);
   ok('Gmail conversation URL generated', importedRow.gmailUrl.includes('gmail-thread-001'), importedRow.gmailUrl);
   ok('BCC preserved on import', importedRow.bccEmails === 'archive@example.org', importedRow.bccEmails);
+  ok('Gmail attachment metadata preserved', importedRow.attachments[0].gmailAttachmentId === 'gmail-attach-001', JSON.stringify(importedRow.attachments));
 
   ok('supplied referenceNo is respected', (await resource.create('communications', { direction: 'outward', correspondenceDate: '2026-11-14', subject: 'Manual', referenceNo: 'SSF/OUT/2026-27/900' })).referenceNo === 'SSF/OUT/2026-27/900');
 
