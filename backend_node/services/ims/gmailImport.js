@@ -29,6 +29,30 @@ function gmailConversationUrl(value, threadId) {
   return threadId ? `https://mail.google.com/mail/u/0/#all/${encodeURIComponent(threadId)}` : '';
 }
 
+function normaliseGmailAttachments(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 30).map((item) => {
+    const a = item || {};
+    const suppliedUrl = clean(a.url, 2000);
+    let url = '';
+    if (suppliedUrl.startsWith('/uploads/correspondence/')) url = suppliedUrl;
+    else if (suppliedUrl) {
+      try {
+        const u = new URL(suppliedUrl);
+        if (u.protocol === 'https:' && u.hostname === 'mail.google.com') url = u.toString();
+      } catch { /* only trusted Gmail or local correspondence links are retained */ }
+    }
+    return {
+      name: clean(a.name || a.filename, 255),
+      type: clean(a.type || a.mimeType, 128),
+      size: Math.max(0, Number(a.size) || 0),
+      gmailAttachmentId: clean(a.gmailAttachmentId || a.attachmentId, 512),
+      url,
+      source: 'gmail',
+    };
+  }).filter((a) => a.name || a.gmailAttachmentId);
+}
+
 function normalise(input) {
   const direction = clean(input.direction, 12).toLowerCase();
   const messageId = clean(input.messageId || input.gmailMessageId, 998);
@@ -59,6 +83,7 @@ function normalise(input) {
     threadId: clean(input.gmailThreadId || input.threadId, 512),
     externalRef: clean(input.gmailThreadId || input.threadId, 512),
     gmailUrl: gmailConversationUrl(input.gmailUrl, input.gmailThreadId || input.threadId),
+    attachments: normaliseGmailAttachments(input.attachments),
     fileNo: clean(input.fileNo, 128),
     assignedTo: clean(input.assignedTo, 255),
     assignedToName: clean(input.assignedToName, 255),
