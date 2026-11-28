@@ -63,7 +63,7 @@ async function nextReference(direction, date) {
   );
   const next = Number(sequenceRows[0] && sequenceRows[0].lastValue);
   if (!Number.isFinite(next) || next < 1) throw new Error('Could not allocate a correspondence reference number.');
-  return `${prefix}/${fy}/${String(next).padStart(3, '0')}`;;
+  return `${prefix}/${fy}/${String(next).padStart(3, '0')}`;
 }
 
 const one = (v) => (v == null ? null : (Array.isArray(v) ? v[0] : v));
