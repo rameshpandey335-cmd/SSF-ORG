@@ -195,6 +195,7 @@ export default function ImsLayout({ children, active }) {
           <nav className="space-y-5 p-3">
             {[
               { title: 'Quick Access', hi: 'त्वरित पहुँच', keys: ['quick_entry', 'main_dashboard', 'global_search', 'notifications', 'complaint_grievance', 'social_publisher', 'volunteer_network'] },
+              { title: 'Key Pages', hi: 'मुख्य पेज', keys: ['registers_required', 'governance_calendar', 'meetings', 'resolutions', 'membership_contributions', 'policies', 'compliance', 'members'] },
               { title: 'Organisation & Operations', hi: 'संस्था एवं संचालन', keys: ['organisation', 'governance', 'programmes', 'finance', 'resources'] },
               { title: 'Control & Records', hi: 'नियंत्रण एवं अभिलेख', keys: ['compliance', 'records', 'admin'] },
             ].map((group) => (
