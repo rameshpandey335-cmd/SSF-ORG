@@ -30,13 +30,17 @@ function asDate(v) {
  * present so existing/imported records are never collided with.
  */
 async function nextReference(direction, date) {
+  if (!['inward', 'outward'].includes(direction)) {
+    const e = new Error('Direction must be inward or outward before a reference number can be allocated.');
+    e.status = 400;
+    throw e;
+  }
   const prefix = direction === 'inward' ? IN : OUT;
   const fy = fyLabel(date || new Date());
+  const sequenceKey = `${prefix}/${fy}`;
   return sequelize.transaction(async (t) => {
-    // Serialize number allocation for this direction + financial year. Unlike
-    // SELECT MAX alone, the advisory transaction lock also protects the first
-    // insert when no matching reference rows exist yet.
-    const sequenceKey = `${prefix}/${fy}`;
+    // Serialize allocation and persist the sequence before the communication
+    // row is written. Failed saves consume a number; numbers are never reused.
     await sequelize.query(
       'SELECT pg_advisory_xact_lock(hashtext(:sequenceKey))',
       { replacements: { sequenceKey }, transaction: t },
@@ -45,12 +49,27 @@ async function nextReference(direction, date) {
       `SELECT "referenceNo" FROM "ImsCommunications" WHERE "referenceNo" LIKE :like`,
       { replacements: { like: `${prefix}/${fy}/%` }, transaction: t },
     );
-    let max = 0;
-    for (const r of rows) {
-      const m = String(r.referenceNo || '').match(/(\d+)$/);
-      if (m) max = Math.max(max, parseInt(m[1], 10));
+    let maxExisting = 0;
+    for (const row of rows) {
+      const match = String(row.referenceNo || '').match(/(\\d+)$/);
+      if (match) maxExisting = Math.max(maxExisting, parseInt(match[1], 10));
     }
-    return `${prefix}/${fy}/${String(max + 1).padStart(3, '0')}`;
+    const sequence = await models.ImsIdSequence.findOne({
+      where: { prefix: sequenceKey }, transaction: t, lock: t.LOCK.UPDATE,
+    });
+    const next = Math.max(maxExisting, sequence ? Number(sequence.lastValue || 0) : 0) + 1;
+    if (sequence) {
+      sequence.lastValue = next;
+      sequence.year = currentFyStartYear(asDate(date || new Date()));
+      await sequence.save({ transaction: t });
+    } else {
+      await models.ImsIdSequence.create({
+        prefix: sequenceKey,
+        year: currentFyStartYear(asDate(date || new Date())),
+        lastValue: next,
+      }, { transaction: t });
+    }
+    return `${prefix}/${fy}/${String(next).padStart(3, '0')}`;
   });
 }
 
