@@ -40,7 +40,7 @@ Current status: ${complaint.status.replace(/_/g, ' ')}
 ${complaint.resolutionNote ? `Resolution / response: ${complaint.resolutionNote}` : ''}
 
 You can verify the latest status using your reference number and registered email on the Complaint & Grievance Redressal page:
-https://swastiksrijan.in/ComplaintGrievance
+https://swastiksrijan.org/ComplaintGrievance
 
 Regards,
 SSF Grievance Desk

@@ -5,7 +5,7 @@ const Member = require('../models/Member');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 
 const router = express.Router();
-const FRONTEND_URL = (process.env.FRONTEND_URL || process.env.FRONTEND_PUBLIC_URL || 'https://swastiksrijan.in').replace(/\/$/, '');
+const FRONTEND_URL = (process.env.FRONTEND_URL || process.env.FRONTEND_PUBLIC_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
 const emailRecipients = () => String(process.env.EMAIL_USER || '').trim();
 
 const sendResetEmail = async (member, resetToken) => {

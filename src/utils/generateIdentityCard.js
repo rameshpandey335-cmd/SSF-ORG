@@ -78,7 +78,7 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
     const typeLabel = isMember ? "MEMBERSHIP" : "VOLUNTEER";
     const idLabel = isMember ? "MEMBER ID" : "VOLUNTEER ID";
     const roleLabel = getRoleLabel(role, isMember);
-    const verificationUrl = certId ? `https://swastiksrijan.in/verify/${encodeURIComponent(certId)}` : null;
+    const verificationUrl = certId ? `https://swastiksrijan.org/verify/${encodeURIComponent(certId)}` : null;
 
     const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [86, 54] });
     const W = 86;

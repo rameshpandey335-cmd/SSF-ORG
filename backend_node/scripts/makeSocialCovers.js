@@ -27,7 +27,7 @@ const BRAND = {
   mottoEn: 'Creating Change. Inspiring Lives.',
   mottoHi: 'सहयोग • कौशल • जागरूकता • सृजन',
   tagline: 'One Organisation • One Record • Complete Accountability',
-  website: 'swastiksrijan.in',
+  website: 'swastiksrijan.org',
   phone: '+91 97183 46691',
 };
 

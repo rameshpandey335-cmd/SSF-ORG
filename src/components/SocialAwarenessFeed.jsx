@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { publicSocial } from '../ims/api';
 
-const SITE = 'https://swastiksrijan.in/';
+const SITE = 'https://swastiksrijan.org/';
 
 // Keep the wording short so WhatsApp/Facebook/X previews stay clean.
 function shareText(post, hi) {
@@ -79,7 +79,7 @@ export default function SocialAwarenessFeed() {
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ duration: 0.4, delay: (i % 3) * 0.06 }}
             className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <a href={SITE} target="_blank" rel="noopener noreferrer" aria-label="Join Us — swastiksrijan.in" className="block">
+            <a href={SITE} target="_blank" rel="noopener noreferrer" aria-label="Join Us — swastiksrijan.org" className="block">
               <img src={publicSocial.imageUrl(p)} alt="" className="aspect-square w-full object-cover" loading="lazy" />
             </a>
             <div className="p-4">

@@ -25,7 +25,7 @@ const LOGO_URI = (() => {
   catch { return ''; }
 })();
 
-const SITE = 'https://swastiksrijan.in/';
+const SITE = 'https://swastiksrijan.org/';
 const FONT_STACK = '"Noto Sans Devanagari", "Noto Sans", "DejaVu Sans", sans-serif';
 
 // Rows loaded from the database only carry `postDate`; freshly planned posts

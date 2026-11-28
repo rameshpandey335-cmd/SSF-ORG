@@ -37,7 +37,7 @@ async function nextCertificateId() {
 }
 
 function verificationUrl(certificateId) {
-  const frontend = (process.env.FRONTEND_URL || 'https://swastiksrijan.in').replace(/\/$/, '');
+  const frontend = (process.env.FRONTEND_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
   return `${frontend}/LearningCertificateVerify?code=${encodeURIComponent(certificateId)}`;
 }
 

@@ -55,8 +55,8 @@ NAVY_LIGHT = (16, 58, 100)
 GOLD = (214, 181, 109)
 GOLD_BRIGHT = (255, 209, 102)
 WHITE = (255, 255, 255)
-SITE = 'swastiksrijan.in'
-DONATE_URL = 'https://swastiksrijan.in/Donate'
+SITE = 'swastiksrijan.org'
+DONATE_URL = 'https://swastiksrijan.org/Donate'
 RAZORPAY_URL = 'https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view'
 # The VPA printed on the foundation's own Paytm scanner. A phone-number VPA is a
 # different account, so this must stay the one the QR encodes.

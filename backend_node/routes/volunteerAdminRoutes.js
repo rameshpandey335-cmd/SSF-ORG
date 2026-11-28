@@ -63,7 +63,7 @@ router.post('/admin/approve/:id', requireAdminAuth, async (req, res) => {
         await volunteer.update({ status: 'approved', isVerified: true, volunteerId, certId, approvedAt, reviewNote: null });
         await identity.reserve({ kind: 'volunteer', value: volunteerId, certValue: certId, recordId: volunteer.id, holderName: volunteer.fullName, holderEmail: volunteer.email });
 
-        const frontendUrl = (process.env.FRONTEND_URL || 'https://swastiksrijan.in').replace(/\/$/, '');
+        const frontendUrl = (process.env.FRONTEND_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
         const verificationUrl = `${frontendUrl}/verify/${certId}`;
         let emailSent = true; let warning = null;
         try {

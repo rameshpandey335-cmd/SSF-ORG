@@ -53,7 +53,7 @@ const SeoManager = () => {
     setMeta('meta[name="keywords"]', meta.keywords);
     setMeta('meta[property="og:title"]', meta.title);
     setMeta('meta[property="og:description"]', meta.description);
-    setMeta('meta[property="og:url"]', `https://swastiksrijan.in${pathname}`);
+    setMeta('meta[property="og:url"]', `https://swastiksrijan.org${pathname}`);
     setMeta('meta[name="twitter:title"]', meta.title);
     setMeta('meta[name="twitter:description"]', meta.description);
 

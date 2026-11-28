@@ -34,14 +34,26 @@ export default function TopContactBar({ lang, onToggleLang, onJoin }) {
             <span>{CONTACT_INFO.phones.primaryFormatted}</span>
           </a>
           <span className="ssf-contact-email text-white/25">|</span>
+          <a
+            href={`tel:${CONTACT_INFO.phones.international.replace(/[^0-9+]/g, "")}`}
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F7A814]"
+            title={CONTACT_INFO.phones.internationalLabel}
+          >
+            <FaPhoneAlt className="text-[#F7A814]" />
+            <span className="whitespace-nowrap">
+              <span className="hidden sm:inline text-white/70">{CONTACT_INFO.phones.internationalLabel}: </span>
+              {CONTACT_INFO.phones.internationalFormatted}
+            </span>
+          </a>
+          <span className="ssf-contact-email text-white/25">|</span>
           <a href={`mailto:${CONTACT_INFO.primaryEmail}`} className="ssf-contact-email inline-flex items-center gap-1.5 transition-colors hover:text-[#F7A814]">
             <FaEnvelope className="text-[#F7A814]" />
             <span>{CONTACT_INFO.primaryEmail}</span>
           </a>
           <span className="hidden text-white/25 md:inline">|</span>
-          <a href="https://swastiksrijan.in" target="_blank" rel="noreferrer" className="hidden items-center gap-1.5 transition-colors hover:text-[#F7A814] md:inline-flex">
+          <a href="https://swastiksrijan.org" target="_blank" rel="noreferrer" className="hidden items-center gap-1.5 transition-colors hover:text-[#F7A814] md:inline-flex">
             <FaGlobe className="text-[#F7A814]" />
-            <span>swastiksrijan.in</span>
+            <span>swastiksrijan.org</span>
           </a>
           <button
             type="button"

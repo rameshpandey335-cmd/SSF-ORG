@@ -37,7 +37,7 @@ router.post('/admin/role-documents', requireAdminAuth, async (req, res) => {
         const documentNumber = `SSF-${roleCodes[role]}-${documentCodes[documentType]}-${period(now)}-${number}`;
         const verificationCode = crypto.randomBytes(12).toString('hex');
         const document = await RoleDocument.create({ personId: String(personId), fullName: String(fullName).trim(), email: email ? String(email).trim().toLowerCase() : null, role, documentType, documentNumber, issueDate: now, validUntil: validUntil || null, metadata: metadata || null, verificationCode, status: 'active' });
-        const frontendUrl = (process.env.FRONTEND_URL || 'https://swastiksrijan.in').replace(/\/$/, '');
+        const frontendUrl = (process.env.FRONTEND_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
         return res.status(201).json({ status: 'success', document: document.toJSON(), verificationUrl: `${frontendUrl}/verify/${documentNumber}` });
     } catch (error) {
         console.error('❌ Role document issuance error:', error);

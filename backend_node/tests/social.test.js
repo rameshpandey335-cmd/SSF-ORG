@@ -289,7 +289,7 @@ async function main() {
     ok('IG caption trims an over-long post but keeps the donate footer', (() => {
       const ig = igCaption({ bodyEn: 'A'.repeat(3000), bodyHi: 'B'.repeat(3000) });
       return ig.length <= IG_CAPTION_MAX
-        && ig.includes('swastiksrijan.in/Donate')
+        && ig.includes('swastiksrijan.org/Donate')
         && ig.includes(RAZORPAY_URL)
         && ig.trimEnd().endsWith(UPI_ID);
     })());

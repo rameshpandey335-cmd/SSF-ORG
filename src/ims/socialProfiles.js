@@ -9,7 +9,7 @@ import { CONTACT_INFO } from '../config/contact';
 
 export const SOCIAL_PROFILES = {
   website: {
-    profileUrl: 'https://swastiksrijan.in',
+    profileUrl: 'https://swastiksrijan.org',
     fields: {},
   },
   facebook: {

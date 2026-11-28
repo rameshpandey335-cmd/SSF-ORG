@@ -16,7 +16,7 @@ const CAMPAIGNS = [
   { id: 'religious-cultural', en: 'Culture, Values & Harmony', hi: 'संस्कृति, मूल्य एवं सद्भाव', appeal: 'Help preserve learning, cultural expression, shared values and social harmony.', appealHi: 'शिक्षा, सांस्कृतिक अभिव्यक्ति, साझा मूल्यों और सामाजिक सद्भाव को आगे बढ़ाने में सहयोग करें।', tags: '#Culture #Values #Harmony' },
 ];
 
-const WEBSITE = 'https://swastiksrijan.in';
+const WEBSITE = 'https://swastiksrijan.org';
 const DONATE = 'https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view';
 
 function localDateParts(date, tz) {

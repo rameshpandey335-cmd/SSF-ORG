@@ -18,7 +18,7 @@ Nothing here costs money and nothing needs a new account:
 ```
 0.0s ─ hook card      "आज की बात / TODAY'S MESSAGE" + the bilingual message + SSF lockup
 2.6s ─ poster          the published poster, blurred backdrop, slow zoom, Hindi narration
- end ─ end card        "Follow SSF / SSF को फॉलो करें" + swastiksrijan.in
+ end ─ end card        "Follow SSF / SSF को फॉलो करें" + swastiksrijan.org
 ```
 
 1080×1920, 30 fps, h264 + aac, roughly 30–45 seconds.
@@ -84,7 +84,7 @@ hook   मदद करने के हज़ार तरीके / <theme> /
 card 1 01  <way to help>   Hindi line + English gloss + the spoken detail
 card 2 02  ...
 card 3 03  ...
-end    DONATE NOW · QR · UPI/Paytm 9718346691 · swastiksrijan.in/Donate
+end    DONATE NOW · QR · UPI/Paytm 9718346691 · swastiksrijan.org/Donate
 ```
 
 | Piece | Where |
@@ -123,7 +123,7 @@ The card never opens with a demand for money.
 [QR: UPI · Paytm]      [QR: Razorpay · Card]
 QR स्कैन करें · Scan to pay
 UPI: swastikstijanfoundation@ptyes
-swastiksrijan.in/Donate
+swastiksrijan.org/Donate
 pages.razorpay.com/pl_NCiTn7wnBOJFYG/view
 Payee: SWASTIK SRIJAN FOUNDATION SAMITI
 हर मदद मायने रखती है · Every bit of help counts
@@ -150,7 +150,7 @@ Every published caption — image post or reel — ends with the same footer, bu
 `footer()` in `backend_node/services/social/channels.js`:
 
 ```
-swastiksrijan.in  ·  दान करें / Donate: https://swastiksrijan.in/Donate
+swastiksrijan.org  ·  दान करें / Donate: https://swastiksrijan.org/Donate
 Razorpay: https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view
 UPI: swastikstijanfoundation@ptyes
 ```

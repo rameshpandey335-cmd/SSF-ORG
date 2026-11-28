@@ -88,7 +88,7 @@ const ORG = {
   regDate: '30 December 2013',
   regLineEn: 'Registered under the Madhya Pradesh Societies Registration Act, 1973',
   regLineHi: 'मध्य प्रदेश सोसाइटी पंजीकरण अधिनियम, 1973 के अंतर्गत पंजीकृत',
-  website: 'www.swastiksrijan.in',
+  website: 'www.swastiksrijan.org',
 };
 
 export const ADDRESS_LINE = CONTACT_INFO.address.fullRegistered;

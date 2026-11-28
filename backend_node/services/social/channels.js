@@ -93,7 +93,7 @@ async function exchangeFacebookToken({ appId, appSecret, shortToken }) {
 
 // Every caption ends with the same three ways to give. A reader who wants to help
 // should never have to hunt for the link, and each platform linkifies it for us.
-const DONATE_URL = 'https://swastiksrijan.in/Donate';
+const DONATE_URL = 'https://swastiksrijan.org/Donate';
 const RAZORPAY_URL = 'https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view';
 // The VPA printed on the foundation's own Paytm scanner; a phone-number VPA is a
 // different account.
@@ -210,7 +210,7 @@ const missing = (name) => ({ ok: false, error: 'not_connected', hint: `${name} c
 async function publishWebsite(post) {
   // The website "blog" is rendered from the SocialPost table itself, so this is
   // always considered connected. The admin screen lists these as site posts.
-  return { ok: true, url: `https://swastiksrijan.in/Blog#social-${post.postDate}-${post.slot}` };
+  return { ok: true, url: `https://swastiksrijan.org/Blog#social-${post.postDate}-${post.slot}` };
 }
 
 // ---- Telegram --------------------------------------------------------------

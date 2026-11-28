@@ -7,7 +7,7 @@ const router = express.Router();
 const { verifyToken, getAdminToken } = require('../services/userAuth');
 const identity = require('../services/identityService');
 const isRealMembership = (memberType) => identity.REAL_MEMBERSHIP_TYPES.includes(String(memberType || '').trim().toLowerCase());
-const FRONTEND_URL=(process.env.FRONTEND_URL||'https://swastiksrijan.in').replace(/\/$/,'');
+const FRONTEND_URL=(process.env.FRONTEND_URL||'https://swastiksrijan.org').replace(/\/$/,'');
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const absolute=v=>v?(/^https?:\/\//i.test(v)?v:`${(process.env.BACKEND_PUBLIC_URL||'https://ngo-backend-03hq.onrender.com').replace(/\/$/,'')}${v.startsWith('/')?'':'/'}${v}`):'';
 const verifyUrl=id=>`${FRONTEND_URL}/verify/${encodeURIComponent(id)}`;

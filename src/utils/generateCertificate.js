@@ -58,7 +58,7 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
   const idLabel = isMember ? "MEMBER ID" : isDonor ? "DONOR ID" : isIntern ? "INTERN ID" : "VOLUNTEER ID";
   const cardLabel = isMember ? "MEMBER" : isDonor ? "DONOR" : isIntern ? "INTERN" : "VOLUNTEER";
   const roleLabel = isDonor ? "Donor" : getRoleLabel(role, isMember);
-  const verificationUrl = certId ? `https://swastiksrijan.in/verify/${encodeURIComponent(certId)}` : null;
+  const verificationUrl = certId ? `https://swastiksrijan.org/verify/${encodeURIComponent(certId)}` : null;
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [86, 54] });
   const W = 86; const H = 54;
   const navy = "#12345A"; const blue = "#12345A"; const gold = "#F7A814"; const cream = "#FAF9F5"; const ink = "#26343D"; const muted = "#26343D";
@@ -189,7 +189,7 @@ export const generateCertificate = async (name, role, date, certId = null, membe
 
   const roleLabel = isDonor ? "Donor" : getRoleLabel(normalizedRole || (isMember ? "Member" : "Volunteer"), isMember);
   const officialId = memberId || (isMember ? null : deriveVolunteerId(certId));
-  const verificationUrl = certId ? `https://swastiksrijan.in/verify/${encodeURIComponent(certId)}` : null;
+  const verificationUrl = certId ? `https://swastiksrijan.org/verify/${encodeURIComponent(certId)}` : null;
 
   // Premium certificate background and double frame.
   doc.setFillColor(cream);

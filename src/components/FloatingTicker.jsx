@@ -141,7 +141,7 @@ const SHARE_TEXT = "Join Swastik Srijan Foundation — become a Member, Voluntee
 /* Opens the signup form itself (see src/routes/Signup.jsx), so tapping the link
    preview in WhatsApp/Facebook lands on the Create Account form directly
    instead of the home page. */
-const SHARE_URL = "https://swastiksrijan.in/Signup";
+const SHARE_URL = "https://swastiksrijan.org/Signup";
 
 const FloatingTicker = () => {
     const [authMode, setAuthMode] = useState(null);

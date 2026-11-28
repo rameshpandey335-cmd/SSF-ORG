@@ -13,7 +13,7 @@ const ORG = {
   taglineHi: 'एक संस्था • एक रिकॉर्ड • पूर्ण जवाबदेही',
   mottoEn: 'Creating Change. Inspiring Lives.',
   mottoHi: 'सहयोग • कौशल • जागरूकता • सृजन',
-  website: 'swastiksrijan.in',
+  website: 'swastiksrijan.org',
   phone: '+91 97183 46691',
   email: 'info@swastiksrijan.in',
   baseHashtags: '#SwastikSrijan #SSF #NGO #SocialImpact #India',

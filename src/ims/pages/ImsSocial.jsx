@@ -278,7 +278,7 @@ function PostCard({ post, onPublish, onEdit, busy }) {
   const shareTo = (kind) => {
     const text = captionFor(post, lang);
     const url = kind === 'telegram'
-      ? `https://t.me/share/url?url=${encodeURIComponent('https://swastiksrijan.in/Blog')}&text=${encodeURIComponent(text)}`
+      ? `https://t.me/share/url?url=${encodeURIComponent('https://swastiksrijan.org/Blog')}&text=${encodeURIComponent(text)}`
       : `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };

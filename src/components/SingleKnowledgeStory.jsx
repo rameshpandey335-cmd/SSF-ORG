@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 
-const SITE_URL = "https://swastiksrijan.in";
+const SITE_URL = "https://swastiksrijan.org";
 
 const stories = [
   {

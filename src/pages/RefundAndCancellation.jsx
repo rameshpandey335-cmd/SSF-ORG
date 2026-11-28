@@ -153,7 +153,7 @@ export default function RefundAndCancellation() {
               <a href="mailto:info@swastiksrijan.in" className="mt-2 inline-flex items-center gap-2 font-semibold text-orange-600 hover:text-orange-700">
                 <FaEnvelope /> info@swastiksrijan.in
               </a>
-              <p className="mt-2 text-slate-600">Website: swastiksrijan.in</p>
+              <p className="mt-2 text-slate-600">Website: swastiksrijan.org</p>
             </div>
           </div>
         </section>

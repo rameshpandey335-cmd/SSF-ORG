@@ -570,7 +570,7 @@ function adminRecipients() {
 }
 
 function appBaseUrl() {
-  return String(process.env.APP_BASE_URL || 'https://swastiksrijan.in').replace(/\/$/, '');
+  return String(process.env.APP_BASE_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
 }
 
 function absoluteLink(link) {

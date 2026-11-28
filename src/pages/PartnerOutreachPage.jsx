@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Copy, Share2, Mail, MessageCircle, FileText, Building2, ClipboardCheck, ExternalLink } from "lucide-react";
 
-const SITE = "https://swastiksrijan.in";
+const SITE = "https://swastiksrijan.org";
 const templates = {
   csr: {
     title: "CSR / Corporate Partnership",

@@ -90,6 +90,10 @@ export default function Contact() {
                 <div>
                   <p className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em] mb-2">Call Us</p>
                   <a href={`tel:${CONTACT_INFO.phones.primary.replace(/\s+/g, "")}`} className="text-[#12345A] text-xl font-semibold hover:text-[#176447]">{CONTACT_INFO.phones.primaryFormatted}</a>
+                  <p className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-green-50 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.15em] text-green-700">{CONTACT_INFO.phones.internationalLabel}</span>
+                    <a href={`tel:${CONTACT_INFO.phones.international.replace(/[^0-9+]/g, "")}`} className="text-[#12345A] text-lg font-semibold hover:text-[#176447]">{CONTACT_INFO.phones.internationalFormatted}</a>
+                  </p>
                   <p className="text-xs text-zinc-400 mt-1">Mon - Sat, 9:00 AM - 6:00 PM (IST)</p>
                 </div>
               </div>

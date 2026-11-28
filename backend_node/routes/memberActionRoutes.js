@@ -158,7 +158,7 @@ router.patch('/admin/member-actions/:id', requireAdmin, async (req, res) => {
       if (['registered_post', 'speed_post', 'hand_delivery', 'email_and_post'].includes(method) && !dispatchReference) return res.status(400).json({ message: 'डाक रसीद/हैंड डिलीवरी प्रमाण का विवरण दर्ज करें।' });
       if (!row.noticeReference) await row.update({ noticeReference: await sequelize.transaction(t => nextNoticeReference(t)) });
       const rawToken = crypto.randomBytes(32).toString('hex');
-      const baseUrl = (process.env.FRONTEND_PUBLIC_URL || 'https://swastiksrijan.in').replace(/\/$/, '');
+      const baseUrl = (process.env.FRONTEND_PUBLIC_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
       const responseUrl = baseUrl + '/Members?notice=' + rawToken;
       const customNotice = String(row.noticeText || '').trim();
       const textBody = [
@@ -185,7 +185,7 @@ router.patch('/admin/member-actions/:id', requireAdmin, async (req, res) => {
       let safeLogoUrl = '';
       try {
         const parsed = new URL(logoUrl);
-        if (parsed.protocol === 'https:' && (parsed.hostname === 'swastiksrijan.in' || parsed.hostname.endsWith('.swastiksrijan.in') || parsed.hostname.endsWith('.vercel.app'))) safeLogoUrl = parsed.href;
+        if (parsed.protocol === 'https:' && (parsed.hostname === 'swastiksrijan.org' || parsed.hostname.endsWith('.swastiksrijan.org') || parsed.hostname.endsWith('.vercel.app'))) safeLogoUrl = parsed.href;
       } catch { /* optional logo */ }
       const htmlBody = '<div style="max-width:760px;margin:0 auto;padding:30px 36px;border:1px solid #d7dee8;color:#172b3a;font-family:Arial,sans-serif;line-height:1.65;background:#fff">' +
         '<div style="display:flex;align-items:center;gap:18px;border-bottom:3px solid #176447;padding-bottom:18px;margin-bottom:22px">' +

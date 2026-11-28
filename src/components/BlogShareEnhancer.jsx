@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_URL = "https://swastiksrijan.in";
+const SITE_URL = "https://swastiksrijan.org";
 
 export default function BlogShareEnhancer({ children }) {
   useEffect(() => {

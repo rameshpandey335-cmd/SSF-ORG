@@ -143,7 +143,8 @@ export default function FooterSection() {
           </div>
           <div>
             <p className={headingClass}>Call Us</p>
-            <a href={`tel:${CONTACT_INFO.phones.primary.replace(/\\s/g, "")}`} className="text-sm text-white/75 transition hover:text-[#ffc46b]"><FaPhoneAlt className="mr-2 inline text-[#ffc46b]" />{CONTACT_INFO.phones.primaryFormatted}</a>
+            <a href={`tel:${CONTACT_INFO.phones.primary.replace(/\s/g, "")}`} className="text-sm text-white/75 transition hover:text-[#ffc46b]"><FaPhoneAlt className="mr-2 inline text-[#ffc46b]" />{CONTACT_INFO.phones.primaryFormatted}</a>
+            <a href={`tel:${CONTACT_INFO.phones.international.replace(/[^0-9+]/g, "")}`} className="mt-1.5 block text-sm text-white/75 transition hover:text-[#ffc46b]"><FaPhoneAlt className="mr-2 inline text-[#ffc46b]" />{CONTACT_INFO.phones.internationalFormatted} <span className="text-white/45">({CONTACT_INFO.phones.internationalLabel})</span></a>
           </div>
           <div>
             <p className={headingClass}>WhatsApp</p>

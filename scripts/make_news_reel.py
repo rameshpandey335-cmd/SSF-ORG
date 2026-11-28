@@ -51,7 +51,7 @@ def _chip(d, text, y, size=32, fill=None):
     centre(d, text, fnt, y + 15, fill or mr.GOLD_BRIGHT)
 
 
-def _footer(d, text='swastiksrijan.in'):
+def _footer(d, text='swastiksrijan.org'):
     centre(d, text, mr.font('NotoSans-Bold.ttf', 32), H - 130, (200, 216, 232))
 
 

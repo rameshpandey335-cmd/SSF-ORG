@@ -353,7 +353,7 @@ export default function LegalPolicies() {
                         <div className="bg-zinc-50 p-4 rounded-lg mt-3">
                             <p className="text-zinc-700"><strong>Swastik Srijan Foundation</strong></p>
                             <p className="text-zinc-600">Email: {CONTACT_INFO.primaryEmail}</p>
-                            <p className="text-zinc-600">Website: www.swastiksrijan.in</p>
+                            <p className="text-zinc-600">Website: www.swastiksrijan.org</p>
                             <p className="text-zinc-600">Address: {CONTACT_INFO.address.registered}</p>
                         </div>
                     </section>

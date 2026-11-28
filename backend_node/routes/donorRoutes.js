@@ -37,7 +37,7 @@ const sendDonorAcknowledgement = async (donor) => {
         to: donor.email,
         replyTo: process.env.EMAIL_USER || undefined,
         subject: 'Thank you for connecting with Swastik Srijan Foundation',
-        text: `Dear ${donor.fullName},\n\nThank you for registering your donor details with Swastik Srijan Foundation Samiti. Your Donor Reference ID is ${donor.donorId}.\n\nThis email confirms receipt of your registration details only; it is not a payment confirmation or donation receipt. If you have made a payment, it will be reconciled separately against the payment record.\n\nDonation purpose: ${donor.donationPurpose || 'General Donation'}\n\nFor any correction or assistance, please reply to this email.\n\nRegards,\nSwastik Srijan Foundation Samiti\nhttps://swastiksrijan.in/`
+        text: `Dear ${donor.fullName},\n\nThank you for registering your donor details with Swastik Srijan Foundation Samiti. Your Donor Reference ID is ${donor.donorId}.\n\nThis email confirms receipt of your registration details only; it is not a payment confirmation or donation receipt. If you have made a payment, it will be reconciled separately against the payment record.\n\nDonation purpose: ${donor.donationPurpose || 'General Donation'}\n\nFor any correction or assistance, please reply to this email.\n\nRegards,\nSwastik Srijan Foundation Samiti\nhttps://swastiksrijan.org/`
     });
 };
 

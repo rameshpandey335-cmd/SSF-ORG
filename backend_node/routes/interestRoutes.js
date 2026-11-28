@@ -122,7 +122,7 @@ router.post('/interest', async (req, res) => {
             await sendApplicantEmail(
                 email.trim().toLowerCase(),
                 'We received your CSR / Corporate Partnership enquiry - Swastik Srijan Foundation',
-                `Dear ${fullName.trim()},\n\nThank you for contacting Swastik Srijan Foundation Samiti regarding a CSR / corporate partnership. Your enquiry has been received and recorded under reference ${interest.id}.\n\nOur team will review the information and contact you if further details are needed. Submission of an enquiry does not constitute an approved CSR project or confirmed partnership.\n\nRegards,\nSwastik Srijan Foundation Samiti\nhttps://swastiksrijan.in/`
+                `Dear ${fullName.trim()},\n\nThank you for contacting Swastik Srijan Foundation Samiti regarding a CSR / corporate partnership. Your enquiry has been received and recorded under reference ${interest.id}.\n\nOur team will review the information and contact you if further details are needed. Submission of an enquiry does not constitute an approved CSR project or confirmed partnership.\n\nRegards,\nSwastik Srijan Foundation Samiti\nhttps://swastiksrijan.org/`
             );
         }
         return res.status(201).json({ status: 'success', message: 'Request submitted successfully.', data: { id: interest.id, type: interest.interestType, category: interest.category } });

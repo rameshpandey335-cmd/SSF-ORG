@@ -14,6 +14,9 @@ export const CONTACT_INFO = {
     phones: {
         primary: "+91 9718346691",
         primaryFormatted: "+91 97183 46691",
+        international: "+1 6284653466",
+        internationalFormatted: "+1 628 465 3466",
+        internationalLabel: "International Calls",
         secondary: "+91 9424626518",
         secondaryFormatted: "+91 94246 26518",
     },

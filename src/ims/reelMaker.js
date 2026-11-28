@@ -132,7 +132,7 @@ function drawFrame(ctx, post, lang, progress) {
   ctx.fillText(cta || (hi ? 'सकारात्मक बदलाव में साथ दें' : 'Join the positive change'), 80, H - 150);
   ctx.fillStyle = 'rgba(255,255,255,0.7)';
   ctx.font = '600 26px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText('swastiksrijan.in  •  #SSF  •  ' + (hi ? 'एक संस्था • एक रिकॉर्ड' : 'One Organisation • One Record'), 80, H - 100);
+  ctx.fillText('swastiksrijan.org  •  #SSF  •  ' + (hi ? 'एक संस्था • एक रिकॉर्ड' : 'One Organisation • One Record'), 80, H - 100);
 }
 
 /** Draw one frame of the post at a given progress (0..1). Exported for reuse. */

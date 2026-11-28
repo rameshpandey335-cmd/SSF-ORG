@@ -52,7 +52,7 @@ router.patch('/admin/learning-certificates/:id/approve', requireAdminAuth, async
     const now=new Date();
     const certificateId='SSF-LCERT-'+String(now.getFullYear())+'-'+String(count+1).padStart(5,'0');
     await record.update({status:'issued',certificateId,certificateIssuedAt:now});
-    const frontend=(process.env.FRONTEND_URL||'https://swastiksrijan.in').replace(/\/$/,'');
+    const frontend=(process.env.FRONTEND_URL||'https://swastiksrijan.org').replace(/\/$/,'');
     res.json({status:'success',certificateId,verificationUrl:frontend+'/LearningCertificateVerify?code='+encodeURIComponent(certificateId),issuedAt:now});
   } catch(error){ console.error(error); res.status(500).json({message:'Server Error'}); }
 });

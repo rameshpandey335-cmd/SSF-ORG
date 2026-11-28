@@ -17,7 +17,7 @@
 const ORG = {
   name: 'Swastik Srijan Foundation',
   short: 'SSF',
-  website: 'swastiksrijan.in',
+  website: 'swastiksrijan.org',
   phone: '+91 97183 46691',
   baseHashtags: '#SwastikSrijan #SSF #NGO #SocialImpact #India',
 };

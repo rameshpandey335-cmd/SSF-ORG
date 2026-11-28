@@ -29,7 +29,7 @@ const SECTIONS = [
       pinCode: '486446',
       mobile: '9718346691',
       email: 'swastiksrijanfoundation@gmail.com',
-      website: 'www.swastiksrijan.in',
+      website: 'www.swastiksrijan.org',
     },
   },
   {

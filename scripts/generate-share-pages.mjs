@@ -11,7 +11,7 @@ if (!fs.existsSync(indexPath)) {
   throw new Error('dist/index.html not found. Run vite build before generating share pages.');
 }
 
-const site = 'https://swastiksrijan.in';
+const site = 'https://swastiksrijan.org';
 const homeImage = '/images/hero-main.jpg';
 
 const pages = {
