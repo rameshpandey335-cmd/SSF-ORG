@@ -52,11 +52,17 @@ async function governanceCalendar() {
   });
 
   // 3. Committee term end + 6-month extension limit (§4)
-  const term = await models.ImsCommitteeMember.findOne({ where: { toDate: { [Op.ne]: null } }, order: [['toDate', 'DESC']] });
+  const term = await models.ImsCommitteeMember.findOne({ where: { toDate: { [Op.ne]: null } }, order: [['toDate', 'DESC']] })
+    || await models.ImsCommitteeMember.findOne({ where: { fromDate: { [Op.ne]: null } }, order: [['fromDate', 'DESC']] });
+  // A committee has a three-year term by rule, so the end date is derivable
+  // even when the register has not recorded one yet.
+  const termEnd = term ? (term.toDate ? iso(term.toDate) : addYear(addYear(addYear(term.fromDate)))) : null;
   items.push({
     key: 'committee-term', title: 'Managing Committee term ends', titleHi: 'प्रबंधकारिणी कार्यकाल समाप्ति',
-    dueDate: term ? iso(term.toDate) : null, status: term ? state(iso(term.toDate)) : 'no-date',
-    detail: term ? `Term end ${iso(term.toDate)}; extension allowed only up to 6 months with General Body approval.` : 'No dated committee term on record.',
+    dueDate: termEnd, status: termEnd ? state(termEnd) : 'no-date',
+    detail: term
+      ? `Term end ${termEnd}${term.toDate ? '' : ' (derived: start + 3 years)'}; extension allowed only up to 6 months with General Body approval.`
+      : 'No dated committee term on record.',
     path: '/ims/managing-committee', rule: 'Policy §4',
   });
 
@@ -77,7 +83,10 @@ async function governanceCalendar() {
   });
   filings.forEach((c) => items.push({
     key: `compliance-${c.recordId}`, title: c.obligation || 'Statutory compliance', titleHi: c.obligation || 'वैधानिक अनुपालन',
-    dueDate: iso(c.dueDate), status: state(iso(c.dueDate)), detail: c.legalSource || '', path: '/ims/r/compliance', rule: 'Policy §21',
+    dueDate: iso(c.dueDate), status: state(iso(c.dueDate)),
+    detail: c.legalSource || (c.data && c.data.source) || '',
+    path: '/ims/r/compliance',
+    rule: (c.data && c.data.ruleRef) || c.legalSource || 'Policy §21',
   }));
 
   // 6. Open actions with a due date (§20)
