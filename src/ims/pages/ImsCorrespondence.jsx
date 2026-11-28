@@ -148,6 +148,7 @@ export default function ImsCorrespondence() {
     { id: 'followup', en: 'Follow-up', hi: 'अनुसरण', count: stats && stats.followUpDue },
     { id: 'actions', en: 'Action Deadlines', hi: 'कार्य की समय-सीमा', count: stats && stats.overdueActions },
     { id: 'approvals', en: 'Pending Approvals', hi: 'लंबित अनुमोदन', count: stats && stats.pendingApproval },
+    { id: 'files', en: 'Subject Files', hi: 'विषय फाइलें' },
     { id: 'reports', en: 'Reports', hi: 'रिपोर्ट' },
   ];
 
@@ -202,6 +203,7 @@ export default function ImsCorrespondence() {
         <FollowUp scope={tab === 'pending' ? 'pending' : tab === 'actions' ? 'actions' : tab === 'approvals' ? 'approval' : 'due'} lang={lang}
           onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} refresh={refresh} />
       )}
+      {tab === 'files' && <SubjectFiles key={nonce} lang={lang} onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} />}
       {tab === 'reports' && <Reports lang={lang} />}
 
       {drawer && (
@@ -442,6 +444,68 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
             </table>
           </div>
         </Card>
+      )}
+    </>
+  );
+}
+
+// ---- Subject-file register (many letters can share one office file) -------
+function SubjectFiles({ lang, onView, onEdit }) {
+  const [rows, setRows] = useState(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let alive = true;
+    ims.corrList({ limit: 1000 }).then((d) => {
+      if (alive) { setRows(d.records || []); setErr(''); }
+    }).catch((e) => {
+      if (alive) { setRows([]); setErr(e.message || 'Could not load subject files.'); }
+    });
+    return () => { alive = false; };
+  }, []);
+
+  const grouped = new Map();
+  (rows || []).filter((r) => r.fileNo).forEach((r) => {
+    if (!grouped.has(r.fileNo)) grouped.set(r.fileNo, []);
+    grouped.get(r.fileNo).push(r);
+  });
+  const files = [...grouped.entries()].map(([fileNo, records]) => ({
+    fileNo,
+    records: records.sort((a, b) => String(b.correspondenceDate || '').localeCompare(String(a.correspondenceDate || ''))),
+  })).sort((a, b) => String(b.records[0]?.correspondenceDate || '').localeCompare(String(a.records[0]?.correspondenceDate || '')));
+
+  return (
+    <>
+      {err && <Card className="mb-3 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{err}</Card>}
+      {!rows && <Spinner />}
+      {rows && files.length === 0 && <Card><Empty label={lang === 'hi' ? 'अभी किसी पत्र को विषय फाइल क्रमांक नहीं दिया गया है। पत्र संपादित करके एक ही फाइल क्रमांक कई पत्रों में दर्ज करें।' : 'No subject files yet. Edit a communication and reuse the same file number to group related letters.'} /></Card>}
+      {files.length > 0 && (
+        <div className="grid gap-3 lg:grid-cols-2">
+          {files.map((file) => (
+            <Card key={file.fileNo} className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-mono text-sm font-bold text-[#12345A]">{file.fileNo}</p>
+                  <p className="mt-1 text-xs text-slate-500">{file.records.length} {lang === 'hi' ? 'पत्र / प्रविष्टियाँ' : 'communications'} · {file.records[0]?.correspondenceDate || '—'}</p>
+                </div>
+                <Badge status="active" label={lang === 'hi' ? 'सक्रिय फाइल' : 'Subject File'} />
+              </div>
+              <div className="divide-y divide-slate-100">
+                {file.records.map((record) => (
+                  <div key={record.id} className="flex items-center justify-between gap-2 py-2">
+                    <button onClick={() => onView(record)} className="min-w-0 flex-1 text-left">
+                      <span className="block truncate text-xs font-mono text-slate-500">{record.referenceNo || record.recordId} · {record.correspondenceDate || '—'}</span>
+                      <span className="block truncate text-sm font-medium text-slate-800">{record.subject || '—'}</span>
+                      <span className="block truncate text-xs text-slate-500">{record.department || record.recipient || record.sender || '—'}</span>
+                    </button>
+                    <button onClick={() => onEdit(record)} className="rounded p-2 text-slate-500 hover:bg-slate-100" title={lang === 'hi' ? 'संपादित करें' : 'Edit'}>
+                      <Icons.Pencil size={15} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
       )}
     </>
   );
