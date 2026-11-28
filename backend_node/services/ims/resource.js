@@ -178,6 +178,30 @@ function applyRuleChecks(key, payload) {
     }
   }
 
+
+  // Policy §8: a meeting adjourned for an hour to the same day/place needs no quorum.
+  if (key === 'meetings' && (payload.adjournedFrom || (payload.data && payload.data.adjournedFrom))) {
+    warnings.length = 0;
+    if (payload.data) delete payload.data.ruleWarnings;
+  }
+
+  // Policy §9: a Special General Body Meeting needs a written demand from 2/3 members.
+  if (key === 'meetings' && /special/i.test(String(payload.meetingType || ''))) {
+    if (!(payload.data && (payload.data.demandRef || payload.data.demandCount))) {
+      warnings.push('Policy §9: Special General Body Meeting needs a written demand reference from at least 2/3 members');
+    }
+  }
+
+  // Policy §4: committee term is 3 years, extendable by at most 6 months.
+  if (key === 'committees' || key === 'committeeMembers') {
+    const start = payload.termStart || (payload.data && payload.data.termStart);
+    const end = payload.termEnd || (payload.data && payload.data.termEnd);
+    if (start && end) {
+      const months = (new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24 * 30.44);
+      if (months > 42) warnings.push('Policy §4: committee term exceeds 3 years + 6 months extension — General Body approval required');
+    }
+  }
+
   if (warnings.length) payload.data = { ...(payload.data || {}), ruleWarnings: warnings };
   return payload;
 }
@@ -246,6 +270,15 @@ async function archive(key, idOrRecordId, req, reason) {
   const row = await r.model.findOne({ where });
   if (!row) { const e = new Error('Record not found'); e.status = 404; throw e; }
   const before = row.toJSON();
+  // SSF-POL-001 §18 and §28: approved minutes and passed resolutions are
+  // institutional history. They are corrected by amendment, never by delete.
+  const approvedMeeting = key === 'meetings' && (row.minutesStatus === 'approved' || (row.data && row.data.minutesStatus === 'approved'));
+  const approvedResolution = key === 'resolutions' && ['approved', 'passed'].includes(String(row.status || '').toLowerCase());
+  if (approvedMeeting || approvedResolution) {
+    const e = new Error('Approved record cannot be deleted — raise an amendment/version instead (SSF-POL-001 §18, §28)');
+    e.status = 409;
+    throw e;
+  }
   row.status = 'archived';
   await row.save();
   await logAudit({ entityType: key, entityId: row.recordId, action: 'archive', oldValue: before, newValue: { status: 'archived' }, reason, req });
