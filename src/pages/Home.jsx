@@ -9,12 +9,14 @@ import {
   FaIdCard, FaCertificate, FaUserCircle, FaSignInAlt, FaShareAlt, FaQuoteLeft
 } from "react-icons/fa";
 import ImpactTimeline from "../components/ImpactTimeline";
+import InstitutionIntro from "../components/home/InstitutionIntro";
+import JoinPaths from "../components/home/JoinPaths";
+import ProgressAudit from "../components/home/ProgressAudit";
 import EliteDonationCard from "../components/EliteDonationCard";
 import AuthModal from "../components/AuthModal";
 import OptimizedImage from "../components/OptimizedImage";
 import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
-import pageHeader from "../assets/page-header.jpg";
 import logoImg from "../assets/new-logo.png";
 
 const values = [
@@ -213,11 +215,11 @@ export default function Home() {
         
         {/* Visual Backdrops */}
         <div className="absolute inset-0 -z-20">
-          <OptimizedImage priority src={pageHeader} alt="Swastik Srijan Foundation community work" className="h-full w-full object-cover object-center" />
+          <OptimizedImage priority src="/images/real/education_girls.jpg" alt="Students supported by Swastik Srijan Foundation" className="h-full w-full object-cover object-[center_30%]" />
         </div>
         
         {/* Multi-layered Architectural Gradients */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#051424]/98 via-[#09223D]/92 to-[#0E355D]/75" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#051424]/97 via-[#09223D]/88 to-[#0E355D]/55" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_25%,rgba(245,158,11,0.14),transparent_48%),linear-gradient(0deg,#07192C_0%,transparent_60%)]" />
         
         {/* Soft Ambient Vector Circles */}
@@ -358,180 +360,7 @@ export default function Home() {
 
 
       {/* ========================================================================= */}
-      {/* 3 CARDS IN A SINGLE UNIFIED INSTITUTIONAL FRAME (पुरानी डुप्लीकेट हटा दी गई) */}
-      {/* ========================================================================= */}
-      <section className="relative z-20 -mt-12 mb-10 sm:mb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden rounded-[2.25rem] border border-amber-300/35 bg-gradient-to-br from-[#06182B] via-[#0B3B3A] to-[#081B30] p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-18px_rgba(7,25,44,0.58)] text-white backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-amber-300/80 before:to-transparent">
-          
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-orange-500/5 via-yellow-400/5 to-transparent" />
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 divide-y lg:divide-y-0 lg:divide-x divide-white/10 items-stretch">
-            
-            {/* FRAME PILLAR 1: संस्थागत पहचान व अधिदेश */}
-            <div className="flex flex-col justify-between pt-2 lg:pt-0 lg:pr-8">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
-                  <FaShieldAlt className="text-amber-400 text-xs" />
-                  <span>Registered Society • Est. Dec 2013</span>
-                </div>
-                
-                <h2 className="mt-5 font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
-                  Swastik Srijan Foundation
-                </h2>
-                <p className="mt-2 text-sm font-semibold text-amber-300/95 tracking-wide">
-                  Empowering Lives. Building a Better Bharat.
-                </p>
-
-                <p className="mt-4 text-xs font-hindi text-slate-300 leading-relaxed bg-white/[0.04] p-3 rounded-xl border border-white/5">
-                  पंजीकृत संस्था • संपूर्ण भारत में कार्यक्षेत्र <br />
-                  <span className="font-bold text-amber-200">सेवा • समर्पण • समग्र विकास</span>
-                </p>
-
-                <p className="mt-4 text-xs text-slate-300 leading-relaxed">
-                  Operating with constitutional compliance under MP Society Registration Act. Ground interventions dedicated to inclusive community progress since December 2013.
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-                <span className="font-mono font-semibold">Reg: 05/22/03/11448/13</span>
-                <span className="text-emerald-400 font-bold">● Active Status</span>
-              </div>
-            </div>
-
-            {/* FRAME PILLAR 2: डिजिटल कनेक्ट व नागरिक प्रोफाइल */}
-            <div className="flex flex-col justify-between pt-8 lg:pt-0 lg:px-8">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-sky-300">
-                  <FaLaptop className="text-xs" />
-                  <span>Your Digital Connection • नया</span>
-                </div>
-
-                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-bold text-white">
-                  Join SSF
-                </h3>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">
-                  Create your verified account and be a part of our mission.
-                </p>
-
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <Link to="/Signup" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-2 text-xs font-black text-[#12345A] shadow-md hover:brightness-110 transition-all">
-                    Join SSF
-                  </Link>
-                  <button type="button" onClick={() => { setAuthMode("login"); setLoginOpen(true); }} className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/15 transition-all">
-                    <FaSignInAlt className="mr-1.5" /> Login
-                  </button>
-                </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Member & Volunteer</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">Join our social mission</span></div>
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Donor & Collaborator</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">Support meaningful change</span></div>
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Internship & Digital Volunteer</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">Contribute your skills</span></div>
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Digital ID Card & Certificate</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">For eligible participants</span></div>
-                </div>
-
-                <Link to="/Signup" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#F7A814] bg-[#12345A] px-4 py-2.5 text-xs font-black text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg">
-                  Create Account <FaArrowRight className="text-[10px]" />
-                </Link>
-
-                <div className="mt-3 flex items-center justify-center gap-2">
-                  <a href="https://wa.me/919718346691?text=New%20Signup%0AName%3A%20%0AEmail%3A%20%0APhone%3A%20" target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500/20 transition-all">WhatsApp</a>
-                  <span className="h-6 w-px bg-white/25" />
-                  <a href="mailto:info@swastiksrijan.org?subject=New%20signup%20alert&body=New%20login%2Fsignup%20activity%20on%20website." className="inline-flex flex-1 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/10 px-3 py-2 text-xs font-bold text-white hover:bg-sky-500/20 transition-all">Email</a>
-                </div>
-              </div>
-            </div>
-
-            {/* FRAME PILLAR 3: हमारा संकल्प / GUIDING PROMISE */}
-            <div className="flex flex-col justify-between pt-8 lg:pt-0 lg:pl-8">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">
-                  <FaAward className="text-xs" />
-                  <span>Our Guiding Promise • हमारा संकल्प</span>
-                </div>
-
-                <div className="mt-5 relative">
-                  <FaQuoteLeft className="text-3xl text-amber-400/20 absolute -top-3 -left-2" />
-                  <blockquote className="pl-6 font-serif text-lg sm:text-xl font-bold leading-snug text-white">
-                    “Serve with integrity. <br />
-                    <span className="text-amber-300 italic">Act with compassion.”</span>
-                  </blockquote>
-                </div>
-
-                <p className="mt-4 text-xs text-slate-200 leading-relaxed">
-                  We strive to create lasting, meaningful social value through responsible action, community participation and institutional cooperation.
-                </p>
-
-                <div className="mt-4 p-3.5 rounded-2xl bg-amber-400/10 border border-amber-400/20 font-hindi text-xs leading-relaxed text-amber-100">
-                  <strong className="block text-amber-300 mb-1">हमारा संकल्प:</strong>
-                  ईमानदारी से सेवा, संवेदनशीलता के साथ कार्य और समाज के लिए स्थायी सकारात्मक परिवर्तन सुनिश्चित करना।
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/10">
-                <Link
-                  to="/About"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 hover:text-white transition-colors"
-                >
-                  संस्था के सिद्धांत एवं कार्यप्रणाली जानें <FaArrowRight className="text-[10px]" />
-                </Link>
-              </div>
-            </div>
-
-          </div>
-
-          <div className="mt-8 border-t border-white/10 pt-6 sm:mt-9 sm:pt-7">
-            <h3 className="text-center font-serif text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Building a Stronger, Kinder and More Inclusive Society
-            </h3>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {[
-                [FaUsers, "Children & Youth"],
-                [FaGraduationCap, "Education"],
-                [FaHeart, "Health & Wellbeing"],
-                [FaLeaf, "Sustainability"],
-                [FaHandsHelping, "Community Development"],
-              ].map(([Icon, label]) => (
-                <div key={label} className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-4 text-center transition-all duration-300 hover:border-amber-300/40 hover:bg-white/[0.08]">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-300/25 bg-amber-300/10 text-lg text-amber-300">
-                    <Icon />
-                  </span>
-                  <span className="text-xs font-semibold leading-snug text-slate-100 sm:text-sm">{label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= KEY STATUTORY METRICS STRIP ================= */}
-      <section className="relative isolate overflow-hidden border-y border-[#4A7899]/60 bg-[radial-gradient(ellipse_at_12%_0%,rgba(245,158,11,0.2),transparent_34%),radial-gradient(ellipse_at_88%_100%,rgba(45,212,191,0.17),transparent_36%),linear-gradient(115deg,#081A2E_0%,#123A60_52%,#174D68_100%)] py-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] md:py-12">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.12] bg-[radial-gradient(ellipse_at_18%_20%,rgba(245,190,75,0.55),transparent_35%),radial-gradient(ellipse_at_82%_78%,rgba(125,190,220,0.5),transparent_38%)]" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-no-repeat bg-center bg-contain opacity-[0.06]" style={{ backgroundImage: `url(${logoImg})` }} />
-        <div className="container mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
-          {[
-            [FaShieldAlt, "Since 2013", "Registered Society (MP Act)", "10+ Years Dedicated Service"],
-            [FaBuilding, "Rewa, MP", "Registered Head Office", "W.No 1, Dadar, Rewa 486446"],
-            [FaCompass, "PAN India", "Constitutional Outreach", "Community Direct Delivery"],
-            [FaFileAlt, "Audited Records", "Statutory Transparency", "Open Annual Disclosure"],
-          ].map(([Icon, value, label, sub]) => (
-            <div 
-              key={label} 
-              className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-6 shadow-lg shadow-black/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-300/70 hover:bg-white/[0.11] hover:shadow-xl"
-            >
-              <span aria-hidden="true" className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-amber-400 to-amber-600" />
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-serif text-2xl font-bold text-white">{value}</p>
-                  <p className="mt-1 text-sm font-semibold text-slate-100">{label}</p>
-                  <p className="mt-1 text-xs text-slate-300">{sub}</p>
-                </div>
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-300/20 bg-white/10 text-amber-300 transition-colors duration-300 group-hover:bg-amber-400 group-hover:text-[#12345A]">
-                  <Icon className="text-xl" />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <InstitutionIntro />
 
       {/* ================= DOCUMENTED ON-GROUND ACTIVITIES ================= */}
       <section className="px-5 py-20 md:px-8 md:py-28">
@@ -1122,6 +951,8 @@ export default function Home() {
         </div>
       </section>
 
+      <ProgressAudit />
+
       {/* ================= FOUNDER'S MESSAGE — SIGNATURE LEADERSHIP ================= */}
       <section className="relative isolate overflow-hidden border-y border-[#E2E7E8] bg-[#F8F7F2] px-5 py-20 sm:px-8 md:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -1203,53 +1034,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= GET INVOLVED CARDS ================= */}
-      <section className="bg-gradient-to-br from-[#07192C] via-[#0B2542] to-[#0E355D] px-5 py-20 text-white md:px-8 md:py-28">
-        <div className="container mx-auto max-w-7xl">
-          
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
-              Get Involved · जुड़िए
-            </span>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl md:text-5xl">
-              Be Part of the Journey
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              आज Swastik Srijan Foundation से जुड़िए। हर नागरिक, पेशेवर और संस्था के लिए सहयोग का एक सार्थक मार्ग है — अपनी भूमिका चुनिए।
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "MEMBER", hi: "सदस्य बनें", text: "संस्था की दीर्घकालिक सेवा यात्रा और सामाजिक संकल्प का अभिन्न हिस्सा बनें।", path: "/JoinUs?role=member", icon: <FaUsers /> },
-              { title: "VOLUNTEER", hi: "स्वयंसेवक बनें", text: "अपने समय, कौशल और सेवा-भावना से जमीनी अभियानों को मजबूती दें।", path: "/JoinUs?role=volunteer", icon: <FaHandsHelping /> },
-              { title: "SUPPORTER / DONOR", hi: "सहयोगकर्ता / दानदाता", text: "पारदर्शी सहयोग से बच्चों की शिक्षा व स्वास्थ्य को आगे बढ़ाएं। 80G कर-लाभ केवल वैध अंतिम स्वीकृति लागू होने पर ही उपलब्ध होगा।", path: "/Donate", icon: <FaHeart /> },
-              { title: "PARTNER", hi: "साझेदार बनें", text: "आपकी संस्था / कंपनी / ट्रस्ट SSF के साथ CSR व विकास योजनाओं में सहयोग कर सकती है।", path: "/PartnerWithUs", icon: <FaHandshake /> },
-            ].map((item) => (
-              <Link 
-                key={item.title} 
-                to={item.path} 
-                className="group flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/[0.06] p-7 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:bg-white/[0.12] hover:shadow-2xl"
-              >
-                <div>
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/15 text-2xl text-amber-300 group-hover:bg-amber-400 group-hover:text-[#12345A] transition-colors">
-                    {item.icon}
-                  </span>
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-white">{item.title}</h3>
-                  <p className="text-xs font-semibold text-amber-300 mt-1">{item.hi}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-300">{item.text}</p>
-                </div>
-                
-                <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-black uppercase tracking-wider text-amber-300 group-hover:text-white">
-                  <span>JOIN / EXPLORE</span>
-                  <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            ))}
-          </div>
-
-        </div>
-      </section>
+      <JoinPaths onLogin={() => { setAuthMode("login"); setLoginOpen(true); }} />
 
       {/* ================= DONATION CARD SECTION ================= */}
       <section className="bg-white px-5 py-16 md:px-8 md:py-20">
