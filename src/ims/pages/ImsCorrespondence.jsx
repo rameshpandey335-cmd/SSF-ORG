@@ -58,6 +58,8 @@ const FOLLOWUP = [
   ['closed', 'Closed', 'बंद'], ['not_required', 'Not Required', 'आवश्यक नहीं'],
 ];
 const PRIORITY = [['normal', 'Normal', 'सामान्य'], ['important', 'Important', 'महत्वपूर्ण'], ['urgent', 'Urgent', 'अत्यावश्यक']];
+const ACTION_STATUS = [['pending', 'Pending', 'लंबित'], ['in_progress', 'In Progress', 'प्रगतिरत'], ['completed', 'Completed', 'पूर्ण'], ['on_hold', 'On Hold', 'स्थगित']];
+const APPROVAL_STATUS = [['not_required', 'Not Required', 'आवश्यक नहीं'], ['pending', 'Pending Approval', 'अनुमोदन लंबित'], ['approved', 'Approved', 'अनुमोदित'], ['rejected', 'Rejected', 'अस्वीकृत']];
 
 const labelOf = (list, value, lang) => {
   const f = list.find((x) => x[0] === value);
@@ -86,7 +88,7 @@ export default function ImsCorrespondence() {
   const [gmailImportSummary, setGmailImportSummary] = useState('');
   const [gmailImportErrors, setGmailImportErrors] = useState([]);
 
-  const [filters, setFilters] = useState({ search: '', fromDate: '', toDate: '', direction: '', deliveryStatus: '', replyStatus: '' });
+  const [filters, setFilters] = useState({ search: '', fromDate: '', toDate: '', direction: '', deliveryStatus: '', replyStatus: '', fileNo: '', actionStatus: '', overdueOnly: '' });
   const direction = tab === 'outward' ? 'outward' : tab === 'inward' ? 'inward' : '';
 
   const [nonce, setNonce] = useState(0);
@@ -228,6 +230,8 @@ function Dashboard({ stats, onOpen, lang }) {
     ['failed', 'Failed / Bounced', 'विफल / बाउंस', 'AlertTriangle', 'red'],
     ['followUpDue', 'Follow-up Due', 'अनुसरण देय', 'BellRing', 'amber'],
     ['closed', 'Closed', 'बंद', 'CheckCircle2', 'slate'],
+    ['overdueActions', 'Overdue Actions', 'अवधि-पार कार्य', 'AlertTriangle', 'red'],
+    ['pendingApproval', 'Pending Approval', 'अनुमोदन लंबित', 'ClipboardCheck', 'amber'],
   ];
   if (!stats) return <Spinner />;
   return (
@@ -275,6 +279,15 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
             <option value="">{lang === 'hi' ? 'उत्तर स्थिति' : 'Reply Status'}</option>
             {REPLY.map((o) => <option key={o[0]} value={o[0]}>{lang === 'hi' ? o[2] : o[1]}</option>)}
           </select>
+          <input value={filters.fileNo || ''} onChange={(e) => set('fileNo', e.target.value)} placeholder={L('Subject File No.', 'विषय फाइल क्रमांक')} className={inputCls} />
+          <select value={filters.actionStatus || ''} onChange={(e) => set('actionStatus', e.target.value)} className={inputCls}>
+            <option value="">{L('Action Status', 'कार्य स्थिति')}</option>
+            {ACTION_STATUS.map((o) => <option key={o[0]} value={o[0]}>{lang === 'hi' ? o[2] : o[1]}</option>)}
+          </select>
+          <select value={filters.overdueOnly || ''} onChange={(e) => set('overdueOnly', e.target.value)} className={inputCls}>
+            <option value="">{L('All due dates', 'सभी नियत तिथियाँ')}</option>
+            <option value="true">{L('Overdue actions only', 'केवल अवधि-पार कार्य')}</option>
+          </select>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{L('Year', 'वर्ष')}</span>
@@ -293,6 +306,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                 <tr className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500">
                   <th className="px-3 py-2.5 font-semibold">S.No.</th>
                   <th className="px-3 py-2.5 font-semibold">Reference No.</th>
+                  <th className="px-3 py-2.5 font-semibold">File No.</th>
                   <th className="px-3 py-2.5 font-semibold">Date</th>
                   <th className="px-3 py-2.5 font-semibold">Direction</th>
                   <th className="px-3 py-2.5 font-semibold">Department / Organization</th>
@@ -312,6 +326,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                   <tr key={r.id} className="hover:bg-slate-50">
                     <td className="px-3 py-2.5 text-slate-500">{page * pageSize + i + 1}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.referenceNo || r.recordId}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.fileNo || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.correspondenceDate || '—'}</td>
                     <td className="px-3 py-2.5"><Badge status={r.direction} label={labelOf(DIRECTION, r.direction, lang)} /></td>
                     <td className="px-3 py-2.5 text-slate-700">{r.department || r.recipient || '—'}</td>
@@ -425,7 +440,7 @@ function Reports({ lang }) {
   useEffect(() => { ims.corrDepartmentWise().then((d) => setDept(d.records || [])).catch(() => setDept([])); }, []);
 
   const fetchRows = async (params) => (await ims.corrList({ limit: 1000, ...params })).records || [];
-  const COLS = ['referenceNo', 'correspondenceDate', 'direction', 'department', 'senderEmail', 'toEmails', 'subject', 'mode', 'deliveryStatus', 'replyStatus', 'followUpDate'];
+  const COLS = ['referenceNo', 'fileNo', 'correspondenceDate', 'direction', 'department', 'senderEmail', 'toEmails', 'subject', 'mode', 'deliveryStatus', 'replyStatus', 'assignedToName', 'dueDate', 'actionStatus', 'approvalStatus', 'followUpDate'];
   const run = async (kind, label, params) => {
     const records = await fetchRows(params);
     if (!records.length) { alert(lang === 'hi' ? 'कोई अभिलेख नहीं' : 'No records'); return; }
@@ -535,13 +550,22 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
             <Field2 label={lang === 'hi' ? 'प्रेषण क्रमांक' : 'Dispatch No.'} value={row.dispatchNo} />
             <Field2 label={lang === 'hi' ? 'ट्रैकिंग क्रमांक' : 'Tracking No.'} value={row.trackingNo} />
             <Field2 label={lang === 'hi' ? 'संदेश आईडी' : 'Message ID'} value={row.messageId} />
+            <Field2 label="Gmail Thread ID" value={row.threadId || row.externalRef} />
+            <Field2 label={lang === 'hi' ? 'विषय फाइल क्रमांक' : 'Subject File No.'} value={row.fileNo} />
+            <Field2 label={lang === 'hi' ? 'जिम्मेदार अधिकारी' : 'Assigned To'} value={row.assignedToName || row.assignedTo} />
+            <Field2 label={lang === 'hi' ? 'कार्य अंतिम तिथि' : 'Action Due Date'} value={row.dueDate} />
+            <Field2 label={lang === 'hi' ? 'कार्य स्थिति' : 'Action Status'} value={labelOf(ACTION_STATUS, row.actionStatus, lang)} />
+            <Field2 label={lang === 'hi' ? 'अनुमोदन स्थिति' : 'Approval Status'} value={labelOf(APPROVAL_STATUS, row.approvalStatus, lang)} />
+            <Field2 label={lang === 'hi' ? 'अनुमोदनकर्ता' : 'Approved By'} value={row.approvedBy} />
             <Field2 label={lang === 'hi' ? 'संबंधित संदर्भ' : 'Linked Reference'} value={row.direction === 'inward' ? row.linkedOutwardRef : (row.replyCount ? `${row.replyCount}` : null)} />
           </div>
 
           <div>
             <p className="mb-1 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'विषय' : 'Subject'}</p>
             <p className="text-sm text-slate-800">{row.subject || '—'}</p>
+            {row.gmailUrl && <a href={row.gmailUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-semibold text-[#176447] hover:underline">{lang === 'hi' ? 'Gmail वार्तालाप खोलें' : 'Open Gmail conversation'} ↗</a>}
           </div>
+          {row.closureRemarks && <Field2 label={lang === 'hi' ? 'समापन टिप्पणी' : 'Closure Remarks'} value={row.closureRemarks} />}
           <div>
             <p className="mb-1 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'पूरा संदेश' : 'Full Message'}</p>
             <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{row.message || '—'}</pre>
@@ -760,8 +784,21 @@ function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
             )}
           </Section>
 
-          {/* E. Status & follow-up */}
-          <Section title={L('E. Status & Follow-up', 'ङ. स्थिति एवं अनुसरण')}>
+          {/* E. Office file, responsibility and workflow */}
+          <Section title={L('E. Office File & Action Workflow', 'ङ. कार्यालयीन फाइल एवं कार्यवाही') }>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Input label={L('Subject File No.', 'विषय फाइल क्रमांक')} value={form.fileNo} onChange={(v) => set('fileNo', v)} placeholder="SSF/FILE/2026/001" />
+              <Input label={L('Assigned To (name / user ID)', 'जिम्मेदार अधिकारी')} value={form.assignedToName || form.assignedTo} onChange={(v) => { set('assignedToName', v); set('assignedTo', v); }} />
+              <Input label={L('Action Due Date', 'कार्य की अंतिम तिथि')} type="date" value={form.dueDate} onChange={(v) => set('dueDate', v)} />
+              <Select label={L('Action Status', 'कार्य स्थिति')} value={form.actionStatus} onChange={(v) => set('actionStatus', v)} options={ACTION_STATUS} lang={lang} />
+              <Select label={L('Approval Status', 'अनुमोदन स्थिति')} value={form.approvalStatus} onChange={(v) => set('approvalStatus', v)} options={APPROVAL_STATUS} lang={lang} />
+              <Input label={L('Approved By', 'अनुमोदनकर्ता')} value={form.approvedBy} onChange={(v) => set('approvedBy', v)} />
+            </div>
+            <Textarea label={L('Closure Remarks', 'समापन टिप्पणी')} value={form.closureRemarks} onChange={(v) => set('closureRemarks', v)} rows={2} />
+          </Section>
+
+          {/* F. Status & follow-up */}
+          <Section title={L('F. Status & Follow-up', 'च. स्थिति एवं अनुसरण')}>
             <div className="grid gap-3 sm:grid-cols-2">
               <Select label={L('Reply Status', 'उत्तर स्थिति')} value={form.replyStatus} onChange={(v) => set('replyStatus', v)} options={REPLY} lang={lang} />
               <Select label={L('Follow-up Status', 'अनुसरण स्थिति')} value={form.followUpStatus} onChange={(v) => set('followUpStatus', v)} options={FOLLOWUP} lang={lang} />
