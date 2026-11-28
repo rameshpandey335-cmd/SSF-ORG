@@ -19,6 +19,10 @@ const state = (due) => {
 
 const MC_TYPES = ['Managing Committee', 'Managing Committee Meeting', 'Committee Meeting', 'MC'];
 
+// Archived records are history, not live obligations — every query below must
+// skip them or a cancelled meeting would look like a completed requirement.
+const live = { status: { [Op.ne]: 'archived' } };
+
 async function governanceCalendar() {
   const today = iso(new Date());
   const monthStart = today.slice(0, 7) + '-01';
@@ -27,7 +31,7 @@ async function governanceCalendar() {
 
   // 1. Annual General Body Meeting (§5)
   const agm = await models.ImsMeeting.findOne({
-    where: { meetingType: { [Op.iLike]: '%agm%' }, meetingDate: { [Op.ne]: null } },
+    where: { ...live, meetingType: { [Op.iLike]: '%agm%' }, meetingDate: { [Op.ne]: null } },
     order: [['meetingDate', 'DESC']],
   });
   const agmDue = agm ? addYear(agm.meetingDate) : null;
@@ -42,7 +46,7 @@ async function governanceCalendar() {
 
   // 2. Monthly Managing Committee meeting (§8)
   const mcThisMonth = await models.ImsMeeting.count({
-    where: { meetingType: { [Op.in]: MC_TYPES }, meetingDate: { [Op.gte]: monthStart } },
+    where: { ...live, meetingType: { [Op.in]: MC_TYPES }, meetingDate: { [Op.gte]: monthStart } },
   });
   items.push({
     key: 'mc-monthly', title: 'Managing Committee meeting (this month)', titleHi: 'प्रबंधकारिणी बैठक (इस माह)',
@@ -52,8 +56,8 @@ async function governanceCalendar() {
   });
 
   // 3. Committee term end + 6-month extension limit (§4)
-  const term = await models.ImsCommitteeMember.findOne({ where: { toDate: { [Op.ne]: null } }, order: [['toDate', 'DESC']] })
-    || await models.ImsCommitteeMember.findOne({ where: { fromDate: { [Op.ne]: null } }, order: [['fromDate', 'DESC']] });
+  const term = await models.ImsCommitteeMember.findOne({ where: { ...live, toDate: { [Op.ne]: null } }, order: [['toDate', 'DESC']] })
+    || await models.ImsCommitteeMember.findOne({ where: { ...live, fromDate: { [Op.ne]: null } }, order: [['fromDate', 'DESC']] });
   // A committee has a three-year term by rule, so the end date is derivable
   // even when the register has not recorded one yet.
   const termEnd = term ? (term.toDate ? iso(term.toDate) : addYear(addYear(addYear(term.fromDate)))) : null;
@@ -67,7 +71,7 @@ async function governanceCalendar() {
   });
 
   // 4. Policy review (§30)
-  const policy = await models.ImsPolicy.findOne({ where: { effectiveDate: { [Op.ne]: null } }, order: [['effectiveDate', 'DESC']] });
+  const policy = await models.ImsPolicy.findOne({ where: { ...live, effectiveDate: { [Op.ne]: null } }, order: [['effectiveDate', 'DESC']] });
   const reviewDue = policy ? addYear(policy.effectiveDate) : null;
   items.push({
     key: 'policy-review', title: 'Policy review (annual)', titleHi: 'नीति वार्षिक समीक्षा',
@@ -78,7 +82,7 @@ async function governanceCalendar() {
 
   // 5. Registrar filings and statutory deadlines (§21)
   const filings = await models.ImsCompliance.findAll({
-    where: { dueDate: { [Op.ne]: null }, complianceStatus: { [Op.notIn]: ['filed', 'completed', 'closed'] } },
+    where: { ...live, dueDate: { [Op.ne]: null }, complianceStatus: { [Op.notIn]: ['filed', 'completed', 'closed'] } },
     order: [['dueDate', 'ASC']], limit: 25,
   });
   filings.forEach((c) => items.push({
@@ -91,7 +95,7 @@ async function governanceCalendar() {
 
   // 6. Open actions with a due date (§20)
   const actions = await models.ImsAction.findAll({
-    where: { dueDate: { [Op.ne]: null }, actionStatus: { [Op.notIn]: ['completed', 'cancelled'] } },
+    where: { ...live, dueDate: { [Op.ne]: null }, actionStatus: { [Op.notIn]: ['completed', 'cancelled'] } },
     order: [['dueDate', 'ASC']], limit: 25,
   });
   actions.forEach((a) => items.push({
@@ -101,7 +105,7 @@ async function governanceCalendar() {
 
   // 7. Resolutions still without a decision (§19)
   const pendingRes = await models.ImsResolution.count({
-    where: { [Op.or]: [{ votingResult: null }, { votingResult: 'deferred' }] },
+    where: { ...live, [Op.or]: [{ votingResult: null }, { votingResult: 'deferred' }] },
   });
   items.push({
     key: 'pending-resolutions', title: 'Resolutions without a final decision', titleHi: 'अनिर्णीत संकल्प',
@@ -111,7 +115,7 @@ async function governanceCalendar() {
 
   // 8. Members with no membership fee receipt (§12/§15 of Rules 5–9)
   const activeMembers = await models.ImsMembership.count({ where: { status: { [Op.ne]: 'archived' } } });
-  const payingRows = await models.ImsMembershipContribution.findAll({ attributes: ['memberId'] });
+  const payingRows = await models.ImsMembershipContribution.findAll({ where: live, attributes: ['memberId'] });
   const paid = new Set(payingRows.map((r) => r.memberId).filter(Boolean)).size;
   items.push({
     key: 'fee-pending', title: 'Members without a fee receipt', titleHi: 'शुल्क रसीद रहित सदस्य',
