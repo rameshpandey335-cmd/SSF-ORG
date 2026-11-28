@@ -8,7 +8,7 @@ const { logAudit } = require('./audit');
 const clean = (v, max = 10000) => (v == null ? '' : String(v)).trim().slice(0, max);
 const dateOnly = (v) => {
   const s = clean(v, 80);
-  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
   const d = new Date(s);
   if (Number.isNaN(d.getTime())) return null;
   const parts = new Intl.DateTimeFormat('en-CA', {
