@@ -16,6 +16,9 @@ import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
 import pageHeader from "../assets/page-header.jpg";
 import logoImg from "../assets/new-logo.png";
+import mediaPhoto1 from "../assets/footer-gallery-1.jpg";
+import mediaPhoto2 from "../assets/footer-gallery-2.jpg";
+import mediaPhoto3 from "../assets/footer-gallery-3.jpg";
 
 const values = [
   { 
@@ -240,7 +243,7 @@ export default function Home() {
           className="pointer-events-none absolute bottom-6 left-24 hidden h-44 w-44 rounded-full object-cover opacity-85 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.9)] ring-4 ring-white/15 min-[1850px]:block"
         />
 
-        <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.3fr)_22rem] lg:gap-14">
+        <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.3fr)_24rem] lg:gap-10">
           
           <Motion.div 
             initial={{ opacity: 0, y: 22 }} 
@@ -352,23 +355,26 @@ export default function Home() {
               <FaShieldAlt className="text-amber-400" /> Statutory Transparency
             </div>
 
-            {/* Large field collage — fills the right column space */}
-            <div className="relative mt-6 flex w-full max-w-[17rem] justify-end self-end">
+            {/* Recent media photos — top right, same shots as the footer gallery */}
+            <div className="mt-6 grid w-full grid-cols-2 gap-2.5">
               <img
-                src="/images/real/community-rally-children.jpg"
-                alt="Children of an SSF-supported community raising their hands"
+                src={mediaPhoto1}
+                alt="SSF team distributing study material to school girls"
                 loading="lazy"
-                className="h-[20rem] w-[15rem] -rotate-2 rounded-[1.75rem] object-cover shadow-[0_30px_70px_-28px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
+                className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-[0_20px_45px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
               />
               <img
-                src="/images/real/girls-group-learning-close.jpg"
-                alt="A learning session with village girls"
+                src={mediaPhoto2}
+                alt="Village community centre supported by SSF"
                 loading="lazy"
-                className="absolute -left-10 bottom-14 h-36 w-36 rounded-full object-cover shadow-[0_18px_40px_-14px_rgba(0,0,0,0.95)] ring-4 ring-[#0B2340]"
+                className="aspect-square w-full rounded-2xl object-cover shadow-[0_16px_35px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/20"
               />
-              <span className="absolute -bottom-4 right-2 rounded-full border border-amber-300/40 bg-[#0B2340]/90 px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.18em] text-amber-300 backdrop-blur">
-                From our field work
-              </span>
+              <img
+                src={mediaPhoto3}
+                alt="Children taking part in an SSF community programme"
+                loading="lazy"
+                className="aspect-square w-full rounded-2xl object-cover shadow-[0_16px_35px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/20"
+              />
             </div>
 
             {/* Mission and trust card */}
