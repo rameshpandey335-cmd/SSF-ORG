@@ -337,13 +337,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                     <td className="max-w-[280px] px-3 py-2.5 text-slate-700"><span className="line-clamp-2">{r.subject || '—'}</span></td>
                     <td className="px-3 py-2.5 text-slate-600">{labelOf(MODES, r.mode, lang)}</td>
                     <td className="px-3 py-2.5"><Badge status={r.deliveryStatus} label={labelOf(DELIVERY, r.deliveryStatus, lang)} /></td>
-                    <td className="px-3 py-2.5">
-                      {scope === 'actions'
-                        ? <Badge status={r.actionStatus} label={labelOf(ACTION_STATUS, r.actionStatus, lang)} />
-                        : scope === 'approval'
-                          ? <Badge status={r.approvalStatus} label={labelOf(APPROVAL_STATUS, r.approvalStatus, lang)} />
-                          : <Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} />}
-                    </td>
+                    <td className="px-3 py-2.5"><Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} /></td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.followUpDate || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">
                       {r.direction === 'outward'
@@ -430,7 +424,13 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
                     <td className="whitespace-nowrap px-3 py-2.5">
                       {(scope === 'actions' ? r.dueDate : scope === 'approval' ? (r.assignedToName || r.assignedTo) : r.followUpDate) || '—'} {r.overdue && <span className="ml-1 rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700">Overdue</span>}
                     </td>
-                    <td className="px-3 py-2.5"><Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} /></td>
+                    <td className="px-3 py-2.5">
+                      {scope === 'actions'
+                        ? <Badge status={r.actionStatus} label={labelOf(ACTION_STATUS, r.actionStatus, lang)} />
+                        : scope === 'approval'
+                          ? <Badge status={r.approvalStatus} label={labelOf(APPROVAL_STATUS, r.approvalStatus, lang)} />
+                          : <Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} />}
+                    </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
                       <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Icons.Eye size={16} /></button>
                       <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title="Edit"><Icons.Pencil size={16} /></button>
@@ -913,6 +913,30 @@ function badEmails(v) {
 function urlOf(u) {
   if (!u) return '#';
   return /^https?:\/\//.test(u) ? u : `${API_BASE_URL}${u}`;
+}
+async function downloadAttachment(event, attachment) {
+  event.preventDefault();
+  try {
+    const raw = String(attachment && attachment.url || '');
+    const filename = decodeURIComponent(raw.split('/').pop() || '');
+    if (!filename) throw new Error('Attachment name is missing.');
+    const token = localStorage.getItem('ssf_admin_token') || '';
+    const response = await fetch(`${API_BASE_URL}/api/ims/correspondence/files/${encodeURIComponent(filename)}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) throw new Error('Attachment download failed. Please sign in again.');
+    const blob = await response.blob();
+    const objectUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = (attachment && attachment.name) || filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(objectUrl);
+  } catch (error) {
+    alert(error.message || 'Attachment download failed.');
+  }
 }
 function toLocalInput(v) {
   if (!v) return '';
