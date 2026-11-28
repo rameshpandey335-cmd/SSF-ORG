@@ -26,6 +26,9 @@ export default function AdminTopBar({ children }) {
           <a href="/ims" className="inline-flex items-center gap-1.5 rounded-xl bg-[#176447] px-3 py-2 text-xs font-black text-white">
             SSF OneOffice (IMS) <FaExternalLinkAlt className="text-[9px]" />
           </a>
+          <a href="/ims/registers" className="inline-flex items-center gap-1.5 rounded-xl bg-[#F7A814] px-3 py-2 text-xs font-black text-[#12345A]">
+            नियमावली <FaExternalLinkAlt className="text-[9px]" />
+          </a>
         </div>
       </div>
     </header>

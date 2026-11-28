@@ -106,6 +106,7 @@ export default function AdminDashboard() {
               <div className="rounded-3xl bg-white border border-[#EAF0F6] shadow-sm p-4 space-y-2">
                 <a href="/AdminFundingOutreach" className="flex items-center justify-between gap-2 rounded-2xl bg-[#12345A] text-white px-4 py-3 text-sm font-black">Funding & CSR Outreach <FaExternalLinkAlt className="text-xs" /></a>
                 <a href="/ims" className="flex items-center justify-between gap-2 rounded-2xl bg-[#176447] text-white px-4 py-3 text-sm font-black">SSF OneOffice (IMS) <FaExternalLinkAlt className="text-xs" /></a>
+                <a href="/ims/registers" className="flex items-center justify-between gap-2 rounded-2xl bg-[#F7A814] text-[#12345A] px-4 py-3 text-sm font-black">नियमावली रजिस्टर <FaExternalLinkAlt className="text-xs" /></a>
                 <button type="button" onClick={logout} className="w-full flex items-center justify-center gap-2 rounded-2xl border border-red-200 text-red-600 px-4 py-3 text-sm font-black"><FaSignOutAlt /> Logout</button>
               </div>
             </div>
@@ -130,6 +131,8 @@ export default function AdminDashboard() {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <a href="/ims" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-black text-white backdrop-blur-sm transition hover:bg-white/20">
                       SSF OneOffice (IMS) <FaExternalLinkAlt className="text-[11px]" />
+                    </a>
+                    <a href="/ims/registers" className="inline-flex items-center gap-2 rounded-xl border border-[#F7A814] bg-[#F7A814]/10 px-3 py-2 text-xs font-black text-[#12345A]">नियमावली <FaExternalLinkAlt className="text-[11px]" />
                     </a>
                     <button type="button" onClick={logout} className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-black text-white backdrop-blur-sm transition hover:bg-white/20">
                       <FaSignOutAlt /> Logout
@@ -212,6 +215,7 @@ function AdminSettings({ onLogout }) {
         <p className="text-sm text-zinc-600">Your admin session is stored on this device only. Logging out removes it immediately — always log out on a shared computer.</p>
         <div className="flex flex-wrap gap-2 mt-4">
           <a href="/ims" className="inline-flex items-center gap-2 rounded-xl bg-[#176447] text-white px-4 py-2.5 text-sm font-black">SSF OneOffice (IMS) <FaExternalLinkAlt className="text-xs" /></a>
+          <a href="/ims/registers" className="inline-flex items-center gap-2 rounded-xl bg-[#F7A814] text-[#12345A] px-4 py-2.5 text-sm font-black">नियमावली <FaExternalLinkAlt className="text-xs" /></a>
           <button type="button" onClick={onLogout} className="inline-flex items-center gap-2 rounded-xl border border-red-200 text-red-600 px-4 py-2.5 text-sm font-black"><FaSignOutAlt /> Logout</button>
         </div>
       </SectionCard>
