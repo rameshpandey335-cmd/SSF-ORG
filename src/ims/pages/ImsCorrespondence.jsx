@@ -580,8 +580,17 @@ function Reports({ lang }) {
 // ---- View drawer -----------------------------------------------------------
 function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
   const [linking, setLinking] = useState(false);
+  const [history, setHistory] = useState(null);
   const [candidates, setCandidates] = useState(null);
   const [q, setQ] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    ims.history('communications', row.id)
+      .then((d) => { if (alive) setHistory(d.history || []); })
+      .catch(() => { if (alive) setHistory([]); });
+    return () => { alive = false; };
+  }, [row.id]);
 
   const searchCandidates = async (term) => {
     setCandidates(null);
@@ -643,6 +652,22 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
             {row.gmailUrl && <a href={row.gmailUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-semibold text-[#176447] hover:underline">{lang === 'hi' ? 'Gmail वार्तालाप खोलें' : 'Open Gmail conversation'} ↗</a>}
           </div>
           {row.closureRemarks && <Field2 label={lang === 'hi' ? 'समापन टिप्पणी' : 'Closure Remarks'} value={row.closureRemarks} />}
+          <div className="rounded-lg border border-slate-200 p-3">
+            <p className="mb-2 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'कार्यवाही एवं ऑडिट इतिहास' : 'Action & Audit History'}</p>
+            {!history && <Spinner />}
+            {history && history.length === 0 && <p className="text-sm text-slate-400">{lang === 'hi' ? 'इतिहास उपलब्ध नहीं' : 'No history available'}</p>}
+            {history && history.length > 0 && (
+              <div className="space-y-2">
+                {history.map((entry) => (
+                  <div key={entry.id} className="border-l-2 border-slate-200 pl-3">
+                    <p className="text-sm font-semibold text-slate-700">{entry.action || 'update'}</p>
+                    <p className="text-xs text-slate-500">{entry.actor || 'system'} · {entry.createdAt ? new Date(entry.createdAt).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN') : '—'}</p>
+                    {entry.reason && <p className="text-xs text-slate-500">{entry.reason}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
           <div>
             <p className="mb-1 text-xs font-semibold uppercase text-slate-500">{lang === 'hi' ? 'पूरा संदेश' : 'Full Message'}</p>
             <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{row.message || '—'}</pre>
