@@ -17,7 +17,12 @@ function emailConfigured() {
 
 // "Name" <a@b.com>  |  a@b.com  ->  { name, email }
 function parseAddress(value) {
-  if (!value) return { name: fromName(), email: fromEmail() };
+  // Call sites pass a display name only ("Swastik Srijan Contact"); Brevo needs
+  // a real address, so fall back to EMAIL_FROM whenever no "@" is present.
+  if (!value || !String(value).includes('@')) {
+    const label = value ? String(value).replace(/"/g, '').trim() : '';
+    return { name: label || fromName(), email: fromEmail() };
+  }
   const m = String(value).match(/^\s*"?([^"<]*?)"?\s*<\s*([^>]+?)\s*>\s*$/);
   if (m) return { name: (m[1] || '').trim() || fromName(), email: m[2].trim() };
   return { name: fromName(), email: String(value).trim() };
