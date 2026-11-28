@@ -160,7 +160,15 @@ export function ImsRegisters() {
     })),
     ...SUPPORTING_REGISTER_VIEWS,
   ];
-  const groups = [...new Set(allRegisters.map(r => r.group))];
+  // SSF-POL-001 §2: records are split on legal basis, not on module. Anything
+  // whose basis cites a Rule/Policy is a statutory register (audit-facing);
+  // the rest is daily working record.
+  const isStatutory = (r) => /^\s*(rule|policy)\s*§?\s*\d/i.test(String(r.basis || ''));
+  const REGISTER_GROUPS = [
+    { id: 'statutory', en: 'A · Statutory registers (नियमावली)', hi: 'क · नियमावली — अनिवार्य पंजिकाएँ', rows: allRegisters.filter(isStatutory) },
+    { id: 'operational', en: 'B · Working records (संचालन)', hi: 'ख · संचालन — कार्य पंजिकाएँ', rows: allRegisters.filter(r => !isStatutory(r)) },
+  ];
+  const groups = REGISTER_GROUPS.map(g => g.id);
   return (
     <ImsLayout active="registers_required">
       <PageHeader
@@ -172,16 +180,21 @@ export function ImsRegisters() {
         <>
           <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
             <Card className="p-4"><span className="block text-xs uppercase tracking-wide text-slate-400">Total</span><span className="text-2xl font-bold text-[#12345A]">{allRegisters.length}</span></Card>
-            {groups.map(group => (
-              <Card key={group} className="p-4">
-                <span className="block text-xs uppercase tracking-wide text-slate-400">{GROUP_LABEL[group] ? (lang === 'hi' ? GROUP_LABEL[group][1] : GROUP_LABEL[group][0]) : group}</span>
-                <span className="text-2xl font-bold text-slate-800">{allRegisters.filter(r => r.group === group).length}</span>
+            {REGISTER_GROUPS.map(g => (
+              <Card key={g.id} className="p-4">
+                <span className="block text-xs uppercase tracking-wide text-slate-400">{lang === 'hi' ? g.hi : g.en}</span>
+                <span className="text-2xl font-bold text-slate-800">{g.rows.length}</span>
               </Card>
             ))}
           </div>
-          {groups.map(g => (
-            <section key={g} className="mb-5">
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">{GROUP_LABEL[g] ? (lang === 'hi' ? GROUP_LABEL[g][1] : GROUP_LABEL[g][0]) : g}</h2>
+          {REGISTER_GROUPS.map(({ id: g, rows, en, hi }) => (
+            <section key={g} className="mb-6">
+              <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-slate-600">{lang === 'hi' ? hi : en}</h2>
+              <p className="mb-2 text-xs text-slate-400">
+                {g === 'statutory'
+                  ? (lang === 'hi' ? 'रजिस्ट्रार/लेखापरीक्षक को दिखाने वाली पंजिकाएँ — नियमावली से बंधी।' : 'Registers the Registrar or auditor will ask for — bound by the registered Rules.')
+                  : (lang === 'hi' ? 'रोज़ के काम के रिकॉर्ड — नियम इन्हें अनिवार्य नहीं करते।' : 'Day-to-day working records — not mandated by the Rules.')}
+              </p>
               <Card className="overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[720px] text-sm">
@@ -190,7 +203,7 @@ export function ImsRegisters() {
                       <th className="px-4 py-2.5">Basis (Niyamavali)</th><th className="px-4 py-2.5 text-right">Records</th><th className="px-4 py-2.5 text-right">Open</th>
                     </tr></thead>
                     <tbody className="divide-y divide-slate-100">
-                      {allRegisters.filter(r => r.group === g).map(r => (
+                      {rows.map(r => (
                         <tr key={r.rule} className="hover:bg-slate-50">
                           <td className="px-4 py-2.5 font-medium text-slate-800">{r.en}</td>
                           <td className="px-4 py-2.5 text-slate-600">{r.hi}</td>

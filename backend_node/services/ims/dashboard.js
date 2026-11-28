@@ -140,6 +140,11 @@ async function mainDashboard() {
     compliance: { complianceDue, complianceOverdue, auditsOpen, pendingAudit, expiringDocuments },
     alerts: {
       critical: complianceOverdue,
+      // Policy §8: the Managing Committee must meet every month.
+      mcMeetingGap: !(await count(models.ImsMeeting, {
+        meetingType: { [Op.in]: ['Managing Committee', 'Committee Meeting', 'MC', 'Managing Committee Meeting'] },
+        meetingDate: { [Op.gte]: today.slice(0, 7) + '-01' },
+      })),
       high: openCases,
       medium: pendingActions,
     },

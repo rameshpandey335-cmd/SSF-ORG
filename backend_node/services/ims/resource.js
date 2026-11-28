@@ -209,6 +209,20 @@ function applyRuleChecks(key, payload) {
 async function create(key, payload, req, opts = {}) {
   const r = getResource(key);
   applyRuleChecks(key, payload);
+  // Policy §26: a resolution dated before the meeting it belongs to is a
+  // backdated entry, which the integrity clause forbids.
+  if (key === 'resolutions' && payload.meetingId) {
+    const rDate = payload.resolutionDate || payload.effectiveDate;
+    const where = /^\d+$/.test(String(payload.meetingId)) ? { id: payload.meetingId } : { recordId: payload.meetingId };
+    const meeting = rDate ? await models.ImsMeeting.findOne({ where }) : null;
+    if (meeting && meeting.meetingDate && String(rDate) < String(meeting.meetingDate)) {
+      payload.data = {
+        ...(payload.data || {}),
+        ruleWarnings: [...((payload.data && payload.data.ruleWarnings) || []),
+          `Policy §26: resolution dated ${rDate} is earlier than its meeting ${meeting.recordId} (${meeting.meetingDate}) — backdated entry`],
+      };
+    }
+  }
   const dupes = opts.skipDuplicateCheck ? [] : await findDuplicates(key, payload);
   if (dupes.length && !opts.allowDuplicate) {
     const err = new Error('Possible existing record found.');
