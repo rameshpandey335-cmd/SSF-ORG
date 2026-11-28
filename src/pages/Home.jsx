@@ -224,6 +224,15 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-48 -top-36 -z-10 h-[500px] w-[500px] rounded-full border border-amber-400/20 shadow-[0_0_90px_rgba(245,158,11,0.06)] md:h-[720px] md:w-[720px]" />
         <div className="pointer-events-none absolute -right-20 -bottom-24 -z-10 h-72 w-72 rounded-full border border-white/5" />
 
+        {/* Round field photo accent for wide screens (empty corner space) */}
+        <img
+          aria-hidden="true"
+          src="/images/real/women_empowerment_tailoring.jpg"
+          alt=""
+          loading="lazy"
+          className="pointer-events-none absolute left-6 bottom-10 hidden h-32 w-32 rounded-full border-2 border-white/15 object-cover opacity-[0.5] shadow-2xl 2xl:block"
+        />
+
         <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.3fr)_22rem] lg:gap-14">
           
           <Motion.div 
@@ -334,6 +343,28 @@ export default function Home() {
           >
             <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
               <FaShieldAlt className="text-amber-400" /> Statutory Transparency
+            </div>
+
+            {/* Field moments — fills the empty gap in the right column */}
+            <div className="mt-8 flex flex-col items-end gap-3 self-end">
+              <div className="flex -space-x-5">
+                {[
+                  { src: "/images/real/community-education-meeting.jpg", alt: "SSF team in a village meeting" },
+                  { src: "/images/real/midday-meal-gathering.jpg", alt: "Mid-day meal distribution" },
+                  { src: "/images/real/education_girls.jpg", alt: "Students supported by SSF" },
+                ].map((photo) => (
+                  <img
+                    key={photo.src}
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    className="h-24 w-24 rounded-full border-2 border-white/25 object-cover opacity-[0.6] shadow-[0_10px_25px_-12px_rgba(0,0,0,0.9)] transition duration-300 hover:opacity-100"
+                  />
+                ))}
+              </div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
+                From our field work
+              </p>
             </div>
 
             {/* Mission and trust card */}
