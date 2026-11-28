@@ -6,6 +6,7 @@ import { useLang } from '../LangContext';
 import { ims } from '../api';
 import { BarChart, DonutChart, ColumnChart } from '../charts';
 import DownloadCenter from '../DownloadCenter';
+import ImsPageDirectory from './ImsPageDirectory';
 import logoImg from '../../assets/new-logo.png';
 
 const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
@@ -45,6 +46,8 @@ export default function ImsDashboard() {
         updated={data ? fmtTime(new Date()) : ''}
         actions={data ? <DownloadCenter variant="hero" defaultResource="members" /> : null}
       />
+
+      <div className="mt-4"><ImsPageDirectory /></div>
 
       {err && <Card className="mb-4 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{err}</Card>}
       {!data && !err && <Spinner />}
