@@ -38,35 +38,32 @@ async function nextReference(direction, date) {
   const prefix = direction === 'inward' ? IN : OUT;
   const fy = fyLabel(date || new Date());
   const sequenceKey = `${prefix}/${fy}`;
-  return sequelize.transaction(async (t) => {
-    const [rows] = await sequelize.query(
-      `SELECT "referenceNo" FROM "ImsCommunications" WHERE "referenceNo" LIKE :like`,
-      { replacements: { like: `${prefix}/${fy}/%` }, transaction: t },
-    );
-    let maxExisting = 0;
-    for (const row of rows) {
-      const match = String(row.referenceNo || '').match(/(\d+)$/);
-      if (match) maxExisting = Math.max(maxExisting, parseInt(match[1], 10));
-    }
+  const [rows] = await sequelize.query(
+    `SELECT "referenceNo" FROM "ImsCommunications" WHERE "referenceNo" LIKE :like`,
+    { replacements: { like: `${prefix}/${fy}/%` } },
+  );
+  let maxExisting = 0;
+  for (const row of rows) {
+    const match = String(row.referenceNo || '').match(/(\d+)$/);
+    if (match) maxExisting = Math.max(maxExisting, parseInt(match[1], 10));
+  }
 
-    // A permanent sequence row prevents reuse even when a later communication
-    // save fails. The UPDATE takes a database row lock and the increment is
-    // atomic, including the first allocation for a new FY.
-    await models.ImsIdSequence.findOrCreate({
-      where: { prefix: sequenceKey },
-      defaults: { prefix: sequenceKey, year: currentFyStartYear(asDate(date || new Date())), lastValue: 0 },
-      transaction: t,
-    });
-    await models.ImsIdSequence.update({
-      lastValue: sequelize.literal(`GREATEST("lastValue", ${maxExisting})`),
-      year: currentFyStartYear(asDate(date || new Date())),
-    }, { where: { prefix: sequenceKey }, transaction: t });
-    await models.ImsIdSequence.increment('lastValue', {
-      by: 1, where: { prefix: sequenceKey }, transaction: t,
-    });
-    const sequence = await models.ImsIdSequence.findOne({ where: { prefix: sequenceKey }, transaction: t });
-    return `${prefix}/${fy}/${String(sequence.lastValue).padStart(3, '0')}`;
-  });
+  // One atomic UPSERT allocates the number. The sequence survives a later
+  // communication-save failure, so a previously issued number is never reused.
+  const year = currentFyStartYear(asDate(date || new Date()));
+  const [sequenceRows] = await sequelize.query(
+    `INSERT INTO "ImsIdSequences" ("prefix", "year", "lastValue", "createdAt", "updatedAt")
+     VALUES (:sequenceKey, :year, :initialValue, NOW(), NOW())
+     ON CONFLICT ("prefix") DO UPDATE
+       SET "lastValue" = GREATEST("ImsIdSequences"."lastValue", :maxExisting) + 1,
+           "year" = EXCLUDED."year",
+           "updatedAt" = NOW()
+     RETURNING "lastValue"`,
+    { replacements: { sequenceKey, year, initialValue: maxExisting + 1, maxExisting } },
+  );
+  const next = Number(sequenceRows[0] && sequenceRows[0].lastValue);
+  if (!Number.isFinite(next) || next < 1) throw new Error('Could not allocate a correspondence reference number.');
+  return `${prefix}/${fy}/${String(next).padStart(3, '0')}`;;
 }
 
 const one = (v) => (v == null ? null : (Array.isArray(v) ? v[0] : v));
