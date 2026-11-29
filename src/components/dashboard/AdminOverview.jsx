@@ -62,19 +62,35 @@ export function AdminOverview({ onOpenModule }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <StatCard tone="navy" label="Members pending" value={m.pending || 0} hint={`${m.realMembers || 0} membership records`} icon={FaIdCard} onClick={() => onOpenModule("applications")} />
-        <StatCard tone="green" label="Volunteers pending" value={v.pending || 0} hint={`${v.approved || 0} approved · ${v.total || 0} total`} icon={FaHandsHelping} onClick={() => onOpenModule("applications")} />
-        <StatCard tone="white" label="Internships" value={i.total || 0} hint={`${i.pending || 0} pending · ${i.selected || 0} selected`} icon={FaClipboardList} onClick={() => onOpenModule("applications")} />
-        <StatCard tone="white" label="Website donations" value={formatINR(d.confirmedAmount)} hint={`${d.confirmed || 0} confirmed · ${d.pending || 0} pending · IMS receipts shown above`} icon={FaRupeeSign} onClick={() => onOpenModule("applications")} />
-      </div>
+      {(() => {
+        // Zero-value cards are noise on a young register — show only what exists.
+        const cards = [
+          { tone: "navy", label: "Members pending", value: m.pending || 0, hint: `${m.realMembers || 0} membership records`, icon: FaIdCard },
+          { tone: "green", label: "Volunteers pending", value: v.pending || 0, hint: `${v.approved || 0} approved · ${v.total || 0} total`, icon: FaHandsHelping },
+          { tone: "white", label: "Internships", value: i.total || 0, hint: `${i.pending || 0} pending · ${i.selected || 0} selected`, icon: FaClipboardList },
+          { tone: "white", label: "Website donations", value: d.confirmed || 0, display: formatINR(d.confirmedAmount), hint: `${d.confirmed || 0} confirmed · ${d.pending || 0} pending`, icon: FaRupeeSign },
+          { tone: "white", label: "Fee paid members", value: m.paid || 0, hint: `${m.approved || 0} approved`, icon: FaIdCard },
+          { tone: "white", label: "Accounts (logins)", value: m.totalAccounts || 0, hint: "Includes website signups", icon: FaUsers },
+          { tone: "white", label: "Corrections requested", value: m.correctionsRequested || 0, hint: "Waiting on the applicant", icon: FaHistory },
+          { tone: "white", label: "Open enquiries", value: (stats?.interests?.open || 0) + (stats?.contacts?.open || 0), hint: `${stats?.interests?.total || 0} interests · ${stats?.contacts?.total || 0} contacts`, icon: FaHeart },
+        ].filter((c) => Number(c.value) > 0);
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <StatCard tone="white" label="Fee paid members" value={m.paid || 0} hint={`${m.approved || 0} approved`} icon={FaIdCard} />
-        <StatCard tone="white" label="Accounts (logins)" value={m.totalAccounts || 0} hint="Includes website signups" icon={FaUsers} />
-        <StatCard tone="white" label="Corrections requested" value={m.correctionsRequested || 0} hint="Waiting on the applicant" icon={FaHistory} />
-        <StatCard tone="white" label="Open enquiries" value={(stats?.interests?.open || 0) + (stats?.contacts?.open || 0)} hint={`${stats?.interests?.total || 0} interests · ${stats?.contacts?.total || 0} contacts`} icon={FaHeart} />
-      </div>
+        if (!cards.length) {
+          return (
+            <div className="rounded-2xl border border-dashed border-[#D8E1EA] bg-white px-5 py-6 text-center text-sm text-zinc-500">
+              No pending applications, donations or enquiries — the website forms have not sent anything new.
+              <span className="mt-1 block text-[12px] text-zinc-400">Everything that does arrive will appear here as a card.</span>
+            </div>
+          );
+        }
+        return (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {cards.map((c) => (
+              <StatCard key={c.label} tone={c.tone} label={c.label} value={c.display ?? c.value} hint={c.hint} icon={c.icon} onClick={() => onOpenModule("applications")} />
+            ))}
+          </div>
+        );
+      })()}
 
       <SectionCard eyebrow="Work queue" title="Waiting on the admin team" subtitle="Everything here needs a decision or a follow-up." actions={
         <div className="flex flex-wrap gap-2">
