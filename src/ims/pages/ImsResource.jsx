@@ -7,13 +7,14 @@ import { useLang } from '../LangContext';
 import { ims } from '../api';
 import { schemaFor, PRIMARY_FIELD } from '../schemas';
 import { downloadVolunteerTemplate, parseVolunteerWorkbook } from '../excel';
+import { exportRecordsPdf } from '../pdf';
 
 export default function ImsResource() {
   const { resource } = useParams({ from: '/ims/r/$resource' });
   const { open: openId, direction: directionParam } = useSearch({ from: '/ims/r/$resource' });
   const openRef = String(openId || '').replace(/^"|"$/g, '');
   const direction = String(directionParam || '').replace(/^"|"$/g, '');
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const navigate = useNavigate();
   const schema = schemaFor(resource);
   const openHandled = useRef('');
@@ -31,6 +32,37 @@ export default function ImsResource() {
   const [uploading, setUploading] = useState(false);
   const [notice, setNotice] = useState('');
   const fileRef = useRef(null);
+
+
+  // Register export: the same rows the screen shows, as a file the office can
+  // attach to a board note or an audit reply.
+  const flatRows = () => (rows || []).map((row) => {
+    const out = { recordId: row.recordId };
+    for (const [k, v] of Object.entries(row)) {
+      if (['data', 'createdAt', 'updatedAt', 'id'].includes(k)) continue;
+      if (v !== null && typeof v === 'object') continue;
+      out[k] = v === null || v === undefined ? '' : String(v);
+    }
+    return out;
+  });
+
+  const exportCsv = () => {
+    const data = flatRows();
+    if (!data.length) return;
+    const cols = [...new Set(data.flatMap((r) => Object.keys(r)))];
+    const csv = [cols, ...data.map((r) => cols.map((c) => r[c] ?? ''))]
+      .map((line) => line.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = `${resource}.csv`; a.click(); URL.revokeObjectURL(url);
+  };
+
+  const exportPdf = () => {
+    const data = flatRows();
+    if (!data.length) return;
+    exportRecordsPdf({ title: title || resource, subtitle: `${resource} register`, records: data, lang });
+  };
 
   const load = useCallback(async () => {
     setRows(null);
@@ -190,6 +222,21 @@ export default function ImsResource() {
 
       {rows && rows.length > 0 && (
         <Card className="overflow-hidden">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-white px-4 py-2">
+            <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+              {rows.length} / {total} {lang === 'hi' ? 'प्रविष्टियाँ' : 'records'}
+            </span>
+            <span className="ml-auto flex gap-2">
+              <button type="button" onClick={exportCsv}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-2.5 py-1.5 text-[11px] font-bold text-white">
+                <Icons.FileSpreadsheet size={13} /> CSV
+              </button>
+              <button type="button" onClick={exportPdf}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-2.5 py-1.5 text-[11px] font-bold text-white">
+                <Icons.FileText size={13} /> PDF
+              </button>
+            </span>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
