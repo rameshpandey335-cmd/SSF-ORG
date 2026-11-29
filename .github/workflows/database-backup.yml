@@ -43,11 +43,11 @@ jobs:
             -e DATABASE_URL \
             -v "$GITHUB_WORKSPACE:/backup" \
             -w /backup \
-            postgres:17-alpine \
+            postgres:18.7-alpine \
             sh -ec 'pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL" --file=ssf-db.dump'
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/backup" \
-            postgres:17-alpine \
+            postgres:18.7-alpine \
             pg_restore --list /backup/ssf-db.dump >/dev/null
           test -s ssf-db.dump
 
