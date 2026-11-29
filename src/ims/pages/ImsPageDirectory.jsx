@@ -33,6 +33,7 @@ const GROUPS = [
   {
     en: 'Finance', hi: 'वित्त', icon: 'IndianRupee',
     items: [
+      { href: '/ims/money-chain', icon: 'ArrowLeftRight', en: 'Money chain — where it came from, where it went', hi: 'पैसे की कड़ी — आया, गया, किस पर' },
       { href: '/ims/finance', icon: 'PieChart', en: 'Accounts overview', hi: 'लेखा सारांश' },
       { href: '/ims/finance/ledger', icon: 'BookText', en: 'General ledger', hi: 'सामान्य बहीखाता' },
       { href: '/ims/cash-book', icon: 'Wallet', en: 'Cash book', hi: 'रोकड़ बही' },
