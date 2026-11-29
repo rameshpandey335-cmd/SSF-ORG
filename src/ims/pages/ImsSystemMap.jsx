@@ -139,11 +139,11 @@ export default function ImsSystemMap() {
 
   return (
     <ImsLayout active="system_map">
-      <Card className="mb-4 overflow-hidden border-0 bg-[#12345A] p-6 text-white">
+      <section className="mb-4 overflow-hidden rounded-2xl bg-[#12345A] p-6 text-white shadow-sm">
         <p className="text-[11px] font-black uppercase tracking-[.22em] text-[#F7A814]">
           {hi ? 'संस्था नक्शा · नियमावली के अनुसार' : 'Institutional map · per the policy manual'}
         </p>
-        <h1 className="mt-1 text-2xl font-black sm:text-[30px]">{hi ? 'हर पंजिका, हर विभाग, एक जगह' : 'Every register, every department, one page'}</h1>
+        <h1 className="mt-1 text-2xl font-black text-white sm:text-[30px]">{hi ? 'हर पंजिका, हर विभाग, एक जगह' : 'Every register, every department, one page'}</h1>
         <p className="mt-2 max-w-3xl text-sm text-white/75">
           {hi
             ? 'यह पेज जीवंत आँकड़ों से बनता है — जिस पंजिका में शून्य प्रविष्टि है, वह यहीं साफ़ दिखती है।'
@@ -153,11 +153,11 @@ export default function ImsSystemMap() {
           {[[hi ? 'पंजिकाएँ' : 'Registers', flat.length], [hi ? 'डेटा सहित' : 'With data', withData], [hi ? 'खाली' : 'Empty', empty]].map(([k, v]) => (
             <div key={k} className="rounded-xl bg-white/10 px-3 py-2">
               <span className="block text-[10px] font-bold uppercase tracking-wide text-white/60">{k}</span>
-              <span className="text-xl font-black">{counts ? v : '—'}</span>
+              <span className="text-xl font-black text-white">{counts ? v : '—'}</span>
             </div>
           ))}
         </div>
-      </Card>
+      </section>
 
       <Card className="mb-4 flex flex-wrap items-center gap-2 p-3">
         <div className="relative min-w-[220px] flex-1">
