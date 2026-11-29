@@ -14,15 +14,15 @@ const days = (d) => (d ? Math.floor((new Date(d) - new Date(today())) / 86400000
 // read from the compliance register, where the CA/CS enters the date that
 // applies to the year. Nothing here guesses a statutory deadline.
 const OBLIGATIONS = [
-  { key: 'itr', hi: 'आयकर विवरण (ITR-7)', en: 'Income tax return (ITR-7)', who: 'आयकर विभाग', ev: 'documents' },
-  { key: '12a', hi: '12A पंजीकरण नवीनीकरण', en: '12A registration renewal', who: 'आयकर विभाग', ev: 'documents' },
-  { key: '80g', hi: '80G प्रमाणपत्र नवीनीकरण', en: '80G certificate renewal', who: 'आयकर विभाग', ev: 'documents' },
-  { key: 'audit', hi: 'लेखापरीक्षा रिपोर्ट', en: 'Audit report', who: 'लेखापरीक्षक', ev: 'audits' },
-  { key: 'agm', hi: 'वार्षिक आम सभा', en: 'Annual general body meeting', who: 'संस्था (नियम 10)', ev: 'meetings' },
-  { key: 'csr1', hi: 'CSR-1 (कंपनी की ओर से)', en: 'CSR-1 filing', who: 'MCA / कंपनी', ev: 'documents' },
-  { key: 'util', hi: 'उपयोग प्रमाणपत्र (Utilisation certificate)', en: 'Utilisation certificate', who: 'अनुदानकर्ता', ev: 'grants' },
-  { key: 'fcra', hi: 'FCRA (यदि विदेशी सहयोग हो)', en: 'FCRA (if foreign funds)', who: 'गृह मंत्रालय', ev: 'documents' },
-  { key: 'gst', hi: 'GST विवरणी (यदि लागू)', en: 'GST returns (if applicable)', who: 'GST विभाग', ev: 'documents' },
+  { key: 'itr', words: ['itr', 'income tax'], hi: 'आयकर विवरण (ITR-7)', en: 'Income tax return (ITR-7)', who: 'आयकर विभाग', ev: 'documents' },
+  { key: '12a', words: ['12a'], hi: '12A पंजीकरण नवीनीकरण', en: '12A registration renewal', who: 'आयकर विभाग', ev: 'documents' },
+  { key: '80g', words: ['80g'], hi: '80G प्रमाणपत्र नवीनीकरण', en: '80G certificate renewal', who: 'आयकर विभाग', ev: 'documents' },
+  { key: 'audit', words: ['audit'], hi: 'लेखापरीक्षा रिपोर्ट', en: 'Audit report', who: 'लेखापरीक्षक', ev: 'audits' },
+  { key: 'agm', words: ['agm', 'annual general'], hi: 'वार्षिक आम सभा', en: 'Annual general body meeting', who: 'संस्था (नियम 10)', ev: 'meetings' },
+  { key: 'csr1', words: ['csr-1', 'csr1', 'csr 1'], hi: 'CSR-1 (कंपनी की ओर से)', en: 'CSR-1 filing', who: 'MCA / कंपनी', ev: 'documents' },
+  { key: 'util', words: ['utilisation', 'utilization', 'उपयोग प्रमाणपत्र'], hi: 'उपयोग प्रमाणपत्र (Utilisation certificate)', en: 'Utilisation certificate', who: 'अनुदानकर्ता', ev: 'grants' },
+  { key: 'fcra', words: ['fcra'], hi: 'FCRA (यदि विदेशी सहयोग हो)', en: 'FCRA (if foreign funds)', who: 'गृह मंत्रालय', ev: 'documents' },
+  { key: 'gst', words: ['gst'], hi: 'GST विवरणी (यदि लागू)', en: 'GST returns (if applicable)', who: 'GST विभाग', ev: 'documents' },
 ];
 
 export default function ImsComplianceCalendar() {
@@ -51,8 +51,10 @@ export default function ImsComplianceCalendar() {
   const rows = useMemo(() => {
     if (!data) return [];
     return OBLIGATIONS.map((o) => {
-      const record = data.comp.find((c) => String(c.obligation || '').toLowerCase().includes(o.key))
-        || data.comp.find((c) => String(c.obligation || '').toLowerCase().includes(o.en.split(' ')[0].toLowerCase()));
+      const record = data.comp.find((c) => {
+        const text = String(c.obligation || '').toLowerCase();
+        return o.words.some((w) => text.includes(w));
+      });
       const due = record?.nextDueDate || record?.dueDate || '';
       const left = days(due);
       const status = record?.complianceStatus
@@ -76,7 +78,11 @@ export default function ImsComplianceCalendar() {
     return { spend, totalSpend, grantTotal, certPending };
   }, [data, hi]);
 
+  const DONE = /complete|closed|filed|done|submitted|approved/i;
   const statusChip = (r) => {
+    if (r.record && DONE.test(r.status)) {
+      return <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700">{r.status}</span>;
+    }
     if (!r.record) return <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-bold text-slate-500">{hi ? 'दर्ज नहीं' : 'Not recorded'}</span>;
     if (r.left !== null && r.left < 0) return <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10.5px] font-bold text-rose-700">{hi ? `${-r.left} दिन विलंब` : `${-r.left} days late`}</span>;
     if (r.left !== null && r.left <= 30) return <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-bold text-amber-700">{hi ? `${r.left} दिन शेष` : `${r.left} days left`}</span>;
