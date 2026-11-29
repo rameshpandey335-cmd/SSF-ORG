@@ -7,7 +7,7 @@ import { ims } from '../api';
 import { SCHEMAS } from '../schemas';
 import { t as tr } from '../i18n';
 
-const DUMMY = /\[DEMO\]|नमूना प्रविष्टि/i;
+const DUMMY = /\[DEMO\]|नमूना|sample entry/i;
 
 const scan = (record) => JSON.stringify(record).match(DUMMY);
 
@@ -162,8 +162,8 @@ export default function ImsDataHealth() {
           </div>
           <p className="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">
             {hi
-              ? 'नमूना पहचान: प्रविष्टि में "[DEMO]" या "नमूना प्रविष्टि" लिखा होना।'
-              : 'A row counts as a sample when it carries "[DEMO]" or "नमूना प्रविष्टि".'}
+              ? 'नमूना पहचान: प्रविष्टि में "[DEMO]" या "नमूना" लिखा होना।'
+              : 'A row counts as a sample when it carries "[DEMO]" or "नमूना".'}
           </p>
         </Card>
       )}
