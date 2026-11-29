@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Icons from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { Card, Spinner } from '../ui';
+import { useSearch } from '@tanstack/react-router';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
 
@@ -26,6 +27,7 @@ const daysBetween = (a, b) => Math.floor((new Date(b) - new Date(a)) / 86400000)
 const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
 
 export default function ImsFeeCollection() {
+  const { member: memberParam } = useSearch({ from: '/ims/fee-collection' });
   const { lang } = useLang();
   const hi = lang === 'hi';
   const [members, setMembers] = useState(null);
@@ -74,9 +76,19 @@ export default function ImsFeeCollection() {
       .sort((a, b) => (a.state === b.state ? 0 : a.state === 'never' ? -1 : b.state === 'never' ? 1 : 0));
   }, [members, persons, receipts]);
 
+  // Deep link from the member page: /ims/fee-collection?member=<id> opens that
+  // member's receipt straight away, so the office never re-picks the name.
+  useEffect(() => {
+    if (!memberParam || autoOpened.current === memberParam) return;
+    const row = rows.find((r) => String(r.m.id) === String(memberParam));
+    if (row) { autoOpened.current = memberParam; openReceipt(row); }
+  }, [memberParam, rows]);
+
   const collected = rows.reduce((s, r) => s + r.paidTotal, 0);
   const dueCount = rows.filter((r) => r.state !== 'paid').length;
   const atRisk = rows.filter((r) => r.state !== 'paid' && r.monthsLate >= 6).length;
+
+  const autoOpened = useRef('');
 
   const openReceipt = (row) => {
     const from = row.last?.periodTo ? new Date(new Date(row.last.periodTo).getTime() + 86400000).toISOString().slice(0, 10) : today();

@@ -43,6 +43,12 @@ export default function ImsMember360() {
                 <span className={`rounded-full px-3 py-1 text-sm font-black ${data.dues.amountDue > 0 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`}>
                   ₹{Number(data.dues.amountDue).toLocaleString('en-IN')} due
                 </span>
+                <Button
+                  icon="Receipt"
+                  onClick={() => navigate({ to: '/ims/fee-collection', search: { member: String(data.membership.id) } })}
+                >
+                  {t('receipt')}
+                </Button>
               </div>
             </div>
             <Lifecycle steps={data.dues.chain} value={data.dues.stage} />
