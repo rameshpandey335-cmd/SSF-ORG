@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FileSignature, Download, Printer, Eye, Save, FileText, Languages, Plus, Trash2,
   CheckCircle2, AlertTriangle, Loader2, X, Stamp, Send, Share2, MessageCircle, Mail,
-  Ban, History, ExternalLink, Copy, Link2, Pencil, MoreVertical,
+  Ban, History, ExternalLink, Copy, Link2, Pencil, ChevronDown,
 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
@@ -113,7 +113,7 @@ export default function ImsLetterhead() {
   const [lastIssued, setLastIssued] = useState(null);
   const [shareFor, setShareFor] = useState(null);
   const [deleteFor, setDeleteFor] = useState(null);
-  const [rowMenu, setRowMenu] = useState(null);
+  const [expandedId, setExpandedId] = useState(null);
   const [query, setQuery] = useState('');
   const [cancelFor, setCancelFor] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
@@ -271,16 +271,6 @@ export default function ImsLetterhead() {
     [...rows].reverse().forEach((row, i) => map.set(row.id, i + 1));
     return map;
   }, [rows]);
-
-  // A dropdown anchored to the row keeps every action reachable on a phone,
-  // where four separate icons would be squeezed off the table.
-  const openRowMenu = (event, row) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const width = 210;
-    const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
-    const top = rect.bottom + 250 > window.innerHeight ? Math.max(8, rect.top - 250) : rect.bottom + 6;
-    setRowMenu({ row, top, left });
-  };
 
   const shareRowVia = async (row, via) => {
     try {
@@ -587,59 +577,52 @@ export default function ImsLetterhead() {
                 <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">{rows.length}</span>
               </div>
               <div className="relative mt-3"><FileText size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input className={cls + ' pl-9'} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={hindi ? 'क्रमांक, विषय या प्राप्तकर्ता खोजें' : 'Search reference, subject or recipient'} /></div>
-              <div className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
+              <div className="mt-3 space-y-2">
                 {visibleRows.map((r) => {
                   const d = r.data || {};
                   const when = r.issueDate || d.issueDate || '—';
+                  const open = expandedId === r.id;
+                  const canEdit = r.status === 'draft' || r.status === 'issued';
                   return (
-                    <div key={r.id} className="flex items-start gap-2 p-2.5 hover:bg-slate-50">
-                      <span className="mt-0.5 w-6 shrink-0 text-center text-[11px] font-bold text-slate-400">{serialOf.get(r.id) || '—'}</span>
-                      <button type="button" onClick={() => openLetter(r)} className="min-w-0 flex-1 text-left">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="text-xs font-bold text-[#12345A]">{d.referenceNo || r.recordId}</span>
-                          <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || 'bg-slate-100 text-slate-600')}>{r.status}</span>
-                          <span className="text-[10px] font-semibold text-slate-400">{when}</span>
-                        </div>
-                        <div className="mt-0.5 line-clamp-2 text-[11px] text-slate-600">{d.subject || r.title || '—'}</div>
-                        <div className="mt-0.5 font-mono text-[10px] text-slate-400">{r.recordId}</div>
+                    <div key={r.id} className={'overflow-hidden rounded-xl border ' + (open ? 'border-[#12345A]/30 bg-white shadow-sm' : 'border-slate-200 bg-white')}>
+                      <button type="button" onClick={() => setExpandedId(open ? null : r.id)} aria-expanded={open} className="flex w-full items-center gap-2 px-2.5 py-2.5 text-left hover:bg-slate-50">
+                        <span className="w-5 shrink-0 text-center text-[11px] font-bold text-slate-400">{serialOf.get(r.id) || '—'}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-xs font-bold text-[#12345A]">{d.referenceNo || r.recordId}</span>
+                          <span className="mt-0.5 block truncate text-[10px] font-semibold text-slate-400">{when} · {r.recordId}</span>
+                        </span>
+                        <span className={'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || 'bg-slate-100 text-slate-600')}>{r.status}</span>
+                        <ChevronDown size={16} className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
                       </button>
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" title={hindi ? 'PDF खोलें' : 'Open PDF'} className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-[#176447] hover:bg-emerald-50"><ExternalLink size={15} /></a>}
-                        <button type="button" onClick={(event) => openRowMenu(event, r)} title={hindi ? 'और विकल्प' : 'More actions'} aria-haspopup="menu" className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"><MoreVertical size={16} /></button>
-                      </div>
+                      {open && (
+                        <div className="border-t border-slate-100 bg-slate-50/70 px-3 py-3">
+                          <dl className="space-y-2 text-[11px]">
+                            <div><dt className="font-bold text-slate-500">{hindi ? 'विषय' : 'Subject'}</dt><dd className="mt-0.5 leading-5 text-slate-700">{d.subject || r.title || '—'}</dd></div>
+                            <div><dt className="font-bold text-slate-500">{hindi ? 'प्रति / प्राप्तकर्ता' : 'Addressed to'}</dt><dd className="mt-0.5 leading-5 text-slate-700">{[d.toName, d.toOrg, d.toAddress].filter(Boolean).join(', ') || '—'}</dd></div>
+                            <div className="flex flex-wrap gap-x-6 gap-y-1">
+                              <div><dt className="font-bold text-slate-500">{hindi ? 'दिनांक' : 'Date'}</dt><dd className="text-slate-700">{when}</dd></div>
+                              <div><dt className="font-bold text-slate-500">File No.</dt><dd className="font-mono text-slate-700">{r.recordId}</dd></div>
+                              <div><dt className="font-bold text-slate-500">{hindi ? 'भेजने का माध्यम' : 'Dispatch'}</dt><dd className="text-slate-700">{(d.dispatchMode || 'hand_delivery').replace(/_/g, ' ')}</dd></div>
+                            </div>
+                          </dl>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-[#176447] px-3 py-1.5 text-[11px] font-bold text-white"><ExternalLink size={13} />{hindi ? 'PDF खोलें' : 'Open PDF'}</a>}
+                            {canEdit && <button type="button" disabled={!!busy} onClick={() => (r.status === 'draft' ? openLetter(r) : doAmend(r))} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-bold text-[#12345A] disabled:opacity-40"><Pencil size={13} />{r.status === 'draft' ? (hindi ? 'संपादित करें' : 'Edit') : (hindi ? 'संपादित करें (नया संस्करण)' : 'Edit — new version')}</button>}
+                            {r.fileUrl && <button type="button" onClick={() => setShareFor(r)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700"><Share2 size={13} />{hindi ? 'साझा करें' : 'Share'}</button>}
+                            {r.fileUrl && <button type="button" onClick={() => copyLink(r.fileUrl)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700"><Copy size={13} />{hindi ? 'लिंक कॉपी' : 'Copy link'}</button>}
+                            {canEdit && <button type="button" disabled={!!busy} onClick={() => (r.status === 'draft' ? setDeleteFor(r) : (setCancelFor(r), setCancelReason('')))} className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-bold text-rose-600 disabled:opacity-40"><Trash2 size={13} />{r.status === 'draft' ? (hindi ? 'मसौदा हटाएँ' : 'Delete draft') : (hindi ? 'निरस्त करें' : 'Cancel letter')}</button>}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
-                {!visibleRows.length && <div className="p-5 text-center text-xs text-slate-400">{hindi ? 'अभी कोई पत्र नहीं।' : 'No letters yet.'}</div>}
+                {!visibleRows.length && <div className="rounded-xl border border-slate-200 p-5 text-center text-xs text-slate-400">{hindi ? 'अभी कोई पत्र नहीं।' : 'No letters yet.'}</div>}
               </div>
             </section>
           </div>
         </div>
       </div>
-
-      {rowMenu && (
-        <>
-          <div className="fixed inset-0 z-[1150]" onClick={() => setRowMenu(null)} />
-          <div role="menu" style={{ top: rowMenu.top, left: rowMenu.left }} className="fixed z-[1160] w-[210px] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-2xl">
-            <div className="border-b border-slate-100 px-3 pb-2 pt-1 text-[10px] font-bold text-slate-400">{(rowMenu.row.data && rowMenu.row.data.referenceNo) || rowMenu.row.recordId}</div>
-            {rowMenu.row.fileUrl && (
-              <a href={absolutePdfUrl(rowMenu.row.fileUrl)} target="_blank" rel="noreferrer" onClick={() => setRowMenu(null)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><ExternalLink size={14} className="text-[#176447]" />{hindi ? 'PDF खोलें' : 'Open PDF'}</a>
-            )}
-            {(rowMenu.row.status === 'draft' || rowMenu.row.status === 'issued') && (
-              <button type="button" onClick={() => { const row = rowMenu.row; setRowMenu(null); if (row.status === 'draft') openLetter(row); else doAmend(row); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><Pencil size={14} className="text-[#12345A]" />{rowMenu.row.status === 'draft' ? (hindi ? 'संपादित करें' : 'Edit draft') : (hindi ? 'संपादित करें (नया संस्करण)' : 'Edit — new version')}</button>
-            )}
-            {rowMenu.row.fileUrl && (
-              <button type="button" onClick={() => { const row = rowMenu.row; setRowMenu(null); setShareFor(row); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><Share2 size={14} className="text-[#176447]" />{hindi ? 'साझा करें' : 'Share'}</button>
-            )}
-            {rowMenu.row.fileUrl && (
-              <button type="button" onClick={() => { const url = rowMenu.row.fileUrl; setRowMenu(null); copyLink(url); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><Copy size={14} className="text-slate-500" />{hindi ? 'लिंक कॉपी करें' : 'Copy link'}</button>
-            )}
-            {(rowMenu.row.status === 'draft' || rowMenu.row.status === 'issued') && (
-              <button type="button" onClick={() => { const row = rowMenu.row; setRowMenu(null); if (row.status === 'draft') setDeleteFor(row); else { setCancelFor(row); setCancelReason(''); } }} className="flex w-full items-center gap-2 border-t border-slate-100 px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50"><Trash2 size={14} />{rowMenu.row.status === 'draft' ? (hindi ? 'मसौदा हटाएँ' : 'Delete draft') : (hindi ? 'पत्र निरस्त करें' : 'Cancel letter')}</button>
-            )}
-          </div>
-        </>
-      )}
 
       {shareFor && (
         <div className="fixed inset-0 z-[1200] grid place-items-center bg-black/60 p-4">
