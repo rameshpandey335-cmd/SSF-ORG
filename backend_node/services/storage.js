@@ -83,6 +83,7 @@ function dbEngine(subdir, opts) {
       file.stream.on('end', async () => {
         if (done) return;
         try {
+          await ensureBlobTable();
           const { FileBlob } = require('../models/FileBlob');
           const key = `${subdir}-${Date.now()}-${crypto.randomBytes(6).toString('hex')}`;
           await FileBlob.create({
@@ -124,6 +125,21 @@ function uploadStorage(subdir, opts) {
 }
 
 /** Public URL of a stored file, whatever the backend is. */
+let blobTableReady = null;
+
+// A fresh database (or a test harness) may not have the table yet. Create it on
+// first use instead of failing the upload.
+function ensureBlobTable() {
+  if (!blobTableReady) {
+    const { FileBlob } = require('../models/FileBlob');
+    blobTableReady = FileBlob.sync().catch((err) => {
+      blobTableReady = null;
+      throw err;
+    });
+  }
+  return blobTableReady;
+}
+
 function fileUrl(file, subdir) {
   if (!file) return null;
   if (file.url) return file.url;
@@ -156,14 +172,20 @@ async function deleteByUrl(url) {
 
 function removeFile(file) {
   if (!file) return;
-  if (typeof file === 'string') { deleteByUrl(file).catch(() => {}); return; }
-  if (file.url) {
-    const api = cloudinary();
-    if (api) api.uploader.destroy(file.publicId || file.filename).catch(() => {});
-    else deleteByUrl(file.url).catch(() => {});
-    return;
+  try {
+    if (typeof file === 'string') { deleteByUrl(file).catch(() => {}); return; }
+    if (file.url) {
+      const api = cloudinary();
+      // destroy() throws synchronously when the credentials are incomplete, so
+      // it must be wrapped instead of relying on .catch() alone.
+      if (api) Promise.resolve().then(() => api.uploader.destroy(file.publicId || file.filename)).catch(() => {});
+      else deleteByUrl(file.url).catch(() => {});
+      return;
+    }
+    if (file.path) fs.unlink(file.path, () => {});
+  } catch (err) {
+    console.warn('⚠️ Could not remove a stored file:', err.message);
   }
-  if (file.path) fs.unlink(file.path, () => {});
 }
 
 const usingCloud = () => CLOUD() && Boolean(cloudinary());

@@ -257,7 +257,7 @@ async function main() {
     const it = join.items.find((x) => re.test(x.title.en));
     return !!it && !!it.title.hi && !!it.hook.en && !!it.hook.hi && !!it.avoid.en && !!it.avoid.hi;
   }));
-  ok('Join series carries the official Join link', /^https:\/\/swastiksrijan\.in\/JoinUs$/.test(join.ctaUrl || ''), join.ctaUrl);
+  ok('Join series carries the official Join link', /^https:\/\/swastiksrijan\.org\/JoinUs$/.test(join.ctaUrl || ''), join.ctaUrl);
   const joinPost = buildSeriesPost(join, 1, new Date(2026, 9, 12), 'series-join');
   ok('Join post exposes ctaUrl + bilingual button label', joinPost.ctaUrl === join.ctaUrl && joinPost.ctaLabelEn === 'Join SSF' && joinPost.ctaLabelHi === 'SSF से जुड़ें', JSON.stringify(joinPost.ctaLabelEn));
   ok('Join caption prints the link line in both languages', joinPost.bodyEn.includes(join.ctaUrl) && joinPost.bodyHi.includes(join.ctaUrl));

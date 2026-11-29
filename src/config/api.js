@@ -1,6 +1,7 @@
 // Centralized API Configuration
 const configuredBackendUrl = import.meta.env.VITE_BACKEND_URL?.trim();
-const defaultBackendUrl = import.meta.env.PROD ? 'https://ngo-backend-03hq.onrender.com' : 'http://localhost:5000';
+// Keep this in step with the live API; VITE_BACKEND_URL overrides it at build time.
+const defaultBackendUrl = import.meta.env.PROD ? 'https://ssf-api-iyyj.onrender.com' : 'http://localhost:5000';
 export const API_BASE_URL = (configuredBackendUrl || defaultBackendUrl).replace(/\/$/, '');
 
 export const ENDPOINTS = {

@@ -201,8 +201,8 @@ async function main() {
     const stored = await Member.findByPk(accountId);
     ok('profile photo stored', !!stored.profilePhotoPath, String(stored.profilePhotoPath));
     ok('identity document stored', !!stored.idDocumentPath, String(stored.idDocumentPath));
-    ok('document path is a public /uploads URL, not a server path', String(stored.idDocumentPath).startsWith('/uploads/'), String(stored.idDocumentPath));
-    ok('profile photo path is a public /uploads URL', String(stored.profilePhotoPath).startsWith('/uploads/'), String(stored.profilePhotoPath));
+    ok('document path is a served URL, not a server path', /^\/(uploads|api\/files|api\/private-files)\//.test(String(stored.idDocumentPath)), String(stored.idDocumentPath));
+    ok('profile photo path is a served URL', /^\/(uploads|api\/files)\//.test(String(stored.profilePhotoPath)), String(stored.profilePhotoPath));
     ok('id proof type persisted', stored.idProofType === 'Aadhaar Card', stored.idProofType);
     ok('identity number persisted', stored.identityNumber === '1234 5678 9012', stored.identityNumber);
     ok('memberType upgraded from website_signup', stored.memberType === 'general', stored.memberType);
@@ -369,26 +369,26 @@ async function main() {
     ok('volunteer identity proof type is null when omitted', volNoDocRow?.idType === null, String(volNoDocRow?.idType));
 
     console.log('\nInternship application (resume required, photo/ID optional):');
-    const intern = await upload('/api/internship', { fullName: 'Meera Iyer', email: 'meera.iyer@example.com', phone: '9800000001', college: 'Delhi University', course: 'B.Com', internshipType: 'content_writing', duration: '6 Weeks', id_type: 'Aadhaar Card', identity_number: '1234 5678 9012' }, { resume: DOC, profile_photo: PNG, id_document: PDF });
+    const intern = await upload('/api/internship', { fullName: 'Meera Iyer', email: 'meera.iyer@example.com', phone: '9800000001', college: 'Delhi University', course: 'B.Com', internshipType: 'content_writing', duration: '6 Weeks', id_type: 'Aadhaar Card', identity_number: '1234 5678 9012', policy_ack: 'true', policy_version: 'test' }, { resume: DOC, profile_photo: PNG });
     ok('internship accepted', intern.status === 201, JSON.stringify(intern.body).slice(0, 200));
     const internRow = await InternshipApplication.findOne({ where: { email: 'meera.iyer@example.com' } });
     ok('internship row created', !!internRow);
-    ok('internship resume stored', String(internRow?.resumePath || '').startsWith('/uploads/internships/'), String(internRow?.resumePath));
-    ok('internship profile photo stored', String(internRow?.profilePhotoPath || '').startsWith('/uploads/internships/'), String(internRow?.profilePhotoPath));
-    ok('internship identity document stored', String(internRow?.idDocumentPath || '').startsWith('/uploads/internships/'), String(internRow?.idDocumentPath));
+    ok('internship resume stored', /^\/(uploads\/internships|api\/private-files)\//.test(String(internRow?.resumePath || '')), String(internRow?.resumePath));
+    ok('internship profile photo stored', /^\/(uploads\/internships|api\/private-files)\//.test(String(internRow?.profilePhotoPath || '')), String(internRow?.profilePhotoPath));
+    ok('internship identity document is no longer collected', internRow?.idDocumentPath === null, String(internRow?.idDocumentPath));
     ok('internship identity number stored', internRow?.identityNumber === '1234 5678 9012', String(internRow?.identityNumber));
-    const internNoDoc = await upload('/api/internship', { fullName: 'No Doc Intern', email: 'nodoc.intern@example.com', phone: '9800000002', college: 'Mumbai University', course: 'B.Sc', internshipType: 'field_research', duration: '4 Weeks' }, { resume: DOC, profile_photo: PNG });
+    const internNoDoc = await upload('/api/internship', { fullName: 'No Doc Intern', email: 'nodoc.intern@example.com', phone: '9800000002', college: 'Mumbai University', course: 'B.Sc', internshipType: 'field_research', duration: '4 Weeks', policy_ack: 'true', policy_version: 'test' }, { resume: DOC, profile_photo: PNG });
     ok('internship accepted without an identity document', internNoDoc.status === 201, JSON.stringify(internNoDoc.body).slice(0, 200));
     const internNoDocRow = await InternshipApplication.findOne({ where: { email: 'nodoc.intern@example.com' } });
     ok('internship document path is null when omitted', internNoDocRow?.idDocumentPath === null, String(internNoDocRow?.idDocumentPath));
-    const internNoResume = await upload('/api/internship', { fullName: 'No Resume Intern', email: 'noresume@example.com', phone: '9800000003', college: 'X', course: 'Y', internshipType: 'tech_dev', duration: '4 Weeks' }, { profile_photo: PNG });
+    const internNoResume = await upload('/api/internship', { fullName: 'No Resume Intern', email: 'noresume@example.com', phone: '9800000003', college: 'X', course: 'Y', internshipType: 'tech_dev', duration: '4 Weeks', policy_ack: 'true', policy_version: 'test' }, { profile_photo: PNG });
     ok('internship rejects a missing resume', internNoResume.status === 400, JSON.stringify(internNoResume.body).slice(0, 150));
     const internList = await json('/api/admin/internships', auth);
     ok('admin internship list requires auth', (await json('/api/admin/internships')).status === 401);
     const internAdminRow = Array.isArray(internList.body) ? internList.body.find((x) => x.id === internRow.id) : null;
-    ok('admin internship row exposes a resume URL', String(internAdminRow?.resumeUrl || '').startsWith('/uploads/internships/'), String(internAdminRow?.resumeUrl));
-    ok('admin internship row exposes a document URL', String(internAdminRow?.idDocumentUrl || '').startsWith('/uploads/internships/'), String(internAdminRow?.idDocumentUrl));
-    ok('admin internship document URL keeps its subdirectory', String(internAdminRow?.idDocumentUrl || '').split('/').slice(0, 3).join('/') === '/uploads/internships', String(internAdminRow?.idDocumentUrl));
+    ok('admin internship row reports the resume as available', internAdminRow?.resumeAvailable === true && internAdminRow?.resumeUrl === null, String(internAdminRow?.resumeUrl));
+    ok('admin internship row reports no identity document', internAdminRow?.idDocumentAvailable === false, String(internAdminRow?.idDocumentAvailable));
+    ok('admin internship row leaks no storage path', !JSON.stringify(internAdminRow || {}).includes(uploadsDir), 'no absolute path');
 
     console.log('\nDonor registration (PAN text + optional document):');
     const donor = await upload('/api/donor', { fullName: 'Suresh Rao', email: 'suresh.rao@example.com', phone: '9811111111', city: 'Pune', state: 'Maharashtra', donationPurpose: 'Education', amount: '5000', pan: 'AAKAS7123H', paymentMode: 'upi', receiptPreference: 'email' }, { id_document: PDF });
@@ -396,7 +396,7 @@ async function main() {
     ok('donor id returned', /^SSF-DON-\d{4}-\d{4}$/.test(String(donor.body.donorId)), String(donor.body.donorId));
     const donorRow = await Donor.findOne({ where: { email: 'suresh.rao@example.com' } });
     ok('donor row created', !!donorRow);
-    ok('donor document stored', String(donorRow?.idDocumentPath || '').startsWith('/uploads/donors/'), String(donorRow?.idDocumentPath));
+    ok('donor document stored', /^\/(uploads\/donors|api\/files)\//.test(String(donorRow?.idDocumentPath || '')), String(donorRow?.idDocumentPath));
     ok('donor PAN stored', donorRow?.pan === 'AAKAS7123H', String(donorRow?.pan));
     const donorNoDoc = await upload('/api/donor', { fullName: 'No Doc Donor', email: 'nodoc.donor@example.com', phone: '9822222222', donationPurpose: 'General Donation', paymentMode: 'online' });
     ok('donor accepted without a document', donorNoDoc.status === 201, JSON.stringify(donorNoDoc.body).slice(0, 200));
@@ -406,7 +406,7 @@ async function main() {
     const donorList = await json('/api/admin/donors', auth);
     ok('admin donor list requires auth', (await json('/api/admin/donors')).status === 401);
     const donorAdminRow = Array.isArray(donorList.body) ? donorList.body.find((x) => x.id === donorRow.id) : null;
-    ok('admin donor row exposes a document URL', String(donorAdminRow?.idDocumentUrl || '').startsWith('/uploads/donors/'), String(donorAdminRow?.idDocumentUrl));
+    ok('admin donor row exposes a document URL', /^\/(uploads\/donors|api\/files)\//.test(String(donorAdminRow?.idDocumentUrl || '')), String(donorAdminRow?.idDocumentUrl));
 
     console.log('\nLegacy absolute-path normalisation:');
     // Rows created before the fix stored multer's absolute file.path. The admin
