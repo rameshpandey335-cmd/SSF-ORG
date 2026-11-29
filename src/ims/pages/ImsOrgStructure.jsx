@@ -69,6 +69,7 @@ export default function ImsOrgStructure() {
   const { lang } = useLang();
   const hi = lang === 'hi';
   const { rows: persons, loading: pLoading } = useResourceRecords('persons');
+  const { rows: memberRows } = useResourceRecords('members');
   const { rows: committees } = useResourceRecords('committees');
   const { rows: members } = useResourceRecords('committeeMembers');
   const { rows: employees } = useResourceRecords('employees');
@@ -86,7 +87,7 @@ export default function ImsOrgStructure() {
   const bearers = mcRows.filter((m) => OFFICE_BEARER_RE.test(`${m.position || ''} ${m.responsibility || ''}`));
   const term = currentCommittee ? `${currentCommittee.termStart || '—'} → ${currentCommittee.termEnd || '—'}` : '';
   const counts = {
-    members: (persons || []).filter(live).length,
+    members: (memberRows || []).filter(live).length,
     mc: mcRows.length,
     bearers: bearers.length,
     committees: (committees || []).filter(live).length,

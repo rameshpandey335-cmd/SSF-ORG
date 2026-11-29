@@ -14,17 +14,27 @@ export default function ImsGeneralBody() {
   const { lang } = useLang();
   const hi = lang === 'hi';
   const { rows: members, loading: mLoading } = useResourceRecords('members');
+  const { rows: persons } = useResourceRecords('persons');
   const { rows: meetings } = useResourceRecords('meetings');
   const { rows: attendees } = useResourceRecords('attendees');
   const { rows: resolutions } = useResourceRecords('resolutions');
-  const { rows: contributions } = useResourceRecords('membershipContributions');
 
-  const activeMembers = useMemo(() => (members || []).filter((m) => (m.status || 'active') !== 'archived'), [members]);
+  // General Body = the member register, joined to the person for name and contact.
+  const activeMembers = useMemo(() => (members || [])
+    .filter((m) => (m.status || 'active') !== 'archived')
+    .map((m) => {
+      const person = (persons || []).find((p) => p.id === m.personId);
+      return {
+        ...m,
+        name: person?.fullName || m.memberNo || m.recordId,
+        mobile: person?.mobile || person?.altMobile,
+        feePaid: Boolean(m.receiptNumber || (Number(m.feeAmount) > 0)),
+      };
+    }), [members, persons]);
   const gbMeetings = useMemo(() => (meetings || [])
     .filter((m) => (m.status || 'active') !== 'archived' && GB_TYPES.includes(m.meetingType))
     .sort((a, b) => String(b.meetingDate || '').localeCompare(String(a.meetingDate || ''))), [meetings]);
 
-  const paid = useMemo(() => new Set((contributions || []).map((c) => c.memberId)), [contributions]);
   const presentByMeeting = useMemo(() => {
     const map = {};
     (attendees || []).forEach((a) => {
@@ -145,10 +155,10 @@ export default function ImsGeneralBody() {
               <tbody>
                 {activeMembers.map((m) => (
                   <tr key={m.id} className="border-t border-slate-100">
-                    <td className="py-2 font-semibold text-[#12345A]">{m.name || m.recordId}</td>
+                    <td className="py-2 font-semibold text-[#12345A]">{m.name}</td>
                     <td className="py-2">{m.category || '—'}</td>
                     <td className="py-2">{m.mobile || m.phone || '—'}</td>
-                    <td className="py-2">{paid.has(m.id)
+                    <td className="py-2">{m.feePaid
                       ? <Badge status="approved" label={hi ? 'प्राप्त' : 'Received'} />
                       : <Badge status="pending" label={hi ? 'नहीं' : 'Pending'} />}
                     </td>
