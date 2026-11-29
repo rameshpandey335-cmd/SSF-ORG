@@ -28,6 +28,7 @@ export default function ImsLogin() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.token) throw new Error(data.message || (hi ? 'लॉगिन नहीं हो पाया' : 'Login failed'));
       localStorage.setItem(TOKEN_KEY, data.token);
+      localStorage.setItem('ssf_admin_user', form.username.trim());
       const target = typeof redirectTo === 'string' && redirectTo.startsWith('/') ? redirectTo : '/ims';
       window.location.assign(target);
     } catch (err) {

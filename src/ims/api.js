@@ -2,12 +2,17 @@
 import { API_BASE_URL } from '../config/api';
 
 const TOKEN_KEY = 'ssf_admin_token';
+const USER_KEY = 'ssf_admin_user';
 
+// The token is shared, so the audit trail names the person from this header.
+// It is attribution only — the token remains the authorisation boundary.
 function headers(extra = {}) {
   const token = localStorage.getItem(TOKEN_KEY) || '';
+  const actor = localStorage.getItem(USER_KEY) || '';
   return {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${token}`,
+    ...(actor ? { 'x-office-actor': actor, 'x-office-actor-name': actor } : {}),
     ...extra,
   };
 }

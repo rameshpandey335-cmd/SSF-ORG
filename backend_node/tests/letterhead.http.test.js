@@ -100,6 +100,35 @@ async function main() {
   ok('the documents register responds', empty.status === 200, `HTTP ${empty.status}`);
   ok('it starts empty', Array.isArray(emptyBody.records) && emptyBody.records.length === 0, JSON.stringify(emptyBody).slice(0, 120));
 
+  console.log('\nAn empty register row is refused:');
+  const blank = await post('/api/ims/policies', {});
+  const blankBody = await blank.json();
+  ok('an empty body is rejected instead of saved',
+    blank.status === 400 && /Required field/.test(blankBody.message || ''), `HTTP ${blank.status} ${JSON.stringify(blankBody).slice(0, 120)}`);
+  const namedButBlank = await post('/api/ims/policies', { title: '   ' });
+  ok('a whitespace-only name is rejected', namedButBlank.status === 400, `HTTP ${namedButBlank.status}`);
+  const good = await post('/api/ims/policies', { title: 'Volunteer conduct policy' });
+  const goodBody = await good.json();
+  ok('a named policy still saves', good.status === 201 || good.status === 200, `HTTP ${good.status}`);
+  const cleared = await fetch(base + `/api/ims/policies/${goodBody.id}`, {
+    method: 'PUT', headers: auth, body: JSON.stringify({ title: '' }),
+  });
+  ok('clearing the name on update is rejected', cleared.status === 400, `HTTP ${cleared.status}`);
+  ok('the policy kept its name',
+    (await models.ImsPolicy.findByPk(goodBody.id)).title === 'Volunteer conduct policy');
+
+  console.log('\nEvery save names the person who made it:');
+  const who = await fetch(base + '/api/ims/policies', {
+    method: 'POST',
+    headers: { ...auth, 'x-office-actor': 'ramesh', 'x-office-actor-name': 'Ramesh Pandey' },
+    body: JSON.stringify({ title: 'Attribution check policy' }),
+  });
+  const whoBody = await who.json();
+  ok('createdBy records the signed-in user', whoBody.createdBy === 'ramesh', String(whoBody.createdBy));
+  ok('createdByName records the display name', whoBody.createdByName === 'Ramesh Pandey', String(whoBody.createdByName));
+  const trail = await models.ImsAuditTrail.findOne({ where: { entityId: whoBody.recordId, action: 'create' } });
+  ok('the audit trail names the user', trail && trail.actor === 'ramesh', trail && trail.actor);
+
   console.log('\nSaving a letter (the "File in register" button):');
   const r1 = await post('/api/ims/documents', letterPayload(1));
   const b1 = await r1.json();

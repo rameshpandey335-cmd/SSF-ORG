@@ -59,6 +59,72 @@ const RESOURCES = {
   users:        { model: models.ImsUser,          prefix: 'USR',     name: 'username', dup: ['username', 'email'] },
 };
 
+// The browser form marks these fields required; the API enforces the same list
+// so a register row can never be saved without its identity.
+const REQUIRED_FIELDS = {
+  persons: ['fullName'],
+  members: ['personId', 'category'],
+  meetings: ['title'],
+  resolutions: ['title'],
+  actions: ['title'],
+  cases: ['title'],
+  projects: ['name'],
+  activities: ['title'],
+  transactions: ['amount'],
+  donations: ['amount'],
+  donors: ['personId'],
+  funds: ['name'],
+  accounts: ['code', 'name'],
+  financialYears: ['label'],
+  assets: ['name'],
+  documents: ['title'],
+  risks: ['title'],
+  policies: ['title'],
+  governanceRules: ['key'],
+  committeeMembers: ['personId'],
+  committees: ['name'],
+  organisations: ['name'],
+  programmes: ['name'],
+  beneficiaries: ['personId'],
+  employees: ['personId'],
+  chapters: ['name', 'level'],
+  chapterMembers: ['chapterId', 'personId'],
+  volunteerTasks: ['title'],
+  volunteerFunds: ['donorName'],
+  parties: ['name'],
+  bankAccounts: ['bankName'],
+  cashAccounts: ['name'],
+  costCentres: ['name'],
+  inventory: ['name'],
+  agreements: ['title'],
+  communications: ['direction', 'correspondenceDate', 'subject'],
+  users: ['username'],
+  notices: ['subject'],
+  attendees: ['meetingId', 'personId'],
+  budgets: ['amount'],
+};
+
+const isBlank = (value) => value === undefined || value === null
+  || (typeof value === 'string' && value.trim() === '');
+
+function assertRequired(key, payload, partial = false) {
+  const fields = REQUIRED_FIELDS[key];
+  if (!fields || !payload || typeof payload !== 'object') return;
+  const nested = payload.data && typeof payload.data === 'object' ? payload.data : {};
+  const missing = fields.filter((field) => {
+    const own = Object.prototype.hasOwnProperty.call(payload, field);
+    const inData = Object.prototype.hasOwnProperty.call(nested, field);
+    if (partial && !own && !inData) return false;
+    return isBlank(own ? payload[field] : nested[field]);
+  });
+  if (missing.length) {
+    const err = new Error(`Required field${missing.length > 1 ? 's' : ''} missing: ${missing.join(', ')}`);
+    err.status = 400;
+    err.fields = missing;
+    throw err;
+  }
+}
+
 function getResource(key) {
   const r = RESOURCES[key];
   if (!r) {
@@ -212,6 +278,7 @@ function applyRuleChecks(key, payload) {
 
 async function create(key, payload, req, opts = {}) {
   const r = getResource(key);
+  assertRequired(key, payload);
   applyRuleChecks(key, payload);
   // Policy §26: a resolution dated before the meeting it belongs to is a
   // backdated entry, which the integrity clause forbids.
@@ -260,7 +327,9 @@ async function create(key, payload, req, opts = {}) {
     ...payload,
     ...flatColumns(r, payload),
     recordId,
-    createdBy: req && req.imsRole ? req.imsRole : (payload.createdBy || 'system'),
+    createdBy: req && req.imsRole
+      ? req.imsRole
+      : (payload.createdBy || (req && req.headers && req.headers['x-office-actor']) || 'system'),
     createdByName: payload.createdByName || (req && req.headers && req.headers['x-office-actor-name']) || 'SSF Admin',
   });
   await logAudit({ entityType: key, entityId: recordId, action: 'create', newValue: row.toJSON(), req });
@@ -274,9 +343,12 @@ async function update(key, idOrRecordId, payload, req) {
   const row = await r.model.findOne({ where });
   if (!row) { const e = new Error('Record not found'); e.status = 404; throw e; }
   const before = row.toJSON();
+  assertRequired(key, payload, true);
   applyRuleChecks(key, payload);
   Object.assign(row, payload, flatColumns(r, payload));
-  row.updatedBy = req && req.imsRole ? req.imsRole : 'system';
+  row.updatedBy = (req && req.imsRole)
+    || (req && req.headers && req.headers['x-office-actor'])
+    || 'system';
   await row.save();
   await logAudit({ entityType: key, entityId: row.recordId, action: 'update', oldValue: before, newValue: row.toJSON(), req });
   return row;
