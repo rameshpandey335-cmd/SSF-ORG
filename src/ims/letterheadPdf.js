@@ -334,6 +334,35 @@ function headerHtml(f = {}) {
   </div>`;
 }
 
+function signHtml(f, lang) {
+  return `    <div class="lh-sign" data-safe>
+      <div class="lh-sign-head">${pick('Authorised Signatory', 'अधिकृत हस्ताक्षरकर्ता', lang)}</div>
+      <div class="lh-sign-row">
+      ${f.signatoryMode === 'trio' ? `
+        <div style="width:100%">
+          <div class="lh-sign-trio">
+            <div class="person"><div class="line"></div><div class="nm">Ramesh Pandey</div><div class="desig">${pick('President', 'अध्यक्ष', lang)}</div></div>
+            <div class="person"><img class="sig" src="${signatureImg}" alt="Amit Kumar Pandey signature" /><div class="line"></div><div class="nm">Amit Kumar Pandey</div><div class="desig">${pick('Secretary', 'सचिव', lang)}</div></div>
+            <div class="person"><div class="line"></div><div class="nm">Divya Sharma</div><div class="desig">${pick('Treasurer', 'कोषाध्यक्ष', lang)}</div></div>
+          </div>
+        </div>
+      ` : `
+        <div class="lh-sign-left">
+          ${f.seal !== false && (f.sealPosition === 'left' || !f.sealPosition) ? `<div class="orgline"><div class="org">${esc(ORG.en)}</div><img class="seal" src="${sealImg}" alt="Organisation seal" /></div>` : `<div class="org">${esc(ORG.en)}</div>`}
+          <div class="tag hi">${esc(ORG.taglineHi)} · ${esc(ORG.taglineEn)}</div>
+        </div>
+        <div class="lh-sign-col">
+          ${hasSignatureScan(f) ? `<img class="sig" src="${signatureImg}" alt="Signature" data-signature-img />` : ''}
+          <div class="line"></div>
+          ${f.seal !== false && f.sealPosition === 'signatory' ? `<img class="lh-sign-seal" src="${sealImg}" alt="Organisation seal" />` : ''}
+          <div class="nm">${esc(f.signatoryName || '')}</div>
+          <div class="desig">${esc(f.signatoryDesignation || pick('Authorised Signatory', 'अधिकृत हस्ताक्षरकर्ता', lang))}</div>
+        </div>
+      `}
+      </div>
+    </div>`;
+}
+
 function bodyHtml(f, lang) {
   if (f.blankMode) {
     return `<div class="lh-body" style="min-height:640px;flex:1;display:flex;flex-direction:column;justify-content:flex-end">
@@ -383,34 +412,11 @@ function bodyHtml(f, lang) {
     ${f.cc ? `<div class="lh-extra" data-safe>
       <span class="lbl">${pick('Copy to', 'प्रतिलिपि', lang)}:</span> ${esc(f.cc)}
     </div>` : ''}
-    <div class="lh-sign" data-safe>
-      <div class="lh-sign-head">${pick('Authorised Signatory', 'अधिकृत हस्ताक्षरकर्ता', lang)}</div>
-      <div class="lh-sign-row">
-      ${f.signatoryMode === 'trio' ? `
-        <div style="width:100%">
-          <div class="lh-sign-trio">
-            <div class="person"><div class="line"></div><div class="nm">Ramesh Pandey</div><div class="desig">${pick('President', 'अध्यक्ष', lang)}</div></div>
-            <div class="person"><img class="sig" src="${signatureImg}" alt="Amit Kumar Pandey signature" /><div class="line"></div><div class="nm">Amit Kumar Pandey</div><div class="desig">${pick('Secretary', 'सचिव', lang)}</div></div>
-            <div class="person"><div class="line"></div><div class="nm">Divya Sharma</div><div class="desig">${pick('Treasurer', 'कोषाध्यक्ष', lang)}</div></div>
-          </div>
-        </div>
-      ` : `
-        <div class="lh-sign-left">
-          ${f.seal !== false && (f.sealPosition === 'left' || !f.sealPosition) ? `<div class="orgline"><div class="org">${esc(ORG.en)}</div><img class="seal" src="${sealImg}" alt="Organisation seal" /></div>` : `<div class="org">${esc(ORG.en)}</div>`}
-          <div class="tag hi">${esc(ORG.taglineHi)} · ${esc(ORG.taglineEn)}</div>
-        </div>
-        <div class="lh-sign-col">
-          ${hasSignatureScan(f) ? `<img class="sig" src="${signatureImg}" alt="Signature" data-signature-img />` : ''}
-          <div class="line"></div>
-          ${f.seal !== false && f.sealPosition === 'signatory' ? `<img class="lh-sign-seal" src="${sealImg}" alt="Organisation seal" />` : ''}
-          <div class="nm">${esc(f.signatoryName || '')}</div>
-          <div class="desig">${esc(f.signatoryDesignation || pick('Authorised Signatory', 'अधिकृत हस्ताक्षरकर्ता', lang))}</div>
-        </div>
-      `}
-      </div>
-    </div>
+    ${signHtml(f, lang)}
   </div>`;
 }
+
+
 
 function footerHtml(f, page, pages) {
   return `<div class="lh-foot">
@@ -499,7 +505,7 @@ function watermarkDataUrl() {
   return watermarkPromise;
 }
 
-async function renderHost(html, { transparent = false, minHeightPx = 0 } = {}) {
+async function renderHost(html, { transparent = false, minHeightPx = 0, extraCss = '' } = {}) {
   const host = document.createElement('div');
   host.setAttribute('data-ssf-letterhead', 'pdf');
   host.style.cssText = `position:fixed;left:-99999px;top:0;width:${PAGE_W_PX}px;z-index:-1;`;
@@ -509,7 +515,7 @@ async function renderHost(html, { transparent = false, minHeightPx = 0 } = {}) {
   const extra = transparent
     ? `.lh{background:transparent${minHeightPx ? `;min-height:${minHeightPx}px;display:flex;flex-direction:column` : ''}}\n       .lh-body{${minHeightPx ? `min-height:${minHeightPx}px;` : ''}flex:1 1 auto;min-height:0;box-sizing:border-box;display:flex;flex-direction:column}\n       .lh-sign{margin-top:auto;flex-shrink:0}`
     : '';
-  host.innerHTML = `<style>${await fontFaceCss()}${BASE_CSS}${extra}</style>${html}`;
+  host.innerHTML = `<style>${await fontFaceCss()}${BASE_CSS}${extra}${extraCss}</style>${html}`;
   document.body.appendChild(host);
   try {
     await ensureFonts();
@@ -592,32 +598,27 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   // The body raster is transparent so the watermark, drawn underneath it, stays
   // visible between the lines of text instead of being painted over by a white
   // background (which is what hid the watermark in the previous layout).
-  let body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
-    transparent: true, minHeightPx: writingPx,
+  // The signature block is rendered on its own and stamped on the last page's
+  // baseline, so a two-page letter never ends with a signature floating in the
+  // middle of a blank sheet.
+  // Render the signature first: each host injects its own <style> into the
+  // document, so the body's page-height rule would otherwise stretch this one.
+  const sign = await renderHost(`<div class="lh"><div class="lh-body">${signHtml(f, lang)}</div></div>`,
+    { transparent: true });
+  const body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
+    transparent: true, minHeightPx: writingPx, extraCss: '.lh-sign{display:none}',
   });
   const mark = watermark ? await watermarkDataUrl() : null;
   try {
-    let scale = body.canvas.width / PAGE_W_PX;
-    let pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
-    // Grow the sheet to a whole number of pages so the signature block (which
-    // is pinned to the bottom of the flow) lands on the last page's baseline
-    // instead of halfway down a blank sheet.
-    if (body.canvas.height > pageContentPx) {
-      const pagesNeeded = Math.ceil(body.canvas.height / pageContentPx);
-      const targetCssPx = Math.floor((pagesNeeded * pageContentPx) / scale) - 1;
-      if (targetCssPx > writingPx) {
-        body.host.remove();
-        body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
-          transparent: true, minHeightPx: targetCssPx,
-        });
-        scale = body.canvas.width / PAGE_W_PX;
-        pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
-      }
-    }
+    const scale = body.canvas.width / PAGE_W_PX;
+    const pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
+    const mmPerPx = (PAGE_W_MM / PAGE_W_PX) / scale;
+    const contentMm = bodyBottom - bodyTop;
+    const signMm = (sign.canvas.height / sign.canvas.width) * PAGE_W_MM;
     const boundaries = [0, ...safeBoundaries(body.host, scale), body.canvas.height];
 
-    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    let y = 0; let first = true;
+    const slices = [];
+    let y = 0;
     while (y < body.canvas.height) {
       let end = Math.min(y + pageContentPx, body.canvas.height);
       if (end < body.canvas.height) {
@@ -626,22 +627,33 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
         for (const b of boundaries) { if (b > y && b <= end) best = b; else if (b > end) break; }
         if (best > y) end = best;
       }
-      const h = end - y;
-      const slice = document.createElement('canvas');
-      slice.width = body.canvas.width; slice.height = h;
-      const sctx = slice.getContext('2d');
-      // No white fill: the slice keeps its alpha so the watermark shows through.
-      sctx.drawImage(body.canvas, 0, y, body.canvas.width, h, 0, 0, body.canvas.width, h);
-
-      if (!first) pdf.addPage();
-      first = false;
-      stampWatermark(pdf, mark);
-      stampHeader(pdf, headerCanvas);
-      const hMm = (h / scale) * (PAGE_W_MM / PAGE_W_PX);
-      // PNG (not JPEG) — JPEG has no alpha channel and would erase the watermark.
-      pdf.addImage(slice.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, hMm, undefined, 'FAST');
+      slices.push([y, end]);
       y = end;
     }
+    const lastSlice = slices[slices.length - 1];
+    if ((lastSlice[1] - lastSlice[0]) * mmPerPx + signMm + 3 > contentMm) {
+      slices.push([body.canvas.height, body.canvas.height]);
+    }
+
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    slices.forEach(([from, to], index) => {
+      if (index) pdf.addPage();
+      stampWatermark(pdf, mark);
+      stampHeader(pdf, headerCanvas);
+      const h = to - from;
+      if (h > 0) {
+        const slice = document.createElement('canvas');
+        slice.width = body.canvas.width; slice.height = h;
+        const sctx = slice.getContext('2d');
+        // No white fill: the slice keeps its alpha so the watermark shows through.
+        sctx.drawImage(body.canvas, 0, from, body.canvas.width, h, 0, 0, body.canvas.width, h);
+        // PNG (not JPEG) — JPEG has no alpha channel and would erase the watermark.
+        pdf.addImage(slice.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, h * mmPerPx, undefined, 'FAST');
+      }
+      if (index === slices.length - 1) {
+        pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signMm, PAGE_W_MM, signMm, undefined, 'FAST');
+      }
+    });
     const pages = pdf.internal.getNumberOfPages();
     for (let p = 1; p <= pages; p++) {
       pdf.setPage(p);
@@ -656,6 +668,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
     return pdf;
   } finally {
     body.host.remove();
+    sign.host.remove();
   }
 }
 
