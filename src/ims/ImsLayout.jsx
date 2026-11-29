@@ -30,6 +30,7 @@ const KEY_PAGES = [
   { href: '/ims/compliance-calendar', icon: 'ShieldCheck', en: 'Compliance & CSR', hi: 'अनुपालन एवं CSR' },
   { href: '/ims/r/compliance', icon: 'ClipboardCheck', en: 'Compliance register', hi: 'अनुपालन रजिस्टर' },
   { href: '/ims/data-health', icon: 'ListChecks', en: 'Data health', hi: 'शुद्धता जाँच' },
+  { href: '/ims/database', icon: 'Database', en: 'Where data lives', hi: 'डेटा का घर' },
   { href: '/ims/managing-committee', icon: 'UserTie', en: 'Managing Committee', hi: 'प्रबंधकारिणी समिति' },
 ];
 

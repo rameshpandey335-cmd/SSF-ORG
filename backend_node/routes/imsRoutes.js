@@ -491,7 +491,8 @@ router.delete('/ims/submissions/:id', wrap(async (req, r) => r.json(await submis
 router.get('/ims/system/database', wrap(async (_req, r) => {
   const cfg = sequelize.config || {};
   const host = String(cfg.host || '');
-  const provider = /neon\.tech/i.test(host) ? 'Neon'
+  const provider = /^dpg-|render\.com$/i.test(host) ? 'Render Postgres'
+    : /neon\.tech/i.test(host) ? 'Neon'
     : /supabase/i.test(host) ? 'Supabase'
       : /rlwy\.net|railway/i.test(host) ? 'Railway'
         : /render\.com/i.test(host) ? 'Render Postgres'

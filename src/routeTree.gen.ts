@@ -112,6 +112,7 @@ import { Route as ImsFeeCollectionRouteImport } from './routes/ims/fee-collectio
 import { Route as ImsEntryRouteImport } from './routes/ims/entry'
 import { Route as ImsDownloadCenterRouteImport } from './routes/ims/download-center'
 import { Route as ImsDonorSlipsRouteImport } from './routes/ims/donor-slips'
+import { Route as ImsDatabaseRouteImport } from './routes/ims/database'
 import { Route as ImsDataHealthRouteImport } from './routes/ims/data-health'
 import { Route as ImsDataRouteImport } from './routes/ims/data'
 import { Route as ImsCorrespondenceRouteImport } from './routes/ims/correspondence'
@@ -658,6 +659,11 @@ const ImsDonorSlipsRoute = ImsDonorSlipsRouteImport.update({
   path: '/ims/donor-slips',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsDatabaseRoute = ImsDatabaseRouteImport.update({
+  id: '/ims/database',
+  path: '/ims/database',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsDataHealthRoute = ImsDataHealthRouteImport.update({
   id: '/ims/data-health',
   path: '/ims/data-health',
@@ -885,6 +891,7 @@ export interface FileRoutesByFullPath {
   '/ims/correspondence': typeof ImsCorrespondenceRoute
   '/ims/data': typeof ImsDataRoute
   '/ims/data-health': typeof ImsDataHealthRoute
+  '/ims/database': typeof ImsDatabaseRoute
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
@@ -1017,6 +1024,7 @@ export interface FileRoutesByTo {
   '/ims/correspondence': typeof ImsCorrespondenceRoute
   '/ims/data': typeof ImsDataRoute
   '/ims/data-health': typeof ImsDataHealthRoute
+  '/ims/database': typeof ImsDatabaseRoute
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
@@ -1151,6 +1159,7 @@ export interface FileRoutesById {
   '/ims/correspondence': typeof ImsCorrespondenceRoute
   '/ims/data': typeof ImsDataRoute
   '/ims/data-health': typeof ImsDataHealthRoute
+  '/ims/database': typeof ImsDatabaseRoute
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
@@ -1286,6 +1295,7 @@ export interface FileRouteTypes {
     | '/ims/correspondence'
     | '/ims/data'
     | '/ims/data-health'
+    | '/ims/database'
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
@@ -1418,6 +1428,7 @@ export interface FileRouteTypes {
     | '/ims/correspondence'
     | '/ims/data'
     | '/ims/data-health'
+    | '/ims/database'
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
@@ -1551,6 +1562,7 @@ export interface FileRouteTypes {
     | '/ims/correspondence'
     | '/ims/data'
     | '/ims/data-health'
+    | '/ims/database'
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
@@ -1681,6 +1693,7 @@ export interface RootRouteChildren {
   ImsCorrespondenceRoute: typeof ImsCorrespondenceRoute
   ImsDataRoute: typeof ImsDataRoute
   ImsDataHealthRoute: typeof ImsDataHealthRoute
+  ImsDatabaseRoute: typeof ImsDatabaseRoute
   ImsDonorSlipsRoute: typeof ImsDonorSlipsRoute
   ImsDownloadCenterRoute: typeof ImsDownloadCenterRoute
   ImsEntryRoute: typeof ImsEntryRoute
@@ -2454,6 +2467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsDonorSlipsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/database': {
+      id: '/ims/database'
+      path: '/ims/database'
+      fullPath: '/ims/database'
+      preLoaderRoute: typeof ImsDatabaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/data-health': {
       id: '/ims/data-health'
       path: '/ims/data-health'
@@ -2761,6 +2781,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsCorrespondenceRoute: ImsCorrespondenceRoute,
   ImsDataRoute: ImsDataRoute,
   ImsDataHealthRoute: ImsDataHealthRoute,
+  ImsDatabaseRoute: ImsDatabaseRoute,
   ImsDonorSlipsRoute: ImsDonorSlipsRoute,
   ImsDownloadCenterRoute: ImsDownloadCenterRoute,
   ImsEntryRoute: ImsEntryRoute,
