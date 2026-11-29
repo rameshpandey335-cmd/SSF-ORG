@@ -119,3 +119,18 @@ deploy cannot wipe them. `services/storage.js` picks Cloudinary when
 `CLOUDINARY_*` is set, otherwise the database, and only falls back to disk when
 explicitly asked. Files uploaded before this change still sit on the old disk
 and are gone after a deploy.
+
+## Email (pending) and the outbox
+
+Render's free tier blocks outbound SMTP, so Gmail app passwords cannot work
+there. Email needs an HTTPS provider key: `BREVO_API_KEY` (free tier, 300
+mails/day) plus `EMAIL_FROM`. Until a key exists, `sendMail()` writes the mail
+to `EmailOutboxes` instead of dropping it; `server.js` retries every
+`EMAIL_RETRY_MINUTES` (default 10) and the office can inspect or flush the queue
+at `GET /api/ims/system/outbox` and `POST /api/ims/system/outbox/flush`.
+
+## Health check
+
+`GET /api/health` (public, no secrets) returns database status, table count,
+storage backend (`database` / `cloudinary` / `disk`) and whether email is
+configured. Point an uptime monitor at it.
