@@ -149,3 +149,16 @@ public forms (30 per 10 min) and password reset (6 per hour).
 days. It stays inactive until the repository secrets `NEON_DATABASE_URL` and
 `BACKUP_ENCRYPTION_KEY` exist — the encryption key is required to restore, so a
 copy must be kept outside GitHub.
+
+## Uploads and storage
+
+`services/storage.js` writes to the `FileBlobs` table (or Cloudinary when
+configured) and creates that table on first use, so a fresh database does not
+break a form. `removeFile` swallows every failure — an incomplete Cloudinary
+setup used to throw straight out of the request.
+
+## Known gaps
+
+`news-awareness.yml` and `seva-reels.yml` have only `workflow_dispatch`, so
+their "daily" reels never run on their own. Add a `schedule:` block to the `on:`
+mapping to automate them; both need a decision about posting unattended.
