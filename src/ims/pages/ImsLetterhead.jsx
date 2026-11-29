@@ -203,6 +203,15 @@ export default function ImsLetterhead() {
     finally { setBusy(''); }
   };
 
+  // Row actions work on a stored record, not on the sheet being edited, so they
+  // must not be blocked by the "write something first" guard on the form.
+  const runRow = async (key, task) => {
+    setBusy(key); setNotice(null);
+    try { await task(); }
+    catch (e) { say((hindi ? 'कार्य पूरा नहीं हुआ: ' : 'Action failed: ') + (e.message || 'Unknown error'), 'err'); }
+    finally { setBusy(''); }
+  };
+
   const doPreview = () => run('preview', async () => {
     const result = await previewLetterPdf(pdfForm, { lang: pdfLang, watermark });
     if (result.opened) say(hindi ? 'PDF नए टैब में खुला है।' : 'PDF opened in a new tab.');
@@ -263,7 +272,7 @@ export default function ImsLetterhead() {
     } catch (e) { say((hindi ? 'साझा नहीं हो सका: ' : 'Could not share: ') + (e.message || ''), 'warn'); }
   };
 
-  const doDelete = () => run('delete', async () => {
+  const doDelete = () => runRow('delete', async () => {
     const target = deleteFor;
     await ims.letterDelete(target.id);
     setDeleteFor(null);
@@ -304,14 +313,14 @@ export default function ImsLetterhead() {
     setCustomSignatoryName('');
   };
 
-  const doAmend = (row) => run('amend', async () => {
+  const doAmend = (row) => runRow('amend', async () => {
     const copy = await ims.letterAmend(row.id, {});
     setDraft(copy); setOpenRow(null); setF(rowToForm(copy));
     loadRows();
     say(hindi ? 'संशोधन हेतु नया मसौदा खुल गया। पुराना संस्करण सुरक्षित है।' : 'A new draft version is open. The issued version stays in the file.');
   });
 
-  const doCancel = () => run('cancel', async () => {
+  const doCancel = () => runRow('cancel', async () => {
     const row = cancelFor;
     if (!row) return;
     await ims.letterCancel(row.id, cancelReason.trim());
