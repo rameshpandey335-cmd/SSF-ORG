@@ -162,3 +162,14 @@ setup used to throw straight out of the request.
 `news-awareness.yml` and `seva-reels.yml` have only `workflow_dispatch`, so
 their "daily" reels never run on their own. Add a `schedule:` block to the `on:`
 mapping to automate them; both need a decision about posting unattended.
+
+Register PDF tables (`src/ims/pdf.js`) print Latin text only: jsPDF cannot shape
+Devanagari, so `latin()` keeps the English half of a bilingual title and a
+Hindi-only cell prints empty. The CSV and Excel exports keep the full text. Use
+`csvCell()` from `src/ims/excel.js` for any new CSV writer so typed text is never
+run as a spreadsheet formula.
+
+The IMS token is one shared secret, so a record cannot learn who saved it from the
+token. The admin panel sends `x-office-actor` / `x-office-actor-name` (the login
+name kept in `localStorage.ssf_admin_user`) and `services/ims/resource.js` stores
+it in `createdBy` / `updatedBy` and in the audit trail.
