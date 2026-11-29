@@ -187,6 +187,7 @@ function normalise(payload = {}) {
   const category = categoryCode(merged.category || merged.letterCategory || payload.docType) || 'LETTER';
   return {
     category,
+    heading: text(merged.heading, 200),
     subject: text(merged.subject, 400),
     body: text(merged.body, 20000),
     toName: text(merged.toName, 200),

@@ -58,7 +58,7 @@ const initialLetter = () => ({
   issueDate: today(),
   letterType: LETTER_TYPES[0].en,
   toName: '', toDesignation: '', toOrg: '', toAddress: '', toEmail: '',
-  subject: '', salutation: 'आदरणीय महोदय / महोदया,', body: '', closing: '',
+  heading: '', subject: '', salutation: 'आदरणीय महोदय / महोदया,', body: '', closing: '',
   enclosures: '', cc: '',
   meetings: [],
   signatoryName: 'Amit Kumar Pandey',
@@ -78,6 +78,7 @@ const rowToForm = (row) => {
     ...initialLetter(),
     category: d.category || 'NOTICE',
     issueDate: row.issueDate || d.issueDate || today(),
+    heading: d.heading || '',
     subject: d.subject || '',
     body: d.body || '',
     toName: d.toName || '', toDesignation: d.toDesignation || '', toOrg: d.toOrg || '',
@@ -127,6 +128,7 @@ export default function ImsLetterhead() {
 
   const payload = useMemo(() => ({
     category: f.category,
+    heading: f.heading,
     subject: f.subject,
     body: f.body,
     toName: f.toName, toDesignation: f.toDesignation, toOrg: f.toOrg,
@@ -423,6 +425,7 @@ export default function ImsLetterhead() {
               <div><label className={label}>{hindi ? 'विभाग / संस्था' : 'Department / organisation'}</label><input className={cls} value={f.toOrg} disabled={readonly} onChange={(e) => set('toOrg', e.target.value)} /></div>
               <div><label className={label}>{hindi ? 'ई-मेल (साझा करने हेतु)' : 'Email (for sharing)'}</label><input className={cls} value={f.toEmail} disabled={readonly} onChange={(e) => set('toEmail', e.target.value)} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'पता' : 'Address'}</label><input className={cls} value={f.toAddress} disabled={readonly} onChange={(e) => set('toAddress', e.target.value)} /></div>
+              <div className="sm:col-span-2"><label className={label}>{hindi ? 'शीर्षक (वैकल्पिक — विषय के ऊपर छपेगा)' : 'Heading (optional — prints above the subject)'}</label><input className={cls} value={f.heading} disabled={readonly} onChange={(e) => set('heading', e.target.value)} placeholder={hindi ? 'जैसे: ग्रामीण विकास एवं जनभागीदारी पहल' : 'e.g. Rural development and public participation'} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'विषय' : 'Subject'}</label><input className={cls} value={f.subject} disabled={readonly} onChange={(e) => set('subject', e.target.value)} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'संबोधन' : 'Salutation'}</label><input className={cls} value={f.salutation} disabled={readonly} onChange={(e) => set('salutation', e.target.value)} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'पत्र की सामग्री' : 'Letter body'}</label><textarea className={cls + ' min-h-[220px] resize-y leading-6'} value={f.body} disabled={readonly} onChange={(e) => set('body', e.target.value)} /></div>
