@@ -23,7 +23,7 @@ const KEY_PAGES = [
   { href: '/ims/meetings', icon: 'CalendarClock', en: 'Meetings', hi: 'बैठकें' },
   { href: '/ims/r/resolutions', icon: 'Gavel', en: 'Resolutions', hi: 'संकल्प' },
   { href: '/ims/members', icon: 'IdCard', en: 'Members', hi: 'सदस्य' },
-  { href: '/ims/membership-contributions', icon: 'Coins', en: 'Membership fee', hi: 'सदस्यता शुल्क' },
+  { href: '/ims/fee-collection', icon: 'Coins', en: 'Fee collection', hi: 'शुल्क संग्रह' },
   { href: '/ims/r/policies', icon: 'FileText', en: 'Policies', hi: 'नीतियाँ' },
   { href: '/ims/r/compliance', icon: 'ShieldCheck', en: 'Compliance & filings', hi: 'अनुपालन' },
   { href: '/ims/managing-committee', icon: 'UserTie', en: 'Managing Committee', hi: 'प्रबंधकारिणी समिति' },

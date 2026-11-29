@@ -23,7 +23,7 @@ const MAP = [
   {
     en: 'Membership', hi: 'सदस्यता', icon: 'UsersRound', items: [
       { r: 'members', en: 'Member register', hi: 'सदस्य पंजिका', p: 'Admission, category, decision, termination', href: '/ims/members' },
-      { r: 'membershipContributions', en: 'Membership fee receipts', hi: 'सदस्यता शुल्क रसीद', p: 'Money received from members, receipt-wise', href: '/ims/membership-contributions' },
+      { r: 'membershipContributions', en: 'Membership fee receipts', hi: 'सदस्यता शुल्क रसीद', p: 'Money received from members, receipt-wise', href: '/ims/fee-collection' },
       { r: 'volunteers', en: 'Volunteers', hi: 'स्वयंसेवक', p: 'Skills, availability, consent', href: '/ims/volunteer-network' },
       { r: 'volunteerTasks', en: 'Volunteer task log', hi: 'स्वयंसेवक कार्य', p: 'What each volunteer actually did' },
       { r: 'volunteerFunds', en: 'Volunteer-raised funds', hi: 'स्वयंसेवक संग्रह', p: 'Money collected through volunteers' },

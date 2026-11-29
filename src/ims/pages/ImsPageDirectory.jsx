@@ -23,7 +23,8 @@ const GROUPS = [
     en: 'Members', hi: 'सदस्य', icon: 'UsersRound',
     items: [
       { href: '/ims/members', icon: 'IdCard', en: 'Member register', hi: 'सदस्य पंजिका' },
-      { href: '/ims/membership-contributions', icon: 'Coins', en: 'Membership fee receipts', hi: 'सदस्यता शुल्क रसीद' },
+      { href: '/ims/fee-collection', icon: 'Coins', en: 'Fee collection — issue a receipt', hi: 'शुल्क संग्रह — रसीद काटें' },
+      { href: '/ims/membership-contributions', icon: 'Receipt', en: 'Membership fee register', hi: 'सदस्यता शुल्क पंजिका' },
       { href: '/ims/contacts', icon: 'Phone', en: 'Contact directory', hi: 'संपर्क निर्देशिका' },
       { href: '/ims/volunteer-network', icon: 'HeartHandshake', en: 'Volunteer & professional network', hi: 'स्वयंसेवक एवं प्रोफेशनल नेटवर्क' },
     ],
