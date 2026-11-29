@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const { models } = require('../models/ims');
 const { Op } = require('sequelize');
+const sequelize = require('../config/database');
 const res = require('../services/ims/resource');
 const { mainDashboard, moduleDashboard } = require('../services/ims/dashboard');
 const { person360 } = require('../services/ims/person360');
@@ -482,6 +483,43 @@ router.get('/ims/submissions', wrap(async (req, r) => r.json({ records: await su
 router.get('/ims/submissions/summary', wrap(async (_req, r) => r.json(await submissions.summary())));
 router.put('/ims/submissions/note/:id', wrap(async (req, r) => r.json(await submissions.updateNote(req.params.id, req.body || {}))));
 router.delete('/ims/submissions/:id', wrap(async (req, r) => r.json(await submissions.remove(req.params.id))));
+
+// ---- where the data actually lives ---------------------------------------
+// "Which server is my book sitting on?" — the question a non-technical office
+// asks and no dashboard answers in plain words. Host and database only; the
+// user, password and connection string never leave the server.
+router.get('/ims/system/database', wrap(async (_req, r) => {
+  const cfg = sequelize.config || {};
+  const host = String(cfg.host || '');
+  const provider = /neon\.tech/i.test(host) ? 'Neon'
+    : /supabase/i.test(host) ? 'Supabase'
+      : /rlwy\.net|railway/i.test(host) ? 'Railway'
+        : /render\.com/i.test(host) ? 'Render Postgres'
+          : /aivencloud/i.test(host) ? 'Aiven'
+            : /prisma\.io/i.test(host) ? 'Prisma Postgres'
+              : /localhost|127\.0\.0\.1/.test(host) ? 'Local machine' : 'Unknown';
+  let facts = {};
+  try {
+    const [rows] = await sequelize.query(
+      `select current_database() as db,
+              split_part(version(), ' ', 2) as version,
+              pg_size_pretty(pg_database_size(current_database())) as size,
+              (select count(*) from information_schema.tables where table_schema = 'public') as tables`,
+    );
+    facts = rows[0] || {};
+  } catch (e) { facts = { error: e.message }; }
+  r.json({
+    provider,
+    host,
+    port: cfg.port || null,
+    database: facts.db || cfg.database || null,
+    version: facts.version || null,
+    size: facts.size || null,
+    tables: facts.tables != null ? Number(facts.tables) : null,
+    ssl: Boolean(cfg.dialectOptions && cfg.dialectOptions.ssl),
+    checkedAt: new Date().toISOString(),
+  });
+}));
 
 // ---- generic CRUD for every resource --------------------------------------
 router.get('/ims/:resource', wrap(async (req, r) => r.json(await res.list(req.params.resource, req.query))));
