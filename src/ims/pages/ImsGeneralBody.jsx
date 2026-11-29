@@ -176,6 +176,26 @@ export default function ImsGeneralBody() {
           </div>
         )}
       </Card>
+
+      <Card className="mt-4 p-4">
+        <h2 className="mb-2 text-sm font-black uppercase tracking-wide text-slate-600">
+          {hi ? 'सदस्यता से आम सभा तक — नियम' : 'From membership to General Body — the rule'}
+        </h2>
+        <ol className="grid gap-2 text-[13px] leading-6 text-slate-600 md:grid-cols-4">
+          <li className="rounded-lg bg-slate-50 p-3">
+            <b>1.</b> {hi ? 'व्यक्ति आवेदन करता है; प्रवेश प्रबंधकारिणी समिति के प्रस्ताव से होता है (नियम 9)।' : 'A person applies; admission is by a Managing Committee decision (Rule 9).'}
+          </li>
+          <li className="rounded-lg bg-slate-50 p-3">
+            <b>2.</b> {hi ? 'सदस्यता शुल्क की रसीद कटने पर ही सदस्य पंजिका में प्रविष्टि होती है (नियम 11)।' : 'The member register is updated only after the membership fee receipt is issued (Rule 11).'}
+          </li>
+          <li className="rounded-lg bg-slate-50 p-3">
+            <b>3.</b> {hi ? 'आम सभा में कोई अलग सदस्यता नहीं — जो भी शुल्क सहित सदस्य है, वह आम सभा का सदस्य है।' : 'There is no separate General Body membership — every fee-paid member is a General Body member.'}
+          </li>
+          <li className="rounded-lg bg-slate-50 p-3">
+            <b>4.</b> {hi ? 'किसको रखना है यह समिति तय करती है; आम सभा उसे हटा भी सकती है (नियम 9)।' : 'The Committee decides who is admitted; the General Body can remove a member (Rule 9).'}
+          </li>
+        </ol>
+      </Card>
     </ImsLayout>
   );
 }
