@@ -7,6 +7,7 @@ import { useLang } from '../LangContext';
 // does not exist for the person using it.
 const PAGES = [
   { href: '/ims/registers', icon: 'BookMarked', en: 'All registers (statutory + working)', hi: 'सभी पंजिकाएँ (नियमावली + संचालन)' },
+  { href: '/ims/general-body', icon: 'Users', en: 'General Body (Aam Sabha)', hi: 'आम सभा (सदस्य एवं बैठकें)' },
   { href: '/ims/governance-calendar', icon: 'CalendarDays', en: 'Governance calendar & deadlines', hi: 'शासन कैलेंडर एवं समय-सीमाएँ' },
   { href: '/ims/meetings', icon: 'CalendarClock', en: 'Meetings, notices, quorum', hi: 'बैठकें, सूचनाएँ, कोरम' },
   { href: '/ims/r/resolutions', icon: 'Gavel', en: 'Resolutions', hi: 'संकल्प' },

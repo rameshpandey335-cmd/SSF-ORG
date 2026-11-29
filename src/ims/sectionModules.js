@@ -54,6 +54,7 @@ export const SECTIONS = {
       ] },
       { labelKey: 'grp_meetings', items: [
         { key: 'governance_calendar', shortKey: 'governance_calendar', icon: 'CalendarDays', path: '/ims/governance-calendar' },
+        { key: 'general_body', shortKey: 'general_body', icon: 'Users', path: '/ims/general-body' },
         { key: 'meetings', shortKey: 'meetings_nav', icon: 'CalendarClock', path: '/ims/meetings', resource: 'meetings' },
         { key: 'online_meetings', icon: 'Video', path: '/ims/meetings', resource: 'meetings' },
         { key: 'agenda', shortKey: 'agenda', icon: 'ListOrdered', resource: 'meetings' },

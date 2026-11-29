@@ -7,6 +7,7 @@ import { ims } from '../api';
 import { parseBlocks, renderBlocks, slugifyHeading } from '../markdown';
 import { exportManualPdf } from '../pdf';
 import { POLICY_MANUAL_MARKDOWN, POLICY_MANUAL_META, POLICY_AREAS } from '../data/policyManual';
+import { POLICY_MANUAL_MARKDOWN_EN } from '../data/policyManualEn';
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const downloadText = (text, name) => {
@@ -32,7 +33,9 @@ export default function ImsPolicies() {
     return () => { live = false; };
   }, []);
 
-  const blocks = useMemo(() => parseBlocks(POLICY_MANUAL_MARKDOWN), []);
+  // The portal language switch selects the edition of the same manual.
+  const manualText = lang === 'hi' ? POLICY_MANUAL_MARKDOWN : POLICY_MANUAL_MARKDOWN_EN;
+  const blocks = useMemo(() => parseBlocks(manualText), [manualText]);
   const chapters = useMemo(
     () => blocks.filter((b) => b.type === 'heading' && b.level <= 2).map((b) => ({ id: slugifyHeading(b.text), text: b.text, level: b.level })),
     [blocks],
@@ -96,8 +99,8 @@ export default function ImsPolicies() {
         actions={(
           <div className="flex flex-wrap gap-2">
             <Button variant="hero" icon="Printer" onClick={() => window.print()}>{t('print')}</Button>
-            <Button variant="hero" icon="FileDown" onClick={() => doPdf(POLICY_MANUAL_MARKDOWN, 'ssf-policy-manual.pdf')} disabled={busy}>{t('download_pdf')}</Button>
-            <Button variant="hero" icon="FileText" onClick={() => downloadText(POLICY_MANUAL_MARKDOWN, 'ssf-policy-manual.md')}>{t('download')} MD</Button>
+            <Button variant="hero" icon="FileDown" onClick={() => doPdf(manualText, `ssf-policy-manual-${lang}.pdf`)} disabled={busy}>{t('download_pdf')}</Button>
+            <Button variant="hero" icon="FileText" onClick={() => downloadText(manualText, `ssf-policy-manual-${lang}.md`)}>{t('download')} MD</Button>
           </div>
         )}
       >
