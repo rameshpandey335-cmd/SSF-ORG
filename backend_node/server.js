@@ -22,6 +22,18 @@ const sequelize = require('./config/database');
 const { ensureColumns } = require('./services/ensureColumns');
 
 const app = express();
+
+// A single stray promise must not take the whole office offline. Node exits on
+// an unhandled rejection by default, which on a free instance reads as
+// "service crashed" and restarts the API — the emails the Foundation kept
+// getting. Log loudly and keep serving; the request that failed still reports
+// its own error to the caller.
+process.on('unhandledRejection', (reason) => {
+    console.error('⚠️ Unhandled rejection (service kept running):', (reason && reason.stack) || reason);
+});
+process.on('uncaughtException', (err) => {
+    console.error('❌ Uncaught exception (service kept running):', (err && err.stack) || err);
+});
 const PORT = process.env.PORT || 5000;
 
 const { emailConfigured } = require('./services/mailer');

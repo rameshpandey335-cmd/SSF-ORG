@@ -513,7 +513,7 @@ export default function ImsLetterhead() {
                         <tr key={r.id} className="hover:bg-slate-50">
                           <td className="p-2.5 font-bold text-[#12345A]">{d.referenceNo || '—'}<div className="font-mono text-[10px] font-normal text-slate-400">{r.recordId}</div></td>
                           <td className="p-2.5"><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || 'bg-slate-100 text-slate-600')}>{r.status}</span></td>
-                          <td className="max-w-[220px] p-2.5"><button type="button" onClick={() => openLetter(r)} className="truncate text-left hover:underline">{d.subject || r.title || '—'}</button></td>
+                          <td className="max-w-[220px] p-2.5"><button type="button" onClick={() => openLetter(r)} className="block w-full truncate text-left hover:underline">{d.subject || r.title || '—'}</button></td>
                           <td className="p-2.5">{r.issueDate || d.issueDate || '—'}</td>
                           <td className="p-2.5 text-right">
                             <div className="inline-flex items-center gap-2">

@@ -128,6 +128,15 @@ async function fontFaceCss() {
       @font-face{font-family:'SSFDevanagari';src:url(${reg}) format('truetype');font-weight:400;font-style:normal;}
       @font-face{font-family:'SSFDevanagari';src:url(${bold}) format('truetype');font-weight:700;font-style:normal;}`;
   } catch { fontCss = ''; }
+  // The raster step clones the whole document, so the faces must live in
+  // <head>: html2canvas awaits the clone's font set and would otherwise draw
+  // with a fallback that has no Devanagari glyphs (empty boxes).
+  if (fontCss && typeof document !== 'undefined' && !document.querySelector('style[data-ssf-fonts]')) {
+    const el = document.createElement('style');
+    el.setAttribute('data-ssf-fonts', '');
+    el.textContent = fontCss;
+    document.head.appendChild(el);
+  }
   return fontCss;
 }
 
@@ -137,9 +146,10 @@ async function ensureFonts() {
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     await Promise.all([
-      "700 18px 'SSFLatin'", "400 13px 'SSFLatin'",
-      "400 13px 'SSFDevanagari'", "700 14px 'SSFDevanagari'",
+      "400 12px 'SSFLatin'", "600 12px 'SSFLatin'", "700 12px 'SSFLatin'", "800 12px 'SSFLatin'",
+      "400 12px 'SSFDevanagari'", "700 12px 'SSFDevanagari'",
     ].map((f) => document.fonts.load(f).catch(() => {})));
+    await document.fonts.ready;
   } catch { /* fonts optional */ }
 }
 
@@ -155,7 +165,7 @@ const BASE_CSS = `
   * { box-sizing: border-box; margin: 0; padding: 0; }
   .lh {
     width: ${PAGE_W_PX}px; background: #ffffff; color: ${INK};
-    font-family: 'SSFLatin', system-ui, sans-serif;
+    font-family: 'SSFLatin', 'SSFDevanagari', system-ui, sans-serif;
     font-size: 12.4px; line-height: 1.6; -webkit-font-smoothing: antialiased;
     position: relative;
   }
@@ -197,7 +207,7 @@ const BASE_CSS = `
   .lh-tag .en { color: ${MUTED}; font-weight: 600; }
 
   .lh-ref {
-    flex: 0 0 122px; width: 122px; min-width: 0; padding: 7px 7px 5px 9px;
+    flex: 0 0 150px; width: 150px; min-width: 0; padding: 7px 8px 5px 9px;
     border-left: 2px solid ${GOLD}; border-radius: 0 5px 5px 0;
     background: linear-gradient(135deg, #F7F9FC 0%, #EEF3F8 100%);
     text-align: right;
@@ -205,7 +215,7 @@ const BASE_CSS = `
   .lh-ref .cap { font-size: 6.4px; font-weight: 800; letter-spacing: .06em; line-height: 1.35; text-transform: uppercase; color: ${MUTED}; overflow-wrap: anywhere; }
   .lh-ref .row { margin-top: 8px; }
   .lh-ref .k { font-size: 7px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: ${TEAL}; }
-  .lh-ref .v { margin-top: 2px; font-size: 9.2px; font-weight: 700; color: ${NAVY}; overflow-wrap: anywhere; word-break: break-word; }
+  .lh-ref .v { margin-top: 2px; font-size: 8.4px; font-weight: 700; color: ${NAVY}; overflow-wrap: anywhere; word-break: break-word; }
 
   /* Two-tone double rule closing the masthead. */
   .lh-rule { height: 1.6px; background: ${NAVY}; }
@@ -271,7 +281,7 @@ const BASE_CSS = `
   .lh-sign .desig { font-size: 10px; color: ${INK}; }
 
   /* ---- meeting programme (notices) ----------------------------------- */
-  .lh-meet { margin-top: 14px; padding: 10px 13px; border: 1px solid ${SOFT_BLUE}; border-left: 3px solid ${TEAL}; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, #F6FAF8 0%, #FDFEFE 100%); break-inside: avoid; }
+  .lh-meet { margin-top: 14px; padding: 10px 13px; border: 1px solid ${SOFT_BLUE}; border-left: 3px solid ${TEAL}; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, #F6FAF8 0%, #FDFEFE 100%); }
   .lh-meet .lbl { font-size: 8.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: ${TEAL}; }
   .lh-meet .item { display: flex; gap: 8px; margin-top: 8px; break-inside: avoid; }
   .lh-meet .num { flex: 0 0 16px; font-size: 11.5px; font-weight: 800; color: ${NAVY}; }
@@ -417,6 +427,7 @@ function footerHtml(f, page, pages) {
 export async function letterheadPreviewHtml(f, { lang = 'both', watermark = true } = {}) {
   const mark = watermark ? await watermarkDataUrl() : null;
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"/>
+<base href="${typeof location !== 'undefined' ? location.origin : ''}/"/>
 <title>${esc(f.letterNo || 'SSF Letterhead')}</title>
 <style>${await fontFaceCss()}
   html,body{margin:0;padding:0;background:#8a97a3;}
