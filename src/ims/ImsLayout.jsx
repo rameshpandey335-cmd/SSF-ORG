@@ -117,9 +117,9 @@ export default function ImsLayout({ children, active }) {
           <button className="lg:hidden rounded p-2 hover:bg-white/10" onClick={() => setOpen(o => !o)} aria-label="Menu" aria-expanded={open}>
             <Icons.Menu size={22} />
           </button>
-          <Link to="/ims" className="flex items-center gap-2">
-            <img src={logoImg} alt="SSF logo" className="h-10 w-10 rounded-lg bg-white p-1 object-contain" />
-            <span className="leading-tight">
+          <Link to="/ims" className="flex shrink-0 items-center gap-2">
+            <img src={logoImg} alt="SSF logo" className="h-10 w-10 shrink-0 rounded-lg bg-white p-1 object-contain" />
+            <span className="hidden leading-tight sm:block">
               <span className="block text-sm font-bold tracking-wide">{t('app_name')}</span>
               <span className="block text-[10px] text-white/70">{t('management_system')}</span>
             </span>
@@ -156,10 +156,10 @@ export default function ImsLayout({ children, active }) {
             )}
           </form>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <a href="/admin" title={t('back_to_admin_title')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F7A814] px-3 py-1.5 text-xs font-bold text-[#12345A] shadow-sm transition-colors hover:bg-[#ffbe3d]">
-              <Icons.ArrowLeft size={14} /> <span className="hidden sm:inline">{t('back_to_admin')}</span>
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F7A814] px-2.5 py-1.5 text-xs font-bold text-[#12345A] shadow-sm transition-colors hover:bg-[#ffbe3d] sm:px-3">
+              <Icons.ArrowLeft size={14} /> <span className="hidden lg:inline">{t('back_to_admin')}</span>
             </a>
             <a href="/" title="Back to website · वेबसाइट पर वापस"
               className="hidden items-center gap-1.5 rounded-lg border border-white/25 px-3 py-1.5 text-xs font-semibold hover:bg-white/10 sm:inline-flex">
@@ -167,7 +167,7 @@ export default function ImsLayout({ children, active }) {
             </a>
             <button onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
               aria-label={lang === 'en' ? 'Switch to Hindi' : 'Switch to English'}
-              className="rounded-lg border border-white/25 px-3 py-1.5 text-xs font-semibold hover:bg-white/10">
+              className="rounded-lg border border-white/25 px-2.5 py-1.5 text-xs font-semibold hover:bg-white/10 sm:px-3">
               {lang === 'en' ? 'हिंदी' : 'English'}
             </button>
             <button onClick={logout} title={t('logout')}
