@@ -226,15 +226,29 @@ export default function ImsNoticeGenerator() {
         {members && (
           <div className="divide-y divide-slate-100">
             {notices.length === 0 && <p className="p-4 text-sm text-slate-400">{hi ? 'कोई सूचना नहीं' : 'No notices yet'}</p>}
-            {notices.slice(0, 12).map((n) => (
-              <div key={n.id} className="flex items-start gap-3 px-4 py-2.5">
-                <span className="mt-1 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-black text-slate-500">{n.recordId}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-bold text-[#12345A]">{n.subject}</span>
-                  <span className="text-[11px] text-slate-400">{n.noticeType} · {n.deliveryStatus || '—'}</span>
-                </span>
-              </div>
-            ))}
+            {notices.slice(0, 12).map((n) => {
+              const st = STATUS[String(n.deliveryStatus || 'draft').toLowerCase()] || STATUS.draft;
+              return (
+                <div key={n.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-black text-slate-500">{n.recordId}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-bold text-[#12345A]">{n.subject}</span>
+                    <span className="text-[11px] text-slate-400">{n.noticeType}</span>
+                  </span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold ${st.cls}`}>{hi ? st.hi : st.en}</span>
+                  <span className="flex gap-1">
+                    <button type="button" onClick={() => mark(n, 'sent')}
+                      className="rounded border border-sky-200 bg-sky-50 px-2 py-1 text-[10.5px] font-bold text-sky-700">
+                      {hi ? 'भेज दी' : 'Mark sent'}
+                    </button>
+                    <button type="button" onClick={() => mark(n, 'acknowledged')}
+                      className="rounded border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10.5px] font-bold text-emerald-700">
+                      {hi ? 'पावती' : 'Acknowledged'}
+                    </button>
+                  </span>
+                </div>
+              );
+            })}
           </div>
         )}
       </Card>

@@ -27,7 +27,8 @@ const KEY_PAGES = [
   { href: '/ims/money-chain', icon: 'ArrowLeftRight', en: 'Money chain', hi: 'पैसे की कड़ी' },
   { href: '/ims/fee-collection', icon: 'Coins', en: 'Fee collection', hi: 'शुल्क संग्रह' },
   { href: '/ims/r/policies', icon: 'FileText', en: 'Policies', hi: 'नीतियाँ' },
-  { href: '/ims/r/compliance', icon: 'ShieldCheck', en: 'Compliance & filings', hi: 'अनुपालन' },
+  { href: '/ims/compliance-calendar', icon: 'ShieldCheck', en: 'Compliance & CSR', hi: 'अनुपालन एवं CSR' },
+  { href: '/ims/r/compliance', icon: 'ClipboardCheck', en: 'Compliance register', hi: 'अनुपालन रजिस्टर' },
   { href: '/ims/managing-committee', icon: 'UserTie', en: 'Managing Committee', hi: 'प्रबंधकारिणी समिति' },
 ];
 

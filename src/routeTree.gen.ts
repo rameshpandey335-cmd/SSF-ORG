@@ -116,6 +116,7 @@ import { Route as ImsDataRouteImport } from './routes/ims/data'
 import { Route as ImsCorrespondenceRouteImport } from './routes/ims/correspondence'
 import { Route as ImsContactsRouteImport } from './routes/ims/contacts'
 import { Route as ImsConstitutionRouteImport } from './routes/ims/constitution'
+import { Route as ImsComplianceCalendarRouteImport } from './routes/ims/compliance-calendar'
 import { Route as ImsComplaintsRouteImport } from './routes/ims/complaints'
 import { Route as ImsCashBookRouteImport } from './routes/ims/cash-book'
 import { Route as ImsCasesRouteImport } from './routes/ims/cases'
@@ -676,6 +677,11 @@ const ImsConstitutionRoute = ImsConstitutionRouteImport.update({
   path: '/ims/constitution',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsComplianceCalendarRoute = ImsComplianceCalendarRouteImport.update({
+  id: '/ims/compliance-calendar',
+  path: '/ims/compliance-calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsComplaintsRoute = ImsComplaintsRouteImport.update({
   id: '/ims/complaints',
   path: '/ims/complaints',
@@ -867,6 +873,7 @@ export interface FileRoutesByFullPath {
   '/ims/cases': typeof ImsCasesRoute
   '/ims/cash-book': typeof ImsCashBookRoute
   '/ims/complaints': typeof ImsComplaintsRoute
+  '/ims/compliance-calendar': typeof ImsComplianceCalendarRoute
   '/ims/constitution': typeof ImsConstitutionRoute
   '/ims/contacts': typeof ImsContactsRoute
   '/ims/correspondence': typeof ImsCorrespondenceRoute
@@ -997,6 +1004,7 @@ export interface FileRoutesByTo {
   '/ims/cases': typeof ImsCasesRoute
   '/ims/cash-book': typeof ImsCashBookRoute
   '/ims/complaints': typeof ImsComplaintsRoute
+  '/ims/compliance-calendar': typeof ImsComplianceCalendarRoute
   '/ims/constitution': typeof ImsConstitutionRoute
   '/ims/contacts': typeof ImsContactsRoute
   '/ims/correspondence': typeof ImsCorrespondenceRoute
@@ -1129,6 +1137,7 @@ export interface FileRoutesById {
   '/ims/cases': typeof ImsCasesRoute
   '/ims/cash-book': typeof ImsCashBookRoute
   '/ims/complaints': typeof ImsComplaintsRoute
+  '/ims/compliance-calendar': typeof ImsComplianceCalendarRoute
   '/ims/constitution': typeof ImsConstitutionRoute
   '/ims/contacts': typeof ImsContactsRoute
   '/ims/correspondence': typeof ImsCorrespondenceRoute
@@ -1262,6 +1271,7 @@ export interface FileRouteTypes {
     | '/ims/cases'
     | '/ims/cash-book'
     | '/ims/complaints'
+    | '/ims/compliance-calendar'
     | '/ims/constitution'
     | '/ims/contacts'
     | '/ims/correspondence'
@@ -1392,6 +1402,7 @@ export interface FileRouteTypes {
     | '/ims/cases'
     | '/ims/cash-book'
     | '/ims/complaints'
+    | '/ims/compliance-calendar'
     | '/ims/constitution'
     | '/ims/contacts'
     | '/ims/correspondence'
@@ -1523,6 +1534,7 @@ export interface FileRouteTypes {
     | '/ims/cases'
     | '/ims/cash-book'
     | '/ims/complaints'
+    | '/ims/compliance-calendar'
     | '/ims/constitution'
     | '/ims/contacts'
     | '/ims/correspondence'
@@ -1651,6 +1663,7 @@ export interface RootRouteChildren {
   ImsCasesRoute: typeof ImsCasesRoute
   ImsCashBookRoute: typeof ImsCashBookRoute
   ImsComplaintsRoute: typeof ImsComplaintsRoute
+  ImsComplianceCalendarRoute: typeof ImsComplianceCalendarRoute
   ImsConstitutionRoute: typeof ImsConstitutionRoute
   ImsContactsRoute: typeof ImsContactsRoute
   ImsCorrespondenceRoute: typeof ImsCorrespondenceRoute
@@ -2456,6 +2469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsConstitutionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/compliance-calendar': {
+      id: '/ims/compliance-calendar'
+      path: '/ims/compliance-calendar'
+      fullPath: '/ims/compliance-calendar'
+      preLoaderRoute: typeof ImsComplianceCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/complaints': {
       id: '/ims/complaints'
       path: '/ims/complaints'
@@ -2715,6 +2735,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsCasesRoute: ImsCasesRoute,
   ImsCashBookRoute: ImsCashBookRoute,
   ImsComplaintsRoute: ImsComplaintsRoute,
+  ImsComplianceCalendarRoute: ImsComplianceCalendarRoute,
   ImsConstitutionRoute: ImsConstitutionRoute,
   ImsContactsRoute: ImsContactsRoute,
   ImsCorrespondenceRoute: ImsCorrespondenceRoute,
