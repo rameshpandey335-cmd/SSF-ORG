@@ -106,7 +106,7 @@ export default function ImsDashboard() {
         <div className="space-y-7">
           {/* 1. Organisation Overview */}
           <Section title={t('organisation_overview')} icon="Building2" count={7}>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <Kpi icon="UserRound" label={t('persons')} value={data.organisation.persons} tone="navy" />
               <Kpi icon="IdCard" label={t('members')} value={data.organisation.members} tone="blue" />
               <Kpi icon="Handshake" label={t('donors')} value={data.organisation.donors} tone="orange" />

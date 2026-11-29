@@ -45,7 +45,7 @@ export function Kpi({ icon, label, value, tone = 'navy' }) {
       <div className="relative flex items-center gap-3.5">
         <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br shadow-sm ring-1 ring-black/5 ${tones[tone]}`}><I size={21} /></span>
         <span className="min-w-0">
-          <span className="block truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</span>
+          <span className="block text-[11px] font-semibold uppercase leading-tight tracking-wider text-slate-400">{label}</span>
           <span className="block truncate text-[22px] font-black leading-tight tracking-tight text-[#12345A]">{value}</span>
         </span>
       </div>
