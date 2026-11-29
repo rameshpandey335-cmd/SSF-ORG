@@ -2,14 +2,30 @@
 import jsPDF from 'jspdf';
 
 const NAVY = [0, 35, 68];
+
+// jsPDF has no Indic shaping (see letterheadPdf.js), so Devanagari in a table
+// cell would silently vanish. Keep the Latin half of a bilingual title and
+// drop the rest instead of printing a truncated word.
+const DEVANAGARI = /[\u0900-\u097F]+/g;
+const latin = (value) => String(value)
+  .replace(DEVANAGARI, ' ')
+  .replace(/\s{2,}/g, ' ')
+  .replace(/[\s/·,-]+$/, '')
+  .trim();
 const ORANGE = [255, 102, 0];
 const GREY = [100, 116, 139];
 
 /** Export a list of records to a branded, paginated PDF table. */
-export function exportRecordsPdf({ title, subtitle, records, columns, lang = 'en' }) {
+export function exportRecordsPdf({ title, subtitle, records, columns }) {
   if (!records || !records.length) return false;
   const cols = columns || Object.keys(records[0]).filter((k) => typeof records[0][k] !== 'object').slice(0, 8);
   const doc = new jsPDF({ orientation: 'landscape' });
+  const fit = (text, maxWidth) => {
+    if (doc.getTextWidth(text) <= maxWidth) return text;
+    let out = text;
+    while (out.length > 1 && doc.getTextWidth(out + '…') > maxWidth) out = out.slice(0, -1);
+    return out + '…';
+  };
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
 
@@ -31,7 +47,7 @@ export function exportRecordsPdf({ title, subtitle, records, columns, lang = 'en
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(9);
     const colW = (pageW - 28) / cols.length;
-    cols.forEach((c, i) => doc.text(String(c).toUpperCase().slice(0, 18), 16 + i * colW, y + 5.5));
+    cols.forEach((c, i) => doc.text(fit(String(c).toUpperCase(), colW - 4), 16 + i * colW, y + 5.5));
     return y + 8;
   };
 
@@ -46,7 +62,7 @@ export function exportRecordsPdf({ title, subtitle, records, columns, lang = 'en
   }
   doc.setTextColor(...GREY);
   doc.setFontSize(9);
-  doc.text(`${records.length} records · ${lang === 'hi' ? 'कुल' : 'total'}`, 14, 44);
+  doc.text(`Total: ${records.length}`, 14, 44);
 
   let y = tableHead(50);
   const colW = (pageW - 28) / cols.length;
@@ -64,8 +80,8 @@ export function exportRecordsPdf({ title, subtitle, records, columns, lang = 'en
     }
     doc.setTextColor(30, 41, 59);
     cols.forEach((c, i) => {
-      const v = r[c] == null ? '' : String(r[c]);
-      doc.text(v.slice(0, 30), 16 + i * colW, y + 5);
+      const v = r[c] == null ? '' : latin(r[c]);
+      doc.text(fit(v, colW - 4), 16 + i * colW, y + 5);
     });
     y += 7;
   });
