@@ -48,6 +48,13 @@ export default function ImsGeneralBody() {
   }, [attendees]);
 
   const quorumNeeded = Math.ceil((activeMembers.length * 3) / 5);
+  // quorumRequired is stored as a fraction ("3/5"), a number, or blank.
+  const neededFor = (q) => {
+    const frac = String(q || '').match(/^(\d+)\s*\/\s*(\d+)$/);
+    if (frac) return Math.ceil((activeMembers.length * Number(frac[1])) / Number(frac[2]));
+    const n = Number(q);
+    return Number.isFinite(n) && n > 0 ? n : quorumNeeded;
+  };
   const lastAgm = gbMeetings.find((m) => /agm/i.test(m.meetingType || ''));
   const gbResolutions = useMemo(() => {
     const ids = new Set(gbMeetings.map((m) => m.id));
@@ -111,14 +118,14 @@ export default function ImsGeneralBody() {
               <tbody>
                 {gbMeetings.map((m) => {
                   const att = presentByMeeting[m.id] || { total: 0, present: 0 };
-                  const needed = m.quorumRequired || quorumNeeded;
-                  const ok = att.present >= Number(needed || 0) && att.present > 0;
+                  const needed = neededFor(m.quorumRequired);
+                  const ok = att.present >= needed && att.present > 0;
                   return (
                     <tr key={m.id} className="border-t border-slate-100">
                       <td className="py-2 font-semibold text-[#12345A]">{m.recordId || m.id}</td>
                       <td className="py-2">{m.meetingType || '—'}</td>
                       <td className="py-2">{m.meetingDate || '—'}</td>
-                      <td className="py-2">{needed || '—'}</td>
+                      <td className="py-2">{m.quorumRequired ? `${m.quorumRequired} (${needed})` : needed}</td>
                       <td className="py-2">{att.present || 0}</td>
                       <td className="py-2">
                         {att.present === 0
