@@ -343,7 +343,7 @@ export default function ImsLetterhead() {
         </section>
 
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(420px,0.9fr)]">
-          <section ref={editorRef} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+          <section ref={editorRef} className="min-w-0 space-y-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-black text-[#12345A]">{hindi ? 'पत्र का विवरण' : 'Letter details'}</h2>
@@ -498,7 +498,7 @@ export default function ImsLetterhead() {
             {notice && <div role={notice.tone === 'err' || notice.tone === 'warn' ? 'alert' : 'status'} className={'flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-semibold ' + (notice.tone === 'ok' ? 'bg-emerald-50 text-emerald-800' : notice.tone === 'warn' ? 'bg-amber-50 text-amber-900' : 'bg-red-50 text-red-800')}>{notice.tone === 'ok' ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <AlertTriangle size={16} className="mt-0.5 shrink-0" />}<span>{notice.text}</span></div>}
           </section>
 
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5">
             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div><h2 className="flex items-center gap-2 text-base font-black text-[#12345A]"><FileText size={17} className="text-[#176447]" />{hindi ? 'A4 पूर्वावलोकन' : 'A4 preview'}</h2><p className="mt-1 text-xs text-slate-500">{PAGE_W_MM} × {PAGE_H_MM} mm · {hindi ? 'यही लेआउट PDF में जाता है' : 'the same sheet the PDF uses'}</p></div>
