@@ -265,6 +265,12 @@ export default function ImsLetterhead() {
     }
   };
 
+  const serialOf = useMemo(() => {
+    const map = new Map();
+    [...rows].reverse().forEach((row, i) => map.set(row.id, i + 1));
+    return map;
+  }, [rows]);
+
   const shareRowVia = async (row, via) => {
     try {
       await shareLetterPdf(pdfFormFrom(row), { lang: pdfLang, via, pdfUrl: row.fileUrl || '' });
@@ -572,12 +578,13 @@ export default function ImsLetterhead() {
               <div className="relative mt-3"><FileText size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input className={cls + ' pl-9'} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={hindi ? 'क्रमांक, विषय या प्राप्तकर्ता खोजें' : 'Search reference, subject or recipient'} /></div>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-xs">
-                  <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="p-2.5">Ref. No.</th><th className="p-2.5">{hindi ? 'स्थिति' : 'Status'}</th><th className="p-2.5">{hindi ? 'विषय' : 'Subject'}</th><th className="p-2.5">{hindi ? 'दिनांक' : 'Date'}</th><th className="p-2.5 text-right">{hindi ? 'कार्य' : 'Actions'}</th></tr></thead>
+                  <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="p-2.5">S.No.</th><th className="p-2.5">Ref. No.</th><th className="p-2.5">{hindi ? 'स्थिति' : 'Status'}</th><th className="p-2.5">{hindi ? 'विषय' : 'Subject'}</th><th className="p-2.5">{hindi ? 'दिनांक' : 'Date'}</th><th className="p-2.5 text-right">{hindi ? 'कार्य' : 'Actions'}</th></tr></thead>
                   <tbody className="divide-y divide-slate-100">
                     {visibleRows.map((r) => {
                       const d = r.data || {};
                       return (
                         <tr key={r.id} className="hover:bg-slate-50">
+                          <td className="p-2.5 font-bold text-slate-400">{serialOf.get(r.id) || '—'}</td>
                           <td className="p-2.5 font-bold text-[#12345A]">{d.referenceNo || '—'}<div className="font-mono text-[10px] font-normal text-slate-400">{r.recordId}</div></td>
                           <td className="p-2.5"><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || 'bg-slate-100 text-slate-600')}>{r.status}</span></td>
                           <td className="max-w-[220px] p-2.5"><button type="button" onClick={() => openLetter(r)} className="block w-full truncate text-left hover:underline">{d.subject || r.title || '—'}</button></td>
@@ -597,7 +604,7 @@ export default function ImsLetterhead() {
                         </tr>
                       );
                     })}
-                    {!visibleRows.length && <tr><td colSpan={5} className="p-5 text-center text-slate-400">{hindi ? 'अभी कोई पत्र नहीं।' : 'No letters yet.'}</td></tr>}
+                    {!visibleRows.length && <tr><td colSpan={6} className="p-5 text-center text-slate-400">{hindi ? 'अभी कोई पत्र नहीं।' : 'No letters yet.'}</td></tr>}
                   </tbody>
                 </table>
               </div>
