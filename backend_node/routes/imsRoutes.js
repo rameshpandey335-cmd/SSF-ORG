@@ -522,6 +522,30 @@ router.get('/ims/system/database', wrap(async (_req, r) => {
   });
 }));
 
+// Row count of every table — the yardstick for "did the move to a new database
+// bring everything across?" Comparing this list before and after a migration
+// proves the data arrived, table by table.
+router.get('/ims/system/tables', wrap(async (_req, r) => {
+  const [tables] = await sequelize.query(
+    `select table_name from information_schema.tables
+      where table_schema = 'public' and table_type = 'BASE TABLE'
+      order by table_name`,
+  );
+  const counts = {};
+  for (const { table_name: name } of tables) {
+    try {
+      const [[row]] = await sequelize.query(`select count(*)::int as n from "${name}"`);
+      counts[name] = row.n;
+    } catch { counts[name] = null; }
+  }
+  r.json({
+    tables: Object.keys(counts).length,
+    rows: Object.values(counts).reduce((s, n) => s + (n || 0), 0),
+    counts,
+    checkedAt: new Date().toISOString(),
+  });
+}));
+
 // ---- generic CRUD for every resource --------------------------------------
 router.get('/ims/:resource', wrap(async (req, r) => r.json(await res.list(req.params.resource, req.query))));
 
