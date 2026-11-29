@@ -173,3 +173,27 @@ The IMS token is one shared secret, so a record cannot learn who saved it from t
 token. The admin panel sends `x-office-actor` / `x-office-actor-name` (the login
 name kept in `localStorage.ssf_admin_user`) and `services/ims/resource.js` stores
 it in `createdBy` / `updatedBy` and in the audit trail.
+
+## Letterhead PDF (src/ims/letterheadPdf.js)
+
+The sheet is rasterised with html2canvas and sliced into A4 pages, so every rule
+below is load-bearing:
+
+- `renderHost()` injects a `<style>` element into `document`. Those styles are
+  global while the host is attached, so the body render (which sets
+  `min-height` to the page height) must run **after** the signature render,
+  otherwise the signature canvas is stretched to a full page.
+- The signature block is stamped as its own image on the last page, inside
+  `.lh-body` so it lines up with the body margins, and it is hidden
+  (`.lh-sign{display:none}`) in the body raster so it is never counted twice.
+- Devanagari needs a real font in the document before html2canvas runs;
+  `ensureFonts()` awaits the bundled Noto faces. `index.css` also adds
+  `'SSF Devanagari'` to the `body` and `.font-inria` stacks so the IMS UI
+  itself never falls back to empty boxes on a device without a Hindi font.
+
+## Letter attachments
+
+`issueOnce()` only accepts a stored file URL: `/api/files/…` (database storage),
+`/api/ims/correspondence/files/…` (disk storage), the configured Cloudinary
+account, or our own `PUBLIC_BASE_URL`. A bare `https://…` from any other host is
+refused — the earlier regex accepted every https URL.
