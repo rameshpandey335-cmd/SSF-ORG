@@ -42,6 +42,45 @@ app.use('/uploads/internships', (_req, res) => res.status(404).json({ message: '
 app.use('/uploads/correspondence', (_req, res) => res.status(404).json({ message: 'Not found' }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// Files uploaded after the switch to database storage. Public files keep the
+// same reach they had under /uploads; private ones (internship papers) need the
+// admin token, exactly like the protected download route.
+app.get('/api/files/:key', async (req, res) => {
+  try {
+    const { getFile } = require('./services/storage');
+    const row = await getFile(req.params.key);
+    if (!row || row.private) return res.status(404).json({ message: 'File not found' });
+    res.setHeader('Content-Type', row.mimeType || 'application/octet-stream');
+    res.setHeader('Content-Length', row.size || row.data.length);
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(row.originalName || 'file')}"`);
+    return res.end(row.data);
+  } catch (error) {
+    console.error('File serve error:', error.message);
+    return res.status(500).json({ message: 'Unable to open the requested file.' });
+  }
+});
+
+app.get('/api/private-files/:key', async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    if (!token || token !== (process.env.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-token')) {
+      return res.status(401).json({ message: 'Unauthorized admin access' });
+    }
+    const { getFile } = require('./services/storage');
+    const row = await getFile(req.params.key);
+    if (!row) return res.status(404).json({ message: 'File not found' });
+    res.setHeader('Content-Type', row.mimeType || 'application/octet-stream');
+    res.setHeader('Content-Length', row.size || row.data.length);
+    res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(row.originalName || 'file')}"`);
+    return res.end(row.data);
+  } catch (error) {
+    console.error('Private file serve error:', error.message);
+    return res.status(500).json({ message: 'Unable to open the requested file.' });
+  }
+});
+
 const { databaseUnavailableMiddleware } = require('./services/dbHealth');
 
 // Safety net: no handler may leak a raw database driver message (for example the
@@ -114,6 +153,7 @@ require('./models/ims');
 require('./models/social');
 // Register the audit trail model so sequelize.sync creates its table.
 require('./models/AuditLog');
+require('./models/FileBlob');
 // Register the ID issuance ledger so sequelize.sync creates its table.
 require('./models/IdIssuance');
 // Separate verification records for existing members and office bearers.

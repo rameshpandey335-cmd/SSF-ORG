@@ -18,16 +18,20 @@ const requireAdminAuth = (req, res, next) => {
     next();
 };
 
+const { deleteByUrl } = require('../services/storage');
+
+// Files live in the database now; keep the old disk cleanup for legacy paths.
 const removeFile = storedPath => {
     if (!storedPath) return;
     const raw = String(storedPath);
+    if (deleteByUrl(raw).catch(() => false)) { /* database copy removed */ }
     const filename = path.basename(raw);
     const candidates = [
         path.join(__dirname, '..', 'uploads', filename),
         path.join(__dirname, '..', raw.replace(/^\/?uploads[\\/]/, ''))
     ];
     for (const filePath of candidates) {
-        try { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch (error) { console.warn('User file cleanup failed:', error.message); }
+        try { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch (_) {}
     }
 };
 

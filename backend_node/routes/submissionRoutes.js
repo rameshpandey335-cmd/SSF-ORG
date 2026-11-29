@@ -15,10 +15,8 @@ const router = express.Router();
 const uploadDir = path.join(__dirname, '../uploads');
 if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadDir),
-  filename: (_req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(8).toString('hex')}${path.extname(file.originalname).toLowerCase()}`)
-});
+const { uploadStorage, fileUrl: storedUrl, removeFile: dropStored } = require('../services/storage');
+const storage = uploadStorage('submissions');
 
 const profileTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']);
 const documentTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf']);
@@ -33,7 +31,7 @@ const fileFilter = (_req, file, cb) => {
 };
 
 const upload = multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024, files: 2 } });
-const removeFile = (file) => { if (file?.path && fs.existsSync(file.path)) { try { fs.unlinkSync(file.path); } catch (_) {} } };
+const removeFile = (file) => dropStored(file);
 const multipart = (fields) => (req, res, next) => {
   if (!req.is('multipart/form-data')) return next();
   upload.fields(fields)(req, res, (error) => {
@@ -81,7 +79,7 @@ router.post('/register', multipart([
     const normalizedPhone = cleanPhone(phone);
     const duplicate = await Volunteer.findOne({ where: { [Op.or]: [{ email: normalizedEmail }, { phone: normalizedPhone }] } });
     if (duplicate) { removeFile(profilePhoto); removeFile(idDocument); return res.status(409).json({ status: 'error', code: 'DUPLICATE_VOLUNTEER', message: cleanEmail(duplicate.email) === normalizedEmail ? 'A volunteer application with this email already exists.' : 'A volunteer application with this mobile number already exists.' }); }
-    const newVolunteer = await Volunteer.create({ fullName: String(name).trim(), email: normalizedEmail, phone: normalizedPhone, volunteerType: String(volunteer_type || 'field').trim() || 'field', position: String(position || 'General Volunteer').trim() || 'General Volunteer', idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, message: String(message || '').trim() || null, idDocumentPath: idDocument ? `/uploads/${idDocument.filename}` : null, profilePhotoPath: `/uploads/${profilePhoto.filename}`, status: 'pending', isVerified: false });
+    const newVolunteer = await Volunteer.create({ fullName: String(name).trim(), email: normalizedEmail, phone: normalizedPhone, volunteerType: String(volunteer_type || 'field').trim() || 'field', position: String(position || 'General Volunteer').trim() || 'General Volunteer', idType: String(id_type || '').trim() || null, identityNumber: String(identity_number || '').trim() || null, message: String(message || '').trim() || null, idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : null, profilePhotoPath: storedUrl(profilePhoto, 'submissions'), status: 'pending', isVerified: false });
     const emailSent = await notifyAdmin(`New Volunteer Application: ${newVolunteer.fullName}`, `New volunteer application received.\nName: ${newVolunteer.fullName}\nType: ${newVolunteer.volunteerType}\nPosition: ${newVolunteer.position}\nPhone: ${newVolunteer.phone}\nEmail: ${newVolunteer.email}`);
     return res.status(201).json({ status: 'success', message: 'Application submitted successfully', emailSent, data: newVolunteer });
   } catch (error) {
@@ -120,20 +118,20 @@ router.post('/member-signup', multipart([
         return res.status(200).json({ status: 'success', message: 'Account created successfully. You are now signed in.', token: issueToken(existing), user: { id: existing.id, fullName: existing.fullName, email: existing.email, phone: existing.phone, memberType: existing.memberType, status: existing.status } });
       }
       if (isAccountOnly(existing)) {
-        const updates = { fullName: fullName.trim(), phone: normalizedPhone, memberType, idProofType, identityNumber: String(identityNumber || '').trim() || null, message: message?.trim() || null, profilePhotoPath: profilePhoto ? `/uploads/${profilePhoto.filename}` : existing.profilePhotoPath, idDocumentPath: idDocument ? `/uploads/${idDocument.filename}` : existing.idDocumentPath, status: 'pending', paymentStatus: memberType === 'advisory' ? 'not_required' : 'pending', reviewNote: null };
+        const updates = { fullName: fullName.trim(), phone: normalizedPhone, memberType, idProofType, identityNumber: String(identityNumber || '').trim() || null, message: message?.trim() || null, profilePhotoPath: profilePhoto ? storedUrl(profilePhoto, 'submissions') : existing.profilePhotoPath, idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : existing.idDocumentPath, status: 'pending', paymentStatus: memberType === 'advisory' ? 'not_required' : 'pending', reviewNote: null };
         await existing.update(updates);
         const emailSent = await notifyAdmin(`New Membership Application: ${fullName.trim()}`, `An existing SSF account has submitted a membership application.\nName: ${fullName.trim()}\nType: ${memberType}\nEmail: ${primaryEmail}\nPhone: ${normalizedPhone}`);
         return res.status(201).json({ status: 'success', message: 'Membership application submitted successfully', emailSent, data: existing, token: issueToken(existing), user: { id: existing.id, fullName: existing.fullName, email: existing.email, phone: existing.phone, memberType: existing.memberType, status: existing.status } });
       }
       if (existing.status === 'changes_requested') {
-        await existing.update({ fullName: fullName.trim(), phone: normalizedPhone, memberType, idProofType, identityNumber: String(identityNumber || '').trim() || null, message: message?.trim() || null, profilePhotoPath: profilePhoto ? `/uploads/${profilePhoto.filename}` : existing.profilePhotoPath, idDocumentPath: idDocument ? `/uploads/${idDocument.filename}` : existing.idDocumentPath, status: 'pending', reviewNote: null });
+        await existing.update({ fullName: fullName.trim(), phone: normalizedPhone, memberType, idProofType, identityNumber: String(identityNumber || '').trim() || null, message: message?.trim() || null, profilePhotoPath: profilePhoto ? storedUrl(profilePhoto, 'submissions') : existing.profilePhotoPath, idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : existing.idDocumentPath, status: 'pending', reviewNote: null });
         const emailSent = await notifyAdmin(`Membership Application Resubmitted: ${fullName.trim()}`, `A membership application has been updated and resubmitted.\nName: ${fullName.trim()}\nType: ${memberType}\nEmail: ${primaryEmail}\nPhone: ${normalizedPhone}`);
         return res.status(200).json({ status: 'success', message: 'Membership application updated and resubmitted successfully.', emailSent, data: existing, token: issueToken(existing), user: { id: existing.id, fullName: existing.fullName, email: existing.email, phone: existing.phone, memberType: existing.memberType, status: existing.status } });
       }
       removeFile(profilePhoto); removeFile(idDocument);
       return res.status(409).json({ status: 'error', message: 'A membership application with this email already exists.' });
     }
-    const newMember = await Member.create({ fullName: fullName.trim(), email: primaryEmail, phone: normalizedPhone, passwordHash: hashPassword(password), memberType, message: message?.trim() || null, profilePhotoPath: profilePhoto ? `/uploads/${profilePhoto.filename}` : null, idProofType: idProofType || null, identityNumber: String(identityNumber || '').trim() || null, idDocumentPath: idDocument ? `/uploads/${idDocument.filename}` : null, status: 'pending', paymentStatus: memberType === 'advisory' ? 'not_required' : 'pending' });
+    const newMember = await Member.create({ fullName: fullName.trim(), email: primaryEmail, phone: normalizedPhone, passwordHash: hashPassword(password), memberType, message: message?.trim() || null, profilePhotoPath: profilePhoto ? storedUrl(profilePhoto, 'submissions') : null, idProofType: idProofType || null, identityNumber: String(identityNumber || '').trim() || null, idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : null, status: 'pending', paymentStatus: memberType === 'advisory' ? 'not_required' : 'pending' });
     const emailSent = await notifyAdmin(`New Membership Application: ${fullName.trim()}`, `New membership application received.\nName: ${fullName.trim()}\nType: ${memberType}\nEmail: ${primaryEmail}\nPhone: ${normalizedPhone}`);
     return res.status(201).json({ status: 'success', message: 'Membership application submitted successfully', emailSent, data: newMember, token: issueToken(newMember), user: { id: newMember.id, fullName: newMember.fullName, email: newMember.email, phone: newMember.phone, memberType: newMember.memberType, status: newMember.status } });
   } catch (error) {
@@ -174,7 +172,7 @@ router.post('/member-application', multipart([
     if (cleanEmail(member.email) !== normalizedEmail) { removeFile(profilePhoto); removeFile(idDocument); return res.status(403).json({ status: 'error', message: 'Account verification failed. Please log in again.' }); }
     if (!isAccountOnly(member) && member.status === 'approved' && member.memberId) { removeFile(profilePhoto); removeFile(idDocument); return res.status(409).json({ status: 'error', message: 'Your SSF membership is already approved.' }); }
     if (!isAccountOnly(member) && !['changes_requested', 'rejected', 'pending'].includes(String(member.status || '').toLowerCase())) { removeFile(profilePhoto); removeFile(idDocument); return res.status(409).json({ status: 'error', message: 'This membership account cannot be submitted right now.' }); }
-    await member.update({ fullName: String(fullName).trim(), phone: normalizedPhone, memberType: String(memberType).toLowerCase(), idProofType: String(idProofType || '').trim() || null, identityNumber: String(identityNumber || '').trim() || null, message: String(message || '').trim() || null, profilePhotoPath: `/uploads/${profilePhoto.filename}`, idDocumentPath: idDocument ? `/uploads/${idDocument.filename}` : member.idDocumentPath, status: 'pending', paymentStatus: String(memberType).toLowerCase() === 'advisory' ? 'not_required' : 'pending', reviewNote: null, memberId: null, certId: null, certificateType: null, certificateIssuedAt: null });
+    await member.update({ fullName: String(fullName).trim(), phone: normalizedPhone, memberType: String(memberType).toLowerCase(), idProofType: String(idProofType || '').trim() || null, identityNumber: String(identityNumber || '').trim() || null, message: String(message || '').trim() || null, profilePhotoPath: storedUrl(profilePhoto, 'submissions'), idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : member.idDocumentPath, status: 'pending', paymentStatus: String(memberType).toLowerCase() === 'advisory' ? 'not_required' : 'pending', reviewNote: null, memberId: null, certId: null, certificateType: null, certificateIssuedAt: null });
     const emailSent = await notifyAdmin(`Membership Application: ${member.fullName}`, `Membership application submitted from logged-in portal.\nName: ${member.fullName}\nType: ${member.memberType}\nEmail: ${member.email}\nPhone: ${member.phone}`);
     return res.status(201).json({ status: 'success', message: 'Membership application submitted successfully. It is now under review.', emailSent, token: issueToken(member), user: { id: member.id, fullName: member.fullName, email: member.email, phone: member.phone, memberType: member.memberType, status: member.status } });
   } catch (error) {

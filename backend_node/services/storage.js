@@ -8,6 +8,9 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
+
+const MAX_DB_BYTES = 12 * 1024 * 1024;
 
 const CLOUD = () => Boolean(
   process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET,
@@ -58,10 +61,60 @@ function cloudEngine(folder) {
   };
 }
 
-/** multer storage for one upload folder; Cloudinary when configured, else disk. */
-function uploadStorage(subdir) {
+/** Files in the database: survives every deploy and travels with the backup. */
+function dbEngine(subdir, opts) {
+  const isPrivate = Boolean(opts && opts.private);
+  return {
+    _handleFile(_req, file, cb) {
+      const chunks = [];
+      let size = 0;
+      let done = false;
+      file.stream.on('data', (chunk) => {
+        size += chunk.length;
+        if (size > MAX_DB_BYTES) {
+          done = true;
+          file.stream.destroy();
+          cb(new Error('File is too large to store. Maximum size is 12 MB.'));
+          return;
+        }
+        chunks.push(chunk);
+      });
+      file.stream.on('error', (err) => { if (!done) { done = true; cb(err); } });
+      file.stream.on('end', async () => {
+        if (done) return;
+        try {
+          const { FileBlob } = require('../models/FileBlob');
+          const key = `${subdir}-${Date.now()}-${crypto.randomBytes(6).toString('hex')}`;
+          await FileBlob.create({
+            key,
+            folder: subdir,
+            originalName: file.originalname,
+            mimeType: file.mimetype,
+            size,
+            private: isPrivate,
+            data: Buffer.concat(chunks),
+          });
+          cb(null, {
+            url: `${isPrivate ? '/api/private-files/' : '/api/files/'}${key}`,
+            filename: key,
+            originalName: file.originalname,
+            size,
+          });
+        } catch (err) { cb(err); }
+      });
+    },
+    _removeFile(_req, file, cb) {
+      removeFile(file);
+      cb(null);
+    },
+  };
+}
+
+/** multer storage for one upload folder; Cloudinary, else database, else disk. */
+function uploadStorage(subdir, opts) {
   const engine = CLOUD() ? cloudEngine(subdir) : null;
   if (engine) return engine;
+  if (!(opts && opts.diskOnly)) return dbEngine(subdir, opts);
   const dir = path.join(__dirname, '..', 'uploads', subdir);
   fs.mkdirSync(dir, { recursive: true });
   return multer.diskStorage({
@@ -74,14 +127,40 @@ function uploadStorage(subdir) {
 function fileUrl(file, subdir) {
   if (!file) return null;
   if (file.url) return file.url;
+  if (file.filename && !path.isAbsolute(String(file.filename))) {
+    const name = String(file.filename);
+    if (/^(submissions|donors|correspondence|internships)-\d+-[0-9a-f]+$/.test(name)) return `/api/files/${name}`;
+  }
   return `/uploads/${subdir}/${file.filename}`;
+}
+
+/** Key of a stored file, for lookups and deletions. */
+function keyOf(url) {
+  if (!url) return null;
+  const m = String(url).match(/\/api\/(?:private-)?files\/([^/?#]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+async function getFile(key) {
+  const { FileBlob } = require('../models/FileBlob');
+  return FileBlob.findOne({ where: { key } });
+}
+
+async function deleteByUrl(url) {
+  const key = keyOf(url);
+  if (!key) return false;
+  const { FileBlob } = require('../models/FileBlob');
+  await FileBlob.destroy({ where: { key } });
+  return true;
 }
 
 function removeFile(file) {
   if (!file) return;
+  if (typeof file === 'string') { deleteByUrl(file).catch(() => {}); return; }
   if (file.url) {
     const api = cloudinary();
     if (api) api.uploader.destroy(file.publicId || file.filename).catch(() => {});
+    else deleteByUrl(file.url).catch(() => {});
     return;
   }
   if (file.path) fs.unlink(file.path, () => {});
@@ -89,4 +168,6 @@ function removeFile(file) {
 
 const usingCloud = () => CLOUD() && Boolean(cloudinary());
 
-module.exports = { uploadStorage, fileUrl, removeFile, usingCloud };
+const usingDatabase = () => !usingCloud();
+
+module.exports = { uploadStorage, fileUrl, removeFile, usingCloud, usingDatabase, getFile, deleteByUrl, keyOf };

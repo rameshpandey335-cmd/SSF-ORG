@@ -7,9 +7,8 @@ const InternshipApplication = require('../models/InternshipApplication');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 const { Op } = require('sequelize');
 const router = express.Router();
-const uploadDir = path.join(__dirname, '..', 'private_uploads', 'internships');
-fs.mkdirSync(uploadDir, { recursive: true });
-const storage = multer.diskStorage({ destination: (_req, _file, cb) => cb(null, uploadDir), filename: (_req, file, cb) => cb(null, `${Date.now()}-${Math.random().toString(36).slice(2, 10)}${path.extname(file.originalname).toLowerCase()}`) });
+const { uploadStorage, fileUrl: storedUrl, removeFile: dropStored, keyOf, getFile } = require('../services/storage');
+const storage = uploadStorage('internships', { private: true });
 
 // The initial application accepts only the required CV and an optional profile
 // photo. Government identity documents are not collected through this public form.
@@ -25,8 +24,8 @@ const upload = multer({
     }
 });
 
-const removeFile = (file) => { if (file?.path) fs.unlink(file.path, () => {}); };
-const privateFilePath = (file) => (file ? `/private_uploads/internships/${file.filename}` : null);
+const removeFile = (file) => dropStored(file);
+const privateFilePath = (file) => (file ? storedUrl(file, 'internships') : null);
 
 const notifyAdmin = async (application) => { if (!emailConfigured()) return; const recipients=(process.env.ADMIN_EMAILS||process.env.ADMIN_EMAIL||'swastiksrijanfoundation@gmail.com').split(',').map(v=>v.trim()).filter(Boolean).join(','); try { await sendMail({from:'"SSF Internship"',to:recipients,subject:`New Internship Application: ${application.fullName}`,text:`New internship application received.\n\nName: ${application.fullName}\nEmail: ${application.email}\nPhone: ${application.phone}\nCollege: ${application.college}\nCourse: ${application.course}\nArea: ${application.internshipType}\nDuration: ${application.duration}\nStart Date: ${application.startDate||'Not specified'}\nResume: ${application.resumePath}\nIdentity proof: ${application.idDocumentPath||'Not provided'}\nPolicy accepted: ${application.policyAcknowledgedAt ? 'yes' : 'no'} (${application.policyVersion||'unspecified version'}) - free and unpaid internship, expenses borne by the intern`}); } catch(error){console.error('⚠️ Internship notification failed:',error.message);} };
 const requireAdminAuth=(req,res,next)=>{const authHeader=req.headers.authorization||'';const token=authHeader.startsWith('Bearer ')?authHeader.slice(7).trim():'';const expected=process.env.ADMIN_PORTAL_TOKEN||'ssf-admin-portal-token';if(!token||token!==expected)return res.status(401).json({message:'Unauthorized admin access'});next();};
@@ -73,6 +72,14 @@ router.get('/admin/internships/:id/files/:kind', requireAdminAuth, async (req, r
         const application = await InternshipApplication.findByPk(req.params.id);
         if (!application) return res.status(404).json({ message: 'Internship application not found.' });
         const stored = String(application[field] || '');
+        const dbKey = keyOf(stored);
+        if (dbKey) {
+            const row = await getFile(dbKey);
+            if (!row) return res.status(404).json({ message: 'File not found.' });
+            res.setHeader('Content-Type', row.mimeType || 'application/octet-stream');
+            res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(row.originalName || 'file')}"`);
+            return res.end(row.data);
+        }
         const allowedRoots = ['/private_uploads/internships/', '/uploads/internships/'];
         const prefix = allowedRoots.find(root => stored.startsWith(root));
         if (!prefix) return res.status(404).json({ message: 'File not found.' });
