@@ -134,3 +134,18 @@ at `GET /api/ims/system/outbox` and `POST /api/ims/system/outbox/flush`.
 `GET /api/health` (public, no secrets) returns database status, table count,
 storage backend (`database` / `cloudinary` / `disk`) and whether email is
 configured. Point an uptime monitor at it.
+
+## Hardening in place
+
+CORS only answers `swastiksrijan.org`, `www.swastiksrijan.org`, `*.vercel.app`
+and localhost; override with `ALLOWED_ORIGINS`. Security headers are set in
+`server.js`. `services/rateLimit.js` throttles logins (10 per 15 min per IP),
+public forms (30 per 10 min) and password reset (6 per hour).
+
+## Backups
+
+`.github/workflows/database-backup.yml` dumps Neon daily at 01:30 UTC with
+`postgres:18.7-alpine`, encrypts it with AES-256 and keeps the artifact for 7
+days. It stays inactive until the repository secrets `NEON_DATABASE_URL` and
+`BACKUP_ENCRYPTION_KEY` exist — the encryption key is required to restore, so a
+copy must be kept outside GitHub.
