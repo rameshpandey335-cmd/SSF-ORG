@@ -112,6 +112,10 @@ the empty database (`sequelize.sync()`); rows are then inserted parent-table
 first, followed by `setval` on each `id` sequence. `GET /api/ims/system/tables`
 gives table-wise row counts to prove the copy is complete.
 
-Uploaded files are still written to the service's local disk; set
-`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` to keep
-them in object storage instead (Render's disk is wiped on every deploy).
+Uploaded files (volunteer/member forms, donor forms, IMS correspondence,
+internship papers) are stored in the `FileBlobs` table and served from
+`/api/files/:key` (public) or `/api/private-files/:key` (admin token), so a
+deploy cannot wipe them. `services/storage.js` picks Cloudinary when
+`CLOUDINARY_*` is set, otherwise the database, and only falls back to disk when
+explicitly asked. Files uploaded before this change still sit on the old disk
+and are gone after a deploy.
