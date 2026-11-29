@@ -62,6 +62,28 @@ export const ims = {
     fetch(`${API_BASE_URL}/api/ims/contacts/emails`, {
       method: 'POST', headers: headers(), body: JSON.stringify({ rows }),
     }).then(handle),
+  // ---- OFFICIAL LETTERS (letterhead studio) ----
+  letters: (params = {}) => fetch(`${API_BASE_URL}/api/ims/letters?${new URLSearchParams(params)}`, { headers: headers() }).then(handle),
+  letterNextReference: (category, date) => fetch(`${API_BASE_URL}/api/ims/letters/next-reference?category=${encodeURIComponent(category || '')}&date=${encodeURIComponent(date || '')}`, { headers: headers() }).then(handle),
+  letterCheck: (payload) => fetch(`${API_BASE_URL}/api/ims/letters/check`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
+  letterDraft: (payload) => fetch(`${API_BASE_URL}/api/ims/letters`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
+  letterUpdate: (id, payload) => fetch(`${API_BASE_URL}/api/ims/letters/${id}`, { method: 'PUT', headers: headers(), body: JSON.stringify(payload) }).then(handle),
+  letterReserve: (id) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/reserve`, { method: 'POST', headers: headers() }).then(handle),
+  letterIssue: (id, payload = {}) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/issue`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
+  letterAmend: (id, payload = {}) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/amend`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
+  letterCancel: (id, reason) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/cancel`, { method: 'POST', headers: headers(), body: JSON.stringify({ reason }) }).then(handle),
+  uploadFiles: (files) => {
+    const body = new FormData();
+    (Array.isArray(files) ? files : [files]).forEach((file) => body.append('files', file));
+    const token = localStorage.getItem(TOKEN_KEY) || '';
+    const actor = localStorage.getItem(USER_KEY) || '';
+    // No Content-Type: the browser must set the multipart boundary itself.
+    return fetch(`${API_BASE_URL}/api/ims/correspondence/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, ...(actor ? { 'x-office-actor': actor } : {}) },
+      body,
+    }).then(handle);
+  },
   meetingDossier: (id) => fetch(`${API_BASE_URL}/api/ims/meeting-dossier/${id}`, { headers: headers() }).then(handle),
   member360: (id) => fetch(`${API_BASE_URL}/api/ims/member360/${id}`, { headers: headers() }).then(handle),
   governanceCalendar: () => fetch(`${API_BASE_URL}/api/ims/governance-calendar`, { headers: headers() }).then(handle),

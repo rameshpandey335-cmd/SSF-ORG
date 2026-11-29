@@ -93,6 +93,19 @@ const ORG = {
 
 export const ADDRESS_LINE = CONTACT_INFO.address.fullRegistered;
 
+// A meeting date printed as "16 December 2026 (Wednesday)" — the way a notice
+// reads — instead of the ISO string the form stores.
+export function formatMeetingDate(iso, lang = 'en') {
+  const raw = String(iso || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const d = new Date(`${raw}T12:00:00`);
+  if (isNaN(d.getTime())) return raw;
+  const locale = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const date = d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+  const day = d.toLocaleDateString(locale, { weekday: 'long' });
+  return `${date} (${day})`;
+}
+
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -257,6 +270,16 @@ const BASE_CSS = `
   .lh-sign .nm { margin-top: 5px; font-size: 12px; font-weight: 800; color: ${NAVY}; }
   .lh-sign .desig { font-size: 10px; color: ${INK}; }
 
+  /* ---- meeting programme (notices) ----------------------------------- */
+  .lh-meet { margin-top: 14px; padding: 10px 13px; border: 1px solid ${SOFT_BLUE}; border-left: 3px solid ${TEAL}; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, #F6FAF8 0%, #FDFEFE 100%); break-inside: avoid; }
+  .lh-meet .lbl { font-size: 8.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: ${TEAL}; }
+  .lh-meet .item { display: flex; gap: 8px; margin-top: 8px; break-inside: avoid; }
+  .lh-meet .num { flex: 0 0 16px; font-size: 11.5px; font-weight: 800; color: ${NAVY}; }
+  .lh-meet .body { flex: 1; min-width: 0; }
+  .lh-meet .t { font-size: 11.8px; font-weight: 700; color: ${NAVY}; line-height: 1.4; }
+  .lh-meet .meta { margin-top: 2px; font-size: 10.6px; color: ${INK}; }
+  .lh-meet .purpose { margin-top: 2px; font-size: 10.4px; line-height: 1.5; color: ${MUTED}; }
+
   .lh-extra { margin-top: 16px; font-size: 11px; line-height: 1.55; }
   .lh-extra .lbl { font-weight: 800; color: ${NAVY}; }
 
@@ -329,6 +352,21 @@ function bodyHtml(f, lang) {
     </div>` : ''}
     <div class="lh-salut" data-safe>${esc(salutation)}</div>
     ${paragraphs.map((p) => `<div class="lh-p" data-safe>${esc(p)}</div>`).join('')}
+    ${Array.isArray(f.meetings) && f.meetings.length ? `<div class="lh-meet" data-safe>
+      <div class="lbl">${pick('Programme', 'कार्यक्रम', lang)}</div>
+      ${f.meetings.map((m, i) => `<div class="item">
+        <div class="num">${i + 1}.</div>
+        <div class="body">
+          <div class="t">${esc(m.title || '')}</div>
+          <div class="meta">${[
+            m.date ? `${pick('Date', 'दिनांक', lang)}: ${esc(formatMeetingDate(m.date, lang === 'both' ? 'en' : lang))}` : '',
+            m.time ? `${pick('Time', 'समय', lang)}: ${esc(m.time)}` : '',
+          ].filter(Boolean).join(' &nbsp;·&nbsp; ')}</div>
+          ${m.venue ? `<div class="meta">${pick('Venue', 'स्थान', lang)}: ${esc(m.venue)}</div>` : ''}
+          ${m.purpose ? `<div class="purpose">${esc(m.purpose)}</div>` : ''}
+        </div>
+      </div>`).join('')}
+    </div>` : ''}
     ${f.enclosures ? `<div class="lh-extra" data-safe>
       <span class="lbl">${pick('Enclosures', 'संलग्नक', lang)}:</span> ${esc(f.enclosures)}
     </div>` : ''}
@@ -650,6 +688,17 @@ export function letterPlainText(f, lang = 'both') {
   if (f.subject) L.push(`${pick('Subject', 'विषय', lang)}: ${f.subject}`, '');
   L.push(f.salutation || pick('Respected Sir/Madam,', 'आदरणीय महोदय / महोदया,', lang), '');
   L.push(String(f.body || '').trim(), '');
+  if (Array.isArray(f.meetings) && f.meetings.length) {
+    L.push('', `${pick('Programme', 'कार्यक्रम', lang)}:`);
+    f.meetings.forEach((m, i) => {
+      L.push(`${i + 1}. ${m.title || ''}`);
+      if (m.date) L.push(`   ${pick('Date', 'दिनांक', lang)}: ${formatMeetingDate(m.date, lang === 'both' ? 'en' : lang)}`);
+      if (m.time) L.push(`   ${pick('Time', 'समय', lang)}: ${m.time}`);
+      if (m.venue) L.push(`   ${pick('Venue', 'स्थान', lang)}: ${m.venue}`);
+      if (m.purpose) L.push(`   ${m.purpose}`);
+    });
+  }
+  L.push('');
   L.push(`${pick('For', 'हेतु', lang)} ${ORG.en}`);
   if (f.signatoryName) L.push(f.signatoryName);
   L.push(f.signatoryDesignation || pick('Authorised Signatory', 'अधिकृत हस्ताक्षरकर्ता', lang));

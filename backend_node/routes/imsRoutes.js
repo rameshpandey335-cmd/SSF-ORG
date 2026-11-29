@@ -591,6 +591,21 @@ router.get('/ims/system/export', wrap(async (_req, r) => {
   r.json({ takenAt: new Date().toISOString(), database: sequelize.config.database, tables: out });
 }));
 
+// ---- official letters (letterhead studio) ----------------------------------
+// Must precede the generic /ims/:resource route.
+const letters = require('../services/ims/letters');
+router.get('/ims/letters', wrap(async (req, r) => r.json(await letters.list(req.query))));
+router.get('/ims/letters/next-reference', wrap(async (req, r) => r.json({
+  referenceNo: await letters.previewReference(req.query.category, req.query.date),
+})));
+router.post('/ims/letters/check', wrap(async (req, r) => r.json(await letters.legalChecks(req.body || {}))));
+router.post('/ims/letters', wrap(async (req, r) => r.status(201).json(await letters.createDraft(req.body || {}, req))));
+router.put('/ims/letters/:id', wrap(async (req, r) => r.json(await letters.updateDraft(req.params.id, req.body || {}, req))));
+router.post('/ims/letters/:id/reserve', wrap(async (req, r) => r.json(await letters.reserve(req.params.id, req))));
+router.post('/ims/letters/:id/issue', wrap(async (req, r) => r.json(await letters.issue(req.params.id, req.body || {}, req))));
+router.post('/ims/letters/:id/amend', wrap(async (req, r) => r.status(201).json(await letters.amend(req.params.id, req.body || {}, req))));
+router.post('/ims/letters/:id/cancel', wrap(async (req, r) => r.json(await letters.cancel(req.params.id, req.body || {}, req))));
+
 // ---- generic CRUD for every resource --------------------------------------
 router.get('/ims/:resource', wrap(async (req, r) => r.json(await res.list(req.params.resource, req.query))));
 
