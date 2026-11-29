@@ -63,7 +63,9 @@ const initialLetter = () => ({
   signatoryName: 'Amit Kumar Pandey',
   signatoryDesignation: 'Secretary',
   signatoryMode: 'single',
-  signature: false,
+  // The seal and the Secretary's scanned signature are what make the sheet
+  // official; both are on unless the officer turns them off.
+  signature: true,
   seal: true,
   sealPosition: 'left',
   dispatchMode: 'hand_delivery',
@@ -222,7 +224,11 @@ export default function ImsLetterhead() {
     const upload = await ims.uploadFiles(new File([blob], fileName, { type: 'application/pdf' }));
     const url = upload.files && upload.files[0] && upload.files[0].url;
     const result = await ims.letterIssue(doc.id, { attachmentUrl: url, mode: f.dispatchMode });
-    setLastIssued({ referenceNo: result.referenceNo, form: { ...finalForm, letterNo: result.referenceNo } });
+    setLastIssued({
+      referenceNo: result.referenceNo,
+      form: { ...finalForm, letterNo: result.referenceNo },
+      pdfUrl: (result.communication && result.communication.attachmentUrl) || url || null,
+    });
     setDraft(null);
     setOpenRow(null);
     loadRows();
@@ -231,7 +237,11 @@ export default function ImsLetterhead() {
 
   const shareVia = async (via) => {
     const form = lastIssued ? lastIssued.form : pdfForm;
-    try { await shareLetterPdf(form, { lang: pdfLang, via }); }
+    // The issued PDF already sits on the server at a public URL, so WhatsApp
+    // and e-mail carry a link that opens the real two-colour sheet — a mailto
+    // cannot attach a file, and a chat window on a laptop cannot either.
+    const pdfUrl = (lastIssued && lastIssued.pdfUrl) || '';
+    try { await shareLetterPdf(form, { lang: pdfLang, via, pdfUrl }); }
     catch (e) { say((hindi ? 'साझा नहीं हो सका: ' : 'Could not share: ') + (e.message || ''), 'warn'); }
   };
 
@@ -245,7 +255,9 @@ export default function ImsLetterhead() {
     setOpenRow(row);
     setDraft(row.status === 'draft' ? row : null);
     setF(rowToForm(row));
-    setLastIssued(row.status === 'issued' ? { referenceNo: (row.data || {}).referenceNo, form: pdfFormFrom(row) } : null);
+    setLastIssued(row.status === 'issued'
+      ? { referenceNo: (row.data || {}).referenceNo, form: pdfFormFrom(row), pdfUrl: row.fileUrl || '' }
+      : null);
     if (typeof window !== 'undefined') editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 

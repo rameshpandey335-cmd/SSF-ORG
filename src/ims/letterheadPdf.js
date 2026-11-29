@@ -36,6 +36,7 @@ import latinUrl from '../assets/fonts/PlusJakartaSans-Variable.ttf?url';
 import devaRegularUrl from '../assets/fonts/NotoSansDevanagari-Regular.ttf?url';
 import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';
 import { CONTACT_INFO } from '../config/contact';
+import { API_BASE_URL } from '../config/api';
 
 // The Foundation holds a scanned signature for one signatory only. Printing it
 // under another person's name would be a forged signature, so the renderer
@@ -238,17 +239,17 @@ const BASE_CSS = `
      spurious second page. Which block is first varies (To, Subject or the
      salutation, depending on what the composer filled in), so containing the
      collapse here fixes it for every shape of letter at once. */
-  .lh-body { position: relative; z-index: 1; display: flex; flex: 1 0 auto; flex-direction: column; padding: 0 ${PAD_PX}px 3mm; }
+  .lh-body { position: relative; z-index: 1; display: flex; flex: 1 0 auto; flex-direction: column; padding: 0 ${PAD_PX}px 2mm; }
   .lh-to { font-size: 12px; line-height: 1.6; }
   .lh-to .lbl { font-weight: 800; color: ${NAVY}; }
 
-  .lh-subject { margin-top: 15px; padding: 9px 13px; background: linear-gradient(100deg, #F1F5FA 0%, #FBFCFE 100%); border-left: 3px solid ${NAVY}; border-top: 1px solid ${SOFT_BLUE}; border-right: 1px solid ${SOFT_BLUE}; border-bottom: 1px solid ${SOFT_BLUE}; border-radius: 0 4px 4px 0; }
+  .lh-subject { margin-top: 11px; padding: 9px 13px; background: linear-gradient(100deg, #F1F5FA 0%, #FBFCFE 100%); border-left: 3px solid ${NAVY}; border-top: 1px solid ${SOFT_BLUE}; border-right: 1px solid ${SOFT_BLUE}; border-bottom: 1px solid ${SOFT_BLUE}; border-radius: 0 4px 4px 0; }
   .lh-subject .lbl { font-size: 8.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: ${TEAL}; }
   .lh-subject .txt { margin-top: 3px; font-size: 13px; font-weight: 700; color: ${NAVY}; line-height: 1.45; }
 
-  .lh-salut { margin-top: 15px; font-size: 12.4px; font-weight: 700; color: ${INK}; }
-  .lh-p { margin-top: 9px; font-size: 12.4px; text-align: justify; white-space: pre-wrap; }
-  .lh-thanks { margin-top: 16px; font-size: 12.4px; }
+  .lh-salut { margin-top: 11px; font-size: 12.4px; font-weight: 700; color: ${INK}; }
+  .lh-p { margin-top: 7px; font-size: 12.4px; text-align: justify; white-space: pre-wrap; }
+  .lh-thanks { margin-top: 12px; font-size: 12.4px; }
 
   /* Keep the signature block at the end of the letter, above the fixed registered-office footer.
      On short letters it settles near the bottom of the writing area; on long letters it follows
@@ -281,16 +282,16 @@ const BASE_CSS = `
   .lh-sign .desig { font-size: 10px; color: ${INK}; }
 
   /* ---- meeting programme (notices) ----------------------------------- */
-  .lh-meet { margin-top: 14px; padding: 10px 13px; border: 1px solid ${SOFT_BLUE}; border-left: 3px solid ${TEAL}; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, #F6FAF8 0%, #FDFEFE 100%); }
+  .lh-meet { margin-top: 11px; padding: 9px 13px; border: 1px solid ${SOFT_BLUE}; border-left: 3px solid ${TEAL}; border-radius: 0 4px 4px 0; background: linear-gradient(100deg, #F6FAF8 0%, #FDFEFE 100%); }
   .lh-meet .lbl { font-size: 8.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: ${TEAL}; }
-  .lh-meet .item { display: flex; gap: 8px; margin-top: 8px; break-inside: avoid; }
+  .lh-meet .item { display: flex; gap: 8px; margin-top: 6px; break-inside: avoid; }
   .lh-meet .num { flex: 0 0 16px; font-size: 11.5px; font-weight: 800; color: ${NAVY}; }
   .lh-meet .body { flex: 1; min-width: 0; }
   .lh-meet .t { font-size: 11.8px; font-weight: 700; color: ${NAVY}; line-height: 1.4; }
   .lh-meet .meta { margin-top: 2px; font-size: 10.6px; color: ${INK}; }
   .lh-meet .purpose { margin-top: 2px; font-size: 10.4px; line-height: 1.5; color: ${MUTED}; }
 
-  .lh-extra { margin-top: 16px; font-size: 11px; line-height: 1.55; }
+  .lh-extra { margin-top: 11px; font-size: 11px; line-height: 1.55; }
   .lh-extra .lbl { font-weight: 800; color: ${NAVY}; }
 
   /* ---- footer (live HTML preview only; the PDF stamps its own) --------- */
@@ -594,7 +595,6 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   const headerH = headerHeightMm(headerCanvas);
   const bodyTop = MARGIN_MM + headerH + HEADER_GAP_MM;
   const bodyBottom = PAGE_H_MM - FOOTER_MM - 4;
-  const writingPx = Math.round((bodyBottom - bodyTop) * pxPerMm);
   // The body raster is transparent so the watermark, drawn underneath it, stays
   // visible between the lines of text instead of being painted over by a white
   // background (which is what hid the watermark in the previous layout).
@@ -606,7 +606,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   const sign = await renderHost(`<div class="lh"><div class="lh-body">${signHtml(f, lang)}</div></div>`,
     { transparent: true });
   const body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
-    transparent: true, minHeightPx: writingPx, extraCss: '.lh-sign{display:none}',
+    transparent: true, extraCss: '.lh-sign{display:none}',
   });
   const mark = watermark ? await watermarkDataUrl() : null;
   try {
@@ -615,45 +615,64 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
     const mmPerPx = (PAGE_W_MM / PAGE_W_PX) / scale;
     const contentMm = bodyBottom - bodyTop;
     const signMm = (sign.canvas.height / sign.canvas.width) * PAGE_W_MM;
-    const boundaries = [0, ...safeBoundaries(body.host, scale), body.canvas.height];
+    const bodyMm = body.canvas.height * mmPerPx;
 
-    const slices = [];
-    let y = 0;
-    while (y < body.canvas.height) {
-      let end = Math.min(y + pageContentPx, body.canvas.height);
-      if (end < body.canvas.height) {
-        // Break between blocks, never through a line of text.
-        let best = -1;
-        for (const b of boundaries) { if (b > y && b <= end) best = b; else if (b > end) break; }
-        if (best > y) end = best;
-      }
-      slices.push([y, end]);
-      y = end;
-    }
-    const lastSlice = slices[slices.length - 1];
-    if ((lastSlice[1] - lastSlice[0]) * mmPerPx + signMm + 3 > contentMm) {
-      slices.push([body.canvas.height, body.canvas.height]);
-    }
+    // One sheet beats two. A notice that runs a few lines past the writing area
+    // is scaled down as a whole — never below 72% — so the letter, the seal and
+    // the signature stay together on one page. Anything longer paginates.
+    const SINGLE_PAGE_FLOOR = 0.72;
+    const neededMm = bodyMm + signMm + 2;
+    const fitK = neededMm > contentMm && neededMm <= contentMm / SINGLE_PAGE_FLOOR
+      ? contentMm / neededMm : 1;
 
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    slices.forEach(([from, to], index) => {
-      if (index) pdf.addPage();
+
+    if (fitK < 1) {
       stampWatermark(pdf, mark);
       stampHeader(pdf, headerCanvas);
-      const h = to - from;
-      if (h > 0) {
-        const slice = document.createElement('canvas');
-        slice.width = body.canvas.width; slice.height = h;
-        const sctx = slice.getContext('2d');
-        // No white fill: the slice keeps its alpha so the watermark shows through.
-        sctx.drawImage(body.canvas, 0, from, body.canvas.width, h, 0, 0, body.canvas.width, h);
-        // PNG (not JPEG) — JPEG has no alpha channel and would erase the watermark.
-        pdf.addImage(slice.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, h * mmPerPx, undefined, 'FAST');
+      pdf.addImage(body.canvas.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, bodyMm * fitK, undefined, 'FAST');
+      const signH = signMm * fitK;
+      pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signH, PAGE_W_MM, signH, undefined, 'FAST');
+    } else {
+      const boundaries = [0, ...safeBoundaries(body.host, scale), body.canvas.height];
+      const slices = [];
+      let y = 0;
+      while (y < body.canvas.height) {
+        let end = Math.min(y + pageContentPx, body.canvas.height);
+        if (end < body.canvas.height) {
+          // Break between blocks, never through a line of text.
+          let best = -1;
+          for (const b of boundaries) { if (b > y && b <= end) best = b; else if (b > end) break; }
+          if (best > y) end = best;
+        }
+        slices.push([y, end]);
+        y = end;
       }
-      if (index === slices.length - 1) {
-        pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signMm, PAGE_W_MM, signMm, undefined, 'FAST');
+      const lastSlice = slices[slices.length - 1];
+      if ((lastSlice[1] - lastSlice[0]) * mmPerPx + signMm + 3 > contentMm) {
+        slices.push([body.canvas.height, body.canvas.height]);
       }
-    });
+
+      slices.forEach(([from, to], index) => {
+        if (index) pdf.addPage();
+        stampWatermark(pdf, mark);
+        stampHeader(pdf, headerCanvas);
+        const h = to - from;
+        if (h > 0) {
+          const slice = document.createElement('canvas');
+          slice.width = body.canvas.width; slice.height = h;
+          const sctx = slice.getContext('2d');
+          // No white fill: the slice keeps its alpha so the watermark shows through.
+          sctx.drawImage(body.canvas, 0, from, body.canvas.width, h, 0, 0, body.canvas.width, h);
+          // PNG (not JPEG) — JPEG has no alpha channel and would erase the watermark.
+          pdf.addImage(slice.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, h * mmPerPx, undefined, 'FAST');
+        }
+        if (index === slices.length - 1) {
+          pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signMm, PAGE_W_MM, signMm, undefined, 'FAST');
+        }
+      });
+    }
+
     const pages = pdf.internal.getNumberOfPages();
     for (let p = 1; p <= pages; p++) {
       pdf.setPage(p);
@@ -749,8 +768,9 @@ export function letterPlainText(f, lang = 'both') {
 }
 
 /** Share the letter: the PDF itself on devices that can take a file, else text. */
-export async function shareLetterPdf(f, { lang = 'both', via = 'native' } = {}) {
-  const text = letterPlainText(f, lang);
+export async function shareLetterPdf(f, { lang = 'both', via = 'native', pdfUrl = '' } = {}) {
+  const link = pdfUrl ? (/^https?:/i.test(pdfUrl) ? pdfUrl : `${API_BASE_URL}${pdfUrl}`) : '';
+  const text = letterPlainText(f, lang) + (link ? `\n\nPDF: ${link}` : '');
   if (via === 'native') {
     try {
       const blob = await letterPdfBlob(f, { lang });
