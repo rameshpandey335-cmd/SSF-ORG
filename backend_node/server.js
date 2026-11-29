@@ -45,6 +45,31 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // Files uploaded after the switch to database storage. Public files keep the
 // same reach they had under /uploads; private ones (internship papers) need the
 // admin token, exactly like the protected download route.
+// One address to point an uptime monitor at: says whether the database, file
+// storage and email are actually working, without leaking any secret.
+app.get('/api/health', async (_req, res) => {
+  const { emailConfigured } = require('./services/mailer');
+  const { usingCloud, usingDatabase } = require('./services/storage');
+  let database = 'down';
+  let tables = null;
+  try {
+    await sequelize.query('SELECT 1');
+    database = 'ok';
+    const [row] = await sequelize.query("SELECT count(*)::int AS n FROM information_schema.tables WHERE table_schema='public'");
+    tables = row[0] ? row[0].n : null;
+  } catch (err) { database = 'down'; }
+  const payload = {
+    ok: database === 'ok',
+    database,
+    tables,
+    storage: usingCloud() ? 'cloudinary' : usingDatabase() ? 'database' : 'disk',
+    email: emailConfigured() ? 'configured' : 'not-configured',
+    uptimeSeconds: Math.round(process.uptime()),
+    time: new Date().toISOString(),
+  };
+  return res.status(database === 'ok' ? 200 : 503).json(payload);
+});
+
 app.get('/api/files/:key', async (req, res) => {
   try {
     const { getFile } = require('./services/storage');
@@ -154,6 +179,7 @@ require('./models/social');
 // Register the audit trail model so sequelize.sync creates its table.
 require('./models/AuditLog');
 require('./models/FileBlob');
+require('./models/EmailOutbox');
 // Register the ID issuance ledger so sequelize.sync creates its table.
 require('./models/IdIssuance');
 // Separate verification records for existing members and office bearers.
@@ -420,6 +446,27 @@ async function runSeeds() {
 }
 
 let dbSynced = false;
+let emailRetryTimer = null;
+
+// Mail written while the provider was missing or down waits in EmailOutbox; this
+// loop sends it as soon as a provider is configured.
+function startEmailRetries() {
+    if (emailRetryTimer) return;
+    const minutes = Number(process.env.EMAIL_RETRY_MINUTES || 10);
+    const tick = async () => {
+        try {
+            const { flushOutbox, emailConfigured } = require('./services/mailer');
+            if (!emailConfigured()) return;
+            const out = await flushOutbox({ limit: 25 });
+            if (out.sent || out.failed) console.log(`✉️ Outbox: sent ${out.sent}, failed ${out.failed}, pending ${out.pending}`);
+        } catch (err) {
+            console.error('⚠️ Outbox retry failed:', err.message);
+        }
+    };
+    setTimeout(tick, 60000);
+    emailRetryTimer = setInterval(tick, Math.max(1, minutes) * 60000);
+    if (emailRetryTimer.unref) emailRetryTimer.unref();
+}
 
 async function syncDatabase(attempts = 3) {
     for (let attempt = 1; attempt <= attempts; attempt++) {
@@ -437,6 +484,7 @@ async function syncDatabase(attempts = 3) {
                 }
             }
             dbSynced = true;
+            startEmailRetries();
             return true;
         } catch (err) {
             console.error(`⚠️ Database sync attempt ${attempt}/${attempts} failed:`, err.message || err);

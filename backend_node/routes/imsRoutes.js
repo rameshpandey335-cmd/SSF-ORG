@@ -533,6 +533,27 @@ router.get('/ims/system/database', wrap(async (_req, r) => {
 // Row count of every table — the yardstick for "did the move to a new database
 // bring everything across?" Comparing this list before and after a migration
 // proves the data arrived, table by table.
+// Mail waiting to go out (or already gone). Lets the office see that a notice
+// was not lost while the email provider was missing.
+router.get('/ims/system/outbox', wrap(async (req, r) => {
+  const { EmailOutbox } = require('../models/EmailOutbox');
+  const limit = Math.min(Number(req.query.limit) || 50, 200);
+  const counts = {};
+  for (const status of ['pending', 'sent', 'failed']) counts[status] = await EmailOutbox.count({ where: { status } });
+  const rows = await EmailOutbox.findAll({
+    where: req.query.status ? { status: String(req.query.status) } : {},
+    order: [['createdAt', 'DESC']],
+    limit,
+    attributes: ['id', 'toAddress', 'subject', 'status', 'attempts', 'lastError', 'sentAt', 'createdAt'],
+  });
+  r.json({ counts, pending: counts.pending, records: rows.map((row) => row.toJSON()) });
+}));
+
+router.post('/ims/system/outbox/flush', wrap(async (_req, r) => {
+  const { flushOutbox } = require('../services/mailer');
+  r.json(await flushOutbox({ limit: 50 }));
+}));
+
 router.get('/ims/system/tables', wrap(async (_req, r) => {
   const [tables] = await sequelize.query(
     `select table_name from information_schema.tables

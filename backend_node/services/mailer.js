@@ -70,7 +70,7 @@ async function sendViaGmail(opts) {
   });
 }
 
-async function sendMail(opts = {}) {
+async function deliver(opts) {
   if (brevoKey()) {
     try {
       const out = await sendViaBrevo(opts);
@@ -85,4 +85,69 @@ async function sendMail(opts = {}) {
   return { ok: true, provider: 'gmail', id: out && out.messageId };
 }
 
-module.exports = { sendMail, emailConfigured, fromEmail, fromName };
+const MAX_ATTEMPTS = 5;
+
+async function enqueue(opts, error) {
+  try {
+    const { EmailOutbox } = require('../models/EmailOutbox');
+    await EmailOutbox.create({
+      toAddress: Array.isArray(opts.to) ? opts.to.join(',') : String(opts.to || ''),
+      fromAddress: String(opts.from || ''),
+      subject: String(opts.subject || '(no subject)').slice(0, 200),
+      text: opts.text || null,
+      html: opts.html || null,
+      replyTo: opts.replyTo ? String(opts.replyTo) : null,
+      status: 'pending',
+      attempts: 0,
+      lastError: error ? String(error.message || error).slice(0, 500) : 'Email provider not configured',
+    });
+    return true;
+  } catch (err) {
+    console.error('⚠️ Could not queue the email:', err.message);
+    return false;
+  }
+}
+
+/** Send now; when the provider is missing or fails, keep the mail for a retry. */
+async function sendMail(opts = {}) {
+  if (!emailConfigured()) {
+    const queued = await enqueue(opts, null);
+    console.warn(`✉️ Email not configured — ${queued ? 'queued for later' : 'dropped'}: ${opts.subject || '(no subject)'}`);
+    return { ok: false, queued };
+  }
+  try {
+    return await deliver(opts);
+  } catch (e) {
+    await enqueue(opts, e);
+    throw e;
+  }
+}
+
+/** Retry the queue; called on a timer from server.js and after a manual trigger. */
+async function flushOutbox({ limit = 25 } = {}) {
+  if (!emailConfigured()) return { sent: 0, failed: 0, pending: 0, skipped: true };
+  const { EmailOutbox } = require('../models/EmailOutbox');
+  const { Op } = require('sequelize');
+  const rows = await EmailOutbox.findAll({
+    where: { status: 'pending', attempts: { [Op.lt]: MAX_ATTEMPTS } },
+    order: [['createdAt', 'ASC']],
+    limit,
+  });
+  let sent = 0;
+  let failed = 0;
+  for (const row of rows) {
+    try {
+      await deliver({ from: row.fromAddress || undefined, to: row.toAddress, subject: row.subject, text: row.text, html: row.html, replyTo: row.replyTo || undefined });
+      await row.update({ status: 'sent', sentAt: new Date(), attempts: row.attempts + 1, lastError: null });
+      sent += 1;
+    } catch (e) {
+      const attempts = row.attempts + 1;
+      await row.update({ attempts, lastError: String(e.message || e).slice(0, 500), status: attempts >= MAX_ATTEMPTS ? 'failed' : 'pending' });
+      failed += 1;
+    }
+  }
+  const pending = await EmailOutbox.count({ where: { status: 'pending' } });
+  return { sent, failed, pending };
+}
+
+module.exports = { sendMail, emailConfigured, fromEmail, fromName, flushOutbox };
