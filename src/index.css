@@ -5,6 +5,26 @@
 @source "./**/*.{js,jsx,ts,tsx}";
 @source "../index.html";
 
+/* Hindi text uses a bundled Devanagari face. Phones and laptops without a Hindi
+   system font would otherwise show empty boxes; the unicode-range keeps the
+   download off pages that never use Devanagari. */
+@font-face {
+  font-family: 'SSF Devanagari';
+  src: url('./assets/fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+A830-A839;
+}
+@font-face {
+  font-family: 'SSF Devanagari';
+  src: url('./assets/fonts/NotoSansDevanagari-Bold.ttf') format('truetype');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+A830-A839;
+}
+
 /* ============================================================================
    SSF PALETTE NORMALISATION
    ----------------------------------------------------------------------------
@@ -283,7 +303,7 @@
   --white: var(--ssf-white);
   --glass: rgba(255,255,255,.78);
 }
-body { font-family:"Plus Jakarta Sans",sans-serif; color:var(--ssf-charcoal); background-color:var(--ssf-ivory); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body { font-family:"Plus Jakarta Sans","SSF Devanagari",sans-serif; color:var(--ssf-charcoal); background-color:var(--ssf-ivory); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
 * { overflow-wrap:break-word; word-wrap:break-word; }
 .break-all { word-break:break-all !important; } .break-words { overflow-wrap:break-word !important; word-wrap:break-word !important; } @layer base { img { max-width:100%; height:auto; } }
 .font-serif { font-family:"Playfair Display",serif; } .font-display { font-family:"Lora",serif; } .font-hindi { font-family:"Noto Serif Devanagari",serif; } .font-merriweather { font-family:"Merriweather",serif; } .font-mukta { font-family:"Mukta",sans-serif; }
