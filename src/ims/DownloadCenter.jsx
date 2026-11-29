@@ -12,7 +12,7 @@ import { useLang } from './LangContext';
 import { tBoth } from './i18n';
 import { ims } from './api';
 import { exportRecordsPdf } from './pdf';
-import { exportRecordsExcel } from './excel';
+import { exportRecordsExcel, csvCell } from './excel';
 
 // Every nav item that browses a resource is downloadable.
 const RESOURCES = [];
