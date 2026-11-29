@@ -98,7 +98,6 @@ export default function ImsDashboard() {
         );
       })()}
 
-      <div className="mt-4"><ImsPageDirectory /></div>
 
       {err && <Card className="mb-4 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{err}</Card>}
       {!data && !err && <Spinner />}
@@ -260,6 +259,7 @@ export default function ImsDashboard() {
           </Section>
         </div>
       )}
+      <div className="mt-6"><ImsPageDirectory /></div>
     </ImsLayout>
   );
 }
