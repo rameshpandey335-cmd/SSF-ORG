@@ -56,7 +56,8 @@ export default function ImsDashboard() {
         const linkFor = (title = '') => {
           const t2 = title.toLowerCase();
           if (t2.includes('fee receipt')) return '/ims/membership-contributions';
-          if (t2.includes('general body') || t2.includes('committee meeting')) return '/ims/meetings';
+          if (t2.includes('general body')) return '/ims/notice-generator';
+          if (t2.includes('committee meeting')) return '/ims/notice-generator';
           if (t2.includes('policy')) return '/ims/policies';
           if (t2.includes('audit')) return '/ims/r/audits';
           if (t2.includes('return') || t2.includes('filing')) return '/ims/r/compliance';
