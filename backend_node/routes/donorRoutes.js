@@ -2,7 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const { sendMail, emailConfigured } = require('../services/mailer');
+const { sendMail } = require('../services/mailer');
 const router = express.Router();
 const Donor = require('../models/Donor');
 const identity = require('../services/identityService');
@@ -31,7 +31,7 @@ const donorFileUrl = (file) => fileUrl(file, 'donors');
 const getDonorNumber = async (date = new Date()) => identity.nextDonorId(Donor, date);
 
 const sendDonorAcknowledgement = async (donor) => {
-    if (!emailConfigured() || !donor.email) return;
+    if (!donor.email) return;
     await sendMail({
         to: donor.email,
         replyTo: process.env.EMAIL_USER || undefined,
@@ -41,7 +41,6 @@ const sendDonorAcknowledgement = async (donor) => {
 };
 
 const sendAdminEmail = async (donor) => {
-    if (!emailConfigured()) return;
     await sendMail({
         to: process.env.EMAIL_USER,
         subject: `New Donor Registration - ${donor.donorId}`,

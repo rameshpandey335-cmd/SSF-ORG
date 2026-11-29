@@ -3,7 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
-const { sendMail, emailConfigured } = require('../services/mailer');
+const { sendMail } = require('../services/mailer');
 const { Op } = require('sequelize');
 const Volunteer = require('../models/Volunteer');
 const Member = require('../models/Member');
@@ -48,7 +48,6 @@ const multipart = (fields) => (req, res, next) => {
 
 const adminRecipients = () => (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'info@swastiksrijan.org').split(',').map(v => v.trim()).filter(Boolean).join(',');
 const notifyAdmin = async (subject, text) => {
-  if (!emailConfigured()) { console.warn('⚠️ Email credentials missing; application was saved without email notification.'); return false; }
   try {
     await sendMail({ from: '"Swastik Srijan Admin"', to: adminRecipients(), subject, text });
     return true;

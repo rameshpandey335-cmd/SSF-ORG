@@ -1,11 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const { sendMail, emailConfigured } = require('../services/mailer');
+const { sendMail } = require('../services/mailer');
 const ContactMessage = require('../models/ContactMessage');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 
 const sendAdminNotification = async (subject, text) => {
-    if (!emailConfigured()) return;
     const recipients = (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'swastiksrijanfoundation@gmail.com').split(',').map((email) => email.trim()).filter(Boolean).join(',');
     try { await sendMail({ from: '"Swastik Srijan Contact"', to: recipients, subject, text }); }
     catch (error) { console.error('⚠️ Contact notification failed:', error.message); }
