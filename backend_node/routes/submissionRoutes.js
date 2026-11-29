@@ -49,8 +49,8 @@ const multipart = (fields) => (req, res, next) => {
 const adminRecipients = () => (process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || 'info@swastiksrijan.org').split(',').map(v => v.trim()).filter(Boolean).join(',');
 const notifyAdmin = async (subject, text) => {
   try {
-    await sendMail({ from: '"Swastik Srijan Admin"', to: adminRecipients(), subject, text });
-    return true;
+    const out = await sendMail({ from: '"Swastik Srijan Admin"', to: adminRecipients(), subject, text });
+    return Boolean(out && out.ok);
   } catch (error) { console.error('⚠️ Application notification failed:', error.message); return false; }
 };
 const cleanEmail = (value) => String(value || '').trim().toLowerCase();
