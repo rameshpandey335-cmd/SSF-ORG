@@ -546,6 +546,22 @@ router.get('/ims/system/tables', wrap(async (_req, r) => {
   });
 }));
 
+// Whole-database dump, table by table, for migrating to another Postgres.
+// Admin-only and read-only; used to move the book to a database that does not
+// expire, and doubles as an off-site copy of everything.
+router.get('/ims/system/export', wrap(async (_req, r) => {
+  const [tables] = await sequelize.query(
+    `select table_name from information_schema.tables
+      where table_schema = 'public' and table_type = 'BASE TABLE' order by table_name`,
+  );
+  const out = {};
+  for (const { table_name: name } of tables) {
+    const [rows] = await sequelize.query(`select * from "${name}"`);
+    out[name] = rows;
+  }
+  r.json({ takenAt: new Date().toISOString(), database: sequelize.config.database, tables: out });
+}));
+
 // ---- generic CRUD for every resource --------------------------------------
 router.get('/ims/:resource', wrap(async (req, r) => r.json(await res.list(req.params.resource, req.query))));
 
