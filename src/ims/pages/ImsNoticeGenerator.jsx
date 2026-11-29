@@ -59,6 +59,20 @@ export default function ImsNoticeGenerator() {
   };
   useEffect(load, []);
 
+  const mark = async (notice, status) => {
+    try {
+      await ims.update('notices', notice.id, { ...notice, deliveryStatus: status });
+      load();
+    } catch (e) { setError(e.message || 'Could not update the notice'); }
+  };
+
+  const STATUS = {
+    draft: { hi: 'मसौदा', en: 'Draft', cls: 'bg-slate-100 text-slate-600' },
+    queued: { hi: 'कतार में', en: 'Queued', cls: 'bg-amber-100 text-amber-700' },
+    sent: { hi: 'भेज दी', en: 'Sent', cls: 'bg-sky-100 text-sky-700' },
+    acknowledged: { hi: 'पावती मिली', en: 'Acknowledged', cls: 'bg-emerald-100 text-emerald-700' },
+  };
+
   const t = TYPES.find((x) => x.id === form.type) || TYPES[0];
   const memberCount = members?.length || 0;
   const quorumNeeded = Math.ceil((memberCount * 3) / 5);
