@@ -8,11 +8,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FileSignature, Download, Printer, Eye, Save, FileText, Languages, Plus, Trash2,
   CheckCircle2, AlertTriangle, Loader2, X, Stamp, Send, Share2, MessageCircle, Mail,
-  Ban, History, ExternalLink,
+  Ban, History, ExternalLink, Copy, Link2,
 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
+import { API_BASE_URL } from '../../config/api';
 import { PAGE_TITLE_ON_DARK } from '../ui';
 import { LETTER_TYPES } from '../letterheadData';
 import {
@@ -235,12 +236,28 @@ export default function ImsLetterhead() {
     say((hindi ? 'पत्र जारी हो गया और पत्राचार पंजिका में दर्ज हो गया: ' : 'Letter issued and entered in the Correspondence register: ') + result.referenceNo);
   });
 
+  // The issued PDF lives on the API host, so a stored "/api/files/…" path has to
+  // be made absolute before it can be pasted into WhatsApp or a mail.
+  const absolutePdfUrl = (url) => (!url ? '' : url.startsWith('http') ? url : `${API_BASE_URL}${url}`);
+  const shareUrl = absolutePdfUrl((lastIssued && lastIssued.pdfUrl) || (openRow && openRow.fileUrl) || '');
+
+  const copyLink = async (url) => {
+    const full = absolutePdfUrl(url);
+    if (!full) return;
+    try {
+      await navigator.clipboard.writeText(full);
+      say(hindi ? 'PDF लिंक कॉपी हो गया — WhatsApp/ई-मेल में चिपका दें।' : 'PDF link copied — paste it into WhatsApp or an email.', 'ok');
+    } catch {
+      say(hindi ? 'कॉपी नहीं हुआ — नीचे दिख रहा लिंक दबाकर कॉपी करें।' : 'Copy blocked — tap the link shown below to copy it.', 'warn');
+    }
+  };
+
   const shareVia = async (via) => {
     const form = lastIssued ? lastIssued.form : pdfForm;
     // The issued PDF already sits on the server at a public URL, so WhatsApp
     // and e-mail carry a link that opens the real two-colour sheet — a mailto
     // cannot attach a file, and a chat window on a laptop cannot either.
-    const pdfUrl = (lastIssued && lastIssued.pdfUrl) || '';
+    const pdfUrl = (lastIssued && lastIssued.pdfUrl) || (openRow && openRow.fileUrl) || '';
     try { await shareLetterPdf(form, { lang: pdfLang, via, pdfUrl }); }
     catch (e) { say((hindi ? 'साझा नहीं हो सका: ' : 'Could not share: ') + (e.message || ''), 'warn'); }
   };
@@ -493,7 +510,14 @@ export default function ImsLetterhead() {
               <button type="button" onClick={() => shareVia('whatsapp')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-1.5 text-[11px] font-bold text-white"><MessageCircle size={13} />WhatsApp</button>
               <button type="button" onClick={() => shareVia('email')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-3 py-1.5 text-[11px] font-bold text-white"><Mail size={13} />Email</button>
               <button type="button" onClick={() => shareVia('native')} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-[11px] font-bold text-slate-700"><Share2 size={13} />{hindi ? 'PDF सहित साझा' : 'Share with PDF'}</button>
+              <button type="button" disabled={!shareUrl} onClick={() => copyLink(shareUrl)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-[11px] font-bold text-slate-700 disabled:opacity-40"><Copy size={13} />{hindi ? 'लिंक कॉपी' : 'Copy link'}</button>
               <span className="text-[10px] text-slate-400">{hindi ? 'मोबाइल पर PDF फ़ाइल सीधे WhatsApp/ई-मेल में जाती है।' : 'On a phone the PDF itself is handed to WhatsApp or email.'}</span>
+              {shareUrl && (
+                <div className="w-full">
+                  <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1 truncate text-[10px] font-semibold text-[#176447] hover:underline"><Link2 size={11} className="shrink-0" /><span className="truncate">{shareUrl}</span></a>
+                  <p className="mt-0.5 text-[10px] text-slate-400">{hindi ? 'यही लिंक किसी को भी भेज सकते हैं — बिना लॉगिन खुलता है।' : 'Anyone can open this link — no login needed.'}</p>
+                </div>
+              )}
             </div>
 
             {notice && <div role={notice.tone === 'err' || notice.tone === 'warn' ? 'alert' : 'status'} className={'flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-semibold ' + (notice.tone === 'ok' ? 'bg-emerald-50 text-emerald-800' : notice.tone === 'warn' ? 'bg-amber-50 text-amber-900' : 'bg-red-50 text-red-800')}>{notice.tone === 'ok' ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <AlertTriangle size={16} className="mt-0.5 shrink-0" />}<span>{notice.text}</span></div>}
@@ -530,7 +554,8 @@ export default function ImsLetterhead() {
                           <td className="p-2.5">{r.issueDate || d.issueDate || '—'}</td>
                           <td className="p-2.5 text-right">
                             <div className="inline-flex items-center gap-2">
-                              {r.fileUrl && <a href={r.fileUrl} target="_blank" rel="noreferrer" title="Open PDF" className="text-[#176447] hover:underline"><ExternalLink size={14} /></a>}
+                              {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" title="Open PDF" className="text-[#176447] hover:underline"><ExternalLink size={14} /></a>}
+                              {r.fileUrl && <button type="button" onClick={() => copyLink(r.fileUrl)} title={hindi ? 'PDF लिंक कॉपी करें' : 'Copy PDF link'} className="text-slate-500 hover:text-[#12345A]"><Copy size={14} /></button>}
                               {r.status === 'issued' && <button type="button" onClick={() => doAmend(r)} title="Amend" className="text-slate-500 hover:text-[#12345A]"><History size={14} /></button>}
                             </div>
                           </td>
