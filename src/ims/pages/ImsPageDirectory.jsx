@@ -11,6 +11,7 @@ const GROUPS = [
     items: [
       { href: '/ims/general-body', icon: 'Users', en: 'General Body (Aam Sabha)', hi: 'आम सभा — सदस्य एवं बैठकें' },
       { href: '/ims/managing-committee', icon: 'UserTie', en: 'Managing Committee', hi: 'प्रबंधकारिणी समिति' },
+      { href: '/ims/notice-generator', icon: 'Send', en: 'Send a notice — Rule 10 generator, PDF, WhatsApp', hi: 'सूचना भेजें — नियम 10, PDF, WhatsApp' },
       { href: '/ims/meetings', icon: 'CalendarClock', en: 'Meetings, notices, quorum, minutes', hi: 'बैठकें, सूचना, कोरम, कार्यवृत्त' },
       { href: '/ims/r/resolutions', icon: 'Gavel', en: 'Resolutions & decisions', hi: 'संकल्प एवं निर्णय' },
       { href: '/ims/governance-calendar', icon: 'CalendarDays', en: 'Governance calendar & deadlines', hi: 'शासन कैलेंडर एवं समय-सीमा' },

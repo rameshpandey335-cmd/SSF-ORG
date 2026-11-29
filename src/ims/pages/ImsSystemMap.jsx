@@ -37,7 +37,7 @@ const MAP = [
       { r: 'attendees', en: 'Attendance', hi: 'उपस्थिति', p: 'Who came, in person or online' },
       { r: 'resolutions', en: 'Resolutions', hi: 'संकल्प', p: 'Decisions with number and date', href: '/ims/r/resolutions' },
       { r: 'actions', en: 'Action points', hi: 'कार्यबिंदु', p: 'Who must do what, by when' },
-      { r: 'notices', en: 'Notices', hi: 'सूचनाएँ', p: 'Issued notices, channel, acknowledgement', href: '/ims/meetings' },
+      { r: 'notices', en: 'Notices', hi: 'सूचनाएँ', p: 'Issued notices, channel, acknowledgement', href: '/ims/notice-generator' },
       { r: 'governanceRules', en: 'Governance rules', hi: 'शासन नियम', p: 'Rule numbers the software enforces', href: '/ims/policies' },
       { r: 'policies', en: 'Policy register', hi: 'नीति पंजिका', p: 'Approved policies and versions', href: '/ims/policies' },
     ],
