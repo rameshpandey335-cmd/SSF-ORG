@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearch } from '@tanstack/react-router';
 import * as Icons from 'lucide-react';
 import ImsLayout from '../ImsLayout';
+import { csvCell } from '../excel';
 import { Card, PageHeader, Badge, Empty, Spinner, Button, FormDrawer } from '../ui';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
@@ -92,7 +93,7 @@ export default function ImsResource() {
     if (!data.length) return;
     const cols = [...new Set(data.flatMap((r) => Object.keys(r)))];
     const csv = [cols, ...data.map((r) => cols.map((c) => r[c] ?? ''))]
-      .map((line) => line.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))
+      .map((line) => line.map(csvCell).join(','))
       .join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');

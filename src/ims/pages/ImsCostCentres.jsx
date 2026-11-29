@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import * as Icons from 'lucide-react';
 import ImsLayout from '../ImsLayout';
+import { csvCell } from '../excel';
 import { Card, Badge, Button, SectionHero, StatStrip, Tabs, DataTable, Empty, Spinner, FormDrawer } from '../ui';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
@@ -90,7 +91,7 @@ export default function ImsCostCentres() {
   }));
   const doCsv = () => {
     const cols2 = Object.keys(exportRows[0] || {});
-    const csv = [cols2.join(',')].concat(exportRows.map((r) => cols2.map((c) => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n');
+    const csv = [cols2.map(csvCell).join(',')].concat(exportRows.map((r) => cols2.map((c) => csvCell(r[c])).join(','))).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = `ssf-cost-centres-${new Date().toISOString().slice(0, 10)}.csv`;

@@ -22,8 +22,8 @@ NAV.forEach((g) => g.items.forEach((it) => {
 
 function toCsv(rows) {
   const cols = Object.keys(rows[0]).filter((k) => typeof rows[0][k] !== 'object');
-  return [cols.join(',')]
-    .concat(rows.map((r) => cols.map((c) => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(',')))
+  return [cols.map(csvCell).join(',')]
+    .concat(rows.map((r) => cols.map((c) => csvCell(r[c])).join(',')))
     .join('\n');
 }
 

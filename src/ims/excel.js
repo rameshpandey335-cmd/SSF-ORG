@@ -4,6 +4,19 @@ import { VOLUNTEER_TEMPLATE_COLUMNS, VOLUNTEER_TEMPLATE_SAMPLE } from './volunte
 // ~1MB library is only fetched when the user actually clicks "Excel".
 const NAVY = 'FF12345A';
 
+// A spreadsheet runs any cell starting with = + - @ as a formula, and register
+// text can come from the public forms. Such strings are prefixed so Excel and
+// LibreOffice show them as plain text.
+const FORMULA_START = /^[=+\-@\t\r]/;
+
+export function csvCell(value) {
+  if (value === null || value === undefined) return '""';
+  const raw = typeof value === 'object' ? JSON.stringify(value) : value;
+  let text = String(raw);
+  if (typeof raw === 'string' && FORMULA_START.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 function downloadBlob(blob, name) {

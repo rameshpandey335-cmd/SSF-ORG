@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import * as Icons from 'lucide-react';
 import ImsLayout from '../ImsLayout';
+import { csvCell } from '../excel';
 import { Card, PageHeader, Spinner, Empty, Button, Badge } from '../ui';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
@@ -58,7 +59,7 @@ async function exportCsv(resource) {
     const { records } = await ims.list(resource, { limit: 500 });
     if (!records || !records.length) return;
     const cols = Object.keys(records[0]).filter(k => typeof records[0][k] !== 'object');
-    const csv = [cols.join(',')].concat(records.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n');
+    const csv = [cols.map(csvCell).join(',')].concat(records.map(r => cols.map(c => csvCell(r[c])).join(','))).join('\n');
     download(`${resource}.csv`, csv, 'text/csv');
   } catch { /* ignore */ }
 }

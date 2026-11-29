@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import * as Icons from 'lucide-react';
 import ImsLayout from '../ImsLayout';
+import { csvCell } from '../excel';
 import { Card, Spinner } from '../ui';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
@@ -69,7 +70,7 @@ export default function ImsMoneyChain() {
   const exportCsv = () => {
     const head = ['Date', 'Ref', 'Direction', 'From / To', 'Purpose', 'Mode', 'Amount', 'Voucher', 'Ledger lines'];
     const body = list.map((r) => [r.txnDate, r.transactionNo, r.direction, r.who, r.transactionType, r.paymentMode, r.amount, r.voucherId || '', r.lines]);
-    const csv = [head, ...body].map((a) => a.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = [head, ...body].map((a) => a.map(csvCell).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url; a.download = 'ssf-money-chain.csv'; a.click(); URL.revokeObjectURL(url);
