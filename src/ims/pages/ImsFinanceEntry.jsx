@@ -5,6 +5,7 @@ import ImsLayout from '../ImsLayout';
 import { Card, Badge, Button, SectionHero, StatStrip, DataTable, DetailModal, Field2 } from '../ui';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
+import ReceiptShare from '../ReceiptShare';
 
 // RECEIPTS & PAYMENTS — the single entry point for every financial transaction.
 // One entry posts balanced double-entry ledger lines, so the Ledger, Journal,
@@ -90,6 +91,7 @@ export default function ImsFinanceEntry() {
   const [err, setErr] = useState('');
   const [detail, setDetail] = useState(null);
   const [ccMap, setCcMap] = useState({});
+  const [receipt, setReceipt] = useState(null);
 
   const load = async () => {
     try {
@@ -146,6 +148,20 @@ export default function ImsFinanceEntry() {
       }
       const out = await ims.postVoucher(payload);
       setMsg(`${t('posted_ok')} · ${out.voucher.voucherNo}`);
+      // Money recorded -> the paper is produced at once, ready to hand over.
+      setReceipt({
+        kind: out.transaction.direction === 'in' ? 'receipt' : 'payment',
+        no: out.voucher.voucherNo,
+        date: out.transaction.txnDate,
+        from: form.partyName || (payload.partyId ? `#${payload.partyId}` : ''),
+        amount: Number(out.transaction.amount),
+        mode: out.transaction.paymentMode,
+        purpose: categoryType || form.transactionType || '',
+        fund: form.fundName || '',
+        project: form.projectName || '',
+        costCentre: ccMap[form.costCentreId] || '',
+        narration: composeNarration(),
+      });
       setForm(emptyForm());
       await load();
     } catch (e2) { setErr(e2.message); } finally { setSaving(false); }
@@ -285,6 +301,7 @@ export default function ImsFinanceEntry() {
       </div>
 
       <VoucherDetail item={detail} onClose={() => setDetail(null)} t={t} />
+      <ReceiptShare open={!!receipt} payload={receipt} onClose={() => setReceipt(null)} />
     </ImsLayout>
   );
 }

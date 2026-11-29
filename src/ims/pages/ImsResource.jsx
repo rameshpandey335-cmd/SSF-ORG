@@ -8,6 +8,46 @@ import { ims } from '../api';
 import { schemaFor, PRIMARY_FIELD } from '../schemas';
 import { downloadVolunteerTemplate, parseVolunteerWorkbook } from '../excel';
 import { exportRecordsPdf } from '../pdf';
+import ReceiptShare from '../ReceiptShare';
+
+
+// A donation or a fee recorded straight in its register still produces the same
+// receipt as the receipts-and-payments screen.
+const moneyReceipt = (resource, created, form) => {
+  if (!created) return null;
+  const no = created.recordId || created.receiptNo || '';
+  if (resource === 'donations') {
+    const inKind = String(form.mode || '').toLowerCase().includes('kind');
+    return {
+      kind: inKind ? 'in_kind' : 'donation',
+      no,
+      date: form.donationDate,
+      from: form.donorName || '',
+      mobile: form.mobile || '',
+      amount: Number(form.amount || 0),
+      mode: form.mode,
+      reference: form.referenceNo,
+      purpose: form.purpose || (inKind ? form.itemDescription : ''),
+      narration: form.remarks,
+      pan: form.pan,
+    };
+  }
+  if (resource === 'membershipContributions') {
+    return {
+      kind: 'fee',
+      no,
+      date: form.receiptDate,
+      from: form.who || '',
+      mobile: form.mobile || '',
+      amount: Number(form.amount || 0),
+      mode: form.paymentMode,
+      reference: form.referenceNo,
+      purpose: `सदस्यता शुल्क (${form.category || form.categoryAtPayment || ''})`,
+      narration: form.remarks,
+    };
+  }
+  return null;
+};
 
 export default function ImsResource() {
   const { resource } = useParams({ from: '/ims/r/$resource' });
@@ -31,6 +71,7 @@ export default function ImsResource() {
   const [importing, setImporting] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [notice, setNotice] = useState('');
+  const [receipt, setReceipt] = useState(null);
   const fileRef = useRef(null);
 
 
@@ -118,13 +159,17 @@ export default function ImsResource() {
   const submit = async (form) => {
     setSaving(true); setErr('');
     try {
+      let created = null;
       if (drawer.mode === 'edit') {
         await ims.update(resource, drawer.id, form);
       } else {
-        await ims.create(resource, form, false);
+        created = await ims.create(resource, form, false);
       }
       setDrawer(null); setDuplicates(null); setPendingPayload(null);
       await load();
+      // Money-bearing registers hand over their paper immediately.
+      const pay = moneyReceipt(resource, created, form);
+      if (pay) setReceipt(pay);
     } catch (e) {
       if (e.status === 409 && e.duplicates) {
         setDuplicates(e.duplicates);
@@ -328,6 +373,7 @@ export default function ImsResource() {
           </div>
         </div>
       )}
+      <ReceiptShare open={!!receipt} payload={receipt} onClose={() => setReceipt(null)} />
     </ImsLayout>
   );
 }

@@ -78,6 +78,7 @@ import { Route as VerifyCodeRouteImport } from './routes/verify.$code'
 import { Route as VerifyCertIdRouteImport } from './routes/verify.$certId'
 import { Route as ImsVolunteerNetworkRouteImport } from './routes/ims/volunteer-network'
 import { Route as ImsUsersRouteImport } from './routes/ims/users'
+import { Route as ImsSystemMapRouteImport } from './routes/ims/system-map'
 import { Route as ImsSubmissionsRouteImport } from './routes/ims/submissions'
 import { Route as ImsSocialRouteImport } from './routes/ims/social'
 import { Route as ImsSeparationsRouteImport } from './routes/ims/separations'
@@ -92,6 +93,8 @@ import { Route as ImsOrgProfilePdfRouteImport } from './routes/ims/org-profile-p
 import { Route as ImsOrgProfileRouteImport } from './routes/ims/org-profile'
 import { Route as ImsOfficialDocumentsRouteImport } from './routes/ims/official-documents'
 import { Route as ImsNotificationsRouteImport } from './routes/ims/notifications'
+import { Route as ImsNoticeGeneratorRouteImport } from './routes/ims/notice-generator'
+import { Route as ImsMoneyChainRouteImport } from './routes/ims/money-chain'
 import { Route as ImsMembershipContributionsRouteImport } from './routes/ims/membership-contributions'
 import { Route as ImsMembersRouteImport } from './routes/ims/members'
 import { Route as ImsMeetingsRouteImport } from './routes/ims/meetings'
@@ -104,6 +107,8 @@ import { Route as ImsIntegrityRouteImport } from './routes/ims/integrity'
 import { Route as ImsImpactRouteImport } from './routes/ims/impact'
 import { Route as ImsHistoryRouteImport } from './routes/ims/history'
 import { Route as ImsGovernanceCalendarRouteImport } from './routes/ims/governance-calendar'
+import { Route as ImsGeneralBodyRouteImport } from './routes/ims/general-body'
+import { Route as ImsFeeCollectionRouteImport } from './routes/ims/fee-collection'
 import { Route as ImsEntryRouteImport } from './routes/ims/entry'
 import { Route as ImsDownloadCenterRouteImport } from './routes/ims/download-center'
 import { Route as ImsDonorSlipsRouteImport } from './routes/ims/donor-slips'
@@ -480,6 +485,11 @@ const ImsUsersRoute = ImsUsersRouteImport.update({
   path: '/ims/users',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsSystemMapRoute = ImsSystemMapRouteImport.update({
+  id: '/ims/system-map',
+  path: '/ims/system-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsSubmissionsRoute = ImsSubmissionsRouteImport.update({
   id: '/ims/submissions',
   path: '/ims/submissions',
@@ -550,6 +560,16 @@ const ImsNotificationsRoute = ImsNotificationsRouteImport.update({
   path: '/ims/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsNoticeGeneratorRoute = ImsNoticeGeneratorRouteImport.update({
+  id: '/ims/notice-generator',
+  path: '/ims/notice-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImsMoneyChainRoute = ImsMoneyChainRouteImport.update({
+  id: '/ims/money-chain',
+  path: '/ims/money-chain',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsMembershipContributionsRoute =
   ImsMembershipContributionsRouteImport.update({
     id: '/ims/membership-contributions',
@@ -609,6 +629,16 @@ const ImsHistoryRoute = ImsHistoryRouteImport.update({
 const ImsGovernanceCalendarRoute = ImsGovernanceCalendarRouteImport.update({
   id: '/ims/governance-calendar',
   path: '/ims/governance-calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImsGeneralBodyRoute = ImsGeneralBodyRouteImport.update({
+  id: '/ims/general-body',
+  path: '/ims/general-body',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImsFeeCollectionRoute = ImsFeeCollectionRouteImport.update({
+  id: '/ims/fee-collection',
+  path: '/ims/fee-collection',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImsEntryRoute = ImsEntryRouteImport.update({
@@ -844,6 +874,8 @@ export interface FileRoutesByFullPath {
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
+  '/ims/fee-collection': typeof ImsFeeCollectionRoute
+  '/ims/general-body': typeof ImsGeneralBodyRoute
   '/ims/governance-calendar': typeof ImsGovernanceCalendarRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
@@ -856,6 +888,8 @@ export interface FileRoutesByFullPath {
   '/ims/meetings': typeof ImsMeetingsRoute
   '/ims/members': typeof ImsMembersRoute
   '/ims/membership-contributions': typeof ImsMembershipContributionsRoute
+  '/ims/money-chain': typeof ImsMoneyChainRoute
+  '/ims/notice-generator': typeof ImsNoticeGeneratorRoute
   '/ims/notifications': typeof ImsNotificationsRoute
   '/ims/official-documents': typeof ImsOfficialDocumentsRoute
   '/ims/org-profile': typeof ImsOrgProfileRoute
@@ -870,6 +904,7 @@ export interface FileRoutesByFullPath {
   '/ims/separations': typeof ImsSeparationsRoute
   '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
+  '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/users': typeof ImsUsersRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
@@ -969,6 +1004,8 @@ export interface FileRoutesByTo {
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
+  '/ims/fee-collection': typeof ImsFeeCollectionRoute
+  '/ims/general-body': typeof ImsGeneralBodyRoute
   '/ims/governance-calendar': typeof ImsGovernanceCalendarRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
@@ -981,6 +1018,8 @@ export interface FileRoutesByTo {
   '/ims/meetings': typeof ImsMeetingsRoute
   '/ims/members': typeof ImsMembersRoute
   '/ims/membership-contributions': typeof ImsMembershipContributionsRoute
+  '/ims/money-chain': typeof ImsMoneyChainRoute
+  '/ims/notice-generator': typeof ImsNoticeGeneratorRoute
   '/ims/notifications': typeof ImsNotificationsRoute
   '/ims/official-documents': typeof ImsOfficialDocumentsRoute
   '/ims/org-profile': typeof ImsOrgProfileRoute
@@ -995,6 +1034,7 @@ export interface FileRoutesByTo {
   '/ims/separations': typeof ImsSeparationsRoute
   '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
+  '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/users': typeof ImsUsersRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
@@ -1096,6 +1136,8 @@ export interface FileRoutesById {
   '/ims/donor-slips': typeof ImsDonorSlipsRoute
   '/ims/download-center': typeof ImsDownloadCenterRoute
   '/ims/entry': typeof ImsEntryRoute
+  '/ims/fee-collection': typeof ImsFeeCollectionRoute
+  '/ims/general-body': typeof ImsGeneralBodyRoute
   '/ims/governance-calendar': typeof ImsGovernanceCalendarRoute
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
@@ -1108,6 +1150,8 @@ export interface FileRoutesById {
   '/ims/meetings': typeof ImsMeetingsRoute
   '/ims/members': typeof ImsMembersRoute
   '/ims/membership-contributions': typeof ImsMembershipContributionsRoute
+  '/ims/money-chain': typeof ImsMoneyChainRoute
+  '/ims/notice-generator': typeof ImsNoticeGeneratorRoute
   '/ims/notifications': typeof ImsNotificationsRoute
   '/ims/official-documents': typeof ImsOfficialDocumentsRoute
   '/ims/org-profile': typeof ImsOrgProfileRoute
@@ -1122,6 +1166,7 @@ export interface FileRoutesById {
   '/ims/separations': typeof ImsSeparationsRoute
   '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
+  '/ims/system-map': typeof ImsSystemMapRoute
   '/ims/users': typeof ImsUsersRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
@@ -1224,6 +1269,8 @@ export interface FileRouteTypes {
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
+    | '/ims/fee-collection'
+    | '/ims/general-body'
     | '/ims/governance-calendar'
     | '/ims/history'
     | '/ims/impact'
@@ -1236,6 +1283,8 @@ export interface FileRouteTypes {
     | '/ims/meetings'
     | '/ims/members'
     | '/ims/membership-contributions'
+    | '/ims/money-chain'
+    | '/ims/notice-generator'
     | '/ims/notifications'
     | '/ims/official-documents'
     | '/ims/org-profile'
@@ -1250,6 +1299,7 @@ export interface FileRouteTypes {
     | '/ims/separations'
     | '/ims/social'
     | '/ims/submissions'
+    | '/ims/system-map'
     | '/ims/users'
     | '/ims/volunteer-network'
     | '/verify/$certId'
@@ -1349,6 +1399,8 @@ export interface FileRouteTypes {
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
+    | '/ims/fee-collection'
+    | '/ims/general-body'
     | '/ims/governance-calendar'
     | '/ims/history'
     | '/ims/impact'
@@ -1361,6 +1413,8 @@ export interface FileRouteTypes {
     | '/ims/meetings'
     | '/ims/members'
     | '/ims/membership-contributions'
+    | '/ims/money-chain'
+    | '/ims/notice-generator'
     | '/ims/notifications'
     | '/ims/official-documents'
     | '/ims/org-profile'
@@ -1375,6 +1429,7 @@ export interface FileRouteTypes {
     | '/ims/separations'
     | '/ims/social'
     | '/ims/submissions'
+    | '/ims/system-map'
     | '/ims/users'
     | '/ims/volunteer-network'
     | '/verify/$certId'
@@ -1475,6 +1530,8 @@ export interface FileRouteTypes {
     | '/ims/donor-slips'
     | '/ims/download-center'
     | '/ims/entry'
+    | '/ims/fee-collection'
+    | '/ims/general-body'
     | '/ims/governance-calendar'
     | '/ims/history'
     | '/ims/impact'
@@ -1487,6 +1544,8 @@ export interface FileRouteTypes {
     | '/ims/meetings'
     | '/ims/members'
     | '/ims/membership-contributions'
+    | '/ims/money-chain'
+    | '/ims/notice-generator'
     | '/ims/notifications'
     | '/ims/official-documents'
     | '/ims/org-profile'
@@ -1501,6 +1560,7 @@ export interface FileRouteTypes {
     | '/ims/separations'
     | '/ims/social'
     | '/ims/submissions'
+    | '/ims/system-map'
     | '/ims/users'
     | '/ims/volunteer-network'
     | '/verify/$certId'
@@ -1598,6 +1658,8 @@ export interface RootRouteChildren {
   ImsDonorSlipsRoute: typeof ImsDonorSlipsRoute
   ImsDownloadCenterRoute: typeof ImsDownloadCenterRoute
   ImsEntryRoute: typeof ImsEntryRoute
+  ImsFeeCollectionRoute: typeof ImsFeeCollectionRoute
+  ImsGeneralBodyRoute: typeof ImsGeneralBodyRoute
   ImsGovernanceCalendarRoute: typeof ImsGovernanceCalendarRoute
   ImsHistoryRoute: typeof ImsHistoryRoute
   ImsImpactRoute: typeof ImsImpactRoute
@@ -1610,6 +1672,8 @@ export interface RootRouteChildren {
   ImsMeetingsRoute: typeof ImsMeetingsRoute
   ImsMembersRoute: typeof ImsMembersRoute
   ImsMembershipContributionsRoute: typeof ImsMembershipContributionsRoute
+  ImsMoneyChainRoute: typeof ImsMoneyChainRoute
+  ImsNoticeGeneratorRoute: typeof ImsNoticeGeneratorRoute
   ImsNotificationsRoute: typeof ImsNotificationsRoute
   ImsOfficialDocumentsRoute: typeof ImsOfficialDocumentsRoute
   ImsOrgProfileRoute: typeof ImsOrgProfileRoute
@@ -1624,6 +1688,7 @@ export interface RootRouteChildren {
   ImsSeparationsRoute: typeof ImsSeparationsRoute
   ImsSocialRoute: typeof ImsSocialRoute
   ImsSubmissionsRoute: typeof ImsSubmissionsRoute
+  ImsSystemMapRoute: typeof ImsSystemMapRoute
   ImsUsersRoute: typeof ImsUsersRoute
   ImsVolunteerNetworkRoute: typeof ImsVolunteerNetworkRoute
   VerifyCertIdRoute: typeof VerifyCertIdRoute
@@ -2125,6 +2190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/system-map': {
+      id: '/ims/system-map'
+      path: '/ims/system-map'
+      fullPath: '/ims/system-map'
+      preLoaderRoute: typeof ImsSystemMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/submissions': {
       id: '/ims/submissions'
       path: '/ims/submissions'
@@ -2223,6 +2295,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/notice-generator': {
+      id: '/ims/notice-generator'
+      path: '/ims/notice-generator'
+      fullPath: '/ims/notice-generator'
+      preLoaderRoute: typeof ImsNoticeGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ims/money-chain': {
+      id: '/ims/money-chain'
+      path: '/ims/money-chain'
+      fullPath: '/ims/money-chain'
+      preLoaderRoute: typeof ImsMoneyChainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/membership-contributions': {
       id: '/ims/membership-contributions'
       path: '/ims/membership-contributions'
@@ -2305,6 +2391,20 @@ declare module '@tanstack/react-router' {
       path: '/ims/governance-calendar'
       fullPath: '/ims/governance-calendar'
       preLoaderRoute: typeof ImsGovernanceCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ims/general-body': {
+      id: '/ims/general-body'
+      path: '/ims/general-body'
+      fullPath: '/ims/general-body'
+      preLoaderRoute: typeof ImsGeneralBodyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ims/fee-collection': {
+      id: '/ims/fee-collection'
+      path: '/ims/fee-collection'
+      fullPath: '/ims/fee-collection'
+      preLoaderRoute: typeof ImsFeeCollectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ims/entry': {
@@ -2622,6 +2722,8 @@ const rootRouteChildren: RootRouteChildren = {
   ImsDonorSlipsRoute: ImsDonorSlipsRoute,
   ImsDownloadCenterRoute: ImsDownloadCenterRoute,
   ImsEntryRoute: ImsEntryRoute,
+  ImsFeeCollectionRoute: ImsFeeCollectionRoute,
+  ImsGeneralBodyRoute: ImsGeneralBodyRoute,
   ImsGovernanceCalendarRoute: ImsGovernanceCalendarRoute,
   ImsHistoryRoute: ImsHistoryRoute,
   ImsImpactRoute: ImsImpactRoute,
@@ -2634,6 +2736,8 @@ const rootRouteChildren: RootRouteChildren = {
   ImsMeetingsRoute: ImsMeetingsRoute,
   ImsMembersRoute: ImsMembersRoute,
   ImsMembershipContributionsRoute: ImsMembershipContributionsRoute,
+  ImsMoneyChainRoute: ImsMoneyChainRoute,
+  ImsNoticeGeneratorRoute: ImsNoticeGeneratorRoute,
   ImsNotificationsRoute: ImsNotificationsRoute,
   ImsOfficialDocumentsRoute: ImsOfficialDocumentsRoute,
   ImsOrgProfileRoute: ImsOrgProfileRoute,
@@ -2648,6 +2752,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsSeparationsRoute: ImsSeparationsRoute,
   ImsSocialRoute: ImsSocialRoute,
   ImsSubmissionsRoute: ImsSubmissionsRoute,
+  ImsSystemMapRoute: ImsSystemMapRoute,
   ImsUsersRoute: ImsUsersRoute,
   ImsVolunteerNetworkRoute: ImsVolunteerNetworkRoute,
   VerifyCertIdRoute: VerifyCertIdRoute,

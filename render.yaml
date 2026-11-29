@@ -52,11 +52,19 @@ services:
 # dashboard instead.
 
   - type: web
+    # Static site, not a web service. The Vite build of this repository peaks
+    # well above the 512 MB a free web service gets, which is what made the
+    # deploys fail with no useful log. A static site builds on Render's static
+    # builders (more memory) and is served from the CDN, so there is no start
+    # command and no server to keep alive. Vercel keeps serving the same dist/.
     name: "ssf-org-frontend"
-    env: "node"
-    plan: "free"
+    env: "static"
     buildCommand: "npm install && npm run build"
-    startCommand: "npm start"
+    staticPublishPath: "./dist"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       - key: "NODE_ENV"
         value: "production"

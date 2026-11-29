@@ -5,6 +5,7 @@ import { Card, Spinner } from '../ui';
 import { useSearch } from '@tanstack/react-router';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
+import ReceiptShare from '../ReceiptShare';
 
 // Fee schedule is fixed by the manual, Rule 9 — not typed in again by the user.
 const FEE = {
@@ -36,6 +37,7 @@ export default function ImsFeeCollection() {
   const [error, setError] = useState('');
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [receipt, setReceipt] = useState(null);
   const [done, setDone] = useState('');
 
   const load = () => {
@@ -116,6 +118,19 @@ export default function ImsFeeCollection() {
         categoryAtPayment: form.category,
       });
       setDone(rec?.recordId || '');
+      setReceipt({
+        kind: 'fee',
+        no: rec?.recordId || '',
+        date: form.receiptDate,
+        from: form.who || '',
+        fromAddress: (rows.find((r) => String(r.m.id) === String(form.memberId))?.person || {}).address || '',
+        mobile: (rows.find((r) => String(r.m.id) === String(form.memberId))?.person || {}).mobile || '',
+        amount: Number(form.amount || 0),
+        mode: form.paymentMode,
+        reference: form.referenceNo,
+        purpose: `सदस्यता शुल्क (${form.category || ''}) ${form.periodFrom || ''} — ${form.periodTo || ''}`,
+        narration: form.remarks,
+      });
       setForm(null);
       load();
     } catch (e) {
@@ -248,6 +263,7 @@ export default function ImsFeeCollection() {
           </div>
         </div>
       )}
+      <ReceiptShare open={!!receipt} payload={receipt} onClose={() => setReceipt(null)} />
     </ImsLayout>
   );
 }
