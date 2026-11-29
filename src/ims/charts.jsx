@@ -41,7 +41,7 @@ export function ColumnChart({ data = [], height = 200, color = NAVY }) {
     <svg viewBox={`0 0 ${w} ${h}`} width="100%" height={h} role="img">
       <line x1={pad} y1={h - bottom} x2={w - pad} y2={h - bottom} stroke="#EAF0F6" />
       {rows.map((d, i) => {
-        const bh = ((Number(d.value) || 0) / max) * (h - pad - bottom);
+        const bh = Math.max(0, ((Number(d.value) || 0) / max) * (h - pad - bottom));
         const x = pad + i * colW + colW * 0.18;
         const bw = colW * 0.64;
         return (
