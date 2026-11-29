@@ -30,7 +30,45 @@ if (!emailConfigured()) {
     console.warn('⚠️ WARNING: no BREVO_API_KEY and no EMAIL_USER/EMAIL_PASS in .env. Automated emails will not work.');
 }
 
-app.use(cors());
+// Only the foundation's own sites may call this API from a browser. Requests
+// with no Origin header (curl, cron jobs, the GitHub scheduler) still work.
+const ALLOWED_ORIGINS = String(process.env.ALLOWED_ORIGINS || 'https://swastiksrijan.org,https://www.swastiksrijan.org')
+    .split(',').map((v) => v.trim()).filter(Boolean);
+app.set('trust proxy', 1);
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        if (ALLOWED_ORIGINS.includes(origin)) return callback(null, true);
+        if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return callback(null, true);
+        if (/^http:\/\/localhost(:\d+)?$/i.test(origin)) return callback(null, true);
+        return callback(null, false);
+    },
+}));
+
+// Basic hardening headers. A full CSP is deliberately left out: the admin portal
+// uses inline scripts and would break.
+app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+    if (req.secure || String(req.headers['x-forwarded-proto'] || '').includes('https')) {
+        res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
+    }
+    next();
+});
+
+// Password guessing and form spam guards (per IP, in memory).
+const { createLimiter } = require('./services/rateLimit');
+app.use(['/api/admin/login', '/api/member-login'], createLimiter({ windowMs: 15 * 60 * 1000, max: 10, name: 'login' }));
+app.use(
+    ['/api/register', '/api/member-signup', '/api/member-application', '/api/donor', '/api/contact', '/api/internship'],
+    createLimiter({ windowMs: 10 * 60 * 1000, max: 30, name: 'form' }),
+);
+app.use(
+    ['/api/forgot-password', '/api/reset-password'],
+    createLimiter({ windowMs: 60 * 60 * 1000, max: 6, name: 'reset', message: 'Too many reset requests. Please try again after an hour.' }),
+);
 // Larger limit so generated documents (e.g. the Organisation Profile PDF saved as
 // a data URL) can be created through the IMS. The previous 100kb default rejected
 // them with a 413 before the request ever reached a route.
