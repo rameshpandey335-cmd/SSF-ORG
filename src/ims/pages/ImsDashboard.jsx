@@ -19,8 +19,10 @@ const fmtTime = (d) => {
 };
 
 export default function ImsDashboard() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const hi = lang === 'hi';
   const [data, setData] = useState(null);
+  const [work, setWork] = useState(null);
   const [err, setErr] = useState('');
 
   useEffect(() => {
@@ -35,6 +37,7 @@ export default function ImsDashboard() {
         setData(d);
       } catch (e) { setErr(e.message); }
     })();
+    ims.governanceCalendar().then(setWork).catch(() => {});
   }, []);
 
   return (
@@ -46,6 +49,54 @@ export default function ImsDashboard() {
         updated={data ? fmtTime(new Date()) : ''}
         actions={data ? <DownloadCenter variant="hero" defaultResource="members" /> : null}
       />
+
+
+      {work && (() => {
+        const order = { overdue: 0, 'due-soon': 1, attention: 2, scheduled: 3, done: 9 };
+        const linkFor = (title = '') => {
+          const t2 = title.toLowerCase();
+          if (t2.includes('fee receipt')) return '/ims/membership-contributions';
+          if (t2.includes('general body') || t2.includes('committee meeting')) return '/ims/meetings';
+          if (t2.includes('policy')) return '/ims/policies';
+          if (t2.includes('audit')) return '/ims/r/audits';
+          if (t2.includes('return') || t2.includes('filing')) return '/ims/r/compliance';
+          return '/ims/governance-calendar';
+        };
+        const open = (work.items || [])
+          .filter((it) => (order[it.status] ?? 5) < 3)
+          .sort((a, b) => (order[a.status] ?? 5) - (order[b.status] ?? 5))
+          .slice(0, 4);
+        if (!open.length) {
+          return (
+            <Card className="mb-4 flex items-center gap-2 border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">
+              <Icons.CheckCircle2 size={16} /> {hi ? 'आज कोई काम बकाया नहीं — सब समय पर है।' : 'Nothing is overdue today — everything is on schedule.'}
+            </Card>
+          );
+        }
+        const tone = { overdue: 'text-red-600 bg-red-50 border-red-200', 'due-soon': 'text-amber-700 bg-amber-50 border-amber-200', attention: 'text-sky-700 bg-sky-50 border-sky-200' };
+        const word = { overdue: hi ? 'अतिदेय' : 'Overdue', 'due-soon': hi ? 'निकट' : 'Due soon', attention: hi ? 'ध्यान' : 'Attention' };
+        return (
+          <Card className="mb-4 p-4">
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-sm font-black uppercase tracking-wide text-slate-600">{hi ? 'आज का काम' : "Today's work"}</h2>
+              <a href="/ims/governance-calendar" className="text-[11px] font-bold text-[#176447] hover:underline">
+                {hi ? 'पूरा शासन कैलेंडर' : 'Full governance calendar'} →
+              </a>
+            </div>
+            <div className="grid gap-2 md:grid-cols-2">
+              {open.map((it, i) => (
+                <a key={i} href={linkFor(it.title)} className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-[13px] font-semibold hover:brightness-[0.98] ${tone[it.status] || 'text-slate-700 bg-slate-50 border-slate-200'}`}>
+                  <span className="mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-black uppercase">{word[it.status] || it.status}</span>
+                  <span className="min-w-0">
+                    <span className="block truncate">{hi && it.titleHi ? it.titleHi : it.title}</span>
+                    {it.dueDate && <span className="block text-[11px] font-medium opacity-70">{it.dueDate}</span>}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </Card>
+        );
+      })()}
 
       <div className="mt-4"><ImsPageDirectory /></div>
 
