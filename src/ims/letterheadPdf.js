@@ -103,7 +103,7 @@ export function formatMeetingDate(iso, lang = 'en') {
   const locale = lang === 'hi' ? 'hi-IN' : 'en-IN';
   const date = d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
   const day = d.toLocaleDateString(locale, { weekday: 'long' });
-  return `${date} (${day})`;
+  return `${date}\u00A0(${day})`;
 }
 
 const esc = (s) => String(s == null ? '' : s)
@@ -592,13 +592,28 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   // The body raster is transparent so the watermark, drawn underneath it, stays
   // visible between the lines of text instead of being painted over by a white
   // background (which is what hid the watermark in the previous layout).
-  const body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
+  let body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
     transparent: true, minHeightPx: writingPx,
   });
   const mark = watermark ? await watermarkDataUrl() : null;
   try {
-    const scale = body.canvas.width / PAGE_W_PX;
-    const pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
+    let scale = body.canvas.width / PAGE_W_PX;
+    let pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
+    // Grow the sheet to a whole number of pages so the signature block (which
+    // is pinned to the bottom of the flow) lands on the last page's baseline
+    // instead of halfway down a blank sheet.
+    if (body.canvas.height > pageContentPx) {
+      const pagesNeeded = Math.ceil(body.canvas.height / pageContentPx);
+      const targetCssPx = Math.floor((pagesNeeded * pageContentPx) / scale) - 1;
+      if (targetCssPx > writingPx) {
+        body.host.remove();
+        body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
+          transparent: true, minHeightPx: targetCssPx,
+        });
+        scale = body.canvas.width / PAGE_W_PX;
+        pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
+      }
+    }
     const boundaries = [0, ...safeBoundaries(body.host, scale), body.canvas.height];
 
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
