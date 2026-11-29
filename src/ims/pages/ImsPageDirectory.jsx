@@ -91,6 +91,7 @@ const GROUPS = [
   {
     en: 'Institution', hi: 'संस्था', icon: 'Building2',
     items: [
+      { href: '/ims/system-map', icon: 'Map', en: 'System map — every register with live counts', hi: 'संस्था नक्शा — हर पंजिका, जीवंत गिनती' },
       { href: '/ims/org-profile', icon: 'Building2', en: 'Organisation profile', hi: 'संस्था परिचय' },
       { href: '/ims/org-profile-pdf', icon: 'FileDown', en: 'Profile PDF', hi: 'प्रोफाइल PDF' },
       { href: '/ims/org-structure', icon: 'Network', en: 'Organisational structure', hi: 'संगठनात्मक संरचना' },

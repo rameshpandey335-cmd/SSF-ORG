@@ -16,6 +16,7 @@ function Icon({ name, size = 18, className = '' }) {
 }
 
 const KEY_PAGES = [
+  { href: '/ims/system-map', icon: 'Map', en: 'System map', hi: 'संस्था नक्शा' },
   { href: '/ims/registers', icon: 'BookMarked', en: 'All registers', hi: 'सभी पंजिकाएँ' },
   { href: '/ims/general-body', icon: 'Users', en: 'General Body (Aam Sabha)', hi: 'आम सभा' },
   { href: '/ims/governance-calendar', icon: 'CalendarDays', en: 'Governance calendar', hi: 'शासन कैलेंडर' },
