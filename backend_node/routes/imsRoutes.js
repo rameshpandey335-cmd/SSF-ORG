@@ -439,6 +439,7 @@ const path = require('path');
 const fs = require('fs');
 const corrUploadDir = path.join(__dirname, '..', 'uploads', 'correspondence');
 fs.mkdirSync(corrUploadDir, { recursive: true });
+const { uploadStorage } = require('../services/storage');
 const CORR_TYPES = [
   'application/pdf',
   'application/msword',
@@ -446,10 +447,7 @@ const CORR_TYPES = [
   'image/jpeg', 'image/png',
 ];
 const corrUpload = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, corrUploadDir),
-    filename: (_req, file, cb) => cb(null, `${Date.now()}-${Math.random().toString(36).slice(2, 10)}${path.extname(file.originalname).toLowerCase()}`),
-  }),
+  storage: uploadStorage('correspondence'),
   limits: { fileSize: 10 * 1024 * 1024, files: 5 },
   fileFilter: (_req, file, cb) => (CORR_TYPES.includes(file.mimetype)
     ? cb(null, true)
@@ -469,7 +467,8 @@ router.post('/ims/correspondence/upload', (req, res, next) => {
   corrUpload.array('files', 5)(req, res, (err) => {
     if (err) return res.status(400).json({ status: 'error', message: err.message });
     const files = (req.files || []).map((f) => ({
-      name: f.originalname, url: `/api/ims/correspondence/files/${f.filename}`, type: f.mimetype, size: f.size,
+      // Cloudinary returns an absolute URL; disk uploads stay behind the API.
+      name: f.originalname, url: f.url || `/api/ims/correspondence/files/${f.filename}`, type: f.mimetype, size: f.size,
     }));
     res.status(201).json({ files });
   });

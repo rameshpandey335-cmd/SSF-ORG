@@ -46,6 +46,15 @@ services:
       # Instagram / LinkedIn / WhatsApp can fetch (they need a reachable URL).
       - key: "PUBLIC_BASE_URL"
         value: "https://ngo-backend-03hq.onrender.com"
+      # Optional object storage. Render's disk is wiped on every deploy, so an
+      # uploaded PAN scan or signed letter only survives when these three are
+      # set (Cloudinary free tier). Without them files still go to disk.
+      - key: "CLOUDINARY_CLOUD_NAME"
+        sync: false
+      - key: "CLOUDINARY_API_KEY"
+        sync: false
+      - key: "CLOUDINARY_API_SECRET"
+        sync: false
 
 # Database is now external (Neon free tier). The Render free Postgres below
 # expired after 30 days, so it is intentionally removed. DB_URL is set in the

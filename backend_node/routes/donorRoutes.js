@@ -11,10 +11,9 @@ const { databaseUnavailableResponse } = require('../services/dbHealth');
 // Donor uploads are optional: a PAN / identity document and a profile photo.
 // JSON bodies (the Join SSF hub and the User Portal) still work unchanged —
 // multer simply passes a non-multipart request straight through.
-const uploadDir = path.join(__dirname, '..', 'uploads', 'donors');
-fs.mkdirSync(uploadDir, { recursive: true });
+const { uploadStorage, fileUrl, removeFile: dropFile } = require('../services/storage');
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
-const storage = multer.diskStorage({ destination: (_req, _file, cb) => cb(null, uploadDir), filename: (_req, file, cb) => cb(null, `${Date.now()}-${Math.random().toString(36).slice(2, 10)}${path.extname(file.originalname).toLowerCase()}`) });
+const storage = uploadStorage('donors');
 const upload = multer({
     storage,
     limits: { fileSize: 5 * 1024 * 1024 },
@@ -24,8 +23,8 @@ const upload = multer({
         return cb(new Error('Unexpected upload field.'));
     }
 });
-const removeFile = (file) => { if (file?.path) fs.unlink(file.path, () => {}); };
-const donorFileUrl = (file) => (file ? `/uploads/donors/${file.filename}` : null);
+const removeFile = (file) => dropFile(file);
+const donorFileUrl = (file) => fileUrl(file, 'donors');
 
 // Never reuse a donor number: the next one is the highest already issued plus
 // one, so a deleted record cannot cause a duplicate ID.
