@@ -8,7 +8,6 @@ import { ims } from '../api';
 // Fee schedule is fixed by the manual, Rule 9 — not typed in again by the user.
 const FEE = {
   'Patron': { amount: 10000, label: 'Guardian / Patron (₹10,000+)' },
-  'Founder Member': { amount: 8000, label: 'Lifetime (₹8,000+)' },
   'Lifetime': { amount: 8000, label: 'Lifetime (₹8,000+)' },
   'Executive Member': { amount: 1200, label: 'Ordinary — annual (₹1,200)' },
   'General Member': { amount: 1200, label: 'Ordinary — annual (₹1,200)' },
