@@ -459,7 +459,7 @@ export default function ImsLetterhead() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div><label className={label}>{hindi ? 'संलग्नक' : 'Enclosures'}</label><input className={cls} value={f.enclosures} disabled={readonly} onChange={(e) => set('enclosures', e.target.value)} /></div>
-              <div><label className={label}>{hindi ? 'प्रतिलिपि (CC)' : 'Copy to (CC)'}</label><input className={cls} value={f.cc} disabled={readonly} onChange={(e) => set('cc', e.target.value)} /></div>
+              <div className="sm:col-span-2"><label className={label}>{hindi ? 'प्रतिलिपि (CC) — हर प्रतिलिपि नई पंक्ति में' : 'Copy to (CC) — one per line'}</label><textarea className={cls + ' min-h-[70px] resize-y leading-6'} value={f.cc} disabled={readonly} onChange={(e) => set('cc', e.target.value)} /></div>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">

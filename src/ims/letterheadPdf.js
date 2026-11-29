@@ -412,10 +412,10 @@ function bodyHtml(f, lang) {
     </div>` : ''}
     ${closingParas.map((p) => `<div class="lh-p" data-safe>${esc(p).replace(/\n/g, '<br/>')}</div>`).join('')}
     ${f.enclosures ? `<div class="lh-extra" data-safe>
-      <span class="lbl">${pick('Enclosures', 'संलग्नक', lang)}:</span> ${esc(f.enclosures)}
+      <span class="lbl">${pick('Enclosures', 'संलग्नक', lang)}:</span> ${esc(f.enclosures).replace(/\n/g, '<br/>')}
     </div>` : ''}
     ${f.cc ? `<div class="lh-extra" data-safe>
-      <span class="lbl">${pick('Copy to', 'प्रतिलिपि', lang)}:</span> ${esc(f.cc)}
+      <span class="lbl">${pick('Copy to', 'प्रतिलिपि', lang)}:</span> ${esc(f.cc).replace(/\n/g, '<br/>')}
     </div>` : ''}
     ${signHtml(f, lang)}
   </div>`;
