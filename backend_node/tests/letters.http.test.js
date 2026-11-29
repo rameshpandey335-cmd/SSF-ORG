@@ -90,6 +90,10 @@ async function main() {
   ok('nothing reached the correspondence register yet',
     (await models.ImsCommunication.count()) === 0);
 
+  console.log('\nOnly our own upload URLs may be attached:');
+  const foreign = await post(`/api/ims/letters/${draft.id}/issue`, { attachmentUrl: 'https://evil.example.com/x.pdf' });
+  ok('a foreign attachment is refused', foreign.status === 400, `HTTP ${foreign.status}`);
+
   console.log('\nThe reference number is issued by the server:');
   const preview = await (await get('/api/ims/letters/next-reference?category=NOTICE&date=2026-11-29')).json();
   ok('the composer is told what the next number will be',
@@ -113,6 +117,7 @@ async function main() {
   ok('it waits for a reply', comm.replyStatus === 'awaiting_reply', comm.replyStatus);
   const register = await (await get('/api/ims/communications?direction=outward')).json();
   ok('the register lists it', (register.records || []).some((r) => r.referenceNo === 'SSF/HO/NOTICE/2026-27/001'));
+
 
   console.log('\nNumbers are never handed out twice:');
   const second = await (await post('/api/ims/letters', draftPayload({ subject: 'Second notice' }))).json();
@@ -196,6 +201,15 @@ async function main() {
   const noSignatory = await (await post('/api/ims/letters', draftPayload({ signatoryName: '', signatoryDesignation: '' }))).json();
   const issueNoSign = await post(`/api/ims/letters/${noSignatory.id}/issue`, {});
   ok('a letter without a signatory cannot be issued', issueNoSign.status === 400, `HTTP ${issueNoSign.status}`);
+
+  console.log('\nDatabase-stored PDFs are accepted as attachments:');
+  const dbLetter = await (await post('/api/ims/letters', draftPayload({ subject: 'Stored in the database' }))).json();
+  const dbIssue = await post(`/api/ims/letters/${dbLetter.id}/issue`, { attachmentUrl: '/api/files/correspondence-1795962214235-5afc642a9d36' });
+  const dbBody = await dbIssue.json();
+  ok('a /api/files/ attachment is accepted', dbIssue.status === 200, `HTTP ${dbIssue.status} ${JSON.stringify(dbBody).slice(0, 120)}`);
+  ok('it is stored on the register entry',
+    (dbBody.communication || {}).attachmentUrl === '/api/files/correspondence-1795962214235-5afc642a9d36',
+    String((dbBody.communication || {}).attachmentUrl));
 
   server.close();
   await sequelize.close();

@@ -270,6 +270,18 @@ async function updateDraft(id, payload = {}, req) {
   return row;
 }
 
+// A letter may only point at a file we store: a relative path from our own
+// upload routes, the Cloudinary account, or our public API host. Any other
+// https host is refused, so a record can never link to someone else's file.
+const STORED_PATH_PREFIXES = ['/api/files/', '/api/ims/correspondence/files/'];
+function isStoredFileUrl(url) {
+  if (STORED_PATH_PREFIXES.some((prefix) => url.startsWith(prefix))) return true;
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME;
+  if (cloud && url.startsWith(`https://res.cloudinary.com/${cloud}/`)) return true;
+  const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+  return Boolean(base) && url.startsWith(`${base}/api/`);
+}
+
 /**
  * Final issue: one transaction covers the reference number, the letter row and
  * the Correspondence register entry, so a half-issued letter cannot exist.
@@ -277,7 +289,7 @@ async function updateDraft(id, payload = {}, req) {
 async function issueOnce(id, payload = {}, req) {
   const actor = (req && req.headers && req.headers['x-office-actor']) || null;
   const attachmentUrl = text(payload.attachmentUrl, 1000) || null;
-  if (attachmentUrl && !/^https:\/\/|^\/api\/ims\/correspondence\/files\//.test(attachmentUrl)) {
+  if (attachmentUrl && !isStoredFileUrl(attachmentUrl)) {
     throw fail('The PDF attachment must be an uploaded file URL.', 400);
   }
   const outcome = await sequelize.transaction(async (t) => {
