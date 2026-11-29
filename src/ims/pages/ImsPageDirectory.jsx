@@ -17,6 +17,7 @@ const GROUPS = [
       { href: '/ims/governance-calendar', icon: 'CalendarDays', en: 'Governance calendar & deadlines', hi: 'शासन कैलेंडर एवं समय-सीमा' },
       { href: '/ims/policies', icon: 'BookOpen', en: 'Policy manual (Hindi + English)', hi: 'नियमावली (हिंदी + अंग्रेज़ी)' },
       { href: '/ims/registers', icon: 'BookMarked', en: 'All statutory registers', hi: 'सभी वैधानिक पंजिकाएँ' },
+      { href: '/ims/data-health', icon: 'ListChecks', en: 'Data health — what is sample, what is empty', hi: 'शुद्धता जाँच — कहाँ नमूना, कहाँ खाली' },
       { href: '/ims/compliance-calendar', icon: 'ShieldCheck', en: 'Compliance & CSR — due dates, CSR pack', hi: 'अनुपालन एवं CSR — तिथियाँ, CSR पैकेट' },
       { href: '/ims/r/compliance', icon: 'ClipboardCheck', en: 'Compliance & statutory filings', hi: 'अनुपालन एवं दाखिले' },
     ],
