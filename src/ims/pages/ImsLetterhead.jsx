@@ -391,6 +391,7 @@ export default function ImsLetterhead() {
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'विषय' : 'Subject'}</label><input className={cls} value={f.subject} disabled={readonly} onChange={(e) => set('subject', e.target.value)} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'संबोधन' : 'Salutation'}</label><input className={cls} value={f.salutation} disabled={readonly} onChange={(e) => set('salutation', e.target.value)} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'पत्र की सामग्री' : 'Letter body'}</label><textarea className={cls + ' min-h-[220px] resize-y leading-6'} value={f.body} disabled={readonly} onChange={(e) => set('body', e.target.value)} /></div>
+              <div className="sm:col-span-2"><label className={label}>{hindi ? 'समापन टिप्पणी (बैठक कार्यक्रम के बाद छपेगी)' : 'Closing note (prints after the programme)'}</label><textarea className={cls + ' min-h-[110px] resize-y leading-6'} value={f.closing} disabled={readonly} onChange={(e) => set('closing', e.target.value)} /></div>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">

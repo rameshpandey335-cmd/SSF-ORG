@@ -374,6 +374,9 @@ function bodyHtml(f, lang) {
     </div>`;
   }
   const paragraphs = String(f.body || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  // Closing notes sit after the programme so a notice can carry instructions
+  // that only make sense once the schedule has been read.
+  const closingParas = String(f.closing || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const toBlock = [f.toName, f.toDesignation, f.toOrg, f.toAddress]
     .map((v) => String(v || '').trim()).filter(Boolean);
   const salutation = f.salutation || pick('Respected Sir/Madam,', 'आदरणीय महोदय / महोदया,', lang);
@@ -407,6 +410,7 @@ function bodyHtml(f, lang) {
         </div>
       </div>`).join('')}
     </div>` : ''}
+    ${closingParas.map((p) => `<div class="lh-p" data-safe>${esc(p).replace(/\n/g, '<br/>')}</div>`).join('')}
     ${f.enclosures ? `<div class="lh-extra" data-safe>
       <span class="lbl">${pick('Enclosures', 'संलग्नक', lang)}:</span> ${esc(f.enclosures)}
     </div>` : ''}
