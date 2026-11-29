@@ -100,3 +100,18 @@ Store = `services/ims/resource.js` → `applyRuleChecks()`: Rule 10 notice days
 - IMS sidebar order is fixed in `src/ims/ImsLayout.jsx`: `KEY_PAGES` anchors (direct page links, top) → **Dashboard** → **Departments** → **More tools** → Admin. `SIDEBAR` in `sectionModules.js` only holds module keys, so a page-level link must be added to `KEY_PAGES`, not to a `keys: [...]` group (an unknown key renders nothing).
 - `src/ims/pages/ImsPageDirectory.jsx` (mounted at the top of the IMS dashboard) is the "all pages" index — add any new screen there too.
 - Full-site audit (Playwright, 28 Nov): 65 public routes + 49 IMS routes → 0 real errors. Notes: audit immediately after `vercel deploy` can show transient `/assets/*.js` 404s while the edge swaps files; and `NaN` regexes match "Gover**nan**ce" — use `\bNaN\b`.
+
+## Database
+Production data lives in the PostgreSQL database named by `DB_URL`. In Nov 2026 it
+was moved from a free Render Postgres (expires 30 days after creation) to Neon
+(no expiry) because the free database would have been deleted with all data.
+
+Migration method, reusable: `GET /api/ims/system/export` (admin token) returns
+every table as JSON; the target schema is created by booting the backend against
+the empty database (`sequelize.sync()`); rows are then inserted parent-table
+first, followed by `setval` on each `id` sequence. `GET /api/ims/system/tables`
+gives table-wise row counts to prove the copy is complete.
+
+Uploaded files are still written to the service's local disk; set
+`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` to keep
+them in object storage instead (Render's disk is wiped on every deploy).
