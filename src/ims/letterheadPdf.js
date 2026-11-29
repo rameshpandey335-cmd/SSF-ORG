@@ -621,7 +621,11 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
     // is scaled down as a whole — never below 72% — so the letter, the seal and
     // the signature stay together on one page. Anything longer paginates.
     const SINGLE_PAGE_FLOOR = 0.72;
-    const neededMm = bodyMm + signMm + 2;
+    // Same 3 mm breathing gap the paginating branch reserves, otherwise a letter
+    // that clears the page by a hair still spills a blank sheet with only the
+    // signature on it.
+    const SIGN_GAP_MM = 3;
+    const neededMm = bodyMm + signMm + SIGN_GAP_MM;
     const fitK = neededMm > contentMm && neededMm <= contentMm / SINGLE_PAGE_FLOOR
       ? contentMm / neededMm : 1;
 
@@ -649,7 +653,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
         y = end;
       }
       const lastSlice = slices[slices.length - 1];
-      if ((lastSlice[1] - lastSlice[0]) * mmPerPx + signMm + 3 > contentMm) {
+      if ((lastSlice[1] - lastSlice[0]) * mmPerPx + signMm + SIGN_GAP_MM > contentMm) {
         slices.push([body.canvas.height, body.canvas.height]);
       }
 
