@@ -458,7 +458,15 @@ router.get('/ims/correspondence/files/:filename', wrap(async (req, r) => {
   const filename = path.basename(String(req.params.filename || ''));
   if (!filename || filename !== req.params.filename) return r.status(400).json({ message: 'Invalid attachment name.' });
   const filePath = path.join(corrUploadDir, filename);
-  if (!fs.existsSync(filePath)) return r.status(404).json({ message: 'Attachment not found.' });
+  if (!fs.existsSync(filePath)) {
+    // Newer attachments live in the database, keyed by the same file name.
+    const { getFile } = require('../services/storage');
+    const row = await getFile(filename);
+    if (!row) return r.status(404).json({ message: 'Attachment not found.' });
+    r.setHeader('Content-Type', row.mimeType || 'application/octet-stream');
+    r.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(row.originalName || filename)}"`);
+    return r.end(row.data);
+  }
   return r.download(filePath, filename);
 }));
 
