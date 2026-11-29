@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FileSignature, Download, Printer, Eye, Save, FileText, Languages, Plus, Trash2,
   CheckCircle2, AlertTriangle, Loader2, X, Stamp, Send, Share2, MessageCircle, Mail,
-  Ban, History, ExternalLink, Copy, Link2, Pencil,
+  Ban, History, ExternalLink, Copy, Link2, Pencil, MoreVertical,
 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
@@ -113,6 +113,7 @@ export default function ImsLetterhead() {
   const [lastIssued, setLastIssued] = useState(null);
   const [shareFor, setShareFor] = useState(null);
   const [deleteFor, setDeleteFor] = useState(null);
+  const [rowMenu, setRowMenu] = useState(null);
   const [query, setQuery] = useState('');
   const [cancelFor, setCancelFor] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
@@ -270,6 +271,16 @@ export default function ImsLetterhead() {
     [...rows].reverse().forEach((row, i) => map.set(row.id, i + 1));
     return map;
   }, [rows]);
+
+  // A dropdown anchored to the row keeps every action reachable on a phone,
+  // where four separate icons would be squeezed off the table.
+  const openRowMenu = (event, row) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const width = 210;
+    const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+    const top = rect.bottom + 250 > window.innerHeight ? Math.max(8, rect.top - 250) : rect.bottom + 6;
+    setRowMenu({ row, top, left });
+  };
 
   const shareRowVia = async (row, via) => {
     try {
@@ -576,42 +587,59 @@ export default function ImsLetterhead() {
                 <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">{rows.length}</span>
               </div>
               <div className="relative mt-3"><FileText size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input className={cls + ' pl-9'} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={hindi ? 'क्रमांक, विषय या प्राप्तकर्ता खोजें' : 'Search reference, subject or recipient'} /></div>
-              <div className="mt-3 overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-xs">
-                  <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="p-2.5">S.No.</th><th className="p-2.5">Ref. No.</th><th className="p-2.5">{hindi ? 'स्थिति' : 'Status'}</th><th className="p-2.5">{hindi ? 'विषय' : 'Subject'}</th><th className="p-2.5">{hindi ? 'दिनांक' : 'Date'}</th><th className="p-2.5 text-right">{hindi ? 'कार्य' : 'Actions'}</th></tr></thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {visibleRows.map((r) => {
-                      const d = r.data || {};
-                      return (
-                        <tr key={r.id} className="hover:bg-slate-50">
-                          <td className="p-2.5 font-bold text-slate-400">{serialOf.get(r.id) || '—'}</td>
-                          <td className="p-2.5 font-bold text-[#12345A]">{d.referenceNo || '—'}<div className="font-mono text-[10px] font-normal text-slate-400">{r.recordId}</div></td>
-                          <td className="p-2.5"><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || 'bg-slate-100 text-slate-600')}>{r.status}</span></td>
-                          <td className="max-w-[220px] p-2.5"><button type="button" onClick={() => openLetter(r)} className="block w-full truncate text-left hover:underline">{d.subject || r.title || '—'}</button></td>
-                          <td className="p-2.5">{r.issueDate || d.issueDate || '—'}</td>
-                          <td className="p-2.5 text-right">
-                            <div className="inline-flex items-center gap-2">
-                              {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" title={hindi ? 'PDF खोलें' : 'Open PDF'} className="text-[#176447] hover:underline"><ExternalLink size={14} /></a>}
-                              {(r.status === 'draft' || r.status === 'issued') && (
-                                <button type="button" disabled={!!busy} onClick={() => (r.status === 'draft' ? openLetter(r) : doAmend(r))} title={r.status === 'draft' ? (hindi ? 'मसौदा संपादित करें' : 'Edit draft') : (hindi ? 'संपादित करें (नया संस्करण जारी होगा)' : 'Edit — issues a new version')} className="text-slate-500 hover:text-[#12345A] disabled:opacity-40"><Pencil size={14} /></button>
-                              )}
-                              {(r.status === 'draft' || r.status === 'issued') && (
-                                <button type="button" disabled={!!busy} onClick={() => (r.status === 'draft' ? setDeleteFor(r) : (setCancelFor(r), setCancelReason('')))} title={r.status === 'draft' ? (hindi ? 'मसौदा हटाएँ' : 'Delete draft') : (hindi ? 'पत्र निरस्त करें' : 'Cancel letter')} className="text-slate-500 hover:text-rose-600 disabled:opacity-40"><Trash2 size={14} /></button>
-                              )}
-                              {r.fileUrl && <button type="button" onClick={() => setShareFor(r)} title={hindi ? 'साझा करें' : 'Share'} className="text-slate-500 hover:text-[#176447]"><Share2 size={14} /></button>}
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                    {!visibleRows.length && <tr><td colSpan={6} className="p-5 text-center text-slate-400">{hindi ? 'अभी कोई पत्र नहीं।' : 'No letters yet.'}</td></tr>}
-                  </tbody>
-                </table>
+              <div className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
+                {visibleRows.map((r) => {
+                  const d = r.data || {};
+                  const when = r.issueDate || d.issueDate || '—';
+                  return (
+                    <div key={r.id} className="flex items-start gap-2 p-2.5 hover:bg-slate-50">
+                      <span className="mt-0.5 w-6 shrink-0 text-center text-[11px] font-bold text-slate-400">{serialOf.get(r.id) || '—'}</span>
+                      <button type="button" onClick={() => openLetter(r)} className="min-w-0 flex-1 text-left">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="text-xs font-bold text-[#12345A]">{d.referenceNo || r.recordId}</span>
+                          <span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || 'bg-slate-100 text-slate-600')}>{r.status}</span>
+                          <span className="text-[10px] font-semibold text-slate-400">{when}</span>
+                        </div>
+                        <div className="mt-0.5 line-clamp-2 text-[11px] text-slate-600">{d.subject || r.title || '—'}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-slate-400">{r.recordId}</div>
+                      </button>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" title={hindi ? 'PDF खोलें' : 'Open PDF'} className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-[#176447] hover:bg-emerald-50"><ExternalLink size={15} /></a>}
+                        <button type="button" onClick={(event) => openRowMenu(event, r)} title={hindi ? 'और विकल्प' : 'More actions'} aria-haspopup="menu" className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"><MoreVertical size={16} /></button>
+                      </div>
+                    </div>
+                  );
+                })}
+                {!visibleRows.length && <div className="p-5 text-center text-xs text-slate-400">{hindi ? 'अभी कोई पत्र नहीं।' : 'No letters yet.'}</div>}
               </div>
             </section>
           </div>
         </div>
       </div>
+
+      {rowMenu && (
+        <>
+          <div className="fixed inset-0 z-[1150]" onClick={() => setRowMenu(null)} />
+          <div role="menu" style={{ top: rowMenu.top, left: rowMenu.left }} className="fixed z-[1160] w-[210px] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-2xl">
+            <div className="border-b border-slate-100 px-3 pb-2 pt-1 text-[10px] font-bold text-slate-400">{(rowMenu.row.data && rowMenu.row.data.referenceNo) || rowMenu.row.recordId}</div>
+            {rowMenu.row.fileUrl && (
+              <a href={absolutePdfUrl(rowMenu.row.fileUrl)} target="_blank" rel="noreferrer" onClick={() => setRowMenu(null)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><ExternalLink size={14} className="text-[#176447]" />{hindi ? 'PDF खोलें' : 'Open PDF'}</a>
+            )}
+            {(rowMenu.row.status === 'draft' || rowMenu.row.status === 'issued') && (
+              <button type="button" onClick={() => { const row = rowMenu.row; setRowMenu(null); if (row.status === 'draft') openLetter(row); else doAmend(row); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><Pencil size={14} className="text-[#12345A]" />{rowMenu.row.status === 'draft' ? (hindi ? 'संपादित करें' : 'Edit draft') : (hindi ? 'संपादित करें (नया संस्करण)' : 'Edit — new version')}</button>
+            )}
+            {rowMenu.row.fileUrl && (
+              <button type="button" onClick={() => { const row = rowMenu.row; setRowMenu(null); setShareFor(row); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><Share2 size={14} className="text-[#176447]" />{hindi ? 'साझा करें' : 'Share'}</button>
+            )}
+            {rowMenu.row.fileUrl && (
+              <button type="button" onClick={() => { const url = rowMenu.row.fileUrl; setRowMenu(null); copyLink(url); }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"><Copy size={14} className="text-slate-500" />{hindi ? 'लिंक कॉपी करें' : 'Copy link'}</button>
+            )}
+            {(rowMenu.row.status === 'draft' || rowMenu.row.status === 'issued') && (
+              <button type="button" onClick={() => { const row = rowMenu.row; setRowMenu(null); if (row.status === 'draft') setDeleteFor(row); else { setCancelFor(row); setCancelReason(''); } }} className="flex w-full items-center gap-2 border-t border-slate-100 px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50"><Trash2 size={14} />{rowMenu.row.status === 'draft' ? (hindi ? 'मसौदा हटाएँ' : 'Delete draft') : (hindi ? 'पत्र निरस्त करें' : 'Cancel letter')}</button>
+            )}
+          </div>
+        </>
+      )}
 
       {shareFor && (
         <div className="fixed inset-0 z-[1200] grid place-items-center bg-black/60 p-4">
