@@ -94,7 +94,7 @@ async function main() {
   console.log('\nThe register the composer writes to:');
   const bad = await get('/api/ims/officialDocuments');
   ok('the old module name is rejected (the bug this fix removes)',
-    bad.status === 500 && /Unknown IMS resource/.test(await bad.text()), `HTTP ${bad.status}`);
+    bad.status === 404 && /Unknown IMS resource/.test(await bad.text()), `HTTP ${bad.status}`);
   const empty = await get('/api/ims/documents?limit=5');
   const emptyBody = await empty.json();
   ok('the documents register responds', empty.status === 200, `HTTP ${empty.status}`);

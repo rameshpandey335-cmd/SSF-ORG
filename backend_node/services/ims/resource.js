@@ -61,7 +61,11 @@ const RESOURCES = {
 
 function getResource(key) {
   const r = RESOURCES[key];
-  if (!r) throw new Error('Unknown IMS resource: ' + key);
+  if (!r) {
+    const err = new Error('Unknown IMS resource: ' + key);
+    err.status = 404;
+    throw err;
+  }
   return r;
 }
 
