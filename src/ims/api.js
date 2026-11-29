@@ -72,6 +72,7 @@ export const ims = {
   letterIssue: (id, payload = {}) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/issue`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
   letterAmend: (id, payload = {}) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/amend`, { method: 'POST', headers: headers(), body: JSON.stringify(payload) }).then(handle),
   letterCancel: (id, reason) => fetch(`${API_BASE_URL}/api/ims/letters/${id}/cancel`, { method: 'POST', headers: headers(), body: JSON.stringify({ reason }) }).then(handle),
+  letterDelete: (id) => fetch(`${API_BASE_URL}/api/ims/letters/${id}`, { method: 'DELETE', headers: headers() }).then(handle),
   uploadFiles: (files) => {
     const body = new FormData();
     (Array.isArray(files) ? files : [files]).forEach((file) => body.append('files', file));

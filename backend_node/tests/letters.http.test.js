@@ -79,6 +79,7 @@ async function main() {
   const post = (p, body) => fetch(base + p, { method: 'POST', headers: auth, body: JSON.stringify(body) });
   const put = (p, body) => fetch(base + p, { method: 'PUT', headers: auth, body: JSON.stringify(body) });
   const get = (p) => fetch(base + p, { headers: auth });
+  const del = (p) => fetch(base + p, { method: 'DELETE', headers: auth });
 
   console.log('\nA draft is not an issued letter:');
   const created = await post('/api/ims/letters', draftPayload());
@@ -210,6 +211,19 @@ async function main() {
   ok('it is stored on the register entry',
     (dbBody.communication || {}).attachmentUrl === '/api/files/correspondence-1795962214235-5afc642a9d36',
     String((dbBody.communication || {}).attachmentUrl));
+
+  console.log('\nA draft can be deleted, an issued letter cannot:');
+  const throwaway = await (await post('/api/ims/letters', draftPayload({ subject: 'Throwaway draft' }))).json();
+  const delDraft = await del(`/api/ims/letters/${throwaway.id}`);
+  const delDraftBody = await delDraft.json();
+  ok('a draft is removed outright', delDraft.status === 200 && delDraftBody.deleted === true, `HTTP ${delDraft.status}`);
+  const goneDraft = await get(`/api/ims/letters/${throwaway.id}`);
+  ok('the deleted draft is really gone', goneDraft.status === 404, `HTTP ${goneDraft.status}`);
+  const delIssued = await del(`/api/ims/letters/${draft.id}`);
+  ok('an issued letter is never deleted', delIssued.status === 409, `HTTP ${delIssued.status}`);
+  const afterDelete = await (await get('/api/ims/letters?limit=200')).json();
+  ok('the issued letter is still on the register',
+    (afterDelete.records || []).some((x) => x.id === draft.id), 'missing from the register');
 
   server.close();
   await sequelize.close();

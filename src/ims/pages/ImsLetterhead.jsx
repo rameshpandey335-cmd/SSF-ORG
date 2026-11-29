@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FileSignature, Download, Printer, Eye, Save, FileText, Languages, Plus, Trash2,
   CheckCircle2, AlertTriangle, Loader2, X, Stamp, Send, Share2, MessageCircle, Mail,
-  Ban, History, ExternalLink, Copy, Link2,
+  Ban, History, ExternalLink, Copy, Link2, Pencil,
 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
@@ -110,6 +110,8 @@ export default function ImsLetterhead() {
   const [refPreview, setRefPreview] = useState('');
   const [customSignatoryName, setCustomSignatoryName] = useState('');
   const [lastIssued, setLastIssued] = useState(null);
+  const [shareFor, setShareFor] = useState(null);
+  const [deleteFor, setDeleteFor] = useState(null);
   const [query, setQuery] = useState('');
   const [cancelFor, setCancelFor] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
@@ -251,6 +253,22 @@ export default function ImsLetterhead() {
       say(hindi ? 'कॉपी नहीं हुआ — नीचे दिख रहा लिंक दबाकर कॉपी करें।' : 'Copy blocked — tap the link shown below to copy it.', 'warn');
     }
   };
+
+  const shareRowVia = async (row, via) => {
+    try {
+      await shareLetterPdf(pdfFormFrom(row), { lang: pdfLang, via, pdfUrl: row.fileUrl || '' });
+      setShareFor(null);
+    } catch (e) { say((hindi ? 'साझा नहीं हो सका: ' : 'Could not share: ') + (e.message || ''), 'warn'); }
+  };
+
+  const doDelete = () => run('delete', async () => {
+    const target = deleteFor;
+    await ims.letterDelete(target.id);
+    setDeleteFor(null);
+    if (openRow && openRow.id === target.id) startNew();
+    loadRows();
+    say((hindi ? 'मसौदा हटा दिया गया: ' : 'Draft deleted: ') + target.recordId, 'ok');
+  });
 
   const shareVia = async (via) => {
     const form = lastIssued ? lastIssued.form : pdfForm;
@@ -554,9 +572,14 @@ export default function ImsLetterhead() {
                           <td className="p-2.5">{r.issueDate || d.issueDate || '—'}</td>
                           <td className="p-2.5 text-right">
                             <div className="inline-flex items-center gap-2">
-                              {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" title="Open PDF" className="text-[#176447] hover:underline"><ExternalLink size={14} /></a>}
-                              {r.fileUrl && <button type="button" onClick={() => copyLink(r.fileUrl)} title={hindi ? 'PDF लिंक कॉपी करें' : 'Copy PDF link'} className="text-slate-500 hover:text-[#12345A]"><Copy size={14} /></button>}
-                              {r.status === 'issued' && <button type="button" onClick={() => doAmend(r)} title="Amend" className="text-slate-500 hover:text-[#12345A]"><History size={14} /></button>}
+                              {r.fileUrl && <a href={absolutePdfUrl(r.fileUrl)} target="_blank" rel="noreferrer" title={hindi ? 'PDF खोलें' : 'Open PDF'} className="text-[#176447] hover:underline"><ExternalLink size={14} /></a>}
+                              {(r.status === 'draft' || r.status === 'issued') && (
+                                <button type="button" disabled={!!busy} onClick={() => (r.status === 'draft' ? openLetter(r) : doAmend(r))} title={r.status === 'draft' ? (hindi ? 'मसौदा संपादित करें' : 'Edit draft') : (hindi ? 'संपादित करें (नया संस्करण जारी होगा)' : 'Edit — issues a new version')} className="text-slate-500 hover:text-[#12345A] disabled:opacity-40"><Pencil size={14} /></button>
+                              )}
+                              {(r.status === 'draft' || r.status === 'issued') && (
+                                <button type="button" disabled={!!busy} onClick={() => (r.status === 'draft' ? setDeleteFor(r) : (setCancelFor(r), setCancelReason('')))} title={r.status === 'draft' ? (hindi ? 'मसौदा हटाएँ' : 'Delete draft') : (hindi ? 'पत्र निरस्त करें' : 'Cancel letter')} className="text-slate-500 hover:text-rose-600 disabled:opacity-40"><Trash2 size={14} /></button>
+                              )}
+                              {r.fileUrl && <button type="button" onClick={() => setShareFor(r)} title={hindi ? 'साझा करें' : 'Share'} className="text-slate-500 hover:text-[#176447]"><Share2 size={14} /></button>}
                             </div>
                           </td>
                         </tr>
@@ -570,6 +593,41 @@ export default function ImsLetterhead() {
           </div>
         </div>
       </div>
+
+      {shareFor && (
+        <div className="fixed inset-0 z-[1200] grid place-items-center bg-black/60 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5">
+            <h3 className="text-base font-black text-[#12345A]">{hindi ? 'यह पत्र साझा करें' : 'Share this letter'}</h3>
+            <p className="mt-1 text-xs font-semibold text-slate-500">{(shareFor.data && shareFor.data.referenceNo) || shareFor.recordId}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" onClick={() => shareRowVia(shareFor, 'whatsapp')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2 text-xs font-bold text-white"><MessageCircle size={14} />WhatsApp</button>
+              <button type="button" onClick={() => shareRowVia(shareFor, 'email')} className="inline-flex items-center gap-1.5 rounded-lg bg-[#12345A] px-3 py-2 text-xs font-bold text-white"><Mail size={14} />Email</button>
+              <button type="button" onClick={() => shareRowVia(shareFor, 'native')} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700"><Share2 size={14} />{hindi ? 'PDF सहित' : 'With PDF'}</button>
+              <button type="button" onClick={() => copyLink(shareFor.fileUrl)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700"><Copy size={14} />{hindi ? 'लिंक कॉपी' : 'Copy link'}</button>
+            </div>
+            {shareFor.fileUrl ? (
+              <a href={absolutePdfUrl(shareFor.fileUrl)} target="_blank" rel="noreferrer" className="mt-3 block truncate text-[10px] font-semibold text-[#176447] hover:underline">{absolutePdfUrl(shareFor.fileUrl)}</a>
+            ) : (
+              <p className="mt-3 text-[11px] text-slate-500">{hindi ? 'इस पत्र की PDF अभी अपलोड नहीं हुई।' : 'No PDF on file for this letter yet.'}</p>
+            )}
+            <div className="mt-4 flex justify-end"><button type="button" onClick={() => setShareFor(null)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-600">{hindi ? 'बंद करें' : 'Close'}</button></div>
+          </div>
+        </div>
+      )}
+
+      {deleteFor && (
+        <div className="fixed inset-0 z-[1200] grid place-items-center bg-black/60 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5">
+            <h3 className="text-base font-black text-rose-700">{hindi ? 'मसौदा हटाएँ?' : 'Delete this draft?'}</h3>
+            <p className="mt-1 text-xs text-slate-500">{hindi ? 'यह मसौदा पूरा हट जाएगा। जारी पत्र कभी नहीं हटते — उन्हें निरस्त किया जाता है।' : 'The draft is removed for good. Issued letters are never deleted — they are cancelled.'}</p>
+            <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-600">{deleteFor.recordId}</p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button type="button" onClick={() => setDeleteFor(null)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-600">{hindi ? 'वापस' : 'Back'}</button>
+              <button type="button" disabled={busy === 'delete'} onClick={doDelete} className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{busy === 'delete' ? <Loader2 size={15} className="animate-spin" /> : (hindi ? 'हटाएँ' : 'Delete')}</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {cancelFor && (
         <div className="fixed inset-0 z-[1200] grid place-items-center bg-black/60 p-4">

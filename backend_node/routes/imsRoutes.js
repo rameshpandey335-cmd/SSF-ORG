@@ -605,6 +605,7 @@ router.post('/ims/letters/:id/reserve', wrap(async (req, r) => r.json(await lett
 router.post('/ims/letters/:id/issue', wrap(async (req, r) => r.json(await letters.issue(req.params.id, req.body || {}, req))));
 router.post('/ims/letters/:id/amend', wrap(async (req, r) => r.status(201).json(await letters.amend(req.params.id, req.body || {}, req))));
 router.post('/ims/letters/:id/cancel', wrap(async (req, r) => r.json(await letters.cancel(req.params.id, req.body || {}, req))));
+router.delete('/ims/letters/:id', wrap(async (req, r) => r.json(await letters.removeDraft(req.params.id, req))));
 
 // ---- generic CRUD for every resource --------------------------------------
 router.get('/ims/:resource', wrap(async (req, r) => r.json(await res.list(req.params.resource, req.query))));

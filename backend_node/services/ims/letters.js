@@ -474,6 +474,22 @@ async function cancel(id, payload = {}, req) {
   return row;
 }
 
+// A draft never entered the register, so it can be removed outright. Anything
+// issued or superseded keeps its number for the audit trail and is cancelled
+// instead of deleted.
+async function removeDraft(id, req) {
+  const row = await models.ImsDocument.findByPk(id);
+  if (!row || row.category !== CATEGORY) throw fail('Letter not found.', 404);
+  if (row.status !== 'draft') {
+    throw fail('Only a draft can be deleted. An issued letter must be cancelled.', 409);
+  }
+  const actor = (req && req.headers && req.headers['x-office-actor']) || null;
+  const snapshot = { recordId: row.recordId, subject: (row.data || {}).subject || row.title };
+  await row.destroy();
+  await logAudit({ entityType: 'documents', entityId: snapshot.recordId, action: 'delete', oldValue: snapshot, req });
+  return { deleted: true, recordId: snapshot.recordId, by: actor || 'system' };
+}
+
 async function list(query = {}) {
   const where = { category: CATEGORY };
   const status = String(query.status || '').trim();
@@ -489,6 +505,6 @@ async function list(query = {}) {
 }
 
 module.exports = {
-  CATEGORY, LETTER_CATEGORIES, createDraft, updateDraft, reserve, issue, amend, cancel, list,
+  CATEGORY, LETTER_CATEGORIES, createDraft, updateDraft, reserve, issue, amend, cancel, removeDraft, list,
   previewReference, legalChecks, noticeRules,
 };
