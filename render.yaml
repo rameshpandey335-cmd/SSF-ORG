@@ -50,3 +50,13 @@ services:
 # Database is now external (Neon free tier). The Render free Postgres below
 # expired after 30 days, so it is intentionally removed. DB_URL is set in the
 # dashboard instead.
+
+  - type: web
+    name: "ssf-org-frontend"
+    env: "node"
+    plan: "free"
+    buildCommand: "npm install && npm run build"
+    startCommand: "npm start"
+    envVars:
+      - key: "NODE_ENV"
+        value: "production"
