@@ -78,6 +78,7 @@ import { Route as VerifyCodeRouteImport } from './routes/verify.$code'
 import { Route as VerifyCertIdRouteImport } from './routes/verify.$certId'
 import { Route as ImsVolunteerNetworkRouteImport } from './routes/ims/volunteer-network'
 import { Route as ImsUsersRouteImport } from './routes/ims/users'
+import { Route as ImsTrainingRegistrationsRouteImport } from './routes/ims/training-registrations'
 import { Route as ImsSystemMapRouteImport } from './routes/ims/system-map'
 import { Route as ImsSubmissionsRouteImport } from './routes/ims/submissions'
 import { Route as ImsSocialRouteImport } from './routes/ims/social'
@@ -127,6 +128,7 @@ import { Route as ImsAuditTrailRouteImport } from './routes/ims/audit-trail'
 import { Route as ImsAppointmentLettersRouteImport } from './routes/ims/appointment-letters'
 import { Route as ImsAnnualReportsRouteImport } from './routes/ims/annual-reports'
 import { Route as ImsActivitiesRouteImport } from './routes/ims/activities'
+import { Route as FinancialLiteracyRegisterRouteImport } from './routes/financial-literacy/register'
 import { Route as LearningHubMyLearningRouteImport } from './routes/LearningHub/my-learning'
 import { Route as LearningHubKnowledgeWorldRouteImport } from './routes/LearningHub/knowledge-world'
 import { Route as LearningHubExploreRouteImport } from './routes/LearningHub/explore'
@@ -488,6 +490,12 @@ const ImsUsersRoute = ImsUsersRouteImport.update({
   path: '/ims/users',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsTrainingRegistrationsRoute =
+  ImsTrainingRegistrationsRouteImport.update({
+    id: '/ims/training-registrations',
+    path: '/ims/training-registrations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ImsSystemMapRoute = ImsSystemMapRouteImport.update({
   id: '/ims/system-map',
   path: '/ims/system-map',
@@ -734,6 +742,12 @@ const ImsActivitiesRoute = ImsActivitiesRouteImport.update({
   path: '/ims/activities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FinancialLiteracyRegisterRoute =
+  FinancialLiteracyRegisterRouteImport.update({
+    id: '/financial-literacy/register',
+    path: '/financial-literacy/register',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearningHubMyLearningRoute = LearningHubMyLearningRouteImport.update({
   id: '/my-learning',
   path: '/my-learning',
@@ -877,6 +891,7 @@ export interface FileRoutesByFullPath {
   '/LearningHub/explore': typeof LearningHubExploreRoute
   '/LearningHub/knowledge-world': typeof LearningHubKnowledgeWorldRoute
   '/LearningHub/my-learning': typeof LearningHubMyLearningRoute
+  '/financial-literacy/register': typeof FinancialLiteracyRegisterRoute
   '/ims/activities': typeof ImsActivitiesRoute
   '/ims/annual-reports': typeof ImsAnnualReportsRoute
   '/ims/appointment-letters': typeof ImsAppointmentLettersRoute
@@ -926,6 +941,7 @@ export interface FileRoutesByFullPath {
   '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
   '/ims/system-map': typeof ImsSystemMapRoute
+  '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
   '/ims/users': typeof ImsUsersRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
@@ -1010,6 +1026,7 @@ export interface FileRoutesByTo {
   '/LearningHub/explore': typeof LearningHubExploreRoute
   '/LearningHub/knowledge-world': typeof LearningHubKnowledgeWorldRoute
   '/LearningHub/my-learning': typeof LearningHubMyLearningRoute
+  '/financial-literacy/register': typeof FinancialLiteracyRegisterRoute
   '/ims/activities': typeof ImsActivitiesRoute
   '/ims/annual-reports': typeof ImsAnnualReportsRoute
   '/ims/appointment-letters': typeof ImsAppointmentLettersRoute
@@ -1059,6 +1076,7 @@ export interface FileRoutesByTo {
   '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
   '/ims/system-map': typeof ImsSystemMapRoute
+  '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
   '/ims/users': typeof ImsUsersRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
@@ -1145,6 +1163,7 @@ export interface FileRoutesById {
   '/LearningHub/explore': typeof LearningHubExploreRoute
   '/LearningHub/knowledge-world': typeof LearningHubKnowledgeWorldRoute
   '/LearningHub/my-learning': typeof LearningHubMyLearningRoute
+  '/financial-literacy/register': typeof FinancialLiteracyRegisterRoute
   '/ims/activities': typeof ImsActivitiesRoute
   '/ims/annual-reports': typeof ImsAnnualReportsRoute
   '/ims/appointment-letters': typeof ImsAppointmentLettersRoute
@@ -1194,6 +1213,7 @@ export interface FileRoutesById {
   '/ims/social': typeof ImsSocialRoute
   '/ims/submissions': typeof ImsSubmissionsRoute
   '/ims/system-map': typeof ImsSystemMapRoute
+  '/ims/training-registrations': typeof ImsTrainingRegistrationsRoute
   '/ims/users': typeof ImsUsersRoute
   '/ims/volunteer-network': typeof ImsVolunteerNetworkRoute
   '/verify/$certId': typeof VerifyCertIdRoute
@@ -1281,6 +1301,7 @@ export interface FileRouteTypes {
     | '/LearningHub/explore'
     | '/LearningHub/knowledge-world'
     | '/LearningHub/my-learning'
+    | '/financial-literacy/register'
     | '/ims/activities'
     | '/ims/annual-reports'
     | '/ims/appointment-letters'
@@ -1330,6 +1351,7 @@ export interface FileRouteTypes {
     | '/ims/social'
     | '/ims/submissions'
     | '/ims/system-map'
+    | '/ims/training-registrations'
     | '/ims/users'
     | '/ims/volunteer-network'
     | '/verify/$certId'
@@ -1414,6 +1436,7 @@ export interface FileRouteTypes {
     | '/LearningHub/explore'
     | '/LearningHub/knowledge-world'
     | '/LearningHub/my-learning'
+    | '/financial-literacy/register'
     | '/ims/activities'
     | '/ims/annual-reports'
     | '/ims/appointment-letters'
@@ -1463,6 +1486,7 @@ export interface FileRouteTypes {
     | '/ims/social'
     | '/ims/submissions'
     | '/ims/system-map'
+    | '/ims/training-registrations'
     | '/ims/users'
     | '/ims/volunteer-network'
     | '/verify/$certId'
@@ -1548,6 +1572,7 @@ export interface FileRouteTypes {
     | '/LearningHub/explore'
     | '/LearningHub/knowledge-world'
     | '/LearningHub/my-learning'
+    | '/financial-literacy/register'
     | '/ims/activities'
     | '/ims/annual-reports'
     | '/ims/appointment-letters'
@@ -1597,6 +1622,7 @@ export interface FileRouteTypes {
     | '/ims/social'
     | '/ims/submissions'
     | '/ims/system-map'
+    | '/ims/training-registrations'
     | '/ims/users'
     | '/ims/volunteer-network'
     | '/verify/$certId'
@@ -1679,6 +1705,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   InstitutionalDnaRoute: typeof InstitutionalDnaRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  FinancialLiteracyRegisterRoute: typeof FinancialLiteracyRegisterRoute
   ImsActivitiesRoute: typeof ImsActivitiesRoute
   ImsAnnualReportsRoute: typeof ImsAnnualReportsRoute
   ImsAppointmentLettersRoute: typeof ImsAppointmentLettersRoute
@@ -1728,6 +1755,7 @@ export interface RootRouteChildren {
   ImsSocialRoute: typeof ImsSocialRoute
   ImsSubmissionsRoute: typeof ImsSubmissionsRoute
   ImsSystemMapRoute: typeof ImsSystemMapRoute
+  ImsTrainingRegistrationsRoute: typeof ImsTrainingRegistrationsRoute
   ImsUsersRoute: typeof ImsUsersRoute
   ImsVolunteerNetworkRoute: typeof ImsVolunteerNetworkRoute
   VerifyCertIdRoute: typeof VerifyCertIdRoute
@@ -2229,6 +2257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsUsersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/training-registrations': {
+      id: '/ims/training-registrations'
+      path: '/ims/training-registrations'
+      fullPath: '/ims/training-registrations'
+      preLoaderRoute: typeof ImsTrainingRegistrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/system-map': {
       id: '/ims/system-map'
       path: '/ims/system-map'
@@ -2572,6 +2607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsActivitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/financial-literacy/register': {
+      id: '/financial-literacy/register'
+      path: '/financial-literacy/register'
+      fullPath: '/financial-literacy/register'
+      preLoaderRoute: typeof FinancialLiteracyRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/LearningHub/my-learning': {
       id: '/LearningHub/my-learning'
       path: '/my-learning'
@@ -2767,6 +2809,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   InstitutionalDnaRoute: InstitutionalDnaRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  FinancialLiteracyRegisterRoute: FinancialLiteracyRegisterRoute,
   ImsActivitiesRoute: ImsActivitiesRoute,
   ImsAnnualReportsRoute: ImsAnnualReportsRoute,
   ImsAppointmentLettersRoute: ImsAppointmentLettersRoute,
@@ -2816,6 +2859,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsSocialRoute: ImsSocialRoute,
   ImsSubmissionsRoute: ImsSubmissionsRoute,
   ImsSystemMapRoute: ImsSystemMapRoute,
+  ImsTrainingRegistrationsRoute: ImsTrainingRegistrationsRoute,
   ImsUsersRoute: ImsUsersRoute,
   ImsVolunteerNetworkRoute: ImsVolunteerNetworkRoute,
   VerifyCertIdRoute: VerifyCertIdRoute,

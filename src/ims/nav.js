@@ -53,6 +53,7 @@ export const NAV = [
       { key: 'activities', icon: 'Activity', path: '/ims/activities', resource: 'activities' },
       { key: 'beneficiaries', icon: 'HeartHandshake', resource: 'beneficiaries' },
       { key: 'impact', icon: 'TrendingUp', path: '/ims/impact' },
+      { key: 'training_registrations', icon: 'ClipboardList', path: '/ims/training-registrations' },
     ],
   },
   {

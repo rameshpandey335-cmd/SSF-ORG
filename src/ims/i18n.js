@@ -222,6 +222,7 @@ export const DICT = {
   users: { en: 'Users', hi: 'उपयोगकर्ता' },
 
   learning_certificates: { en: 'Learning Certificates', hi: 'शिक्षण प्रमाणपत्र' },
+  training_registrations: { en: 'Training Registrations', hi: 'प्रशिक्षण रजिस्ट्रेशन' },
   sahyog: { en: 'Sahyog', hi: 'सहयोग निधि' },
   petty_cash: { en: 'Petty Cash', hi: 'चिल्लर रोकड़' },
   transfer: { en: 'Transfer', hi: 'अंतरण' },

@@ -203,6 +203,8 @@ export const ims = {
 
   // ---- SOCIAL AWARENESS PUBLISHER ----
   socialDashboard: () => fetch(`${API_BASE_URL}/api/social/dashboard`, { headers: headers() }).then(handle),
+  trainingRegistrations: () => fetch(`${API_BASE_URL}/api/admin/training-registrations`, { headers: headers() }).then(handle),
+  trainingUpdate: (id, payload) => fetch(`${API_BASE_URL}/api/admin/training-registrations/${id}`, { method: 'PATCH', headers: headers(), body: JSON.stringify(payload) }).then(handle),
   socialCourses: () => fetch(`${API_BASE_URL}/api/social/courses`, { headers: headers() }).then(handle),
   socialCoursesPlan: () => fetch(`${API_BASE_URL}/api/social/courses/plan`, { method: 'POST', headers: headers() }).then(handle),
   socialCoursesRun: () => fetch(`${API_BASE_URL}/api/social/courses/run`, { method: 'POST', headers: headers() }).then(handle),

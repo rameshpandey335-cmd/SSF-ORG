@@ -196,6 +196,7 @@ app.get('/api/health/db', async (_req, res) => {
 
 const memberCertificateRoutes = require('./routes/memberCertificateRoutes');
 const learningCertificateRoutes = require('./routes/learningCertificateRoutes');
+const trainingRegistrationRoutes = require('./routes/trainingRegistrationRoutes');
 const volunteerAdminRoutes = require('./routes/volunteerAdminRoutes');
 const adminUserRoutes = require('./routes/adminUserRoutes');
 const submissionRoutes = require('./routes/submissionRoutes');
@@ -234,6 +235,8 @@ require('./models/EmailOutbox');
 require('./models/IdIssuance');
 // Separate verification records for existing members and office bearers.
 require('./models/GovernanceVerification');
+// Financial-literacy training registrations (public form + IMS inbox).
+require('./models/TrainingRegistration');
 require('./models/MemberAction');
 
 // Watchdog (registered BEFORE the routes so it runs on every request): any
@@ -259,6 +262,7 @@ app.use((req, _res, next) => {
 app.use('/api', adminAuditTrail());
 app.use('/api', memberCertificateRoutes);
 app.use('/api', learningCertificateRoutes);
+app.use('/api', trainingRegistrationRoutes);
 app.use('/api', volunteerAdminRoutes);
 app.use('/api', adminUserRoutes);
 // Hardened multipart submission routes must run before the legacy handlers.
