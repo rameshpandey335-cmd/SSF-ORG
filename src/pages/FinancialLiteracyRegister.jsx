@@ -79,7 +79,15 @@ export default function FinancialLiteracyRegister() {
       </section>
 
       <section className="px-5 py-14 sm:px-8 lg:px-12">
-        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mx-auto max-w-5xl">
+          <img
+            src="/images/financial-literacy-sebi-2026.jpg"
+            alt="Art for Humanity Foundation and Swastik Srijan Foundation Samiti strategic partnership for the SEBI financial literacy initiative"
+            className="w-full rounded-3xl border border-[#E3E8EE] shadow-[0_25px_70px_-55px_rgba(9,37,65,0.45)]"
+            loading="lazy"
+          />
+        </div>
+        <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-3xl border border-[#E3E8EE] bg-white p-6 shadow-[0_25px_70px_-55px_rgba(9,37,65,0.45)] sm:p-8">
             {done ? (
               <div className="text-center">

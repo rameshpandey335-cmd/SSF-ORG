@@ -58,7 +58,7 @@ async function main() {
   console.log('\nThe form starts closed:');
   const status = await (await get('/api/training/status', {})).json();
   ok('the status endpoint answers without a token', status.open === false, JSON.stringify(status).slice(0, 80));
-  ok('it publishes the five participant groups', status.groups.length === 5, String(status.groups && status.groups.length));
+  ok('it publishes the six participant groups from the poster', status.groups.length === 6, String(status.groups && status.groups.length));
   const closed = await post('/api/training/register', person());
   ok('a closed form refuses the submission', closed.status === 503, `HTTP ${closed.status}`);
   ok('the refusal carries a machine code', (await closed.json()).code === 'TRAINING_CLOSED');
