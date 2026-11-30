@@ -1,111 +1,98 @@
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { FaSeedling, FaGraduationCap, FaHandHoldingHeart, FaFemale, FaBriefcase, FaUsers, FaArrowRight, FaRocket, FaHeartbeat, FaLeaf, FaBullhorn, FaLaptop } from "react-icons/fa";
+import {
+  FaSeedling, FaHeartbeat, FaAppleAlt, FaHandsHelping, FaGraduationCap,
+  FaTint, FaFemale, FaShieldAlt, FaLaptop, FaUsers, FaBookOpen,
+  FaLeaf, FaMicrochip, FaHandshake, FaArrowRight
+} from "react-icons/fa";
+
+const milestones = [
+  { year: "2013", title: "Foundation & Commitment", hi: "स्थापना और संकल्प", desc: "The Foundation was registered with a clear vision of inclusive and sustainable development.", icon: FaSeedling, color: "amber" },
+  { year: "2014", title: "Nurturing Well-being", hi: "स्वास्थ्य एवं कल्याण", desc: "Community health awareness and mental well-being initiatives were introduced.", icon: FaHeartbeat, color: "teal" },
+  { year: "2015", title: "Expanding Early Initiatives", hi: "प्रारंभिक पहलों का विस्तार", desc: "Nutrition and preventive support for vulnerable populations were strengthened.", icon: FaAppleAlt, color: "green" },
+  { year: "2016", title: "Rural Empowerment", hi: "ग्रामीण सशक्तिकरण", desc: "Grassroots development programmes were strengthened through community participation and appropriate technology.", icon: FaHandsHelping, color: "orange" },
+  { year: "2017", title: "Education Focus", hi: "शिक्षा पर विशेष ध्यान", desc: "Education support initiatives were launched for underprivileged children.", icon: FaGraduationCap, color: "rose" },
+  { year: "2018", title: "Promoting Health and Hygiene", hi: "स्वास्थ्य एवं स्वच्छता", desc: "Health camps, hygiene awareness drives and sanitation programmes were conducted.", icon: FaTint, color: "blue" },
+  { year: "2019", title: "Women's Empowerment", hi: "महिला सशक्तिकरण", desc: "Skill development and livelihood programmes were initiated for rural women.", icon: FaFemale, color: "violet" },
+  { year: "2020", title: "Resilience in Crisis", hi: "संकट में सामुदायिक सहयोग", desc: "Emergency relief and community support were provided during the COVID-19 crisis.", icon: FaShieldAlt, color: "cyan" },
+  { year: "2021", title: "Sustaining Momentum", hi: "प्रयासों को निरंतर गति", desc: "Digital learning and digital platforms were strengthened in response to changing conditions.", icon: FaLaptop, color: "teal" },
+  { year: "2022", title: "Strengthening Communities", hi: "समुदायों को सशक्त बनाना", desc: "Disaster-relief efforts and long-term resilience-building initiatives were reinforced.", icon: FaUsers, color: "green" },
+  { year: "2023", title: "SSF Learning Hub", hi: "एसएसएफ लर्निंग हब", desc: "The SSF Learning Hub was established to support structured learning, mentorship and career guidance.", icon: FaBookOpen, color: "blue" },
+  { year: "2024", title: "Integrating Learning & Environment", hi: "शिक्षा और पर्यावरण का समन्वय", desc: "Holistic programmes brought together environmental education, sustainability practices and nature awareness.", icon: FaLeaf, color: "green" },
+  { year: "2025", title: "Technology Integration", hi: "तकनीक का समावेश", desc: "Programmes expanded through digital tools, data-driven planning and local leadership.", icon: FaMicrochip, color: "cyan" },
+  { year: "2026+", title: "Continuing the Mission", hi: "मिशन की निरंतरता", desc: "Expanding impact through partnerships, innovation and sustainable community development.", icon: FaHandshake, color: "violet" },
+];
+
+const palettes = {
+  amber: "border-amber-300 bg-amber-50 text-amber-700",
+  teal: "border-teal-300 bg-teal-50 text-teal-700",
+  green: "border-green-300 bg-green-50 text-green-700",
+  orange: "border-orange-300 bg-orange-50 text-orange-700",
+  rose: "border-rose-300 bg-rose-50 text-rose-700",
+  blue: "border-sky-300 bg-sky-50 text-sky-700",
+  violet: "border-violet-300 bg-violet-50 text-violet-700",
+  cyan: "border-cyan-300 bg-cyan-50 text-cyan-700",
+};
 
 export default function ImpactTimeline() {
-    const years = [
-        { year: "2013", title: "Foundation & Registration", desc: "Registered beginning of the Swastik Srijan Foundation journey in Rewa, Madhya Pradesh.", icon: <FaSeedling />, theme: "orange", height: 54 },
-        { year: "2014", title: "Foundation Building", desc: "Early community connections and groundwork for education, health and social awareness.", icon: <FaHandHoldingHeart />, theme: "blue", height: 72 },
-        { year: "2015", title: "Community Engagement", desc: "Continuing the foundation-building phase through community participation and social initiatives.", icon: <FaUsers />, theme: "green", height: 62 },
-        { year: "2016", title: "Learning & Awareness", desc: "Continued focus on learning, awareness and practical community-oriented support.", icon: <FaGraduationCap />, theme: "purple", height: 82 },
-        { year: "2017", title: "Strengthening Outreach", desc: "Building stronger connections around inclusive development and community participation.", icon: <FaBullhorn />, theme: "pink", height: 68 },
-        { year: "2018", title: "Expanding Initiatives", desc: "Growing attention to education, health, skills and community empowerment.", icon: <FaBriefcase />, theme: "amber", height: 92 },
-        { year: "2019", title: "Social Development", desc: "Continuing community-oriented work with emphasis on skills, wellbeing and participation.", icon: <FaFemale />, theme: "cyan", height: 76 },
-        { year: "2020", title: "Standing With Communities", desc: "Community awareness, support and responsible social response during the COVID-19 period.", icon: <FaHeartbeat />, theme: "rose", height: 88 },
-        { year: "2021", title: "Adapting & Continuing", desc: "Learning and support initiatives continued while adapting to changing community needs.", icon: <FaUsers />, theme: "teal", height: 70 },
-        { year: "2022", title: "Strengthening Community Work", desc: "Continued focus on awareness, learning, support and community participation.", icon: <FaHandHoldingHeart />, theme: "indigo", height: 96 },
-        { year: "2023", title: "Learning & Development", desc: "Greater emphasis on learning, skills, awareness and practical community development.", icon: <FaGraduationCap />, theme: "sky", height: 80 },
-        { year: "2024", title: "Community Initiatives", desc: "Continuing work across education, health, environment and community development areas.", icon: <FaLeaf />, theme: "lime", height: 90 },
-        { year: "2025", title: "Digital & Social Outreach", desc: "Wider use of digital tools and outreach for learning, awareness and participation.", icon: <FaLaptop />, theme: "violet", height: 84 },
-        { year: "2026", title: "Continuing the Mission", desc: "Current work continues around education, skills, health, awareness, community support and partnerships.", icon: <FaRocket />, theme: "red", height: 100 }
-    ];
+  return (
+    <section className="relative isolate overflow-hidden border-y border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-36 top-20 h-80 w-80 rounded-full bg-emerald-100/60 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-36 bottom-10 h-80 w-80 rounded-full bg-sky-100/70 blur-3xl" />
+      <div className="container relative z-10 mx-auto max-w-6xl px-4">
+        <header className="mx-auto mb-14 max-w-3xl text-center">
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-emerald-800">2013 — 2026+ · Our journey</span>
+          <h2 className="mt-5 font-serif text-3xl font-bold leading-tight text-[#12345A] md:text-5xl">Our Growth Over the Years</h2>
+          <p className="font-hindi mt-2 text-xl font-semibold text-[#176447] md:text-2xl">वर्षों की हमारी प्रगति</p>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">A journey shaped by community participation, learning, care and a continuing commitment to inclusive development.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {["Education", "Health & Well-being", "Rural Empowerment", "Environment", "Technology"].map((tag) => (
+              <span key={tag} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">{tag}</span>
+            ))}
+          </div>
+        </header>
 
-    const themes = {
-        orange: { bar: "bg-[#F7A814]", text: "text-[#F7A814]", soft: "bg-[#EAF0F6]", glow: "shadow-[#F7A814]/30" },
-        blue: { bar: "bg-[#12345A]", text: "text-[#12345A]", soft: "bg-[#EAF0F6]", glow: "shadow-[#12345A]/30" },
-        green: { bar: "bg-[#176447]", text: "text-[#176447]", soft: "bg-[#EAF0F6]", glow: "shadow-[#176447]/30" },
-        purple: { bar: "bg-[#F7A814]", text: "text-[#F7A814]", soft: "bg-[#EAF0F6]", glow: "shadow-[#F7A814]/30" },
-        pink: { bar: "bg-[#F7A814]", text: "text-[#F7A814]", soft: "bg-[#EAF0F6]", glow: "shadow-[#F7A814]/30" },
-        amber: { bar: "bg-[#F7A814]", text: "text-[#F7A814]", soft: "bg-[#EAF0F6]", glow: "shadow-[#F7A814]/30" },
-        cyan: { bar: "bg-[#12345A]", text: "text-[#12345A]", soft: "bg-[#EAF0F6]", glow: "shadow-[#12345A]/30" },
-        rose: { bar: "bg-[#176447]", text: "text-[#176447]", soft: "bg-[#EAF0F6]", glow: "shadow-[#176447]/30" },
-        teal: { bar: "bg-[#176447]", text: "text-[#176447]", soft: "bg-[#EAF0F6]", glow: "shadow-[#176447]/30" },
-        indigo: { bar: "bg-[#12345A]", text: "text-[#12345A]", soft: "bg-[#EAF0F6]", glow: "shadow-[#12345A]/30" },
-        sky: { bar: "bg-[#12345A]", text: "text-[#12345A]", soft: "bg-[#EAF0F6]", glow: "shadow-[#12345A]/30" },
-        lime: { bar: "bg-[#176447]", text: "text-[#176447]", soft: "bg-[#EAF0F6]", glow: "shadow-[#176447]/30" },
-        violet: { bar: "bg-fuchsia-600", text: "text-fuchsia-700", soft: "bg-fuchsia-50", glow: "shadow-fuchsia-600/30" },
-        red: { bar: "bg-[#F7A814]", text: "text-[#F7A814]", soft: "bg-[#EAF0F6]", glow: "shadow-[#F7A814]/30" }
-    };
+        <div className="relative mx-auto max-w-4xl">
+          <div aria-hidden="true" className="absolute bottom-6 left-[23px] top-6 w-px bg-gradient-to-b from-amber-300 via-emerald-400 to-violet-400 md:left-1/2 md:-translate-x-1/2" />
+          <div className="space-y-5 md:space-y-7">
+            {milestones.map((item, index) => {
+              const Icon = item.icon;
+              const right = index % 2 === 1;
+              return (
+                <motion.article
+                  key={item.year}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.45, delay: 0.03 }}
+                  className={`relative grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3 md:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] md:gap-4 ${right ? "md:[&>div:last-child]:col-start-3" : ""}`}
+                >
+                  <div className="relative z-10 col-start-1 flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-[#12345A] text-lg text-white shadow-md md:col-start-2 md:row-start-1 md:mx-auto">
+                    <Icon />
+                  </div>
+                  <div className={`col-start-2 min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_28px_rgba(18,52,90,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg md:row-start-1 md:p-5 ${right ? "md:col-start-3" : "md:col-start-1 md:text-right"}`}>
+                    <div className={`mb-2 inline-flex rounded-full border px-3 py-1 text-xs font-black tracking-wider ${palettes[item.color]}`}>{item.year}</div>
+                    <h3 className="text-base font-bold leading-snug text-[#12345A] md:text-lg">{item.title}</h3>
+                    <p className="font-hindi mt-1 text-sm font-semibold text-[#176447]">{item.hi}</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{item.desc}</p>
+                  </div>
+                  <div className={`hidden items-center md:row-start-1 md:flex ${right ? "md:col-start-1 md:justify-end" : "md:col-start-3"}`}>
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-300">{String(index + 1).padStart(2, "0")} / 14</span>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
 
-    return (
-        <section className="py-24 bg-gradient-to-b from-white via-slate-50 to-white overflow-hidden relative border-y border-[#EAF0F6]">
-            <div className="absolute -top-40 right-0 w-[32rem] h-[32rem] bg-[#176447]/25 rounded-full blur-3xl" />
-            <div className="absolute -bottom-40 left-0 w-[32rem] h-[32rem] bg-[#12345A]/15 rounded-full blur-3xl" />
-
-            <div className="container mx-auto px-4 relative z-10">
-                <div className="text-center max-w-4xl mx-auto mb-12">
-                    <span className="inline-flex px-5 py-2 rounded-full bg-[#12345A] text-white text-[10px] font-black uppercase tracking-[0.25em] shadow-xl">2013 — 2026 • Service Journey</span>
-                    <h2 className="mt-6 text-4xl md:text-6xl font-serif font-bold text-[#12345A]">SSF SERVICE JOURNEY <span className="text-[#12345A]">| सेवा यात्रा</span></h2>
-                    <p className="mt-5 text-[#26343D] text-base md:text-lg leading-relaxed">A continuing journey since 2013 — from registration and foundation building to learning, community development, digital outreach and ongoing service.</p>
-                    <p className="mt-3 text-sm leading-6 text-[#53616C]">This timeline presents broad phases and focus areas of the Foundation. It is not a year-wise claim of completed projects or beneficiary numbers. | यह समयरेखा संस्था की व्यापक यात्रा और प्राथमिकताओं का परिचय है, प्रत्येक वर्ष में पूर्ण परियोजनाओं या लाभार्थियों की प्रमाणित सूची नहीं।</p>
-                    <div className="mt-6 flex flex-wrap justify-center gap-2 text-[9px] font-black uppercase tracking-[0.18em]">
-                        <span className="px-3 py-1.5 rounded-full bg-[#EAF0F6] text-[#12345A]">Support</span>
-                        <span className="px-3 py-1.5 rounded-full bg-[#EAF0F6] text-[#12345A]">Skill</span>
-                        <span className="px-3 py-1.5 rounded-full bg-[#EAF0F6] text-[#176447]">Awareness</span>
-                        <span className="px-3 py-1.5 rounded-full bg-[#EAF0F6] text-[#12345A]">Creation</span>
-                    </div>
-                </div>
-
-                <div className="relative overflow-hidden py-8 -mx-1">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-28 bg-gradient-to-r from-[#EAF0F6] via-[#EAF0F6]/95 to-transparent z-30" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-28 bg-gradient-to-l from-white via-white/95 to-transparent z-30" />
-
-                    <motion.div
-                        className="flex items-end gap-4 md:gap-5 w-max px-3 min-h-[430px]"
-                        animate={{ x: ["0%", "-50%"] }}
-                        transition={{ x: { repeat: Infinity, repeatType: "loop", duration: 52, ease: "linear" } }}
-                    >
-                        {[...years, ...years].map((item, index) => {
-                            const c = themes[item.theme];
-                            const delay = (index % years.length) * 0.08;
-                            return (
-                                <motion.article
-                                    key={`${item.year}-${index}`}
-                                    className="relative shrink-0 w-[88px] md:w-[105px] h-[410px] flex flex-col justify-end items-center"
-                                    initial={{ opacity: 0.65 }}
-                                    animate={{ opacity: [0.65, 1, 0.65] }}
-                                    transition={{ duration: 3.8, repeat: Infinity, delay, ease: "easeInOut" }}
-                                >
-                                    <div className="absolute inset-x-0 bottom-[74px] h-[270px] rounded-full bg-white/60 border border-white/80 shadow-inner" />
-
-                                    <motion.div
-                                        className={`relative w-[58px] md:w-[68px] rounded-t-[1.35rem] rounded-b-lg ${c.bar} shadow-2xl ${c.glow} overflow-hidden`}
-                                        initial={{ height: 20 }}
-                                        animate={{ height: [`${item.height - 12}%`, `${item.height}%`, `${item.height - 12}%`] }}
-                                        transition={{ duration: 2.8 + (index % 4) * 0.25, repeat: Infinity, delay, ease: "easeInOut" }}
-                                    >
-                                        <div className="absolute inset-x-0 top-0 h-20 bg-white/25" />
-                                        <motion.div className="absolute inset-x-0 top-3 h-2 rounded-full bg-white/70" animate={{ opacity: [0.35, 0.9, 0.35] }} transition={{ duration: 1.8, repeat: Infinity, delay }} />
-                                        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shadow-lg">
-                                            <span className={c.text}>{item.icon}</span>
-                                        </div>
-                                    </motion.div>
-
-                                    <div className={`mt-4 px-3 py-1.5 rounded-full ${c.soft} ${c.text} text-sm md:text-base font-black shadow-sm`}>{item.year}</div>
-                                    <div className="mt-2 text-center text-[9px] md:text-[10px] font-black text-[#12345A] uppercase tracking-wide leading-tight max-w-[100px] min-h-[28px]">{item.title}</div>
-                                </motion.article>
-                            );
-                        })}
-                    </motion.div>
-                </div>
-
-                <div className="mt-7 text-center text-[10px] text-[#26343D] font-bold uppercase tracking-[0.18em]">Visual bars are a design element for the year-by-year journey — not numerical impact data.</div>
-
-                <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-5">
-                    <div className="text-center"><div className="text-2xl font-black text-[#12345A]">2013 → 2026</div><div className="text-xs text-[#26343D] uppercase tracking-widest font-bold">A continuing journey of service</div></div>
-                    <Link to="/Journey" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#12345A] text-white font-bold hover:bg-[#176447] hover:text-[#12345A] transition-all shadow-lg uppercase tracking-widest text-[10px]">View Detailed Journey <FaArrowRight className="text-xs" /></Link>
-                </div>
-            </div>
-        </section>
-    );
+        <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-emerald-100 bg-white/90 p-6 text-center shadow-sm md:p-8">
+          <p className="text-sm leading-6 text-slate-600">This timeline reflects the Foundation's growth journey and focus areas as presented in its institutional record. It does not represent audited annual outcome figures.</p>
+          <p className="font-hindi mt-2 text-sm leading-6 text-slate-600">यह समयरेखा संस्था के विकास-क्रम और कार्यक्षेत्रों का परिचय है; इसे प्रत्येक वर्ष के प्रमाणित परिणामों या लाभार्थियों के आँकड़ों के रूप में न समझें।</p>
+          <Link to="/Media" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#12345A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-[#176447]">
+            Explore Our Work <FaArrowRight />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
 }
