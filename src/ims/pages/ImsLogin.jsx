@@ -10,7 +10,7 @@ const TOKEN_KEY = 'ssf_admin_token';
 export default function ImsLogin() {
   const { lang, setLang } = useLang();
   const hi = lang === 'hi';
-  const { redirect: redirectTo } = useSearch({ from: '/ims/login' });
+  const { redirect: redirectTo, reason } = useSearch({ from: '/ims/login' });
   const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -50,6 +50,17 @@ export default function ImsLogin() {
             {hi ? 'एकीकृत प्रबंधन प्रणाली — कार्यालय लॉगिन' : 'Integrated Management System — Office Login'}
           </p>
         </div>
+
+        {reason === 'expired' && (
+          <div className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <Icons.Clock size={16} className="mt-0.5 shrink-0" />
+            <span>
+              {hi
+                ? 'आपका लॉगिन सत्र समाप्त हो गया था। दोबारा लॉगिन करें — इसके बाद वही पेज खुलेगा जहाँ आप थे।'
+                : 'Your session had expired. Sign in again and you will land back on the page you were opening.'}
+            </span>
+          </div>
+        )}
 
         <form onSubmit={submit} className="space-y-4 rounded-3xl bg-white p-7 shadow-2xl">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#176447]">

@@ -197,6 +197,20 @@ export default function ImsResource() {
     if (d && resource === 'persons') navigate({ to: '/ims/person/$id', params: { id: String(d.id) } });
   };
 
+  // A notice reminder only clears when the notice carries an acknowledgement,
+  // and the register had no field or button for it — so the alert could never
+  // be closed from the screen it pointed at.
+  const acknowledge = async (row) => {
+    const actor = localStorage.getItem('ssf_admin_user') || 'office bearer';
+    const stamp = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+    setErr('');
+    try {
+      await ims.update(resource, row.id, { acknowledgement: `Acknowledged by ${actor} on ${stamp}` });
+      await load();
+      setNotice(`${row.recordId} acknowledged. The reminder will clear.`);
+    } catch (e) { setErr(e.message); }
+  };
+
   const archive = async (row) => {
     if (!confirm(`${t('archive')}: ${labelFor(row)}?`)) return;
     try { await ims.archive(resource, row.id); await load(); } catch (e) { setErr(e.message); }
@@ -315,6 +329,9 @@ export default function ImsResource() {
                     {resource === 'communications' && <td className="px-4 py-2.5"><Badge status={row.direction} /></td>}
                     <td className="px-4 py-2.5"><Badge status={row.status} /></td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-right">
+                      {resource === 'notices' && !row.acknowledgement && (
+                        <button onClick={() => acknowledge(row)} className="mr-3 text-emerald-600 hover:text-emerald-800" title={lang === 'hi' ? 'पुष्टि करें' : 'Acknowledge'}><Icons.CheckCheck size={16} /></button>
+                      )}
                       <button onClick={() => openEdit(row)} className="mr-3 text-slate-500 hover:text-[#176447]" title={t('edit')}><Icons.Pencil size={16} /></button>
                       <button onClick={() => ims.history(resource, row.id).then(setHistory)} className="mr-3 text-slate-500 hover:text-[#12345A]" title={t('history')}><Icons.History size={16} /></button>
                       <button onClick={() => archive(row)} className="text-slate-400 hover:text-rose-600" title={t('archive')}><Icons.Archive size={16} /></button>

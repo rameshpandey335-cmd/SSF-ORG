@@ -64,6 +64,7 @@ export default function AdminPortal() {
             const response = await fetch(ENDPOINTS.ADMIN_LOGIN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: loginForm.username.trim(), password: loginForm.password }) });
             const result = await response.json();
             if (!response.ok) throw new Error(result.message || "Login failed");
+            if (!result.token) throw new Error("Login response did not include an access token");
             localStorage.setItem(TOKEN_KEY, result.token);
             setToken(result.token);
             setLoginForm({ username: "", password: "" });

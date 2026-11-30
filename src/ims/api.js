@@ -6,8 +6,16 @@ const USER_KEY = 'ssf_admin_user';
 
 // The token is shared, so the audit trail names the person from this header.
 // It is attribution only — the token remains the authorisation boundary.
+// A token that was written as the string "undefined"/"null" is no token at all,
+// but it is truthy, so every route guard would let the page render and then
+// every API call would answer 401. Treat it as signed out.
+function storedToken() {
+  const raw = String(localStorage.getItem(TOKEN_KEY) || '').trim();
+  return raw === 'undefined' || raw === 'null' ? '' : raw;
+}
+
 function headers(extra = {}) {
-  const token = localStorage.getItem(TOKEN_KEY) || '';
+  const token = storedToken();
   const actor = localStorage.getItem(USER_KEY) || '';
   return {
     'Content-Type': 'application/json',
@@ -30,6 +38,20 @@ async function handle(res) {
     // banner instead of every screen silently rendering nothing.
     if (err.code === 'DATABASE_UNAVAILABLE' && typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('ims-db-down'));
+    }
+    // An expired or rotated office token used to leave the user on an empty
+    // register ("Showing 0 of 0") with a red 401 — it read as "my records are
+    // gone". Drop the dead token and ask for the password, remembering where
+    // the person was so a link from an email still lands on the record.
+    if (res.status === 401 && typeof window !== 'undefined') {
+      const here = `${window.location.pathname}${window.location.search}`;
+      if (!here.startsWith('/ims/login')) {
+        try {
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(USER_KEY);
+        } catch { /* storage may be blocked */ }
+        window.location.replace(`/ims/login?redirect=${encodeURIComponent(here)}&reason=expired`);
+      }
     }
     throw err;
   }

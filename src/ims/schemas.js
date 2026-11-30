@@ -657,6 +657,7 @@ export const SCHEMAS = {
       F('body', 'Body', 'पाठ', 'textarea'),
       F('meetingId', 'Meeting', 'बैठक', 'ref:meetings'),
       F('deliveryStatus', 'Delivery Status', 'डिलीवरी स्थिति'),
+      F('acknowledgement', 'Acknowledgement (who & when)', 'पुष्टि (किसने, कब)'),
       F('reminderCount', 'Reminder Count', 'अनुस्मारक संख्या', 'number'),
     ],
   },
