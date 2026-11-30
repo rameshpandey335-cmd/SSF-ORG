@@ -385,6 +385,14 @@ const ALL_IMAGES = [
     aspect: "horizontal"
   },
   {
+    id: "integrity_pledge_mp_2021",
+    src: "/images/integrity-pledge-mp-2021.jpg",
+    category: "Events",
+    year: "2021",
+    alt: "Integrity Pledge certificate, Government of Madhya Pradesh, 2 March 2021",
+    aspect: "vertical"
+  },
+  {
     id: "new_upload_355_2",
     src: "/images/cvc-certificate.jpg",
     category: "Events",

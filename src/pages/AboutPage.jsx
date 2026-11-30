@@ -567,12 +567,29 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
-              <OptimizedImage
-                src="/images/cvc-certificate.jpg"
-                alt="Central Vigilance Commission pledge certificate"
-                className="block h-auto w-full rounded-2xl"
-              />
+            <div className="space-y-4">
+              <figure className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
+                <OptimizedImage
+                  src="/images/cvc-certificate.jpg"
+                  alt="Central Vigilance Commission pledge certificate"
+                  className="block h-auto w-full rounded-2xl"
+                />
+                <figcaption className="px-2 pb-1 pt-3 text-xs font-bold text-[#12345A]">
+                  Central Vigilance Commission · Integrity pledge
+                </figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
+                <a href="/images/integrity-pledge-mp-2021.jpg" target="_blank" rel="noreferrer" aria-label="Open the Madhya Pradesh Integrity Pledge certificate">
+                  <OptimizedImage
+                    src="/images/integrity-pledge-mp-2021.jpg"
+                    alt="Integrity Pledge certificate of the Government of Madhya Pradesh, 2 March 2021, signed by Ramesh Pandey, President, Swastik Srijan Foundation"
+                    className="block h-auto w-full rounded-2xl"
+                  />
+                </a>
+                <figcaption className="px-2 pb-1 pt-3 text-xs font-bold text-[#12345A]">
+                  सत्यनिष्ठा संकल्प · Integrity Pledge, Madhya Pradesh · 2 March 2021
+                </figcaption>
+              </figure>
             </div>
             <div>
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl text-[#176447] shadow-sm">
@@ -582,7 +599,9 @@ export default function AboutPage() {
               <p className="mt-4 leading-8 text-[#53616C]">
                 Swastik Srijan Foundation is committed to integrity, responsible
                 governance and ethical practices. Its pledge with the Central
-                Vigilance Commission (CVC) reflects this commitment.
+                Vigilance Commission (CVC), and the सत्यनिष्ठा संकल्प (Integrity
+                Pledge) of the Government of Madhya Pradesh signed on 2 March 2021,
+                reflect this commitment.
               </p>
               <p className="mt-4 leading-8 text-[#53616C]">
                 We believe trust is built through responsible conduct, clear
