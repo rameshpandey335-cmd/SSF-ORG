@@ -8,6 +8,12 @@
 /* Hindi text uses a bundled Devanagari face. Phones and laptops without a Hindi
    system font would otherwise show empty boxes; the unicode-range keeps the
    download off pages that never use Devanagari. */
+/* Tailwind's default sans stack carries no Devanagari face, so any element
+   using font-sans turned Hindi into empty boxes. Keep the bundled face in it. */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "SSF Devanagari", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
 @font-face {
   font-family: 'SSF Devanagari';
   src: url('./assets/fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
