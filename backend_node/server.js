@@ -120,6 +120,16 @@ app.get('/api/health', async (_req, res) => {
   return res.status(database === 'ok' ? 200 : 503).json(payload);
 });
 
+// What is actually running. Render injects these variables at build time, so
+// this answers "did the deploy I just pushed reach production?" without the
+// dashboard.
+app.get('/api/version', (_req, res) => res.json({
+  commit: process.env.RENDER_GIT_COMMIT || process.env.GIT_COMMIT || 'unknown',
+  branch: process.env.RENDER_GIT_BRANCH || 'unknown',
+  service: process.env.RENDER_SERVICE_NAME || 'unknown',
+  startedAt: new Date(Date.now() - process.uptime() * 1000).toISOString(),
+}));
+
 app.get('/api/files/:key', async (req, res) => {
   try {
     const { getFile } = require('./services/storage');
