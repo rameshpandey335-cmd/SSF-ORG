@@ -150,7 +150,12 @@ const appRoutes = [
 for (const route of appRoutes) {
   const targetDir = path.join(distDir, route.slice(1));
   fs.mkdirSync(targetDir, { recursive: true });
-  fs.writeFileSync(path.join(targetDir, 'index.html'), source);
+  // These are private application shells, not public landing pages. Keep them
+  // crawlable so search engines can read the noindex directive, but never index them.
+  const privateShell = source
+    .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex,nofollow,noarchive" />')
+    .replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${site}${route}" />`);
+  fs.writeFileSync(path.join(targetDir, 'index.html'), privateShell);
 }
 
 // Every join role gets its own share card: a real photograph of the Foundation

@@ -44,7 +44,8 @@ const SeoManager = () => {
     };
 
     const pathname = location.pathname;
-    const isPrivate = pathname.startsWith('/admin') || pathname.startsWith('/Admin') || pathname.startsWith('/UserPortal') || pathname.startsWith('/MemberDashboard');
+    const normalizedPath = pathname.toLowerCase();
+    const isPrivate = normalizedPath.startsWith('/admin') || normalizedPath.startsWith('/adminportal') || normalizedPath.startsWith('/ims') || normalizedPath.startsWith('/userportal') || normalizedPath.startsWith('/memberdashboard');
     const meta = seoData[pathname] || { title: 'Swastik Srijan Foundation | Social Impact Organization', description: 'Swastik Srijan Foundation - Working for education, health, livelihood, and community development across India.', keywords: 'NGO, social work, community development, India' };
 
     document.title = meta.title;
@@ -54,6 +55,11 @@ const SeoManager = () => {
     setMeta('meta[property="og:title"]', meta.title);
     setMeta('meta[property="og:description"]', meta.description);
     setMeta('meta[property="og:url"]', `https://swastiksrijan.org${pathname}`);
+
+    // Keep the canonical URL aligned with the page, not the homepage fallback.
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (!canonicalTag) { canonicalTag = document.createElement('link'); canonicalTag.setAttribute('rel', 'canonical'); document.head.appendChild(canonicalTag); }
+    canonicalTag.setAttribute('href', `https://swastiksrijan.org${pathname}`);
     setMeta('meta[name="twitter:title"]', meta.title);
     setMeta('meta[name="twitter:description"]', meta.description);
 
