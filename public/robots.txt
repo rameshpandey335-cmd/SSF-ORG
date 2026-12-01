@@ -1,20 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /.git
-Disallow: /.github
 
-Sitemap: https://swastiksrijan.org/sitemap.xml
-
-# Crawl delay for respectful crawling
-Crawl-delay: 1
-
-# Google Search Console
-User-agent: Googlebot
-Allow: /
-
-# Specific rules
-User-agent: *
-Allow: /
+# Do not expose repository metadata or temporary/private utility folders.
+Disallow: /.git/
+Disallow: /.github/
 Disallow: /private/
 Disallow: /temp/
+
+Sitemap: https://swastiksrijan.org/sitemap.xml
