@@ -791,3 +791,63 @@ a { text-underline-offset: .18em; }
 .ssf-root-shell { overflow-x: clip; }
 
 .ssf-ims-shell { overflow-x: clip; }
+
+
+/* ============================================================================
+   SSF SITE-WIDE RESPONSIVE FINISH
+   ----------------------------------------------------------------------------
+   Shared, non-destructive presentation safeguards for every public page,
+   portal and IMS screen. These rules improve narrow-screen fit and keyboard
+   access without changing route structure, content, colours or interactions.
+   ============================================================================ */
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body,
+#root {
+  min-width: 320px;
+  width: 100%;
+}
+#root,
+main,
+section,
+article,
+aside,
+header,
+footer {
+  min-width: 0;
+}
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(247, 168, 20, .85);
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  html { scroll-padding-top: 4rem; }
+  body { line-height: 1.58; }
+  :where(input, select, textarea) { font-size: max(16px, 1em); }
+  :where(table) { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
