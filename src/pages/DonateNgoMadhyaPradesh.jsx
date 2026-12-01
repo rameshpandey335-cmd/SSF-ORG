@@ -7,6 +7,7 @@ import {
 import { CONTACT_INFO } from "../config/contact";
 import { SEO_FAQS } from "../data/seoFaqs";
 import FaqList from "../components/FaqList";
+import ServiceArea from "../components/ServiceArea";
 
 const uses = [
   { title: "Education support", text: "Learning material, school readiness and career guidance for children from low-income families." },
@@ -44,8 +45,9 @@ export default function DonateNgoMadhyaPradesh() {
             </p>
             <p className="mt-5 max-w-2xl leading-relaxed text-slate-200">
               Swastik Srijan Foundation Samiti is a society registered in 2013 (No. 05/22/03/11448/13) working from
-              Rewa. Money received is spent on programme work and accounted for in audited records that anyone can
-              ask to see.
+              Rewa, Madhya Pradesh. The memorandum covers the whole country, so the work area is All India and a
+              donor from any state can support a project. Money received is spent on programme work and accounted
+              for in audited records that anyone can ask to see.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="/Donate" className="inline-flex items-center gap-2 rounded-xl bg-[#176447] px-6 py-3 font-bold text-white transition-colors hover:bg-[#12563d]">Donate now <FaArrowRight className="text-xs" /></a>
@@ -67,6 +69,8 @@ export default function DonateNgoMadhyaPradesh() {
           ))}
         </div>
       </section>
+
+      <ServiceArea title="Give from anywhere in India" hindi="भारत के किसी भी राज्य से सहयोग करें" />
 
       <section className="border-y border-zinc-200 bg-[#EAF0F6] py-16">
         <div className="mx-auto max-w-6xl px-6">

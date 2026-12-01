@@ -22,6 +22,10 @@ export const SEO_FAQS = {
       a: 'Open the Transparency page. It lists the society registration number, CSR-1 registration, 12AB registration, NGO Darpan registration, audited accounts and year-wise annual reports. For any document or clarification, write to info@swastiksrijan.org.',
     },
     {
+      q: 'Does the Foundation work outside Rewa and Madhya Pradesh?',
+      a: 'Yes. The registered office is in Rewa, but the memorandum covers the whole country, so the work area is All India: all 28 states and 8 Union Territories, and every district inside them. A project in another state starts as soon as a partner, a volunteer group or funding is available, because the registration already covers the work.',
+    },
+    {
       q: 'Is a donation to the Foundation eligible for an 80G deduction?',
       a: 'The 80G application has been submitted, and final 80G approval is not claimed on this website. Please confirm the latest official status with the Foundation before treating a contribution as tax exempt. Records of every contribution are maintained.',
     },
@@ -42,6 +46,10 @@ export const SEO_FAQS = {
     {
       q: 'Can companies support the Foundation through CSR?',
       a: 'Yes. The Foundation holds CSR-1 registration and works with companies on education, skilling, health awareness and rural development projects. Start from the CSR Partnership page or email info@swastiksrijan.org with your CSR brief.',
+    },
+    {
+      q: 'Can I donate from another state in India?',
+      a: 'Yes. The Foundation accepts contributions from anywhere in India. Pay online through the Donate page or write to info@swastiksrijan.org for bank transfer details, and mention your state so the project you support can be recorded correctly.',
     },
     {
       q: 'Is my donation tax deductible under 80G?',

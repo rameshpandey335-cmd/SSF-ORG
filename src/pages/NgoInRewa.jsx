@@ -8,6 +8,7 @@ import {
 import { CONTACT_INFO } from "../config/contact";
 import { SEO_FAQS } from "../data/seoFaqs";
 import FaqList from "../components/FaqList";
+import ServiceArea from "../components/ServiceArea";
 
 const workAreas = [
   { icon: <FaGraduationCap />, title: "Education support", text: "Learning support, school readiness, career guidance and digital literacy for students who need it most." },
@@ -46,8 +47,9 @@ export default function NgoInRewa() {
             </p>
             <p className="mt-5 max-w-2xl leading-relaxed text-slate-200">
               Swastik Srijan Foundation Samiti has worked from Rewa since 2013 on education, health awareness,
-              women empowerment, skills, environment and rural development — in Madhya Pradesh and in the states
-              where our volunteers live.
+              women empowerment, skills, environment and rural development. The registered office is in Rewa and
+              the memorandum covers the whole country, so our work area is All India — all 28 states and 8 Union
+              Territories, not only Madhya Pradesh.
             </p>
             <div className="mt-8 grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-white/[.07] px-4 py-3 backdrop-blur-md"><span className="block text-2xl font-black">2013</span><span className="text-xs text-slate-300">Registered since</span></div>
@@ -76,6 +78,11 @@ export default function NgoInRewa() {
             volunteer with, to route a CSR project through, or to verify before you contribute, the records on
             this website are here for exactly that purpose.
           </p>
+          <p>
+            The Rewa office is where the work started, not where it stops. Our objectives and registration apply
+            across India, so a company, donor or volunteer group in any state can start a project with us — the
+            only thing a new district needs is a plan and the funding to run it.
+          </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3 text-sm font-bold">
           <a href="/About" className="rounded-xl border border-zinc-200 px-5 py-3 transition-colors hover:border-[#176447] hover:text-[#176447]">About the Foundation</a>
@@ -100,6 +107,8 @@ export default function NgoInRewa() {
           <a href="/OurInitiatives" className="mt-8 inline-flex items-center gap-2 font-bold text-[#176447]">See every initiative <FaArrowRight className="text-xs" /></a>
         </div>
       </section>
+
+      <ServiceArea />
 
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
         <h2 className="font-serif text-3xl font-bold lg:text-4xl">Work with us in Rewa</h2>
