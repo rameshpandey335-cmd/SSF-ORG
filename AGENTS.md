@@ -197,3 +197,15 @@ below is load-bearing:
 `/api/ims/correspondence/files/…` (disk storage), the configured Cloudinary
 account, or our own `PUBLIC_BASE_URL`. A bare `https://…` from any other host is
 refused — the earlier regex accepted every https URL.
+
+## SEO
+
+`scripts/generate-share-pages.mjs` owns every public page's title, description,
+canonical, Open Graph tags and `WebPage` + `BreadcrumbList` JSON-LD. It also
+writes `dist/sitemap.xml` from that same page map, so a new public page is never
+missing from the sitemap — add it to `pages` and nothing else. `public/sitemap.xml`
+was removed for that reason; do not reintroduce a hand-kept copy.
+
+`public/robots.txt` keeps the office/account areas out of the index. Lowercase
+variants of public routes (`/about`) are 301s in `vercel.json`, generated from the
+page map; regenerate them when routes change.

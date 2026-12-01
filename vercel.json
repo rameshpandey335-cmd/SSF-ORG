@@ -1,5 +1,286 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/About",
+      "permanent": true
+    },
+    {
+      "source": "/mission",
+      "destination": "/Mission",
+      "permanent": true
+    },
+    {
+      "source": "/vision",
+      "destination": "/Vision",
+      "permanent": true
+    },
+    {
+      "source": "/objectives",
+      "destination": "/Objectives",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/Team",
+      "permanent": true
+    },
+    {
+      "source": "/journey",
+      "destination": "/Journey",
+      "permanent": true
+    },
+    {
+      "source": "/impact",
+      "destination": "/Impact",
+      "permanent": true
+    },
+    {
+      "source": "/ourinitiatives",
+      "destination": "/OurInitiatives",
+      "permanent": true
+    },
+    {
+      "source": "/getinvolved",
+      "destination": "/GetInvolved",
+      "permanent": true
+    },
+    {
+      "source": "/signup",
+      "destination": "/Signup",
+      "permanent": true
+    },
+    {
+      "source": "/joinus",
+      "destination": "/JoinUs",
+      "permanent": true
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/Volunteer",
+      "permanent": true
+    },
+    {
+      "source": "/internship",
+      "destination": "/Internship",
+      "permanent": true
+    },
+    {
+      "source": "/members",
+      "destination": "/Members",
+      "permanent": true
+    },
+    {
+      "source": "/donate",
+      "destination": "/Donate",
+      "permanent": true
+    },
+    {
+      "source": "/donor",
+      "destination": "/Donor",
+      "permanent": true
+    },
+    {
+      "source": "/csrpartnership",
+      "destination": "/CSRPartnership",
+      "permanent": true
+    },
+    {
+      "source": "/partnerwithus",
+      "destination": "/PartnerWithUs",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/Contact",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/Blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/awareness",
+      "destination": "/Blog/awareness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/education-and-skill",
+      "destination": "/Blog/education-and-skill",
+      "permanent": true
+    },
+    {
+      "source": "/blog/safety",
+      "destination": "/Blog/safety",
+      "permanent": true
+    },
+    {
+      "source": "/blog/health",
+      "destination": "/Blog/health",
+      "permanent": true
+    },
+    {
+      "source": "/blog/environment",
+      "destination": "/Blog/environment",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ssf-activities",
+      "destination": "/Blog/ssf-activities",
+      "permanent": true
+    },
+    {
+      "source": "/blog/digital-safety",
+      "destination": "/Blog/digital-safety",
+      "permanent": true
+    },
+    {
+      "source": "/blog/students-and-youth",
+      "destination": "/Blog/students-and-youth",
+      "permanent": true
+    },
+    {
+      "source": "/blog/knowledge-and-awareness",
+      "destination": "/Blog/knowledge-and-awareness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/social-impact",
+      "destination": "/Blog/social-impact",
+      "permanent": true
+    },
+    {
+      "source": "/blog/learning-and-responsibility",
+      "destination": "/Blog/learning-and-responsibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/public-awareness",
+      "destination": "/Blog/public-awareness",
+      "permanent": true
+    },
+    {
+      "source": "/media",
+      "destination": "/Media",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns",
+      "destination": "/Campaigns",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/education",
+      "destination": "/Campaigns/education",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/skills",
+      "destination": "/Campaigns/skills",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/women-child",
+      "destination": "/Campaigns/women-child",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/health",
+      "destination": "/Campaigns/health",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/environment",
+      "destination": "/Campaigns/environment",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/agriculture",
+      "destination": "/Campaigns/agriculture",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/social-justice",
+      "destination": "/Campaigns/social-justice",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/disability-rehabilitation",
+      "destination": "/Campaigns/disability-rehabilitation",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/animal-protection",
+      "destination": "/Campaigns/animal-protection",
+      "permanent": true
+    },
+    {
+      "source": "/campaigns/religious-cultural",
+      "destination": "/Campaigns/religious-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/bharatvikasmodel",
+      "destination": "/BharatVikasModel",
+      "permanent": true
+    },
+    {
+      "source": "/upcomingprojects",
+      "destination": "/UpcomingProjects",
+      "permanent": true
+    },
+    {
+      "source": "/learninghub",
+      "destination": "/LearningHub",
+      "permanent": true
+    },
+    {
+      "source": "/awarenessquiz",
+      "destination": "/AwarenessQuiz",
+      "permanent": true
+    },
+    {
+      "source": "/helpcentre",
+      "destination": "/HelpCentre",
+      "permanent": true
+    },
+    {
+      "source": "/skillprograms",
+      "destination": "/SkillPrograms",
+      "permanent": true
+    },
+    {
+      "source": "/privacypolicy",
+      "destination": "/PrivacyPolicy",
+      "permanent": true
+    },
+    {
+      "source": "/termsandconditions",
+      "destination": "/TermsAndConditions",
+      "permanent": true
+    },
+    {
+      "source": "/donationrefundpolicy",
+      "destination": "/DonationRefundPolicy",
+      "permanent": true
+    },
+    {
+      "source": "/cookiepolicy",
+      "destination": "/CookiePolicy",
+      "permanent": true
+    },
+    {
+      "source": "/transparency",
+      "destination": "/Transparency",
+      "permanent": true
+    },
+    {
+      "source": "/registrationdetails",
+      "destination": "/RegistrationDetails",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|version.json$).*)",
@@ -55,5 +336,6 @@
         }
       ]
     }
-  ]
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }

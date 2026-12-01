@@ -15,7 +15,7 @@ const site = 'https://swastiksrijan.org';
 const homeImage = '/images/hero-main.jpg';
 
 const pages = {
-  '/': ['Swastik Srijan Foundation | Empowering Lives Across India', 'Join Swastik Srijan Foundation, a registered NGO in India working for education, health, livelihoods, women empowerment and rural development since 2013.', '/images/hero-main.jpg'],
+  '/': ['Swastik Srijan Foundation | NGO in Rewa, Madhya Pradesh', 'Swastik Srijan Foundation Samiti is a registered NGO in Rewa, Madhya Pradesh working since 2013 on education, health, women empowerment, skills and rural development across India.', '/images/hero-main.jpg'],
   '/About': ['About Swastik Srijan Foundation | Our Mission & Vision', 'Learn about Swastik Srijan Foundation Samiti and its work in education, health and community empowerment across India since 2013.', '/images/uploads/footer-gallery-1.jpg?v=20260913'],
   '/Mission': ['Mission & Vision | Swastik Srijan Foundation', 'Discover our mission to empower communities through education, health, livelihood development and sustainable social change.', '/images/uploads/mission_vision.jpeg'],
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],
@@ -30,12 +30,13 @@ const pages = {
   '/JoinUs': ['Join SSF | Create Your Swastik Srijan Foundation Account', 'Create your account as a Member, Volunteer, Leadership member, Intern, Donor or Partner of Swastik Srijan Foundation and get your digital ID card and certificates.', '/images/join-ssf-share.png'],
   '/Volunteer': ['Volunteer With Us | Swastik Srijan Foundation', 'Become a volunteer and contribute your time and skills to create meaningful social change.', '/images/volunteers.png'],
   '/Internship': ['Internship Programs | Swastik Srijan Foundation', 'Gain hands-on experience while contributing to meaningful social impact work.', '/images/ssf-youth-career.png'],
+  '/financial-literacy/register': ['Financial Literacy Training Registration | Swastik Srijan Foundation', 'Register for the Swastik Srijan Foundation financial literacy training programme: budgeting, savings, digital payments, safe borrowing and complaint remedies for families and self-help groups.', '/images/real/community-education-meeting.jpg'],
   '/Members': ['Join Us · Membership | Swastik Srijan Foundation', 'Become a member of Swastik Srijan Foundation, volunteer, or take up a leadership, department or state role. Apply online / आवेदन करें.', '/images/share/members-hub.jpg'],
   '/Donate': ['Donate to Swastik Srijan Foundation | Support Our Mission', 'Support education, health, livelihoods and community development through Swastik Srijan Foundation.', '/images/uploads/donate-hero.jpg'],
   '/Donor': ['Become a Donor | Swastik Srijan Foundation', 'Support transparent giving and help strengthen education, health and community development initiatives.', '/images/real/direct-relief-women.jpg'],
   '/CSRPartnership': ['CSR Partnership | Corporate Social Responsibility', 'Partner with Swastik Srijan Foundation for meaningful CSR initiatives and sustainable community impact.', '/images/csr-hero.png'],
   '/PartnerWithUs': ['Partner With Us | Swastik Srijan Foundation', 'Explore partnership opportunities for institutions, NGOs, healthcare organizations, companies and community initiatives.', '/images/uploads/csr-unity.jpg'],
-  '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Get in touch with Swastik Srijan Foundation to explore collaborations, volunteering and community initiatives.', '/images/real/community-team-group.jpg'],
+  '/Contact': ['Contact Swastik Srijan Foundation | NGO in Rewa, Madhya Pradesh', 'Call +91 9718346691 or email info@swastiksrijan.org to reach Swastik Srijan Foundation in Rewa, Madhya Pradesh for volunteering, CSR, membership and community programmes.', '/images/real/community-team-group.jpg'],
   '/Blog': ['Blog & Impact Stories | Swastik Srijan Foundation', 'Read real stories about education, health, community support, volunteering and social impact across India.', '/images/hero-main.jpg'],
   '/Blog/awareness': ['Awareness / जागरूकता | SSF Knowledge & Awareness', 'Practical public-interest awareness, responsible information sharing and everyday civic learning from SSF.', '/images/real/awareness-poster-viewing.jpg'],
   '/Blog/education-and-skill': ['Education & Skill / शिक्षा एवं कौशल | SSF Knowledge & Awareness', 'Learning, English, communication, digital skills and practical career development resources.', '/images/uploads/learning-hub-1.jpg'],
@@ -84,6 +85,52 @@ const escapeHtml = (value) => value
 
 const source = fs.readFileSync(indexPath, 'utf8');
 
+function escapeXml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Breadcrumb trail for a route, e.g. /Blog/health -> Home > Blog > Health.
+function breadcrumbTrail(route, title) {
+  const parts = route.split('/').filter(Boolean);
+  const trail = [{ name: 'Home', url: `${site}/` }];
+  let path = '';
+  for (const part of parts) {
+    path += `/${part}`;
+    trail.push({ name: part.replace(/-/g, ' ').replace(/&/g, 'and'), url: `${site}${path}` });
+  }
+  const pageName = title.split('|')[0].trim();
+  if (pageName) trail[trail.length - 1].name = pageName;
+  return trail;
+}
+
+function structuredData(route, title, description, absoluteImage) {
+  const url = `${site}${route}`;
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${site}/#organization` },
+      about: { '@id': `${site}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: breadcrumbTrail(route, title).map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: item.url,
+      })),
+    },
+  ];
+  if (absoluteImage) graph[0].primaryImageOfPage = { '@type': 'ImageObject', url: absoluteImage };
+  return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/<\//g, '<\\/')}\n</script>\n`;
+}
+
 function buildHtml(route, [title, description, image, redirectTarget]) {
   const url = `${site}${route === '/' ? '/' : route}`;
   const absoluteImage = image ? (image.startsWith("http") ? image : `${site}${image}`) : null;
@@ -116,6 +163,7 @@ function buildHtml(route, [title, description, image, redirectTarget]) {
   }
   html = html.replace(/<meta property="og:site_name"[^>]*>/i, '<meta property="og:site_name" content="Swastik Srijan Foundation Samiti" />');
   if (redirectTarget) html = html.replace('</head>', `<meta http-equiv="refresh" content="0;url=${redirectTarget}" /></head>`);
+  else html = html.replace('</head>', `${structuredData(route, title, description, absoluteImage)}</head>`);
 
   return html;
 }
@@ -197,5 +245,25 @@ await buildShareCard({
 
 
 fs.writeFileSync(indexPath, buildHtml('/', pages['/']));
+
+// The sitemap is generated from the same map, so a page can never be published
+// without being listed. Redirect-only entries are left out: Google should index
+// the destination, not the hop.
+const today = new Date().toISOString().slice(0, 10);
+const hubRoutes = ['/About', '/OurInitiatives', '/Campaigns', '/Donate', '/GetInvolved', '/Contact', '/Blog', '/Members'];
+const sitemapEntries = Object.entries(pages)
+  .filter(([, data]) => !data[3])
+  .map(([route, data]) => {
+    const loc = escapeXml(`${site}${route}`);
+    const priority = route === '/' ? '1.0' : hubRoutes.includes(route) ? '0.9' : '0.7';
+    const changefreq = route === '/' || route === '/Blog' ? 'weekly' : 'monthly';
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  })
+  .join('\n');
+fs.writeFileSync(
+  path.join(distDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`
+);
+console.log(`Sitemap: ${Object.entries(pages).filter(([, d]) => !d[3]).length} URLs`);
 console.log(`Generated ${Object.keys(pages).length} SEO route pages + ${appRoutes.length} app route shells + ${JOIN_ROLES.length} role share pages.`);
 console.log(`Home fallback image: ${site}${homeImage}`);

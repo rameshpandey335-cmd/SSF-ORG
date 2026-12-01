@@ -1,20 +1,16 @@
+# Swastik Srijan Foundation — https://swastiksrijan.org
+# Public pages are open to every crawler. The office and account areas are not
+# content, so they are kept out of the index.
+
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /.git
-Disallow: /.github
+Disallow: /ims
+Disallow: /Admin
+Disallow: /AdminPortal
+Disallow: /AdminFundingOutreach
+Disallow: /MemberDashboard
+Disallow: /UserPortal
+Disallow: /MembershipHardcopy
+Disallow: /api/
 
 Sitemap: https://swastiksrijan.org/sitemap.xml
-
-# Crawl delay for respectful crawling
-Crawl-delay: 1
-
-# Google Search Console
-User-agent: Googlebot
-Allow: /
-
-# Specific rules
-User-agent: *
-Allow: /
-Disallow: /private/
-Disallow: /temp/
