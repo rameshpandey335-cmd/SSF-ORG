@@ -30,6 +30,28 @@ export const SEO_FAQS = {
       a: 'The 80G application has been submitted, and final 80G approval is not claimed on this website. Please confirm the latest official status with the Foundation before treating a contribution as tax exempt. Records of every contribution are maintained.',
     },
   ],
+  '/NGO-in-Madhya-Pradesh': [
+    {
+      q: 'Which NGO works in Rewa division of Madhya Pradesh?',
+      a: 'Swastik Srijan Foundation Samiti works from Rewa and covers the Rewa division: Rewa, Satna, Sidhi, Singrauli, Maihar and Mauganj. The registered office is at Ward No. 1, Dadar Rahaj, Huzur, District Rewa 486446, and the team can reach any of these districts for a programme.',
+    },
+    {
+      q: 'Is the Foundation registered in Madhya Pradesh?',
+      a: 'Yes. It is registered under the Madhya Pradesh Societies Registration Act, 1973 with registration number 05/22/03/11448/13, and holds 12AB, CSR-1 and NGO Darpan registrations. The records are published on the Transparency page.',
+    },
+    {
+      q: 'Can a district outside Rewa division start a project with the Foundation?',
+      a: 'Yes. The memorandum covers the whole country, so any district of Madhya Pradesh or any other state can start a project. What is needed is a project plan, a local partner or volunteer group, and the funding to run it. Write to info@swastiksrijan.org with the district and the issue you want to work on.',
+    },
+    {
+      q: 'What programmes can run in a Madhya Pradesh district?',
+      a: 'Education support, health awareness and counselling, women and child development, skill training and livelihood, environment and tree plantation, rural and agricultural development, social justice awareness, disability rehabilitation, animal protection and culture. Each is part of the Foundation objectives, so no new registration is required.',
+    },
+    {
+      q: 'How does a company fund a project in Madhya Pradesh?',
+      a: 'The Foundation holds CSR-1 registration and can take up a defined project with a budget, timeline and reporting. Start from the CSR Partnership page or email info@swastiksrijan.org with the district, the theme and the budget range.',
+    },
+  ],
   '/Donate-NGO-Madhya-Pradesh': [
     {
       q: 'How can I donate to an NGO in Madhya Pradesh?',

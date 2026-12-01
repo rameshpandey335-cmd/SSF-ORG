@@ -94,6 +94,7 @@ export default function FooterSection() {
             <FooterLink to="/Journey">Service Journey</FooterLink>
             <FooterLink to="/Transparency">Transparency & Records</FooterLink>
             <FooterLink to="/NGO-in-Rewa">NGO in Rewa</FooterLink>
+            <FooterLink to="/NGO-in-Madhya-Pradesh">NGO in Madhya Pradesh</FooterLink>
             <FooterLink to="/Donate-NGO-Madhya-Pradesh">Donate · Madhya Pradesh</FooterLink>
           </FooterColumn>
           <FooterColumn label="Programs & Work">
@@ -184,6 +185,7 @@ export default function FooterSection() {
             <Link to="/TermsAndConditions" className="hover:text-[#ffc46b]">Terms of Use</Link>
             <Link to="/Transparency" className="hover:text-[#ffc46b]">Transparency</Link>
             <Link to="/NGO-in-Rewa" className="hover:text-[#ffc46b]">NGO in Rewa</Link>
+            <Link to="/NGO-in-Madhya-Pradesh" className="hover:text-[#ffc46b]">NGO in Madhya Pradesh</Link>
             <Link to="/Donate-NGO-Madhya-Pradesh" className="hover:text-[#ffc46b]">Donate to an NGO in MP</Link>
             <Link to="/DonationRefundPolicy" className="hover:text-[#ffc46b]">Donation & Refund</Link>
           </nav>

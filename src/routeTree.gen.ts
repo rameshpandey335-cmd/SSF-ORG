@@ -37,6 +37,7 @@ import { Route as OurInitiativesRouteImport } from './routes/OurInitiatives'
 import { Route as OrganizationRouteImport } from './routes/Organization'
 import { Route as ObjectivesRouteImport } from './routes/Objectives'
 import { Route as NGOInRewaRouteImport } from './routes/NGO-in-Rewa'
+import { Route as NGOInMadhyaPradeshRouteImport } from './routes/NGO-in-Madhya-Pradesh'
 import { Route as MissionRouteImport } from './routes/Mission'
 import { Route as MemorandumAndRulesRouteImport } from './routes/MemorandumAndRules'
 import { Route as MembershipHardcopyRouteImport } from './routes/MembershipHardcopy'
@@ -284,6 +285,11 @@ const ObjectivesRoute = ObjectivesRouteImport.update({
 const NGOInRewaRoute = NGOInRewaRouteImport.update({
   id: '/NGO-in-Rewa',
   path: '/NGO-in-Rewa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NGOInMadhyaPradeshRoute = NGOInMadhyaPradeshRouteImport.update({
+  id: '/NGO-in-Madhya-Pradesh',
+  path: '/NGO-in-Madhya-Pradesh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionRoute = MissionRouteImport.update({
@@ -873,6 +879,7 @@ export interface FileRoutesByFullPath {
   '/MembershipHardcopy': typeof MembershipHardcopyRoute
   '/MemorandumAndRules': typeof MemorandumAndRulesRoute
   '/Mission': typeof MissionRoute
+  '/NGO-in-Madhya-Pradesh': typeof NGOInMadhyaPradeshRoute
   '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
@@ -1010,6 +1017,7 @@ export interface FileRoutesByTo {
   '/MembershipHardcopy': typeof MembershipHardcopyRoute
   '/MemorandumAndRules': typeof MemorandumAndRulesRoute
   '/Mission': typeof MissionRoute
+  '/NGO-in-Madhya-Pradesh': typeof NGOInMadhyaPradeshRoute
   '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
@@ -1149,6 +1157,7 @@ export interface FileRoutesById {
   '/MembershipHardcopy': typeof MembershipHardcopyRoute
   '/MemorandumAndRules': typeof MemorandumAndRulesRoute
   '/Mission': typeof MissionRoute
+  '/NGO-in-Madhya-Pradesh': typeof NGOInMadhyaPradeshRoute
   '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
@@ -1289,6 +1298,7 @@ export interface FileRouteTypes {
     | '/MembershipHardcopy'
     | '/MemorandumAndRules'
     | '/Mission'
+    | '/NGO-in-Madhya-Pradesh'
     | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
@@ -1426,6 +1436,7 @@ export interface FileRouteTypes {
     | '/MembershipHardcopy'
     | '/MemorandumAndRules'
     | '/Mission'
+    | '/NGO-in-Madhya-Pradesh'
     | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
@@ -1564,6 +1575,7 @@ export interface FileRouteTypes {
     | '/MembershipHardcopy'
     | '/MemorandumAndRules'
     | '/Mission'
+    | '/NGO-in-Madhya-Pradesh'
     | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
@@ -1703,6 +1715,7 @@ export interface RootRouteChildren {
   MembershipHardcopyRoute: typeof MembershipHardcopyRoute
   MemorandumAndRulesRoute: typeof MemorandumAndRulesRoute
   MissionRoute: typeof MissionRoute
+  NGOInMadhyaPradeshRoute: typeof NGOInMadhyaPradeshRoute
   NGOInRewaRoute: typeof NGOInRewaRoute
   ObjectivesRoute: typeof ObjectivesRoute
   OrganizationRoute: typeof OrganizationRoute
@@ -1994,6 +2007,13 @@ declare module '@tanstack/react-router' {
       path: '/NGO-in-Rewa'
       fullPath: '/NGO-in-Rewa'
       preLoaderRoute: typeof NGOInRewaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/NGO-in-Madhya-Pradesh': {
+      id: '/NGO-in-Madhya-Pradesh'
+      path: '/NGO-in-Madhya-Pradesh'
+      fullPath: '/NGO-in-Madhya-Pradesh'
+      preLoaderRoute: typeof NGOInMadhyaPradeshRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Mission': {
@@ -2823,6 +2843,7 @@ const rootRouteChildren: RootRouteChildren = {
   MembershipHardcopyRoute: MembershipHardcopyRoute,
   MemorandumAndRulesRoute: MemorandumAndRulesRoute,
   MissionRoute: MissionRoute,
+  NGOInMadhyaPradeshRoute: NGOInMadhyaPradeshRoute,
   NGOInRewaRoute: NGOInRewaRoute,
   ObjectivesRoute: ObjectivesRoute,
   OrganizationRoute: OrganizationRoute,
