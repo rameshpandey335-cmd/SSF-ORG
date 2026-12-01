@@ -49,7 +49,10 @@ jobs:
       - name: Keep the publisher awake and publish due posts
         env:
           BACKEND_URL: ${{ secrets.SOCIAL_BACKEND_URL }}
-          SCHEDULER_SECRET: ${{ secrets.SCHEDULER_SECRET }}
+          # Same value as the backend's SCHEDULER_SECRET, or its
+          # ADMIN_PORTAL_TOKEN when that is not set. Both secret names are
+          # accepted so one value drives every workflow.
+          SCHEDULER_SECRET: ${{ secrets.SCHEDULER_SECRET || secrets.ADMIN_PORTAL_TOKEN }}
           FORCE: ${{ github.event.inputs.force }}
           # Post slots (IST) and how long before/after each one to keep Render
           # awake so the post actually goes out. Defaults cover the daily
@@ -96,6 +99,9 @@ jobs:
             return 1
           }
 
+          # A 401 means the key in GitHub does not match the backend, so no
+          # post can go out. Say so once and stop instead of looping for hours
+          # and burning runner minutes on a call that can never succeed.
           call_once() {
             code=$(curl -s -o /tmp/out.json -w "%{http_code}" \
               --max-time 90 --retry 3 --retry-delay 10 --retry-all-errors \
@@ -103,6 +109,10 @@ jobs:
             echo "$(date -u +%H:%M:%S) HTTP $code"
             cat /tmp/out.json 2>/dev/null || true
             echo
+            if [ "$code" = "401" ]; then
+              echo "::error::The scheduler key is rejected by $BASE. Set the repository secret SCHEDULER_SECRET (or ADMIN_PORTAL_TOKEN) to the backend's ADMIN_PORTAL_TOKEN value — Render dashboard → ssf-api → Environment."
+              exit 1
+            fi
           }
 
           # A manual "force" run just publishes once and exits.
