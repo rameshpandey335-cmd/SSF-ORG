@@ -7,7 +7,7 @@ import { ims } from '../api';
 import { BarChart, DonutChart, ColumnChart } from '../charts';
 import DownloadCenter from '../DownloadCenter';
 import ImsPageDirectory from './ImsPageDirectory';
-import logoImg from '../../assets/new-logo.png';
+import logoImg from '../../assets/new-logo.webp';
 
 const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
 const pretty = (s) => String(s || '—').replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());

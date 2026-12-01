@@ -9,7 +9,7 @@ import AppManifest from "../components/AppManifest";
 import SSFSupportChatPro from "../components/SSFSupportChatPro";
 import { LanguageProvider } from "../context/LanguageContext";
 import OptimizedImage from "../components/OptimizedImage";
-import logoImg from "../assets/new-logo.png";
+import logoImg from "../assets/new-logo.webp";
 
 function BlogHero() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });

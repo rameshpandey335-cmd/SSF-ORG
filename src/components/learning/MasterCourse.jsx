@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { readMigratedProgress } from "../../data/courseProgress";
 import CourseCertificate from "./CourseCertificate";
-import ssfLogo from "../../assets/new-logo.png";
+import ssfLogo from "../../assets/new-logo.webp";
 
 const stripEmoji = (s) => String(s).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2190-\u21FF\u2B00-\u2BFF]/gu, "").trim();
 

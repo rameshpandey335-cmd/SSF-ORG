@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { ENDPOINTS } from "../config/api";
-import logoImg from "../assets/new-logo.png";
+import logoImg from "../assets/new-logo.webp";
 import { downloadNoticePdf } from "../utils/noticePdf";
 
 const headers = token => ({ Authorization: `Bearer ${token}` });

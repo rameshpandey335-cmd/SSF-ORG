@@ -3,7 +3,7 @@ import { useSearch } from '@tanstack/react-router';
 import * as Icons from 'lucide-react';
 import { API_BASE_URL } from '../../config/api';
 import { useLang } from '../LangContext';
-import logoImg from '../../assets/new-logo.png';
+import logoImg from '../../assets/new-logo.webp';
 
 const TOKEN_KEY = 'ssf_admin_token';
 

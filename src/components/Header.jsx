@@ -8,7 +8,7 @@ import TopContactBar from "./TopContactBar";
 import { useLanguage } from "../context/LanguageContext";
 import { API_BASE_URL } from "../config/api";
 import { clearSession, readSession } from "../utils/userSession";
-import logoImg from "../assets/new-logo.png";
+import logoImg from "../assets/new-logo.webp";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);

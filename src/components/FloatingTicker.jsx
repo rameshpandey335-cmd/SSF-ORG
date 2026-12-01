@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { motion as Motion } from "framer-motion";
 import { IdCard, Award, HandCoins, UserRound, Share2, Check, Link as LinkIcon } from "lucide-react";
 import html2canvas from "html2canvas";
-import logoMark from "../assets/new-logo.png";
+import logoMark from "../assets/new-logo.webp";
 import AuthModal from "./AuthModal";
 
 /* Colours are written as explicit rgba() rather than Tailwind's `/opacity`

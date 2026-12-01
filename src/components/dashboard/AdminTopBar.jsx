@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { FaExternalLinkAlt, FaShieldAlt } from "react-icons/fa";
-import logoImg from "../../assets/new-logo.png";
+import logoImg from "../../assets/new-logo.webp";
 
 // Admin console chrome. The public site header/nav/footer are suppressed on
 // /Admin (see src/routes/__root.jsx), so this stands alone: brand on the left,

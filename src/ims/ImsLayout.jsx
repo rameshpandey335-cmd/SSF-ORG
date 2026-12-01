@@ -7,7 +7,7 @@ import NotificationsHeader from './NotificationsHeader';
 import { useLang } from '../ims/LangContext';
 import { ims } from '../ims/api';
 import { tBoth } from '../ims/i18n';
-import logoImg from '../assets/new-logo.png';
+import logoImg from '../assets/new-logo.webp';
 import DownloadCenter from '../ims/DownloadCenter';
 
 function Icon({ name, size = 18, className = '' }) {

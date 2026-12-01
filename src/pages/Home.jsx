@@ -15,7 +15,7 @@ import OptimizedImage from "../components/OptimizedImage";
 import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
 import pageHeader from "../assets/page-header.jpg";
-import logoImg from "../assets/new-logo.png";
+import logoImg from "../assets/new-logo.webp";
 import mediaPhoto1 from "../assets/footer-gallery-1.jpg";
 import mediaPhoto2 from "../assets/footer-gallery-2.jpg";
 import mediaPhoto3 from "../assets/footer-gallery-3.jpg";
