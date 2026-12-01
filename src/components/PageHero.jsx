@@ -81,6 +81,7 @@ export default function PageHero({
                     variants={fadeInUp}
                     className="space-y-4"
                 >
+                    {!title && altTitle && <h1 className="sr-only">{altTitle}</h1>}
                     {title && (
                         <>
                             {brandBelowTitle ? (

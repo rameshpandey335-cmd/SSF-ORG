@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/RefundAndCancellation",
+      "destination": "/DonationRefundPolicy",
+      "permanent": true
+    },
+    {
+      "source": "/RefundPolicy",
+      "destination": "/DonationRefundPolicy",
+      "permanent": true
+    },
+    {
+      "source": "/SustainableLivelihood",
+      "destination": "/SocialEnterprises",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/About",
       "permanent": true

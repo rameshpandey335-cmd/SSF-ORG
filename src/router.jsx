@@ -1,5 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import NotFoundPage from "./components/NotFoundPage";
 
 export const router = createRouter({
   routeTree,
@@ -11,4 +12,6 @@ export const router = createRouter({
   // a preloaded route pointing at a now-deleted chunk and throw
   // "Failed to fetch dynamically imported module" until a manual refresh.
   defaultPreloadStaleTime: 0,
+  // Unknown URLs render a real 404 with noindex instead of a copy of the home page.
+  defaultNotFoundComponent: NotFoundPage,
 });

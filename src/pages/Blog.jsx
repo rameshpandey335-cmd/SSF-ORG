@@ -264,9 +264,9 @@ export default function Blogs() {
         className="text-center max-w-3xl mx-auto mb-16"
       >
         <div className="flex justify-center items-center gap-4 mb-4">
-          <h1 className="text-4xl md:text-5xl font-bold">
+          <h2 className="text-4xl md:text-5xl font-bold">
             {language === "en" ? "Our Impact Stories" : "हमारी प्रभाव कहानियाँ"}
-          </h1>
+          </h2>
           <button
             onClick={toggleLanguage}
             className="bg-[#12345A] hover:bg-[#12345A] text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
