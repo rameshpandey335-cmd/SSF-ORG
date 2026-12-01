@@ -56,7 +56,9 @@ export default function BlogHubHeader({ initialTopic = "" }) {
             <span className="truncate">Swastik Srijan Foundation • Blog &amp; Knowledge Hub</span>
           </div>
 
-          <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">ज्ञान • जागरूकता • सेवा • सृजन</h2>
+          {initialTopic
+            ? <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">ज्ञान • जागरूकता • सेवा • सृजन</h1>
+            : <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">ज्ञान • जागरूकता • सेवा • सृजन</h2>}
 
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-white/70 sm:mt-5 sm:text-lg sm:leading-8">
             <span className="font-semibold text-white">हर दिन कुछ नया सीखें</span> — उपयोगी जानकारी, डिजिटल सुरक्षा, शिक्षा, स्वास्थ्य, पर्यावरण और सामाजिक पहल से जुड़ी कहानियाँ एक जगह।

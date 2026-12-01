@@ -20,6 +20,10 @@ export default function VisionPage() {
             <section className="py-24 bg-white">
                 <div className="container mx-auto px-6">
                     <div className="max-w-5xl mx-auto">
+                        <h1 className="mb-8 text-center font-serif text-3xl font-bold text-[#12345A] sm:text-4xl lg:text-5xl">
+                            Our Vision
+                            <span className="mt-2 block font-hindi text-xl font-semibold text-[#176447] sm:text-2xl">हमारी दृष्टि</span>
+                        </h1>
                         {/* Main Vision Statement */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
