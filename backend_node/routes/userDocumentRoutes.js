@@ -9,7 +9,7 @@ const identity = require('../services/identityService');
 const isRealMembership = (memberType) => identity.REAL_MEMBERSHIP_TYPES.includes(String(memberType || '').trim().toLowerCase());
 const FRONTEND_URL=(process.env.FRONTEND_URL||'https://swastiksrijan.org').replace(/\/$/,'');
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const absolute=v=>v?(/^https?:\/\//i.test(v)?v:`${(process.env.BACKEND_PUBLIC_URL||'https://ngo-backend-03hq.onrender.com').replace(/\/$/,'')}${v.startsWith('/')?'':'/'}${v}`):'';
+const absolute=v=>v?(/^https?:\/\//i.test(v)?v:`${(process.env.BACKEND_PUBLIC_URL||'https://ssf-api-iyyj.onrender.com').replace(/\/$/,'')}${v.startsWith('/')?'':'/'}${v}`):'';
 const verifyUrl=id=>`${FRONTEND_URL}/verify/${encodeURIComponent(id)}`;
 const requireAccount=async(req,res)=>{const id=String(req.query.account||'').trim();if(!id){res.status(400).json({message:'Account reference is required.'});return null}
  // The account UUID alone is not proof of ownership, so a signed token must

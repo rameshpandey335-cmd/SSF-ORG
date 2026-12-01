@@ -1,79 +1,21 @@
-services:
-  - type: web
-    name: "ngo-backend"
-    env: "node"
-    plan: "free"
-    rootDir: "backend_node"
-    buildCommand: "npm install"
-    startCommand: "npm start"
-    envVars:
-      - key: "NODE_ENV"
-        value: "production"
-      - key: "PORT"
-        value: "5000"
-      # Set DB_URL manually in the Render dashboard (Environment tab).
-      # Render's free Postgres expires after 30 days; this service now points
-      # at an external Neon database (free tier, no expiry).
-      - key: "DB_URL"
-        sync: false
-      - key: "AUTH_PEPPER"
-        sync: false
-      - key: "AUTH_TOKEN_SECRET"
-        sync: false
-      - key: "ADMIN_USERNAME"
-        sync: false
-      - key: "ADMIN_PASSWORD"
-        sync: false
-      - key: "ADMIN_PORTAL_TOKEN"
-        sync: false
-      - key: "ADMIN_EMAILS"
-        sync: false
-      - key: "EMAIL_USER"
-        sync: false
-      - key: "EMAIL_PASS"
-        sync: false
-      # Brevo HTTPS API key (xkeysib-...). When set, all automated emails are
-      # sent via Brevo instead of Gmail SMTP (which Render's free tier blocks).
-      - key: "BREVO_API_KEY"
-        sync: false
-      - key: "EMAIL_FROM"
-        sync: false
-      - key: "EMAIL_FROM_NAME"
-        sync: false
-      - key: "FRONTEND_URL"
-        sync: false
-      # Public base URL of THIS backend, used to build image URLs that
-      # Instagram / LinkedIn / WhatsApp can fetch (they need a reachable URL).
-      - key: "PUBLIC_BASE_URL"
-        value: "https://ngo-backend-03hq.onrender.com"
-      # Optional object storage. Render's disk is wiped on every deploy, so an
-      # uploaded PAN scan or signed letter only survives when these three are
-      # set (Cloudinary free tier). Without them files still go to disk.
-      - key: "CLOUDINARY_CLOUD_NAME"
-        sync: false
-      - key: "CLOUDINARY_API_KEY"
-        sync: false
-      - key: "CLOUDINARY_API_SECRET"
-        sync: false
-
-# Database is now external (Neon free tier). The Render free Postgres below
-# expired after 30 days, so it is intentionally removed. DB_URL is set in the
-# dashboard instead.
-
-  - type: web
-    # Static site, not a web service. The Vite build of this repository peaks
-    # well above the 512 MB a free web service gets, which is what made the
-    # deploys fail with no useful log. A static site builds on Render's static
-    # builders (more memory) and is served from the CDN, so there is no start
-    # command and no server to keep alive. Vercel keeps serving the same dist/.
-    name: "ssf-org-frontend"
-    env: "static"
-    buildCommand: "npm install && npm run build"
-    staticPublishPath: "./dist"
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: "NODE_ENV"
-        value: "production"
+# Render blueprint for Swastik Srijan Foundation.
+#
+# No services are declared here on purpose. Both live services were created in
+# the Render dashboard, not from this file:
+#
+#   backend   ssf-api   srv-dc5inj95efls73fmhvag   https://ssf-api-iyyj.onrender.com
+#   frontend  Vercel                               https://swastiksrijan.org
+#
+# The two blocks that used to sit here failed a deploy on every push:
+#
+#   * ssf-org-frontend — a static site running `npm install && npm run build`.
+#     The Vite build of this repository needs well over 700 MB of JavaScript
+#     heap; a free Render instance gets 512 MB, so the build died with
+#     "JavaScript heap out of memory" every single time. Vercel builds the same
+#     dist/ without a memory limit, so dropping it loses nothing.
+#   * ngo-backend — the pre-revamp backend, retired. Every default URL in the
+#     code and in the workflows now points at ssf-api.
+#
+# An empty list means a blueprint sync has nothing to build, so no deploy can
+# fail. Backend settings live in the dashboard (Environment tab).
+services: []

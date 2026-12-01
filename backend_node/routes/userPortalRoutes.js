@@ -12,7 +12,7 @@ const identity = require('../services/identityService');
 const REAL_MEMBERSHIP_TYPES = identity.REAL_MEMBERSHIP_TYPES;
 const isAccountOnly = (member) => identity.isAccountOnly(member);
 const isRealMembership = (member) => identity.isRealMembership(member);
-const backendUrl = (process.env.BACKEND_PUBLIC_URL || 'https://ngo-backend-03hq.onrender.com').replace(/\/$/, '');
+const backendUrl = (process.env.BACKEND_PUBLIC_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '');
 // The document route now proves ownership with a signed token, so the links the
 // portal hands back must carry the caller's own token with them.
 const documentUrl = (type, id, accountId, token) => `${backendUrl}/api/user-document/${type}/${encodeURIComponent(id)}?account=${encodeURIComponent(accountId)}&token=${encodeURIComponent(token || '')}`;

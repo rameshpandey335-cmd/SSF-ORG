@@ -155,7 +155,7 @@ jobs:
         if: ${{ github.event.inputs.publish != 'false' && env.PUBLISH_IN != 'false' }}
         continue-on-error: true
         run: |
-          BASE="${BACKEND_URL:-https://ngo-backend-03hq.onrender.com}"
+          BASE="${BACKEND_URL:-https://ssf-api-iyyj.onrender.com}"
           for i in $(seq 1 6); do
             curl -s -o /dev/null --max-time 60 "$BASE/" || true
             sleep 150

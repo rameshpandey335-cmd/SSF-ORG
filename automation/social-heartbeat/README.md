@@ -3,7 +3,7 @@
 Deterministic, no-LLM automation that pings the SSF backend's scheduler
 endpoint so a due awareness post goes out on time:
 
-    GET https://ngo-backend-03hq.onrender.com/api/social/cron?key=<ADMIN_PORTAL_TOKEN>
+    GET https://ssf-api-iyyj.onrender.com/api/social/cron?key=<ADMIN_PORTAL_TOKEN>
 
 The endpoint is idempotent (a draft flips to published once), so extra pings
 never duplicate a post.

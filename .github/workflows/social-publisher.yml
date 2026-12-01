@@ -67,7 +67,7 @@ jobs:
           CATCHUP_SLOTS_IST: '08:00'
           CATCHUP_AFTER_MIN: '150'
         run: |
-          BASE="${BACKEND_URL:-https://ngo-backend-03hq.onrender.com}"
+          BASE="${BACKEND_URL:-https://ssf-api-iyyj.onrender.com}"
           KEY="${SCHEDULER_SECRET:-ssf-admin-portal-token}"
           FORCE_Q=""
           if [ "$FORCE" = "true" ]; then FORCE_Q="&force=1"; fi

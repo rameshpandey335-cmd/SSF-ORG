@@ -206,7 +206,7 @@ function planPost(date, slot = 'morning', extraSeed = 0) {
     headingEn, headingHi, subtitleEn, subtitleHi,
     exampleEn, exampleHi, takeawayEn, takeawayHi, ctaEn, ctaHi,
     catLabelEn, catLabelHi,
-    dateEn, dateHi, imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ngo-backend-03hq.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
+    dateEn, dateHi, imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
   };
 }
 
@@ -354,7 +354,7 @@ function planLibraryPost(date, slot = 'morning', usedKeys) {
     catLabelEn: label.en, catLabelHi: label.hi,
     contentSource: 'library', contentVerified: VERIFIED,
     dateEn, dateHi,
-    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ngo-backend-03hq.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
+    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
   };
 }
 
@@ -395,7 +395,7 @@ function planEventPost(event, slot = 'morning', date = new Date()) {
     contentSource: 'calendar', contentVerified: event.verified ? VERIFIED : null,
     tradition: event.tradition, solemn: !!event.solemn, palette: event.palette,
     dateEn, dateHi,
-    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ngo-backend-03hq.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
+    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
   };
 }
 
@@ -480,7 +480,7 @@ function planCoursePost(course, chapterNo, date, slot, next) {
     catLabelEn: courseMeta.title.en, catLabelHi: courseMeta.title.hi,
     contentSource: 'course', contentVerified: null,
     dateEn, dateHi,
-    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ngo-backend-03hq.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
+    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
   };
 }
 

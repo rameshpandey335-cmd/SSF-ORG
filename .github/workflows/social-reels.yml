@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      BASE: ${{ secrets.SOCIAL_BACKEND_URL || 'https://ngo-backend-03hq.onrender.com' }}
+      BASE: ${{ secrets.SOCIAL_BACKEND_URL || 'https://ssf-api-iyyj.onrender.com' }}
       # Same value as the backend's SCHEDULER_SECRET (or ADMIN_PORTAL_TOKEN when
       # that is what the deployment sets). See docs/social-reels.md.
       KEY: ${{ secrets.SCHEDULER_SECRET || secrets.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-token' }}
@@ -236,7 +236,7 @@ jobs:
         if: steps.pick.outputs.skip != 'true'
         continue-on-error: true
         run: |
-          BASE="${BACKEND_URL:-https://ngo-backend-03hq.onrender.com}"
+          BASE="${BACKEND_URL:-https://ssf-api-iyyj.onrender.com}"
           for i in $(seq 1 6); do
             curl -s -o /dev/null --max-time 60 "$BASE/" || true
             sleep 150

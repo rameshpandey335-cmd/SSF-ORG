@@ -152,7 +152,7 @@ function buildSeriesPost(series, chapterNo, date, slot) {
     catLabelEn: series.title.en, catLabelHi: series.title.hi,
     contentSource: 'library', contentVerified: series.verified || '2026-01',
     dateEn, dateHi,
-    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ngo-backend-03hq.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
+    imageUrl: `${(process.env.PUBLIC_BASE_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '')}/api/social/image/daily?date=${ymd(date)}&slot=${slot}&format=png`,
   };
 }
 
