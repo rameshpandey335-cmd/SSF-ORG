@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JOIN_ROLES, findGroup } from '../src/data/joinRoles.js';
+import { SEO_FAQS } from '../src/data/seoFaqs.js';
 import { buildShareCard } from './lib/share-card.mjs';
 
 const root = process.cwd();
@@ -30,6 +31,8 @@ const pages = {
   '/JoinUs': ['Join SSF | Create Your Swastik Srijan Foundation Account', 'Create your account as a Member, Volunteer, Leadership member, Intern, Donor or Partner of Swastik Srijan Foundation and get your digital ID card and certificates.', '/images/join-ssf-share.png'],
   '/Volunteer': ['Volunteer With Us | Swastik Srijan Foundation', 'Become a volunteer and contribute your time and skills to create meaningful social change.', '/images/volunteers.png'],
   '/Internship': ['Internship Programs | Swastik Srijan Foundation', 'Gain hands-on experience while contributing to meaningful social impact work.', '/images/ssf-youth-career.png'],
+  '/NGO-in-Rewa': ['NGO in Rewa, Madhya Pradesh | Swastik Srijan Foundation', 'Looking for an NGO in Rewa? Swastik Srijan Foundation Samiti is registered since 2013 (No. 05/22/03/11448/13) and works on education, health, women empowerment, skills and rural development in Rewa and across Madhya Pradesh.', '/images/real/community-team-group.jpg'],
+  '/Donate-NGO-Madhya-Pradesh': ['Donate to an NGO in Madhya Pradesh | Swastik Srijan Foundation', 'Support a registered NGO in Madhya Pradesh. Contributions fund education, health awareness, skills, women empowerment and rural development, with audited records and year-wise annual reports published openly.', '/images/uploads/donate-hero.jpg'],
   '/financial-literacy/register': ['Financial Literacy Training Registration | Swastik Srijan Foundation', 'Register for the Swastik Srijan Foundation financial literacy training programme: budgeting, savings, digital payments, safe borrowing and complaint remedies for families and self-help groups.', '/images/real/community-education-meeting.jpg'],
   '/Members': ['Join Us · Membership | Swastik Srijan Foundation', 'Become a member of Swastik Srijan Foundation, volunteer, or take up a leadership, department or state role. Apply online / आवेदन करें.', '/images/share/members-hub.jpg'],
   '/Donate': ['Donate to Swastik Srijan Foundation | Support Our Mission', 'Support education, health, livelihoods and community development through Swastik Srijan Foundation.', '/images/uploads/donate-hero.jpg'],
@@ -128,6 +131,18 @@ function structuredData(route, title, description, absoluteImage) {
     },
   ];
   if (absoluteImage) graph[0].primaryImageOfPage = { '@type': 'ImageObject', url: absoluteImage };
+  const faqs = SEO_FAQS[route];
+  if (faqs && faqs.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
   return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/<\//g, '<\\/')}\n</script>\n`;
 }
 

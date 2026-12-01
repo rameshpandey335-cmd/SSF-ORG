@@ -36,6 +36,7 @@ import { Route as PartnerOutreachRouteImport } from './routes/PartnerOutreach'
 import { Route as OurInitiativesRouteImport } from './routes/OurInitiatives'
 import { Route as OrganizationRouteImport } from './routes/Organization'
 import { Route as ObjectivesRouteImport } from './routes/Objectives'
+import { Route as NGOInRewaRouteImport } from './routes/NGO-in-Rewa'
 import { Route as MissionRouteImport } from './routes/Mission'
 import { Route as MemorandumAndRulesRouteImport } from './routes/MemorandumAndRules'
 import { Route as MembershipHardcopyRouteImport } from './routes/MembershipHardcopy'
@@ -57,6 +58,7 @@ import { Route as FundingPartnershipsRouteImport } from './routes/FundingPartner
 import { Route as DonorRouteImport } from './routes/Donor'
 import { Route as DonationRefundPolicyRouteImport } from './routes/DonationRefundPolicy'
 import { Route as DonateAndSupportRouteImport } from './routes/DonateAndSupport'
+import { Route as DonateNGOMadhyaPradeshRouteImport } from './routes/Donate-NGO-Madhya-Pradesh'
 import { Route as DonateRouteImport } from './routes/Donate'
 import { Route as DevelopmentImpactRouteImport } from './routes/DevelopmentImpact'
 import { Route as CookiePolicyRouteImport } from './routes/CookiePolicy'
@@ -279,6 +281,11 @@ const ObjectivesRoute = ObjectivesRouteImport.update({
   path: '/Objectives',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NGOInRewaRoute = NGOInRewaRouteImport.update({
+  id: '/NGO-in-Rewa',
+  path: '/NGO-in-Rewa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissionRoute = MissionRouteImport.update({
   id: '/Mission',
   path: '/Mission',
@@ -383,6 +390,11 @@ const DonationRefundPolicyRoute = DonationRefundPolicyRouteImport.update({
 const DonateAndSupportRoute = DonateAndSupportRouteImport.update({
   id: '/DonateAndSupport',
   path: '/DonateAndSupport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateNGOMadhyaPradeshRoute = DonateNGOMadhyaPradeshRouteImport.update({
+  id: '/Donate-NGO-Madhya-Pradesh',
+  path: '/Donate-NGO-Madhya-Pradesh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonateRoute = DonateRouteImport.update({
@@ -839,6 +851,7 @@ export interface FileRoutesByFullPath {
   '/CookiePolicy': typeof CookiePolicyRoute
   '/DevelopmentImpact': typeof DevelopmentImpactRoute
   '/Donate': typeof DonateRoute
+  '/Donate-NGO-Madhya-Pradesh': typeof DonateNGOMadhyaPradeshRoute
   '/DonateAndSupport': typeof DonateAndSupportRoute
   '/DonationRefundPolicy': typeof DonationRefundPolicyRoute
   '/Donor': typeof DonorRoute
@@ -860,6 +873,7 @@ export interface FileRoutesByFullPath {
   '/MembershipHardcopy': typeof MembershipHardcopyRoute
   '/MemorandumAndRules': typeof MemorandumAndRulesRoute
   '/Mission': typeof MissionRoute
+  '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
   '/OurInitiatives': typeof OurInitiativesRoute
@@ -975,6 +989,7 @@ export interface FileRoutesByTo {
   '/CookiePolicy': typeof CookiePolicyRoute
   '/DevelopmentImpact': typeof DevelopmentImpactRoute
   '/Donate': typeof DonateRoute
+  '/Donate-NGO-Madhya-Pradesh': typeof DonateNGOMadhyaPradeshRoute
   '/DonateAndSupport': typeof DonateAndSupportRoute
   '/DonationRefundPolicy': typeof DonationRefundPolicyRoute
   '/Donor': typeof DonorRoute
@@ -995,6 +1010,7 @@ export interface FileRoutesByTo {
   '/MembershipHardcopy': typeof MembershipHardcopyRoute
   '/MemorandumAndRules': typeof MemorandumAndRulesRoute
   '/Mission': typeof MissionRoute
+  '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
   '/OurInitiatives': typeof OurInitiativesRoute
@@ -1111,6 +1127,7 @@ export interface FileRoutesById {
   '/CookiePolicy': typeof CookiePolicyRoute
   '/DevelopmentImpact': typeof DevelopmentImpactRoute
   '/Donate': typeof DonateRoute
+  '/Donate-NGO-Madhya-Pradesh': typeof DonateNGOMadhyaPradeshRoute
   '/DonateAndSupport': typeof DonateAndSupportRoute
   '/DonationRefundPolicy': typeof DonationRefundPolicyRoute
   '/Donor': typeof DonorRoute
@@ -1132,6 +1149,7 @@ export interface FileRoutesById {
   '/MembershipHardcopy': typeof MembershipHardcopyRoute
   '/MemorandumAndRules': typeof MemorandumAndRulesRoute
   '/Mission': typeof MissionRoute
+  '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
   '/OurInitiatives': typeof OurInitiativesRoute
@@ -1249,6 +1267,7 @@ export interface FileRouteTypes {
     | '/CookiePolicy'
     | '/DevelopmentImpact'
     | '/Donate'
+    | '/Donate-NGO-Madhya-Pradesh'
     | '/DonateAndSupport'
     | '/DonationRefundPolicy'
     | '/Donor'
@@ -1270,6 +1289,7 @@ export interface FileRouteTypes {
     | '/MembershipHardcopy'
     | '/MemorandumAndRules'
     | '/Mission'
+    | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
     | '/OurInitiatives'
@@ -1385,6 +1405,7 @@ export interface FileRouteTypes {
     | '/CookiePolicy'
     | '/DevelopmentImpact'
     | '/Donate'
+    | '/Donate-NGO-Madhya-Pradesh'
     | '/DonateAndSupport'
     | '/DonationRefundPolicy'
     | '/Donor'
@@ -1405,6 +1426,7 @@ export interface FileRouteTypes {
     | '/MembershipHardcopy'
     | '/MemorandumAndRules'
     | '/Mission'
+    | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
     | '/OurInitiatives'
@@ -1520,6 +1542,7 @@ export interface FileRouteTypes {
     | '/CookiePolicy'
     | '/DevelopmentImpact'
     | '/Donate'
+    | '/Donate-NGO-Madhya-Pradesh'
     | '/DonateAndSupport'
     | '/DonationRefundPolicy'
     | '/Donor'
@@ -1541,6 +1564,7 @@ export interface FileRouteTypes {
     | '/MembershipHardcopy'
     | '/MemorandumAndRules'
     | '/Mission'
+    | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
     | '/OurInitiatives'
@@ -1657,6 +1681,7 @@ export interface RootRouteChildren {
   CookiePolicyRoute: typeof CookiePolicyRoute
   DevelopmentImpactRoute: typeof DevelopmentImpactRoute
   DonateRoute: typeof DonateRoute
+  DonateNGOMadhyaPradeshRoute: typeof DonateNGOMadhyaPradeshRoute
   DonateAndSupportRoute: typeof DonateAndSupportRoute
   DonationRefundPolicyRoute: typeof DonationRefundPolicyRoute
   DonorRoute: typeof DonorRoute
@@ -1678,6 +1703,7 @@ export interface RootRouteChildren {
   MembershipHardcopyRoute: typeof MembershipHardcopyRoute
   MemorandumAndRulesRoute: typeof MemorandumAndRulesRoute
   MissionRoute: typeof MissionRoute
+  NGOInRewaRoute: typeof NGOInRewaRoute
   ObjectivesRoute: typeof ObjectivesRoute
   OrganizationRoute: typeof OrganizationRoute
   OurInitiativesRoute: typeof OurInitiativesRoute
@@ -1963,6 +1989,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObjectivesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/NGO-in-Rewa': {
+      id: '/NGO-in-Rewa'
+      path: '/NGO-in-Rewa'
+      fullPath: '/NGO-in-Rewa'
+      preLoaderRoute: typeof NGOInRewaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/Mission': {
       id: '/Mission'
       path: '/Mission'
@@ -2108,6 +2141,13 @@ declare module '@tanstack/react-router' {
       path: '/DonateAndSupport'
       fullPath: '/DonateAndSupport'
       preLoaderRoute: typeof DonateAndSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Donate-NGO-Madhya-Pradesh': {
+      id: '/Donate-NGO-Madhya-Pradesh'
+      path: '/Donate-NGO-Madhya-Pradesh'
+      fullPath: '/Donate-NGO-Madhya-Pradesh'
+      preLoaderRoute: typeof DonateNGOMadhyaPradeshRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Donate': {
@@ -2761,6 +2801,7 @@ const rootRouteChildren: RootRouteChildren = {
   CookiePolicyRoute: CookiePolicyRoute,
   DevelopmentImpactRoute: DevelopmentImpactRoute,
   DonateRoute: DonateRoute,
+  DonateNGOMadhyaPradeshRoute: DonateNGOMadhyaPradeshRoute,
   DonateAndSupportRoute: DonateAndSupportRoute,
   DonationRefundPolicyRoute: DonationRefundPolicyRoute,
   DonorRoute: DonorRoute,
@@ -2782,6 +2823,7 @@ const rootRouteChildren: RootRouteChildren = {
   MembershipHardcopyRoute: MembershipHardcopyRoute,
   MemorandumAndRulesRoute: MemorandumAndRulesRoute,
   MissionRoute: MissionRoute,
+  NGOInRewaRoute: NGOInRewaRoute,
   ObjectivesRoute: ObjectivesRoute,
   OrganizationRoute: OrganizationRoute,
   OurInitiativesRoute: OurInitiativesRoute,

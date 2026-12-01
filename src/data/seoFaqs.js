@@ -1,0 +1,51 @@
+/**
+ * Question and answer pairs that are rendered on a page AND published as
+ * FAQPage structured data. The page and the prerender script both read this
+ * file, so the visible text and the schema can never drift apart.
+ */
+export const SEO_FAQS = {
+  '/NGO-in-Rewa': [
+    {
+      q: 'Is Swastik Srijan Foundation a registered NGO in Rewa?',
+      a: 'Yes. Swastik Srijan Foundation Samiti was registered in 2013 under the Madhya Pradesh Societies Registration Act, 1973 with registration number 05/22/03/11448/13. Its registered office is at Ward No. 1, Dadar Rahaj, Huzur, District Rewa, Madhya Pradesh 486446. Registration records, audited accounts and annual reports are published on the Transparency page.',
+    },
+    {
+      q: 'What work does the Foundation do in Rewa and Madhya Pradesh?',
+      a: 'The Foundation works on education support, health awareness, counselling, skill and livelihood training, women empowerment, environment and tree plantation, rural development and public awareness. Programme details are listed on the Our Initiatives and Campaigns pages.',
+    },
+    {
+      q: 'How can I volunteer with an NGO in Rewa?',
+      a: 'Fill the volunteer form on the Volunteer page with your name, phone and the area you want to help with. You can also call +91 9718346691. Volunteers support awareness drives, learning activities, documentation and community meetings, on the ground in Rewa and online.',
+    },
+    {
+      q: 'How do I verify the Foundation before donating or partnering?',
+      a: 'Open the Transparency page. It lists the society registration number, CSR-1 registration, 12AB registration, NGO Darpan registration, audited accounts and year-wise annual reports. For any document or clarification, write to info@swastiksrijan.org.',
+    },
+    {
+      q: 'Is a donation to the Foundation eligible for an 80G deduction?',
+      a: 'The 80G application has been submitted, and final 80G approval is not claimed on this website. Please confirm the latest official status with the Foundation before treating a contribution as tax exempt. Records of every contribution are maintained.',
+    },
+  ],
+  '/Donate-NGO-Madhya-Pradesh': [
+    {
+      q: 'How can I donate to an NGO in Madhya Pradesh?',
+      a: 'Use the Donate page to contribute online through the Foundation payment link, or ask info@swastiksrijan.org for bank transfer details. Contributions are recorded and acknowledged, and you can request a receipt for your records.',
+    },
+    {
+      q: 'Where does my donation go?',
+      a: 'Contributions support the Foundation programme areas: education support, health awareness, skill and livelihood training, women empowerment, environment work and rural development in Madhya Pradesh and other states. Audited accounts and year-wise annual reports are published on the Transparency page.',
+    },
+    {
+      q: 'Will I get a receipt for my donation?',
+      a: 'Yes. Every contribution is recorded with the donor name, amount and date. Write to info@swastiksrijan.org with your payment reference and the Foundation will share an acknowledgement.',
+    },
+    {
+      q: 'Can companies support the Foundation through CSR?',
+      a: 'Yes. The Foundation holds CSR-1 registration and works with companies on education, skilling, health awareness and rural development projects. Start from the CSR Partnership page or email info@swastiksrijan.org with your CSR brief.',
+    },
+    {
+      q: 'Is my donation tax deductible under 80G?',
+      a: 'The 80G application has been submitted but final approval is not claimed. Please confirm the current official status before assuming a tax deduction. Other statutory registrations, including 12AB and CSR-1, are listed on the Transparency page.',
+    },
+  ],
+};

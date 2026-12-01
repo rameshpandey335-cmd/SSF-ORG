@@ -93,6 +93,8 @@ export default function FooterSection() {
             <FooterLink to="/Humanity&Truth">Humanity & Truth</FooterLink>
             <FooterLink to="/Journey">Service Journey</FooterLink>
             <FooterLink to="/Transparency">Transparency & Records</FooterLink>
+            <FooterLink to="/NGO-in-Rewa">NGO in Rewa</FooterLink>
+            <FooterLink to="/Donate-NGO-Madhya-Pradesh">Donate · Madhya Pradesh</FooterLink>
           </FooterColumn>
           <FooterColumn label="Programs & Work">
             <FooterLink to="/OurInitiatives">Initiatives</FooterLink>
@@ -181,6 +183,8 @@ export default function FooterSection() {
             <Link to="/CookiePolicy" className="hover:text-[#ffc46b]">Cookie Policy</Link>
             <Link to="/TermsAndConditions" className="hover:text-[#ffc46b]">Terms of Use</Link>
             <Link to="/Transparency" className="hover:text-[#ffc46b]">Transparency</Link>
+            <Link to="/NGO-in-Rewa" className="hover:text-[#ffc46b]">NGO in Rewa</Link>
+            <Link to="/Donate-NGO-Madhya-Pradesh" className="hover:text-[#ffc46b]">Donate to an NGO in MP</Link>
             <Link to="/DonationRefundPolicy" className="hover:text-[#ffc46b]">Donation & Refund</Link>
           </nav>
           <p className="text-[10px] leading-5 text-white/40">Official website of Swastik Srijan Foundation Samiti · Serving communities across India</p>
