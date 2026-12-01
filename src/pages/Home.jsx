@@ -344,7 +344,7 @@ export default function Home() {
             </div>
 
             {/* Mobile / tablet: same three-photo collage (desktop version is in the right column) */}
-            <div className="relative mt-8 w-[calc(100%+2.5rem)] -ml-5 lg:hidden">
+            <div className="relative mt-8 w-full min-w-0 lg:hidden">
               <img
                 src={mediaPhoto1}
                 alt="SSF team distributing study material to school girls"
@@ -374,7 +374,7 @@ export default function Home() {
             className="relative hidden min-h-[520px] flex-col items-end justify-between lg:flex lg:self-stretch"
           >
             {/* Recent media — big photo in the middle, two shots overlapping left and right */}
-            <div className="relative w-[calc(100%+10rem)] -ml-10">
+            <div className="relative w-full min-w-0">
               <img
                 src={mediaPhoto1}
                 alt="SSF team distributing study material to school girls"
