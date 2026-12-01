@@ -209,3 +209,17 @@ was removed for that reason; do not reintroduce a hand-kept copy.
 `public/robots.txt` keeps the office/account areas out of the index. Lowercase
 variants of public routes (`/about`) are 301s in `vercel.json`, generated from the
 page map; regenerate them when routes change.
+
+Titles and descriptions must stay under 62 and 165 characters. `src/components/SeoManager.jsx`
+repeats the same map for client-side navigation, so a page needs an entry in both
+files; a page missing from the prerender map falls back to the home page title and
+canonical, which reads as duplicate content to Google.
+
+Some route files (`src/routes/Vision.jsx`) define their own page component inline
+and never import the file in `src/pages`. Edit the route file when a page change
+does not show up on the live site.
+
+Unknown URLs render `src/components/NotFoundPage.jsx` (wired as
+`defaultNotFoundComponent`) and set `noindex`, because the static host answers them
+with HTTP 200. Printable form routes are listed in `NOINDEX_ROUTES` in the page-map
+script and are kept out of the sitemap.
