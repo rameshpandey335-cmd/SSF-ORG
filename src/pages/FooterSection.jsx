@@ -5,7 +5,7 @@ import {
   FaArrowRight
 } from "react-icons/fa";
 import { CONTACT_INFO } from "../config/contact";
-import logoImg from "../assets/footer-logo-circle-v3.png";
+import logoImg from "../assets/new-logo.webp";
 import footerImg1 from "../assets/footer-gallery-1.jpg";
 import footerImg2 from "../assets/footer-gallery-2.jpg";
 import footerImg3 from "../assets/footer-gallery-3.jpg";
