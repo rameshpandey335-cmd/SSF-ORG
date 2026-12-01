@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "@tanstack/react-router";
 
 const CATEGORIES = [
   { label: "Awareness", hi: "जागरूकता", icon: "💡", intro: "जागरूकता सही जानकारी को समझकर जिम्मेदार व्यवहार में बदलने की शुरुआत है।", points: ["सामाजिक और नागरिक जिम्मेदारी समझें", "अधिकार और कर्तव्य के बारे में जानें", "गलत सूचना और अफवाह से सावधान रहें", "महत्वपूर्ण विषयों पर तथ्य आधारित जानकारी लें"], action: "किसी जानकारी को आगे साझा करने से पहले उसके स्रोत और संदर्भ की जाँच करें।" },
@@ -32,10 +33,14 @@ function findAndScroll(queries) {
 export const getCategorySlug = (label) => label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function BlogHubHeader({ initialTopic = "" }) {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const urlTopic = pathname.replace(/^\/Blog\/?/i, "").replace(/\/+$/, "").toLowerCase();
+  const topic = initialTopic || urlTopic;
+  const Heading = topic ? "h1" : "h2";
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState(() => {
-    if (!initialTopic) return null;
-    return CATEGORIES.find((category) => getCategorySlug(category.label) === initialTopic) || null;
+    if (!topic) return null;
+    return CATEGORIES.find((category) => getCategorySlug(category.label) === topic) || null;
   });
 
   const submit = (event) => {
@@ -56,9 +61,7 @@ export default function BlogHubHeader({ initialTopic = "" }) {
             <span className="truncate">Swastik Srijan Foundation • Blog &amp; Knowledge Hub</span>
           </div>
 
-          {initialTopic
-            ? <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">ज्ञान • जागरूकता • सेवा • सृजन</h1>
-            : <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">ज्ञान • जागरूकता • सेवा • सृजन</h2>}
+          <Heading className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">ज्ञान • जागरूकता • सेवा • सृजन</Heading>
 
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-white/70 sm:mt-5 sm:text-lg sm:leading-8">
             <span className="font-semibold text-white">हर दिन कुछ नया सीखें</span> — उपयोगी जानकारी, डिजिटल सुरक्षा, शिक्षा, स्वास्थ्य, पर्यावरण और सामाजिक पहल से जुड़ी कहानियाँ एक जगह।
