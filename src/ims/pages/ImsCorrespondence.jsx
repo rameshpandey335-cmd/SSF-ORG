@@ -323,6 +323,14 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
   const L = (en, hi) => (lang === 'hi' ? hi : en);
   const [savingId, setSavingId] = useState(null);
   const selectCls = 'w-full max-w-[150px] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 focus:border-[#12345A] focus:outline-none disabled:opacity-50';
+  const timeOf = (r) => {
+    const value = r.sentAt || r.receivedAt;
+    if (!value) return '';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '';
+    const hasTime = d.getUTCHours() || d.getUTCMinutes() || d.getUTCSeconds();
+    return hasTime ? d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '';
+  };
   const quickUpdate = async (row, patch) => {
     setSavingId(row.id);
     try {
@@ -437,7 +445,10 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                     <td className="px-3 py-2.5 text-slate-500">{page * pageSize + i + 1}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.referenceNo || r.recordId}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.fileNo || '—'}</td>
-                    <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.correspondenceDate || '—'}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">
+                      <span>{r.correspondenceDate || '—'}</span>
+                      {timeOf(r) && <span className="block text-[10px] text-slate-400">{timeOf(r)}</span>}
+                    </td>
                     <td className="px-3 py-2.5">
                       <select value={r.direction || 'outward'} onChange={(e) => quickUpdate(r, { direction: e.target.value })} disabled={savingId === r.id} className={selectCls} title={L('Change direction', 'दिशा बदलें')}>
                         {DIRECTION.map(([v, en, hi]) => <option key={v} value={v}>{lang === 'hi' ? hi : en}</option>)}

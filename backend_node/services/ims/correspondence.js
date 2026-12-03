@@ -124,8 +124,11 @@ async function list(query = {}) {
 
   const limit = Math.min(Number(one(query.limit)) || 100, 1000);
   const offset = Number(one(query.offset)) || 0;
+  // Newest actual email time first. Future-dated letters are parked at the
+  // bottom until their date is corrected, so a newly sent/received mail is #1.
+  const activityOrder = `COALESCE("receivedAt", "sentAt", CASE WHEN "correspondenceDate" > CURRENT_DATE THEN TIMESTAMP '1900-01-01' ELSE "correspondenceDate"::timestamp END)`;
   const { rows, count } = await models.ImsCommunication.findAndCountAll({
-    where, limit, offset, order: [['correspondenceDate', 'DESC'], ['id', 'DESC']],
+    where, limit, offset, order: [[sequelize.literal(activityOrder), 'DESC'], ['id', 'DESC']],
   });
   return { records: rows, total: count };
 }

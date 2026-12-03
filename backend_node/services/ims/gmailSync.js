@@ -103,6 +103,8 @@ async function readFolder(client, path, direction, { days, limit }) {
           department: classified ? path : '',
           messageId,
           date: date instanceof Date ? date.toISOString() : String(date),
+          sentAt: dir === 'outward' ? dateObj.toISOString() : null,
+          receivedAt: dir === 'inward' ? dateObj.toISOString() : null,
           subject,
           sender: from.name,
           senderEmail: from.email,
@@ -162,19 +164,25 @@ async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
       const requested = String(process.env.GMAIL_SYNC_FOLDERS || '')
         .split(',').map((path) => path.trim()).filter(Boolean);
       const desired = requested.length ? requested : OFFICE_FOLDERS;
-      plan = desired.filter((path) => existing.has(path)).map((path) => [path, null]);
+      plan = desired.filter((path) => existing.has(path)).map((path) => [path, null, days]);
     } catch {
       plan = [];
     }
-    // No office labels found: use the two standard folders.
+    const sentPath = await findSentMailbox(client);
+    const sentDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_SENT_DAYS) || 90));
+    const inboxDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_INBOX_DAYS) || 30));
     if (!plan.length) {
-      const sentPath = await findSentMailbox(client);
-      plan = [[INBOX, 'inward'], [sentPath, 'outward']];
+      plan = [[INBOX, 'inward', inboxDays], [sentPath, 'outward', sentDays]];
+    } else {
+      // New sent/received mail can be unlabelled, so read a recent window too.
+      const planned = new Set(plan.map(([path]) => path));
+      if (!planned.has(sentPath)) plan.push([sentPath, 'outward', sentDays]);
+      if (!planned.has(INBOX)) plan.push([INBOX, 'inward', inboxDays]);
     }
 
-    for (const [path, direction] of plan) {
+    for (const [path, direction, folderDays] of plan) {
       try {
-        const part = await readFolder(client, path, direction, { days, limit });
+        const part = await readFolder(client, path, direction, { days: folderDays || days, limit });
         folders.push(path);
         folderErrors.push(...part.errors);
         scanned += part.rows.length;

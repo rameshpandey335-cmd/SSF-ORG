@@ -127,10 +127,25 @@ async function importReviewed(rows, req) {
         }
       }
       if (existing) {
+        let changed = false;
         if (!existing.department && payload.department) {
           existing.department = payload.department;
-          await existing.save();
+          changed = true;
         }
+        const hasTime = (value) => {
+          if (!value) return false;
+          const d = new Date(value);
+          return !Number.isNaN(d.getTime()) && (d.getUTCHours() || d.getUTCMinutes() || d.getUTCSeconds());
+        };
+        if (payload.sentAt && hasTime(payload.sentAt) && !hasTime(existing.sentAt)) {
+          existing.sentAt = payload.sentAt;
+          changed = true;
+        }
+        if (payload.receivedAt && hasTime(payload.receivedAt) && !hasTime(existing.receivedAt)) {
+          existing.receivedAt = payload.receivedAt;
+          changed = true;
+        }
+        if (changed) await existing.save();
         result.skipped += 1;
         result.records.push({ row: i, status: 'duplicate', recordId: existing.recordId });
         continue;
