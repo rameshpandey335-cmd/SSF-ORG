@@ -4,6 +4,7 @@ const gmailImport = require('./gmailImport');
 
 const INBOX = 'INBOX';
 const SENT_FALLBACK = '[Gmail]/Sent Mail';
+const ALL_FALLBACK = '[Gmail]/All Mail';
 let running = false;
 let timer = null;
 
@@ -40,9 +41,21 @@ async function findSentMailbox(client) {
   }
 }
 
+async function findAllMailbox(client) {
+  try {
+    const mailboxes = await client.list();
+    const all = mailboxes.find((box) => String(box.specialUse || '').toLowerCase().includes('\\all'))
+      || mailboxes.find((box) => /all mail/i.test(box.path || ''));
+    return all ? all.path : ALL_FALLBACK;
+  } catch {
+    return ALL_FALLBACK;
+  }
+}
+
 async function readFolder(client, path, direction, { days, limit }) {
   const rows = [];
   const errors = [];
+  const classified = direction == null;
   const lock = await client.getMailboxLock(path);
   try {
     const since = new Date(Date.now() - days * 86400000);
@@ -51,11 +64,16 @@ async function readFolder(client, path, direction, { days, limit }) {
     // Gmail UIDs grow with arrival, so the tail is the newest mail in the window.
     const selected = uids.slice(-limit);
     for await (const msg of client.fetch(selected, {
-      envelope: true, source: true, uid: true, threadId: true, internalDate: true,
+      envelope: true, source: true, uid: true, threadId: true, internalDate: true, labels: true,
     }, { uid: true })) {
       try {
         const parsed = await simpleParser(msg.source);
         const from = firstAddress(parsed.from && parsed.from.value);
+        const labels = Array.from(msg.labels || []).map((label) => String(label).toLowerCase());
+        if (labels.includes('\\draft') || labels.includes('\\spam') || labels.includes('\\trash')) continue;
+        const fromEmail = (from.email || '').toLowerCase();
+        const isSent = labels.includes('\\sent') || (!!fromEmail && fromEmail === String(process.env.GMAIL_USER || '').toLowerCase());
+        const dir = classified ? (isSent ? 'outward' : 'inward') : direction;
         const toList = (parsed.to && parsed.to.value) || [];
         const to = addressList(toList);
         const cc = addressList(parsed.cc && parsed.cc.value);
@@ -65,14 +83,14 @@ async function readFolder(client, path, direction, { days, limit }) {
         const dateObj = date instanceof Date ? date : new Date(date);
         if (Number.isNaN(dateObj.getTime()) || dateObj < since) continue;
         const subject = String(parsed.subject || (msg.envelope && msg.envelope.subject) || '(no subject)').slice(0, 500);
-        const messageId = String(parsed.messageId || (msg.envelope && msg.envelope.messageId) || `imap-${direction}-${msg.uid}@ssf.local`).slice(0, 998);
+        const messageId = String(parsed.messageId || (msg.envelope && msg.envelope.messageId) || `imap-${dir}-${msg.uid}@ssf.local`).slice(0, 998);
         const threadId = msg.threadId ? String(msg.threadId) : '';
         const lowerTo = to.toLowerCase();
         const lowerSubject = subject.toLowerCase();
         if (lowerTo.includes('unsubscribe') || lowerSubject === 'unsubscribe' || lowerSubject.startsWith('unsubscribe')) continue;
         const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
         rows.push({
-          direction,
+          direction: dir,
           messageId,
           date: date instanceof Date ? date.toISOString() : String(date),
           subject,
@@ -103,7 +121,7 @@ async function readFolder(client, path, direction, { days, limit }) {
   return { rows, errors };
 }
 
-async function syncGmail({ days = 3650, limit = 200, dryRun = false } = {}) {
+async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
   if (!user || !pass) {
@@ -121,19 +139,33 @@ async function syncGmail({ days = 3650, limit = 200, dryRun = false } = {}) {
   });
   await client.connect();
 
-  const folders = [INBOX];
+  const folders = [];
   const folderErrors = [];
   try {
-    const sentPath = await findSentMailbox(client);
-    folders.push(sentPath);
     const rows = [];
-    for (const [path, direction] of [[INBOX, 'inward'], [sentPath, 'outward']]) {
+    const allPath = await findAllMailbox(client);
+    for (const [path, direction] of [[allPath, null]]) {
       try {
         const part = await readFolder(client, path, direction, { days, limit });
         rows.push(...part.rows);
         folderErrors.push(...part.errors);
+        folders.push(path);
       } catch (error) {
         folderErrors.push({ folder: path, message: error.message || 'Could not read folder' });
+      }
+    }
+    // Some Gmail accounts hide All Mail; fall back to the two standard folders.
+    if (!folders.length) {
+      const sentPath = await findSentMailbox(client);
+      for (const [path, direction] of [[INBOX, 'inward'], [sentPath, 'outward']]) {
+        try {
+          const part = await readFolder(client, path, direction, { days, limit });
+          rows.push(...part.rows);
+          folderErrors.push(...part.errors);
+          folders.push(path);
+        } catch (error) {
+          folderErrors.push({ folder: path, message: error.message || 'Could not read folder' });
+        }
       }
     }
 
@@ -183,7 +215,7 @@ function startGmailSyncLoop() {
   if (String(process.env.GMAIL_SYNC_AUTOSTART || 'true').toLowerCase() === 'false') return;
 
   const days = Math.max(1, Number(process.env.GMAIL_SYNC_DAYS) || 3650);
-  const limit = Math.min(200, Math.max(1, Number(process.env.GMAIL_SYNC_LIMIT) || 200));
+  const limit = Math.min(500, Math.max(1, Number(process.env.GMAIL_SYNC_LIMIT) || 500));
   const run = () => syncGmailSafe({ days, limit })
     .then((result) => {
       if (result && (result.inserted || result.failed || result.folderErrors?.length)) {

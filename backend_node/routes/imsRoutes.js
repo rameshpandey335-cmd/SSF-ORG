@@ -436,7 +436,7 @@ router.post('/ims/correspondence/gmail-import', wrap(async (req, r) => {
 router.post('/ims/correspondence/gmail-sync', wrap(async (req, r) => {
   const body = req.body || {};
   const days = Math.min(3650, Math.max(1, Number(body.days) || 30));
-  const limit = Math.min(200, Math.max(1, Number(body.limit) || 200));
+  const limit = Math.min(500, Math.max(1, Number(body.limit) || 500));
   const out = await gmailSync.syncGmailSafe({ days, limit, dryRun: !!body.dryRun });
   r.status(out.busy ? 202 : 200).json(out);
 }));

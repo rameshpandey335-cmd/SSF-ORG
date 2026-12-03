@@ -124,7 +124,7 @@ export default function ImsCorrespondence() {
     return () => { alive = false; };
   }, [tab, direction, filters, nonce, page]);
 
-  const refresh = () => { loadStats(); setNonce((n) => n + 1); };
+  const refresh = () => { setPage(0); loadStats(); setNonce((n) => n + 1); };
 
   const closeRecord = async (r) => {
     const remarks = prompt(lang === 'hi' ? 'समापन टिप्पणी (वैकल्पिक)' : 'Closure remarks (optional)');
@@ -183,7 +183,7 @@ export default function ImsCorrespondence() {
   const syncGmail = async () => {
     setGmailSyncing(true); setErr(''); setGmailImportSummary(''); setGmailImportErrors([]);
     try {
-      const result = await ims.corrGmailSync({ days: 3650, limit: 200 });
+      const result = await ims.corrGmailSync({ days: 3650, limit: 500 });
       if (result.busy) {
         setGmailImportSummary(lang === 'hi' ? 'Gmail सिंक पहले से चल रहा है — थोड़ी देर बाद देखें।' : 'Gmail sync is already running — check again shortly.');
         return;
