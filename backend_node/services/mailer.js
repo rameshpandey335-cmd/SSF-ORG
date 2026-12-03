@@ -13,11 +13,15 @@ const brevoKey = () => String(process.env.BREVO_API_KEY || '').trim();
 // other transactional mail do not silently become "not configured".
 const gmailUser = () => String(process.env.EMAIL_USER || process.env.GMAIL_USER || '').trim();
 const gmailPass = () => String(process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || '').trim();
+// Render's free tier blocks outbound SMTP. Do not let a blocked Gmail
+// connection hold a password-reset request open for two minutes.
+const gmailSmtpEnabled = () => !process.env.RENDER || String(process.env.GMAIL_SMTP_ENABLED || '').toLowerCase() === 'true';
+const gmailConfigured = () => gmailSmtpEnabled() && Boolean(gmailUser() && gmailPass());
 const fromEmail = () => String(process.env.EMAIL_FROM || gmailUser() || 'swastiksrijanfoundation@gmail.com').trim();
 const fromName = () => String(process.env.EMAIL_FROM_NAME || 'Swastik Srijan Foundation').trim();
 
 function emailConfigured() {
-  return Boolean(brevoKey() || (gmailUser() && gmailPass()));
+  return Boolean(brevoKey() || gmailConfigured());
 }
 
 // "Name" <a@b.com>  |  a@b.com  ->  { name, email }
@@ -64,7 +68,7 @@ async function sendViaBrevo(opts) {
 
 async function sendViaGmail(opts) {
   const user = gmailUser();
-  const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: gmailPass() } });
+  const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: gmailPass() }, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 15000 });
   return transporter.sendMail({
     from: opts.from || `"${fromName()}" <${user}>`,
     to: opts.to,
@@ -82,7 +86,7 @@ async function deliver(opts) {
       return { ok: true, provider: 'brevo', id: out && out.messageId };
     } catch (e) {
       console.error('⚠️ Brevo send failed:', e.message);
-      if (!(gmailUser() && gmailPass())) throw e;
+      if (!gmailConfigured()) throw e;
       console.warn('↩️ Brevo failed, falling back to Gmail SMTP');
     }
   }
