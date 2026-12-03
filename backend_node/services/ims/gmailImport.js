@@ -92,7 +92,9 @@ function normalise(input) {
     actionStatus: clean(input.actionStatus, 32) || 'pending',
     approvalStatus: clean(input.approvalStatus, 32) || 'not_required',
     remarks: 'Imported from Gmail after review. Gmail thread ID: ' + clean(input.gmailThreadId || input.threadId, 512),
-    status: 'active',
+    status: input.newsletter ? 'archived' : 'active',
+    archiveReason: input.newsletter ? 'Newsletter/marketing' : null,
+    archivedAt: input.newsletter ? new Date() : null,
   };
 }
 
@@ -145,6 +147,12 @@ async function importReviewed(rows, req) {
           existing.receivedAt = payload.receivedAt;
           changed = true;
         }
+        if (payload.status === 'archived' && existing.status !== 'archived') {
+          existing.status = 'archived';
+          existing.archiveReason = payload.archiveReason;
+          existing.archivedAt = payload.archivedAt;
+          changed = true;
+        }
         if (changed) await existing.save();
         result.skipped += 1;
         result.records.push({ row: i, status: 'duplicate', recordId: existing.recordId });
@@ -156,7 +164,7 @@ async function importReviewed(rows, req) {
       // When an inward reply shares a Gmail thread with an existing outward
       // message, link it automatically; never guess across different threads.
       // A link failure must not misreport the already-created record as failed.
-      if (payload.direction === 'inward' && payload.threadId) {
+      if (payload.status !== 'archived' && payload.direction === 'inward' && payload.threadId) {
         try {
           const outward = await models.ImsCommunication.findOne({
             where: { threadId: payload.threadId, direction: 'outward', status: { [require('sequelize').Op.ne]: 'archived' } },

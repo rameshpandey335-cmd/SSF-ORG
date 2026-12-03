@@ -67,6 +67,33 @@ async function findAllMailbox(client) {
   }
 }
 
+const NEWSLETTER_PATTERNS = [
+  /handpicked (rfps|grants|courses|fellowships)/i,
+  /climate trends/i,
+  /latest ai news/i,
+  /unwrap your december savings/i,
+  /playlist is hiring/i,
+  /top ai leaders/i,
+  /cve remediation workflow/i,
+  /verify your openhands cloud account/i,
+  /verification code/i,
+  /welcome to goodstack/i,
+  /your organization has been added to goodstack/i,
+  /connectfor\s*[-:|]?\s*(the impact edit|ki chitthi|featuring|webinar|event suggestions)/i,
+  /thank-you pages/i,
+  /website builder/i,
+  /freebuff/i,
+  /lead gen/i,
+  /newsletter/i,
+  /looking for your next career/i,
+  /check your credit score/i,
+  /popular in/i,
+  /linkedin/i,
+];
+
+const isNewsletter = ({ subject, fromEmail, to }) => NEWSLETTER_PATTERNS
+  .some((rx) => rx.test(subject || '') || rx.test(fromEmail || '') || rx.test(to || ''));
+
 async function readFolder(client, path, direction, { days, limit, department }) {
   const rows = [];
   const errors = [];
@@ -112,6 +139,7 @@ async function readFolder(client, path, direction, { days, limit, department }) 
           || lowerSubject.includes('workflow run');
         if (isGithubNoise || /\botp\b/.test(lowerSubject)) continue;
         const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
+        const newsletter = isNewsletter({ subject, fromEmail, to });
         rows.push({
           direction: dir,
           department: department === undefined ? (classified ? path : '') : (labelDepartment || department),
@@ -120,6 +148,7 @@ async function readFolder(client, path, direction, { days, limit, department }) 
           sentAt: dir === 'outward' ? dateObj.toISOString() : null,
           receivedAt: dir === 'inward' ? dateObj.toISOString() : null,
           subject,
+          newsletter,
           sender: from.name,
           senderEmail: from.email,
           recipient: (toList[0] && toList[0].name) || '',
