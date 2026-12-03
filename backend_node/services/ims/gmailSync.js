@@ -4,7 +4,21 @@ const gmailImport = require('./gmailImport');
 
 const INBOX = 'INBOX';
 const SENT_FALLBACK = '[Gmail]/Sent Mail';
-const ALL_FALLBACK = '[Gmail]/All Mail';
+const OFFICE_FOLDERS = [
+  '01 - Government & Departments',
+  '02 - Companies & CSR',
+  '03 - NGO & Institutions',
+  '04 - Banking & Finance',
+  '05 - Bills & Receipts',
+  '08 - Action Required',
+  'Legacy / SSF Project History',
+  'Legacy / Vendor History',
+  'SSF Details',
+  'SSF Details/Bank Statement',
+  'SSF Member Data',
+  'SSF_Bills',
+  'Transaction Summary',
+];
 let running = false;
 let timer = null;
 
@@ -38,17 +52,6 @@ async function findSentMailbox(client) {
     return sent ? sent.path : SENT_FALLBACK;
   } catch {
     return SENT_FALLBACK;
-  }
-}
-
-async function findAllMailbox(client) {
-  try {
-    const mailboxes = await client.list();
-    const all = mailboxes.find((box) => String(box.specialUse || '').toLowerCase().includes('\\all'))
-      || mailboxes.find((box) => /all mail/i.test(box.path || ''));
-    return all ? all.path : ALL_FALLBACK;
-  } catch {
-    return ALL_FALLBACK;
   }
 }
 
@@ -141,44 +144,59 @@ async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
 
   const folders = [];
   const folderErrors = [];
+  const totals = { inserted: 0, skipped: 0, failed: 0, linkFailed: 0, errors: [] };
+  let scanned = 0;
+  const sample = [];
   try {
-    const rows = [];
-    const allPath = await findAllMailbox(client);
-    for (const [path, direction] of [[allPath, null]]) {
+    let plan = [];
+    try {
+      const mailboxes = await client.list();
+      const existing = new Set(mailboxes.map((box) => box.path));
+      const requested = String(process.env.GMAIL_SYNC_FOLDERS || '')
+        .split(',').map((path) => path.trim()).filter(Boolean);
+      const desired = requested.length ? requested : OFFICE_FOLDERS;
+      plan = desired.filter((path) => existing.has(path)).map((path) => [path, null]);
+    } catch {
+      plan = [];
+    }
+    // No office labels found: use the two standard folders.
+    if (!plan.length) {
+      const sentPath = await findSentMailbox(client);
+      plan = [[INBOX, 'inward'], [sentPath, 'outward']];
+    }
+
+    for (const [path, direction] of plan) {
       try {
         const part = await readFolder(client, path, direction, { days, limit });
-        rows.push(...part.rows);
-        folderErrors.push(...part.errors);
         folders.push(path);
+        folderErrors.push(...part.errors);
+        scanned += part.rows.length;
+        if (dryRun) {
+          sample.push(...part.rows.slice(0, 5));
+          continue;
+        }
+        if (!part.rows.length) continue;
+        const result = await gmailImport.importReviewed(part.rows, {});
+        totals.inserted += result.inserted || 0;
+        totals.skipped += result.skipped || 0;
+        totals.failed += result.failed || 0;
+        totals.linkFailed += result.linkFailed || 0;
+        totals.errors.push(...(result.errors || []));
       } catch (error) {
         folderErrors.push({ folder: path, message: error.message || 'Could not read folder' });
-      }
-    }
-    // Some Gmail accounts hide All Mail; fall back to the two standard folders.
-    if (!folders.length) {
-      const sentPath = await findSentMailbox(client);
-      for (const [path, direction] of [[INBOX, 'inward'], [sentPath, 'outward']]) {
-        try {
-          const part = await readFolder(client, path, direction, { days, limit });
-          rows.push(...part.rows);
-          folderErrors.push(...part.errors);
-          folders.push(path);
-        } catch (error) {
-          folderErrors.push({ folder: path, message: error.message || 'Could not read folder' });
-        }
       }
     }
 
     if (dryRun) {
       return {
-        scanned: rows.length,
+        scanned,
         inserted: 0,
         skipped: 0,
         failed: 0,
         dryRun: true,
         folders,
         folderErrors,
-        sample: rows.slice(0, 5).map((row) => ({
+        sample: sample.slice(0, 5).map((row) => ({
           direction: row.direction,
           date: row.date,
           subject: row.subject,
@@ -188,12 +206,7 @@ async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
       };
     }
 
-    if (!rows.length) {
-      return { scanned: 0, inserted: 0, skipped: 0, failed: 0, folders, folderErrors };
-    }
-
-    const result = await gmailImport.importReviewed(rows, {});
-    return { ...result, scanned: rows.length, folders, folderErrors };
+    return { ...totals, scanned, folders, folderErrors };
   } finally {
     try { await client.logout(); } catch { /* connection may already be closed */ }
   }
