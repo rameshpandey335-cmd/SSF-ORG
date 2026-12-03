@@ -60,6 +60,13 @@ const FOLLOWUP = [
 const PRIORITY = [['normal', 'Normal', 'सामान्य'], ['important', 'Important', 'महत्वपूर्ण'], ['urgent', 'Urgent', 'अत्यावश्यक']];
 const ACTION_STATUS = [['pending', 'Pending', 'लंबित'], ['in_progress', 'In Progress', 'प्रगतिरत'], ['completed', 'Completed', 'पूर्ण'], ['on_hold', 'On Hold', 'स्थगित']];
 const APPROVAL_STATUS = [['not_required', 'Not Required', 'आवश्यक नहीं'], ['pending', 'Pending Approval', 'अनुमोदन लंबित'], ['approved', 'Approved', 'अनुमोदित'], ['rejected', 'Rejected', 'अस्वीकृत']];
+const REGISTER_COLS = [
+  'recordId', 'referenceNo', 'fileNo', 'correspondenceDate', 'direction', 'status',
+  'department', 'recipient', 'sender', 'senderEmail', 'toEmails', 'ccEmails',
+  'subject', 'mode', 'communicationType', 'deliveryStatus', 'replyStatus',
+  'followUpDate', 'followUpStatus', 'actionStatus', 'assignedToName', 'dueDate',
+  'closureRemarks', 'messageId', 'createdAt',
+];
 
 const labelOf = (list, value, lang) => {
   const f = list.find((x) => x[0] === value);
@@ -134,6 +141,27 @@ export default function ImsCorrespondence() {
     } catch (e) { setErr(e.message); }
   };
 
+  const exportRegister = async () => {
+    try {
+      const params = { limit: 1000, ...filters };
+      if (direction) params.direction = direction;
+      if (tab === 'closed') params.status = 'closed';
+      if (tab === 'pending') params.replyStatus = 'awaiting_reply';
+      if (tab === 'followup') params.followUpStatus = 'due';
+      for (const k of Object.keys(params)) if (params[k] === '') delete params[k];
+      const d = await ims.corrList(params);
+      const records = d.records || [];
+      if (!records.length) { setErr(lang === 'hi' ? 'डाउनलोड के लिए कोई रिकॉर्ड नहीं' : 'No records to download'); return; }
+      const label = tab === 'outward' ? 'Outward Register'
+        : tab === 'inward' ? 'Inward Register'
+        : tab === 'closed' ? 'Closed Communications'
+        : tab === 'pending' ? 'Pending Replies'
+        : tab === 'followup' ? 'Follow-up'
+        : 'All Communications';
+      await exportRecordsExcel({ title: label, records, columns: REGISTER_COLS, sheetName: label });
+    } catch (e) { setErr(e.message); }
+  };
+
   const importGmailFile = async (event) => {
     const file = event.target.files && event.target.files[0];
     event.target.value = '';
@@ -177,6 +205,9 @@ export default function ImsCorrespondence() {
           <input ref={gmailFileRef} type="file" accept=".json,application/json" className="hidden" onChange={importGmailFile} />
           <Button icon="Upload" variant="ghost" disabled={gmailImporting} onClick={() => gmailFileRef.current?.click()}>
             {gmailImporting ? (lang === 'hi' ? 'आयात हो रहा है…' : 'Importing…') : (lang === 'hi' ? 'Gmail डेटा आयात' : 'Import Gmail Data')}
+          </Button>
+          <Button icon="Table2" variant="ghost" onClick={exportRegister}>
+            {lang === 'hi' ? 'Excel डाउनलोड' : 'Download Excel'}
           </Button>
           <Button icon="Plus" onClick={() => setDrawer({ mode: 'create', initial: direction ? { direction } : {} })}>
             {lang === 'hi' ? 'नई प्रविष्टि' : 'New Entry'}
