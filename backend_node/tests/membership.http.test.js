@@ -119,6 +119,8 @@ async function main() {
   // simulate that by dropping them and confirming ensureColumns restores them.
   await sequelize.query('ALTER TABLE "InternshipApplications" DROP COLUMN IF EXISTS "idDocumentPath"');
   await sequelize.query('ALTER TABLE "Donors" DROP COLUMN IF EXISTS "profilePhotoPath"');
+  await sequelize.query('ALTER TABLE "Members" DROP COLUMN IF EXISTS "resetTokenHash"');
+  await sequelize.query('ALTER TABLE "Members" DROP COLUMN IF EXISTS "resetTokenExpiresAt"');
   const { ensureColumns } = require('../services/ensureColumns');
   await ensureColumns();
   const columnsOf = (table) => mem.public.many(`SELECT column_name FROM information_schema.columns WHERE table_name='${table}'`).map((r) => r.column_name);
@@ -128,6 +130,9 @@ async function main() {
   ok('internship profile photo column present', internColumns.includes('profilePhotoPath'));
   ok('donor profile photo column restored', donorColumns.includes('profilePhotoPath'), donorColumns.join(','));
   ok('donor id document column present', donorColumns.includes('idDocumentPath'));
+  const memberColumns = columnsOf('Members');
+  ok('member reset token hash column restored', memberColumns.includes('resetTokenHash'), memberColumns.join(','));
+  ok('member reset token expiry column restored', memberColumns.includes('resetTokenExpiresAt'));
   await ensureColumns();
   ok('ensureColumns is idempotent', true);
 

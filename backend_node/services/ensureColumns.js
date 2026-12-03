@@ -39,6 +39,11 @@ const COLUMNS = [
   { table: 'Members', column: 'patronInstallmentsPaid', type: 'INTEGER DEFAULT 0' },
   { table: 'Members', column: 'receiptIssuedAt', type: 'TIMESTAMP WITH TIME ZONE' },
   { table: 'Members', column: 'paymentVerifiedBy', type: 'VARCHAR(255)' },
+  // Password login and one-time reset tokens. Production Members tables
+  // predate both, so sync() alone would never add these columns.
+  { table: 'Members', column: 'passwordHash', type: 'TEXT' },
+  { table: 'Members', column: 'resetTokenHash', type: 'VARCHAR(255)' },
+  { table: 'Members', column: 'resetTokenExpiresAt', type: 'TIMESTAMP WITH TIME ZONE' },
   // The model gained a base64 photo plus profile-application fields after the
   // table already existed, and sequelize.sync() without alter never adds
   // columns. Without these, saving a portal profile photo fails on any
