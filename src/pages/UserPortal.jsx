@@ -361,7 +361,7 @@ export default function UserPortal() {
   if (!user) return null;
 
   if (loading) {
-    return <main className="min-h-screen bg-[#EAF0F6] pt-36 xl:pt-28 pb-16 px-4 sm:px-6"><div className="max-w-6xl mx-auto"><InlineAlert tone="loading">Loading your SSF workspace…</InlineAlert></div></main>;
+    return <main className="min-h-screen bg-[#EAF0F6] pt-40 xl:pt-32 pb-16 px-4 sm:px-6"><div className="max-w-6xl mx-auto"><InlineAlert tone="loading">Loading your SSF workspace…</InlineAlert></div></main>;
   }
 
   const progressPct = memberApproved ? 100 : String(user.paymentStatus || "").toLowerCase() === "paid" ? 75 : 45;
@@ -369,7 +369,7 @@ export default function UserPortal() {
   const totalContributed = donors.filter((d) => ["paid", "offline"].includes(String(d.paymentStatus).toLowerCase())).reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
 
   return (
-    <main className="min-h-screen bg-[#EAF0F6] pt-36 xl:pt-28 pb-16 px-3 sm:px-6">
+    <main className="min-h-screen bg-[#EAF0F6] pt-40 xl:pt-32 pb-16 px-3 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* Identity banner */}
         <HeaderBanner
@@ -419,7 +419,7 @@ export default function UserPortal() {
         </HeaderBanner>
 
         {/* Tab bar */}
-        <nav className="sticky top-32 xl:top-28 z-20 mt-4 rounded-2xl border border-[#D8E1EA] bg-white/95 backdrop-blur shadow-sm p-2 overflow-x-auto">
+        <nav className="sticky top-36 xl:top-32 z-20 mt-4 rounded-2xl border border-[#D8E1EA] bg-white/95 backdrop-blur shadow-sm p-2 overflow-x-auto">
           <div className="flex gap-1.5 min-w-max">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} type="button" onClick={() => goTab(id)} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold whitespace-nowrap transition ${tab === id ? "bg-[#12345A] text-white" : "text-zinc-600 hover:bg-[#EAF0F6]"}`}>
