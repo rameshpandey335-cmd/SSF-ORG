@@ -5,8 +5,6 @@
 export const CONTACT_INFO = {
     // Emails
     primaryEmail: "info@swastiksrijan.org",
-    alternateEmail: "info@swastiksrijan.in",
-    alternateDomain: "swastiksrijan.in",
     presidentEmail: "info@swastiksrijan.org",
     backupEmail: "swastiksrijanfoundation@gmail.com",
     secondaryEmail: "swastiksrijanfoundation@gmail.com",
