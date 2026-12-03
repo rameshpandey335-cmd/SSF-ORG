@@ -255,14 +255,18 @@ export default function UserPortal() {
     }
     setPhotoFile(prepared);
     setPhotoPreview(URL.createObjectURL(prepared));
+    // Save as soon as the member picks a photo; the explicit Save button
+    // remains only as a retry path if the automatic upload fails.
+    await savePhoto(prepared);
   };
 
-  const savePhoto = async () => {
-    if (!photoFile || !user?.id) return;
+  const savePhoto = async (fileOverride = null) => {
+    const file = fileOverride || photoFile;
+    if (!file || !user?.id) return;
     setPhotoBusy(true); setPhotoMessage("");
     try {
       const data = new FormData();
-      data.append("profilePhoto", photoFile);
+      data.append("profilePhoto", file);
       const response = await fetch(ENDPOINTS.MEMBER_PROFILE_PHOTO(user.id), { method: "PATCH", headers: authHeaders(), body: data });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || "Unable to upload photo");
@@ -434,7 +438,7 @@ export default function UserPortal() {
           <div className="relative z-10 px-5 pb-5 md:px-6 lg:px-8 lg:pb-6">
             <div className="flex flex-wrap items-center gap-2">
               <label htmlFor="profile-photo-input" className="cursor-pointer rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-black text-white">Choose photo</label>
-              {photoFile && <button type="button" onClick={savePhoto} disabled={photoBusy} className="rounded-full bg-white px-4 py-2 text-xs font-black text-[#12345A] disabled:opacity-60">{photoBusy ? "Saving…" : "Save photo"}</button>}
+              {photoFile && <button type="button" onClick={() => savePhoto()} disabled={photoBusy} className="rounded-full bg-white px-4 py-2 text-xs font-black text-[#12345A] disabled:opacity-60">{photoBusy ? "Saving…" : "Save photo"}</button>}
               {photoFile && <button type="button" onClick={() => { setPhotoFile(null); setPhotoPreview(null); if (fileRef.current) fileRef.current.value = ""; }} className="rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-black text-white">Cancel</button>}
               {photoMessage && <p className="w-full text-xs font-semibold text-[#9FE4F5]">{photoMessage}</p>}
             </div>

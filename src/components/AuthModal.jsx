@@ -83,7 +83,7 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
             const result = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(result.message || "Unable to process password reset.");
             setStatus("success");
-            setMessage(result.message || "If an account exists for this email, a reset link has been sent.");
+            setMessage(`${result.message || "If an account exists for this email, a reset link has been sent."} Check the newest email from SSF and click “Reset Password”. The link is valid for 30 minutes.`);
         } catch (error) {
             setStatus("error");
             setMessage(error.message || "Unable to process password reset.");
