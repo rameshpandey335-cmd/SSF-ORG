@@ -105,8 +105,19 @@ export default function ImsCorrespondence() {
     ims.corrDashboard().then(setStats).catch(() => setStats(null));
   }, []);
 
+  const softRefresh = useCallback(() => {
+    loadStats();
+    setNonce((n) => n + 1);
+  }, [loadStats]);
+
   useEffect(() => { loadStats(); }, [loadStats]);
   useEffect(() => { setPage(0); }, [tab]);
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState === 'visible') softRefresh();
+    }, 60000);
+    return () => clearInterval(id);
+  }, [softRefresh]);
 
   useEffect(() => {
     if (!['all', 'outward', 'inward', 'closed'].includes(tab)) return;
@@ -124,7 +135,7 @@ export default function ImsCorrespondence() {
     return () => { alive = false; };
   }, [tab, direction, filters, nonce, page]);
 
-  const refresh = () => { setPage(0); loadStats(); setNonce((n) => n + 1); };
+  const refresh = () => { setPage(0); softRefresh(); };
 
   const closeRecord = async (r) => {
     const remarks = prompt(lang === 'hi' ? 'समापन टिप्पणी (वैकल्पिक)' : 'Closure remarks (optional)');
@@ -222,6 +233,9 @@ export default function ImsCorrespondence() {
         title={lang === 'hi' ? 'पत्राचार एवं संचार प्रबंधन' : 'Correspondence & Communication Management'}
         subtitle={lang === 'hi' ? 'एक ही मास्टर सिस्टम में जावक एवं आवक पत्राचार' : 'One master system for all outward and inward correspondence'}
         actions={<>
+          <Button icon="RotateCw" variant="ghost" onClick={softRefresh}>
+            {lang === 'hi' ? 'रिफ़्रेश' : 'Refresh'}
+          </Button>
           <Button icon="RefreshCw" variant="ghost" disabled={gmailSyncing} onClick={syncGmail}>
             {gmailSyncing ? (lang === 'hi' ? 'सिंक हो रहा है…' : 'Syncing…') : (lang === 'hi' ? 'Gmail सिंक' : 'Sync Gmail')}
           </Button>
@@ -237,6 +251,11 @@ export default function ImsCorrespondence() {
           </Button>
         </>}
       />
+      <p className="mb-2 text-xs text-slate-500">
+        {lang === 'hi'
+          ? 'यह पेज हर 60 सेकंड में अपने आप रिफ़्रेश होता है; Gmail सिंक हर 5 मिनट में चलता है। तुरंत जाँच के लिए Gmail सिंक दबाएँ।'
+          : 'This page refreshes automatically every 60 seconds; Gmail sync runs every 5 minutes. Press Sync Gmail for an immediate check.'}
+      </p>
       <Tabs tabs={tabs} value={tab} onChange={setTab} />
       {err && <Card className="mb-3 border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{err}</Card>}
       {gmailImportSummary && <Card className="mb-3 border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{gmailImportSummary}</Card>}
