@@ -16,7 +16,15 @@ export const writeSession = (user) => {
   if (!user) { clearSession(); return null; }
   // Merge so a refreshed profile keeps the token issued at login.
   const merged = { ...(readSession() || {}), ...user };
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(merged));
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(merged));
+  } catch {
+    // A base64 profile photo can exceed the sessionStorage quota. Keep the
+    // session usable and let the portal reload the photo from the server.
+    const slim = { ...merged };
+    delete slim.profilePhotoPath;
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(slim)); } catch { /* keep in-memory session */ }
+  }
   // A persisted copy would silently re-authenticate after the tab closes.
   localStorage.removeItem(SESSION_KEY);
   window.dispatchEvent(new CustomEvent('ssf-auth-changed', { detail: merged }));

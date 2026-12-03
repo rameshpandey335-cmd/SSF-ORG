@@ -44,7 +44,7 @@ router.get('/admin/volunteers', requireAdminAuth, async (req, res) => {
             volunteerId: v.volunteerId, certId: v.certId, approvedAt: v.approvedAt,
             idValidFrom: v.idValidFrom, idValidTill: v.idValidTill, idActive: v.idActive,
             idDocumentUrl: v.idDocumentPath ? `/uploads/${path.basename(v.idDocumentPath)}` : null,
-            profilePhotoPath: v.profilePhotoPath ? `/uploads/${path.basename(v.profilePhotoPath)}` : null
+            profilePhotoPath: v.profilePhotoData || (v.profilePhotoPath ? `/uploads/${path.basename(v.profilePhotoPath)}` : null)
         })));
     } catch (error) {
         console.error('❌ Volunteer admin list error:', error);

@@ -32,7 +32,7 @@ router.post('/portal-volunteer', requireAccountAuth((req) => (req.body || {}).ac
     const member = await Member.findByPk(accountId);
     if (!member) return res.status(404).json({ status: 'error', message: 'SSF account not found. Please log in again.' });
     if (cleanEmail(member.email) !== normalizedEmail) return res.status(403).json({ status: 'error', message: 'Account verification failed. Please log in again.' });
-    if (!member.profilePhotoPath) return res.status(400).json({ status: 'error', message: 'Please add a profile photo in My Profile before applying as a volunteer.' });
+    if (!member.profilePhotoPath && !member.profilePhotoData) return res.status(400).json({ status: 'error', message: 'Please add a profile photo in My Profile before applying as a volunteer.' });
     const duplicate = await Volunteer.findOne({ where: { [Op.or]: [{ email: normalizedEmail }, { phone: normalizedPhone }] } });
     if (duplicate) {
       if (cleanEmail(duplicate.email) === normalizedEmail && String(duplicate.status || '').toLowerCase() === 'changes_requested') {
@@ -50,7 +50,7 @@ router.post('/portal-volunteer', requireAccountAuth((req) => (req.body || {}).ac
       fullName: String(name).trim(), email: normalizedEmail, phone: normalizedPhone,
       volunteerType: String(volunteer_type || 'field').trim() || 'field', position: 'General Volunteer',
       idType: 'Profile Account', identityNumber: null, message: String(message || '').trim() || null,
-      idDocumentPath: null, profilePhotoPath: member.profilePhotoPath, status: 'pending', isVerified: false
+      idDocumentPath: null, profilePhotoPath: member.profilePhotoPath || null, profilePhotoData: member.profilePhotoData || null, status: 'pending', isVerified: false
     });
     const emailSent = await notifyAdmin(`New Volunteer Application: ${volunteer.fullName}`, `New volunteer application received from the logged-in SSF portal.\nName: ${volunteer.fullName}\nType: ${volunteer.volunteerType}\nPhone: ${volunteer.phone}\nEmail: ${volunteer.email}`);
     return res.status(201).json({ status: 'success', message: 'Volunteer application submitted successfully.', emailSent, data: volunteer });
@@ -74,7 +74,7 @@ router.post('/portal-member-application', requireAccountAuth((req) => (req.body 
     const member = await Member.findByPk(accountId);
     if (!member) return res.status(404).json({ status: 'error', message: 'SSF account not found. Please log in again.' });
     if (cleanEmail(member.email) !== normalizedEmail) return res.status(403).json({ status: 'error', message: 'Account verification failed. Please log in again.' });
-    if (!member.profilePhotoPath) return res.status(400).json({ status: 'error', message: 'Please add a profile photo in My Profile before applying for membership.' });
+    if (!member.profilePhotoPath && !member.profilePhotoData) return res.status(400).json({ status: 'error', message: 'Please add a profile photo in My Profile before applying for membership.' });
     if (member.status === 'approved' && member.memberId) return res.status(409).json({ status: 'error', message: 'Your SSF membership is already approved.' });
     if (!['website_signup', 'changes_requested', 'rejected', 'pending'].includes(String(member.memberType || '').toLowerCase()) && member.status !== 'approved') {
       return res.status(409).json({ status: 'error', message: 'This membership account cannot be submitted right now.' });

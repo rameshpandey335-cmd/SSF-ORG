@@ -193,14 +193,39 @@ export default function UserPortal() {
   }, []);
   const goTab = (id) => { setTab(id); window.history.replaceState(null, "", `#${id}`); };
 
-  const choosePhoto = (event) => {
+  const compressPhoto = (file) => new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const maxSide = 1200;
+      const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+      canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+      const context = canvas.getContext("2d");
+      if (!context) { URL.revokeObjectURL(url); resolve(file); return; }
+      context.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        URL.revokeObjectURL(url);
+        resolve(blob ? new File([blob], `${(file.name || "profile").replace(/\.[^.]+$/, "")}.jpg`, { type: "image/jpeg" }) : file);
+      }, "image/jpeg", 0.86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+
+  const choosePhoto = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
     setPhotoMessage("");
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setPhotoMessage("JPG, PNG or WebP photo only."); event.target.value = ""; return; }
-    if (file.size > 2 * 1024 * 1024) { setPhotoMessage("Photo must be 2MB or smaller."); event.target.value = ""; return; }
-    setPhotoFile(file);
-    setPhotoPreview(URL.createObjectURL(file));
+    let prepared = file;
+    if (file.size > 1.5 * 1024 * 1024 || file.type !== "image/jpeg") {
+      try { prepared = await compressPhoto(file); } catch { prepared = file; }
+    }
+    if (prepared.size > 2 * 1024 * 1024) { setPhotoMessage("Photo must be 2MB or smaller. Please choose a smaller photo."); event.target.value = ""; return; }
+    setPhotoFile(prepared);
+    setPhotoPreview(URL.createObjectURL(prepared));
   };
 
   const savePhoto = async () => {
@@ -336,7 +361,7 @@ export default function UserPortal() {
   if (!user) return null;
 
   if (loading) {
-    return <main className="min-h-screen bg-[#EAF0F6] pt-28 pb-16 px-4 sm:px-6"><div className="max-w-6xl mx-auto"><InlineAlert tone="loading">Loading your SSF workspace…</InlineAlert></div></main>;
+    return <main className="min-h-screen bg-[#EAF0F6] pt-36 xl:pt-28 pb-16 px-4 sm:px-6"><div className="max-w-6xl mx-auto"><InlineAlert tone="loading">Loading your SSF workspace…</InlineAlert></div></main>;
   }
 
   const progressPct = memberApproved ? 100 : String(user.paymentStatus || "").toLowerCase() === "paid" ? 75 : 45;
@@ -344,7 +369,7 @@ export default function UserPortal() {
   const totalContributed = donors.filter((d) => ["paid", "offline"].includes(String(d.paymentStatus).toLowerCase())).reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
 
   return (
-    <main className="min-h-screen bg-[#EAF0F6] pt-24 md:pt-28 pb-16 px-3 sm:px-6">
+    <main className="min-h-screen bg-[#EAF0F6] pt-36 xl:pt-28 pb-16 px-3 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* Identity banner */}
         <HeaderBanner
@@ -394,7 +419,7 @@ export default function UserPortal() {
         </HeaderBanner>
 
         {/* Tab bar */}
-        <nav className="sticky top-20 md:top-28 z-20 mt-4 rounded-2xl border border-[#D8E1EA] bg-white/95 backdrop-blur shadow-sm p-2 overflow-x-auto">
+        <nav className="sticky top-32 xl:top-28 z-20 mt-4 rounded-2xl border border-[#D8E1EA] bg-white/95 backdrop-blur shadow-sm p-2 overflow-x-auto">
           <div className="flex gap-1.5 min-w-max">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} type="button" onClick={() => goTab(id)} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold whitespace-nowrap transition ${tab === id ? "bg-[#12345A] text-white" : "text-zinc-600 hover:bg-[#EAF0F6]"}`}>

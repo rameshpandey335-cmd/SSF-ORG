@@ -67,6 +67,7 @@ const COLUMNS = [
   { table: 'Members', column: 'idValidFrom', type: 'DATE' },
   { table: 'Members', column: 'idValidTill', type: 'DATE' },
   { table: 'Members', column: 'idActive', type: 'BOOLEAN DEFAULT true' },
+  { table: 'Volunteers', column: 'profilePhotoData', type: 'TEXT' },
   { table: 'Volunteers', column: 'idValidFrom', type: 'DATE' },
   { table: 'Volunteers', column: 'idValidTill', type: 'DATE' },
   { table: 'Volunteers', column: 'idActive', type: 'BOOLEAN DEFAULT true' },
