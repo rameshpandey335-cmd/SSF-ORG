@@ -233,12 +233,26 @@ export default function UserPortal() {
     const file = event.target.files?.[0];
     if (!file) return;
     setPhotoMessage("");
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setPhotoMessage("JPG, PNG or WebP photo only."); event.target.value = ""; return; }
+    const accepted = ["image/jpeg", "image/png", "image/webp"];
+    if (!String(file.type || "").startsWith("image/")) {
+      setPhotoMessage("Please choose a photo file (JPG, PNG, WebP or phone camera photo).");
+      event.target.value = "";
+      return;
+    }
     let prepared = file;
-    if (file.size > 1.5 * 1024 * 1024 || file.type !== "image/jpeg") {
+    if (!accepted.includes(file.type) || file.size > 1.5 * 1024 * 1024) {
       try { prepared = await compressPhoto(file); } catch { prepared = file; }
     }
-    if (prepared.size > 2 * 1024 * 1024) { setPhotoMessage("Photo must be 2MB or smaller. Please choose a smaller photo."); event.target.value = ""; return; }
+    if (!accepted.includes(prepared.type)) {
+      setPhotoMessage("This photo format could not be converted. Please choose JPG/PNG/WebP, or take a screenshot of the photo and upload that.");
+      event.target.value = "";
+      return;
+    }
+    if (prepared.size > 2 * 1024 * 1024) {
+      setPhotoMessage("Photo must be 2MB or smaller. Please choose a smaller photo.");
+      event.target.value = "";
+      return;
+    }
     setPhotoFile(prepared);
     setPhotoPreview(URL.createObjectURL(prepared));
   };
@@ -396,7 +410,7 @@ export default function UserPortal() {
               <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-white/15 text-3xl ring-2 ring-white/30 backdrop-blur-sm">
                 {displayPhoto ? <img src={displayPhoto} alt="Profile" className="h-full w-full object-cover" /> : <FaUserCircle className="text-white/60" />}
               </div>
-              <button type="button" onClick={() => fileRef.current?.click()} disabled={photoBusy} aria-label="Change profile photo" className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#F7A814] text-[#12345A] shadow-lg"><FaCamera /></button>
+              <label htmlFor="profile-photo-input" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileRef.current?.click(); } }} aria-label="Change profile photo" className="absolute -bottom-2 -right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#F7A814] text-[#12345A] shadow-lg"><FaCamera /></label>
             </div>
           }
           badges={
@@ -417,20 +431,15 @@ export default function UserPortal() {
           }
           action={<BannerAction label="Logout" icon={<FaSignOutAlt />} onClick={logout} />}
         >
-          {photoMessage && (
-            <div className="relative z-10 px-5 pb-5 md:px-6 lg:px-8 lg:pb-6">
-              <p className="text-xs font-semibold text-[#9FE4F5]">{photoMessage}</p>
+          <div className="relative z-10 px-5 pb-5 md:px-6 lg:px-8 lg:pb-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <label htmlFor="profile-photo-input" className="cursor-pointer rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-black text-white">Choose photo</label>
+              {photoFile && <button type="button" onClick={savePhoto} disabled={photoBusy} className="rounded-full bg-white px-4 py-2 text-xs font-black text-[#12345A] disabled:opacity-60">{photoBusy ? "Saving…" : "Save photo"}</button>}
+              {photoFile && <button type="button" onClick={() => { setPhotoFile(null); setPhotoPreview(null); if (fileRef.current) fileRef.current.value = ""; }} className="rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-black text-white">Cancel</button>}
+              {photoMessage && <p className="w-full text-xs font-semibold text-[#9FE4F5]">{photoMessage}</p>}
             </div>
-          )}
-          {photoFile && (
-            <div className="relative z-10 px-5 pb-5 md:px-6 lg:px-8 lg:pb-6">
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={savePhoto} disabled={photoBusy} className="rounded-full bg-white px-4 py-2 text-xs font-black text-[#12345A] disabled:opacity-60">{photoBusy ? "Saving…" : "Save photo"}</button>
-                <button type="button" onClick={() => { setPhotoFile(null); setPhotoPreview(null); if (fileRef.current) fileRef.current.value = ""; }} className="rounded-full border border-white/40 bg-white/10 px-4 py-2 text-xs font-black text-white">Cancel</button>
-              </div>
-            </div>
-          )}
-          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={choosePhoto} className="hidden" />
+          </div>
+          <input ref={fileRef} id="profile-photo-input" type="file" accept="image/*" onChange={choosePhoto} className="sr-only" />
         </HeaderBanner>
 
         {/* Tab bar */}
