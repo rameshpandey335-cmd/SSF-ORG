@@ -16,6 +16,7 @@ const isRealMembership = (member) => identity.isRealMembership(member);
 const backendUrl = (process.env.BACKEND_PUBLIC_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '');
 // The document route now proves ownership with a signed token, so the links the
 // portal hands back must carry the caller's own token with them.
+const photoUrl = (accountId, token) => `${backendUrl}/api/member-profile/${encodeURIComponent(accountId)}/photo?token=${encodeURIComponent(token || '')}`;
 const documentUrl = (type, id, accountId, token) => `${backendUrl}/api/user-document/${type}/${encodeURIComponent(id)}?account=${encodeURIComponent(accountId)}&token=${encodeURIComponent(token || '')}`;
 
 router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async (req, res) => {
@@ -59,7 +60,7 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
             patronInstallmentsPaid: membershipAccount ? member.patronInstallmentsPaid : 0,
             idProofType: member.idProofType || null,
             identityNumber: member.identityNumber || null,
-            profilePhotoPath: member.profilePhotoData || member.profilePhotoPath,
+            profilePhotoPath: (member.profilePhotoData || member.profilePhotoPath) ? photoUrl(member.id, req.account.token) : null,
             paymentStatus: membershipAccount ? (member.paymentStatus || 'pending') : 'not_required',
             paymentMode: membershipAccount ? member.paymentMode : null,
             paymentReference: membershipAccount ? member.paymentReference : null,

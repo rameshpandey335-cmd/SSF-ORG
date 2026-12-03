@@ -126,6 +126,7 @@ export default function UserPortal() {
   const [photoPreview, setPhotoPreview] = useState(null);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoMessage, setPhotoMessage] = useState("");
+  const [headerHeight, setHeaderHeight] = useState(0);
   const fileRef = useRef(null);
 
   const logout = useCallback(() => { clearSession(); navigate({ to: "/" }); }, [navigate]);
@@ -183,6 +184,20 @@ export default function UserPortal() {
   }, [navigate, refresh]);
 
   useEffect(() => () => { if (photoPreview) URL.revokeObjectURL(photoPreview); }, [photoPreview]);
+
+  useEffect(() => {
+    const measureHeader = () => {
+      const header = document.getElementById("ssf-site-header");
+      if (header) setHeaderHeight(header.getBoundingClientRect().height);
+    };
+    measureHeader();
+    window.addEventListener("resize", measureHeader);
+    window.addEventListener("scroll", measureHeader, { passive: true });
+    return () => {
+      window.removeEventListener("resize", measureHeader);
+      window.removeEventListener("scroll", measureHeader);
+    };
+  }, []);
 
   // Keep the URL hash in step with the open tab so a refresh or a shared link
   // lands on the same section.
@@ -369,7 +384,7 @@ export default function UserPortal() {
   const totalContributed = donors.filter((d) => ["paid", "offline"].includes(String(d.paymentStatus).toLowerCase())).reduce((sum, d) => sum + (Number(d.amount) || 0), 0);
 
   return (
-    <main className="min-h-screen bg-[#EAF0F6] pt-40 xl:pt-32 pb-16 px-3 sm:px-6">
+    <main className="min-h-screen bg-[#EAF0F6] pt-40 xl:pt-32 pb-16 px-3 sm:px-6" style={headerHeight ? { paddingTop: `${headerHeight + 16}px` } : undefined}>
       <div className="max-w-6xl mx-auto">
         {/* Identity banner */}
         <HeaderBanner
@@ -419,7 +434,7 @@ export default function UserPortal() {
         </HeaderBanner>
 
         {/* Tab bar */}
-        <nav className="sticky top-36 xl:top-32 z-20 mt-4 rounded-2xl border border-[#D8E1EA] bg-white/95 backdrop-blur shadow-sm p-2 overflow-x-auto">
+        <nav style={headerHeight ? { top: `${headerHeight + 8}px` } : undefined} className="sticky top-36 xl:top-32 z-20 mt-4 rounded-2xl border border-[#D8E1EA] bg-white/95 backdrop-blur shadow-sm p-2 overflow-x-auto">
           <div className="flex gap-1.5 min-w-max">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button key={id} type="button" onClick={() => goTab(id)} className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold whitespace-nowrap transition ${tab === id ? "bg-[#12345A] text-white" : "text-zinc-600 hover:bg-[#EAF0F6]"}`}>

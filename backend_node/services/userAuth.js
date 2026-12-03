@@ -63,7 +63,10 @@ const getAdminToken = () => process.env.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-
 
 const bearer = (req) => {
   const header = req.headers.authorization || '';
-  return header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (header.startsWith('Bearer ')) return header.slice(7).trim();
+  // <img>, <a> and new-tab document links cannot set an Authorization header.
+  // Those URLs carry the same signed token in the query string.
+  return String(req.query?.token || '').trim();
 };
 
 // Resolves the account a request is allowed to act on.

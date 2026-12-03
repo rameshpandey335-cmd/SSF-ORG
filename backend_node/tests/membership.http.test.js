@@ -502,11 +502,15 @@ async function main() {
     ok('running the repair again changes nothing', (await identity.reconcileRegisterMembers(Member)).promoted === 0);
 
     console.log('\nProfile photo management:');
+    process.env.BACKEND_PUBLIC_URL = base;
     const photoForm = new FormData();
     photoForm.append('profilePhoto', new Blob([PNG.data], { type: PNG.type }), PNG.name);
     const photoRes = await fetch(`${base}/api/member-profile/${accountId}/photo`, { method: 'PATCH', headers: withToken(), body: photoForm }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => ({})) }));
     ok('photo upload 200', photoRes.status === 200, JSON.stringify(photoRes.body).slice(0, 150));
-    ok('photo returned as data url', String(photoRes.body.profilePhotoPath || '').startsWith('data:image/'), String(photoRes.body.profilePhotoPath).slice(0, 40));
+    const photoUrl = String(photoRes.body.profilePhotoPath || '');
+    ok('photo returned as authenticated url', photoUrl.includes(`/api/member-profile/${accountId}/photo?token=`), photoUrl.slice(0, 80));
+    const photoFile = await fetch(photoUrl).then(async (r) => ({ status: r.status, type: r.headers.get('content-type') || '', bytes: (await r.arrayBuffer()).byteLength }));
+    ok('photo URL serves the image without an auth header', photoFile.status === 200 && photoFile.type.startsWith('image/') && photoFile.bytes > 0, JSON.stringify(photoFile));
     const removed = await fetch(`${base}/api/member-profile/${accountId}/photo`, { method: 'DELETE', headers: withToken() }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => ({})) }));
     ok('photo removal 200', removed.status === 200 && removed.body.profilePhotoPath === null, JSON.stringify(removed.body).slice(0, 120));
   } catch (error) {

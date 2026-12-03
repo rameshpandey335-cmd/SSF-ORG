@@ -43,6 +43,9 @@ const toPhotoDataUrl = (file) => (file && file.path && file.mimetype
     ? `data:${file.mimetype};base64,${fs.readFileSync(file.path).toString('base64')}`
     : null);
 const isPhotoDataUrl = (value) => /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(String(value || ''));
+const backendPublicUrl = () => (process.env.BACKEND_PUBLIC_URL || 'https://ssf-api-iyyj.onrender.com').replace(/\/$/, '');
+const memberPhotoUrl = (id, token) => `${backendPublicUrl()}/api/member-profile/${encodeURIComponent(id)}/photo?token=${encodeURIComponent(token || '')}`;
+
 
 router.post('/register', uploadVolunteerFiles.fields([{ name: 'id_document', maxCount: 1 }, { name: 'profile_photo', maxCount: 1 }]), async (req, res) => {
     try {
@@ -197,6 +200,34 @@ router.post('/member-signup', uploadMemberFiles.fields([{ name: 'profile_photo',
     } catch (error) { console.error('❌ Member registration error:', error); if (databaseUnavailableResponse(res, error)) return; return res.status(500).json({ status: 'error', message: error.message || 'Server Error' }); }
 });
 
+router.get('/member-profile/:id/photo', requireAccountAuth((req) => req.params.id), async (req, res) => {
+    try {
+        const member = await Member.findByPk(req.params.id);
+        if (!member) return res.status(404).json({ message: 'Profile not found.' });
+        const dataUrl = String(member.profilePhotoData || '');
+        const match = dataUrl.match(/^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i);
+        if (match) {
+            res.set('Content-Type', match[1]);
+            res.set('Cache-Control', 'private, max-age=300');
+            return res.send(Buffer.from(match[2], 'base64'));
+        }
+        const stored = String(member.profilePhotoPath || '');
+        if (/^data:image\//i.test(stored)) {
+            const inline = stored.match(/^data:(image\/[a-z0-9.+-]+);base64,(.+)$/i);
+            if (inline) { res.set('Content-Type', inline[1]); res.set('Cache-Control', 'private, max-age=300'); return res.send(Buffer.from(inline[2], 'base64')); }
+        }
+        if (/^https?:\/\//i.test(stored)) return res.redirect(stored);
+        if (stored) {
+            const filePath = path.join(__dirname, '..', stored.replace(/^\/+/, ''));
+            if (fs.existsSync(filePath)) return res.sendFile(filePath);
+        }
+        return res.status(404).json({ message: 'No profile photo on file.' });
+    } catch (error) {
+        console.error('❌ Profile photo read error:', error);
+        return res.status(500).json({ message: 'Unable to read profile photo.' });
+    }
+});
+
 router.patch('/member-profile/:id/photo', requireAccountAuth((req) => req.params.id), uploadProfilePhoto.single('profilePhoto'), async (req, res) => {
     try {
         const member = await Member.findByPk(req.params.id);
@@ -209,7 +240,7 @@ router.patch('/member-profile/:id/photo', requireAccountAuth((req) => req.params
         await member.update({ profilePhotoPath: null, profilePhotoData: photoData });
         if (oldPath && oldPath.startsWith('/uploads/')) { const oldFile = path.join(__dirname, '..', oldPath.replace(/^\//, '')); if (oldFile !== req.file.path && fs.existsSync(oldFile)) { try { fs.unlinkSync(oldFile); } catch (_) {} } }
         try { if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path); } catch (_) {}
-        const data = member.toJSON(); delete data.passwordHash; data.profilePhotoPath = member.profilePhotoData; return res.json({ status: 'success', message: 'Profile photo updated successfully.', profilePhotoPath: member.profilePhotoData, user: data });
+        const data = member.toJSON(); delete data.passwordHash; const photoUrl = memberPhotoUrl(member.id, req.account.token); data.profilePhotoPath = photoUrl; return res.json({ status: 'success', message: 'Profile photo updated successfully.', profilePhotoPath: photoUrl, user: data });
     } catch (error) { if (req.file?.path && fs.existsSync(req.file.path)) { try { fs.unlinkSync(req.file.path); } catch (_) {} } console.error('❌ Profile photo update error:', error); return res.status(500).json({ status: 'error', message: error.message || 'Unable to update profile photo.' }); }
 });
 

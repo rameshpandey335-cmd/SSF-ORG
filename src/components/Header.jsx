@@ -101,7 +101,7 @@ const Header = () => {
     </div>
   );
 
-  return <header ref={headerRef} className={`fixed top-0 left-0 right-0 z-50 font-sans ${isScrolled ? "ssf-header-scrolled" : "ssf-header-top"}`}>
+  return <header ref={headerRef} id="ssf-site-header" className={`fixed top-0 left-0 right-0 z-50 font-sans ${isScrolled ? "ssf-header-scrolled" : "ssf-header-top"}`}>
     <div className="ssf-contact-bar-wrap">
       <TopContactBar lang={lang} onToggleLang={toggleLang} onJoin={() => openAuth("signup")} />
     </div>
