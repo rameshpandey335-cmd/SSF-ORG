@@ -91,9 +91,16 @@ async function readFolder(client, path, direction, { days, limit }) {
         const lowerTo = to.toLowerCase();
         const lowerSubject = subject.toLowerCase();
         if (lowerTo.includes('unsubscribe') || lowerSubject === 'unsubscribe' || lowerSubject.startsWith('unsubscribe')) continue;
+        const isGithubNoise = fromEmail.includes('github.com')
+          || lowerSubject.startsWith('[swastiksrijan/')
+          || lowerSubject.includes('run failed')
+          || lowerSubject.includes('lint gate')
+          || lowerSubject.includes('workflow run');
+        if (isGithubNoise || /\botp\b/.test(lowerSubject)) continue;
         const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
         rows.push({
           direction: dir,
+          department: classified ? path : '',
           messageId,
           date: date instanceof Date ? date.toISOString() : String(date),
           subject,

@@ -126,7 +126,15 @@ async function importReviewed(rows, req) {
           }
         }
       }
-      if (existing) { result.skipped += 1; result.records.push({ row: i, status: 'duplicate', recordId: existing.recordId }); continue; }
+      if (existing) {
+        if (!existing.department && payload.department) {
+          existing.department = payload.department;
+          await existing.save();
+        }
+        result.skipped += 1;
+        result.records.push({ row: i, status: 'duplicate', recordId: existing.recordId });
+        continue;
+      }
       const created = await resource.create('communications', payload, req, { skipDuplicateCheck: true });
       result.inserted += 1;
       result.records.push({ row: i, status: 'inserted', recordId: created.recordId, referenceNo: created.referenceNo });
