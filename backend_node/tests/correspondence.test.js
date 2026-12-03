@@ -149,6 +149,30 @@ async function main() {
   await backfillCorrespondence();
   ok('backfill never overwrites an admin value', (await Com.findByPk(row.id)).mode === 'hand_delivery');
 
+  console.log('\nOne email = one register entry:');
+  await Com.destroy({ where: {} });
+  const email1 = await resource.create('communications', {
+    direction: 'outward', correspondenceDate: '2026-11-20', subject: 'Duplicate guard',
+    mode: 'email', toEmails: 'ps@mp.gov.in', senderEmail: 'info@swastiksrijan.org',
+  });
+  let dup = null;
+  try {
+    await resource.create('communications', {
+      direction: 'outward', correspondenceDate: '2026-11-20', subject: 'Duplicate guard',
+      mode: 'email', toEmails: 'ps@mp.gov.in', senderEmail: 'info@swastiksrijan.org',
+    });
+  } catch (e) { dup = e; }
+  ok('duplicate email is rejected', dup && dup.status === 409, dup && dup.message);
+  ok('duplicate error points to the existing record', dup && dup.duplicates && dup.duplicates[0].recordId === email1.recordId);
+
+  const importedSame = await gmailImport.importReviewed([{
+    direction: 'outward', messageId: '<gmail-message-dup-001>', date: '2026-11-20',
+    subject: 'Duplicate guard', toEmails: 'ps@mp.gov.in', senderEmail: 'info@swastiksrijan.org',
+  }], {});
+  ok('Gmail import skips the email already in the register', importedSame.skipped === 1 && importedSame.inserted === 0, JSON.stringify(importedSame));
+  const backfilled = await Com.findByPk(email1.id);
+  ok('Gmail import backfills the message ID on the existing row', backfilled.messageId === '<gmail-message-dup-001>', backfilled.messageId);
+
   console.log(`\nRESULT: ${pass} passed, ${fail} failed`);
   await sequelize.close();
   if (fail) process.exit(1);

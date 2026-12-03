@@ -1,6 +1,7 @@
 // Safe, additive Gmail import for the SSF correspondence master register.
 // The caller must supply reviewed/normalised messages; Gmail credentials never
 // enter the IMS backend. Gmail message ID (or RFC Message-ID) is the idempotency key.
+const { Op } = require('sequelize');
 const { models } = require('../../models/ims');
 const resource = require('./resource');
 const { logAudit } = require('./audit');
@@ -102,7 +103,29 @@ async function importReviewed(rows, req) {
   for (let i = 0; i < rows.length; i += 1) {
     try {
       const payload = normalise(rows[i]);
-      const existing = await models.ImsCommunication.findOne({ where: { messageId: payload.messageId } });
+      let existing = await models.ImsCommunication.findOne({ where: { messageId: payload.messageId } });
+      // Legacy/manual rows predate Gmail Message-IDs. Match them by date,
+      // direction, subject and the counterpart address, then backfill the ID so
+      // the next import is deduplicated by the primary key.
+      if (!existing && payload.mode === 'email') {
+        const counterpart = payload.direction === 'outward' ? payload.toEmails : payload.senderEmail;
+        if (counterpart) {
+          const where = {
+            status: { [Op.ne]: 'archived' },
+            direction: payload.direction,
+            subject: payload.subject,
+            correspondenceDate: payload.correspondenceDate,
+          };
+          if (payload.direction === 'outward') where.toEmails = payload.toEmails;
+          else where.senderEmail = payload.senderEmail;
+          existing = await models.ImsCommunication.findOne({ where });
+          if (existing) {
+            if (!existing.messageId) existing.messageId = payload.messageId;
+            if (!existing.threadId && payload.threadId) existing.threadId = payload.threadId;
+            await existing.save();
+          }
+        }
+      }
       if (existing) { result.skipped += 1; result.records.push({ row: i, status: 'duplicate', recordId: existing.recordId }); continue; }
       const created = await resource.create('communications', payload, req, { skipDuplicateCheck: true });
       result.inserted += 1;

@@ -101,12 +101,13 @@ export default function ImsCorrespondence() {
   useEffect(() => { setPage(0); }, [tab]);
 
   useEffect(() => {
-    if (!['all', 'outward', 'inward'].includes(tab)) return;
+    if (!['all', 'outward', 'inward', 'closed'].includes(tab)) return;
     let alive = true;
     (async () => {
       try {
         const params = { limit: pageSize, offset: page * pageSize, ...filters };
         if (direction) params.direction = direction;
+        if (tab === 'closed') params.status = 'closed';
         for (const k of Object.keys(params)) if (params[k] === '') delete params[k];
         const r = await ims.corrList(params);
         if (alive) { setRows(r.records || []); setTotal(r.total || 0); setErr(''); }
@@ -116,6 +117,22 @@ export default function ImsCorrespondence() {
   }, [tab, direction, filters, nonce, page]);
 
   const refresh = () => { loadStats(); setNonce((n) => n + 1); };
+
+  const closeRecord = async (r) => {
+    const remarks = prompt(lang === 'hi' ? 'समापन टिप्पणी (वैकल्पिक)' : 'Closure remarks (optional)');
+    if (remarks === null) return;
+    try {
+      await ims.update('communications', r.id, {
+        status: 'closed',
+        closedAt: new Date().toISOString(),
+        closureRemarks: remarks || 'Closed',
+        replyStatus: r.replyStatus === 'awaiting_reply' ? 'reply_received' : (r.replyStatus || 'not_required'),
+        followUpStatus: 'closed',
+        actionStatus: 'completed',
+      });
+      refresh();
+    } catch (e) { setErr(e.message); }
+  };
 
   const importGmailFile = async (event) => {
     const file = event.target.files && event.target.files[0];
@@ -146,8 +163,7 @@ export default function ImsCorrespondence() {
     { id: 'inward', en: 'Inward Register', hi: 'आवक रजिस्टर', count: stats && stats.inward },
     { id: 'pending', en: 'Pending Replies', hi: 'प्रतीक्षित उत्तर', count: stats && stats.awaitingReplies },
     { id: 'followup', en: 'Follow-up', hi: 'अनुसरण', count: stats && stats.followUpDue },
-    { id: 'actions', en: 'Action Deadlines', hi: 'कार्य की समय-सीमा', count: stats && stats.overdueActions },
-    { id: 'approvals', en: 'Pending Approvals', hi: 'लंबित अनुमोदन', count: stats && stats.pendingApproval },
+    { id: 'closed', en: 'Closed', hi: 'बंद', count: stats && stats.closed },
     { id: 'files', en: 'Subject Files', hi: 'विषय फाइलें' },
     { id: 'reports', en: 'Reports', hi: 'रिपोर्ट' },
   ];
@@ -187,21 +203,21 @@ export default function ImsCorrespondence() {
       )}
 
       {tab === 'dashboard' && <Dashboard stats={stats} onOpen={(id) => setTab(id)} lang={lang} />}
-      {['all', 'outward', 'inward'].includes(tab) && (
+      {['all', 'outward', 'inward', 'closed'].includes(tab) && (
         <Register
           rows={rows} total={total} lang={lang} t={t}
           filters={filters} setFilters={setFilters} page={page} setPage={setPage} pageSize={pageSize}
-          onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })}
+          onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} onClose={closeRecord}
           onReply={(r) => setDrawer({ mode: 'create', initial: { direction: 'inward', linkedOutwardId: r.id, linkedOutwardRef: r.referenceNo || r.recordId, department: r.department || r.recipient || '', subject: `Re: ${r.subject || ''}` } })}
           onArchive={async (r) => {
-            if (!confirm(`${t('archive')}: ${r.referenceNo || r.recordId}?`)) return;
+            if (!confirm(`${lang === 'hi' ? 'हटाएँ / संग्रह करें' : 'Delete / Archive'}: ${r.referenceNo || r.recordId}?`)) return;
             try { await ims.archive('communications', r.id); refresh(); } catch (e) { setErr(e.message); }
           }}
         />
       )}
-      {['pending', 'followup', 'actions', 'approvals'].includes(tab) && (
-        <FollowUp scope={tab === 'pending' ? 'pending' : tab === 'actions' ? 'actions' : tab === 'approvals' ? 'approval' : 'due'} lang={lang}
-          onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} refresh={refresh} />
+      {['pending', 'followup'].includes(tab) && (
+        <FollowUp scope={tab === 'pending' ? 'pending' : 'due'} lang={lang}
+          onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} onClose={closeRecord} refresh={refresh} />
       )}
       {tab === 'files' && <SubjectFiles key={nonce} lang={lang} onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} />}
       {tab === 'reports' && <Reports lang={lang} />}
@@ -234,14 +250,12 @@ function Dashboard({ stats, onOpen, lang }) {
     ['failed', 'Failed / Bounced', 'विफल / बाउंस', 'AlertTriangle', 'red'],
     ['followUpDue', 'Follow-up Due', 'अनुसरण देय', 'BellRing', 'amber'],
     ['closed', 'Closed', 'बंद', 'CheckCircle2', 'slate'],
-    ['overdueActions', 'Overdue Actions', 'अवधि-पार कार्य', 'AlertTriangle', 'red'],
-    ['pendingApproval', 'Pending Approval', 'अनुमोदन लंबित', 'ClipboardCheck', 'amber'],
   ];
   if (!stats) return <Spinner />;
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map(([key, en, hi, icon, tone]) => (
-        <button key={key} className="text-left" onClick={() => onOpen(key === 'total' ? 'all' : key === 'outward' ? 'outward' : key === 'inward' ? 'inward' : key === 'awaitingReplies' ? 'pending' : key === 'followUpDue' ? 'followup' : key === 'overdueActions' ? 'actions' : key === 'pendingApproval' ? 'approvals' : 'all')}>
+        <button key={key} className="text-left" onClick={() => onOpen(key === 'total' ? 'all' : key === 'outward' ? 'outward' : key === 'inward' ? 'inward' : key === 'awaitingReplies' ? 'pending' : key === 'followUpDue' ? 'followup' : key === 'closed' ? 'closed' : 'all')}>
           <Kpi icon={icon} tone={tone} label={lang === 'hi' ? hi : en} value={stats[key] ?? 0} />
         </button>
       ))}
@@ -250,7 +264,7 @@ function Dashboard({ stats, onOpen, lang }) {
 }
 
 // ---- Register table + filters ---------------------------------------------
-function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pageSize, onView, onEdit, onReply, onArchive }) {
+function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pageSize, onView, onEdit, onReply, onClose, onArchive }) {
   const L = (en, hi) => (lang === 'hi' ? hi : en);
   const set = (k, v) => { setPage(0); setFilters((f) => ({ ...f, [k]: v })); };
   const setYear = (year) => {
@@ -313,6 +327,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                   <th className="px-3 py-2.5 font-semibold">File No.</th>
                   <th className="px-3 py-2.5 font-semibold">Date</th>
                   <th className="px-3 py-2.5 font-semibold">Direction</th>
+                  <th className="px-3 py-2.5 font-semibold">Record</th>
                   <th className="px-3 py-2.5 font-semibold">Department / Organization</th>
                   <th className="px-3 py-2.5 font-semibold">From Email</th>
                   <th className="px-3 py-2.5 font-semibold">To Email</th>
@@ -333,6 +348,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.fileNo || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.correspondenceDate || '—'}</td>
                     <td className="px-3 py-2.5"><Badge status={r.direction} label={labelOf(DIRECTION, r.direction, lang)} /></td>
+                    <td className="px-3 py-2.5"><Badge status={r.status} label={r.status || 'active'} /></td>
                     <td className="px-3 py-2.5 text-slate-700">{r.department || r.recipient || '—'}</td>
                     <td className="px-3 py-2.5 text-slate-600">{from(r)}</td>
                     <td className="px-3 py-2.5 text-slate-600">{to(r)}</td>
@@ -352,7 +368,10 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                       {r.direction === 'outward' && (
                         <button onClick={() => onReply(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title={lang === 'hi' ? 'उत्तर जोड़ें' : 'Add reply'}><Icons.Reply size={16} /></button>
                       )}
-                      <button onClick={() => onArchive(r)} className="text-slate-400 hover:text-rose-600" title={t('archive')}><Icons.Archive size={16} /></button>
+                      {r.status !== 'closed' && (
+                        <button onClick={() => onClose(r)} className="mr-2 text-slate-500 hover:text-emerald-700" title={lang === 'hi' ? 'बंद करें' : 'Close'}><Icons.CheckCircle2 size={16} /></button>
+                      )}
+                      <button onClick={() => onArchive(r)} className="text-slate-400 hover:text-rose-600" title={lang === 'hi' ? 'हटाएँ / संग्रह करें' : 'Delete / Archive'}><Icons.Archive size={16} /></button>
                     </td>
                   </tr>
                 ))}
@@ -378,7 +397,7 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
 }
 
 // ---- Follow-up / pending replies ------------------------------------------
-function FollowUp({ scope, lang, onView, onEdit, refresh }) {
+function FollowUp({ scope, lang, onView, onEdit, onClose, refresh }) {
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState('');
   const [nonce, setNonce] = useState(0);
@@ -437,6 +456,7 @@ function FollowUp({ scope, lang, onView, onEdit, refresh }) {
                       <button onClick={() => onView(r)} className="mr-2 text-slate-500 hover:text-[#12345A]" title="View"><Icons.Eye size={16} /></button>
                       <button onClick={() => onEdit(r)} className="mr-2 text-slate-500 hover:text-[#176447]" title="Edit"><Icons.Pencil size={16} /></button>
                       {scope !== 'approval' && <button onClick={() => markDone(r)} className="text-slate-500 hover:text-emerald-600" title={scope === 'actions' ? 'Mark action completed' : 'Mark follow-up done'}><Icons.CheckCheck size={16} /></button>}
+                      <button onClick={() => onClose(r)} className="ml-2 text-slate-500 hover:text-emerald-700" title={lang === 'hi' ? 'बंद करें' : 'Close'}><Icons.CheckCircle2 size={16} /></button>
                     </td>
                   </tr>
                 ))}
@@ -738,7 +758,18 @@ function ViewDrawer({ row, replies, lang, t, onClose, onEdit, onLinked }) {
 
 // ---- Create / Edit drawer --------------------------------------------------
 function CorrespondenceDrawer({ mode, initial, lang, t, onClose, onSaved }) {
-  const [form, setForm] = useState(() => ({ ...(initial || {}) }));
+  const [form, setForm] = useState(() => {
+    const direction = (initial && initial.direction) || 'outward';
+    return {
+      mode: 'email',
+      communicationType: 'official_email',
+      priority: 'normal',
+      deliveryStatus: direction === 'inward' ? 'not_applicable' : 'draft',
+      actionStatus: 'pending',
+      approvalStatus: 'not_required',
+      ...(initial || {}),
+    };
+  });
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState('');
   const [uploading, setUploading] = useState(false);

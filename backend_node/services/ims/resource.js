@@ -1,5 +1,6 @@
 // Generic SSF-IMS resource engine.
 // Every module reuses this: permanent id, audit trail, soft-archive, duplicate check.
+const { Op } = require('sequelize');
 const { models } = require('../../models/ims');
 const { nextId } = require('./ids');
 const { logAudit, link, relationsOf } = require('./audit');
@@ -280,6 +281,29 @@ async function create(key, payload, req, opts = {}) {
   const r = getResource(key);
   assertRequired(key, payload);
   applyRuleChecks(key, payload);
+  // One email should appear only once in the register. Gmail messageId is the
+  // strongest key; legacy/manual rows fall back to date + subject + counterpart.
+  if (key === 'communications' && payload.mode === 'email'
+      && !opts.skipDuplicateCheck && !opts.allowDuplicate) {
+    const counterpart = payload.direction === 'outward' ? payload.toEmails : payload.senderEmail;
+    if (counterpart) {
+      const where = {
+        status: { [Op.ne]: 'archived' },
+        direction: payload.direction,
+        subject: payload.subject,
+        correspondenceDate: payload.correspondenceDate,
+      };
+      if (payload.direction === 'outward') where.toEmails = payload.toEmails;
+      else where.senderEmail = payload.senderEmail;
+      const existing = await r.model.findOne({ where });
+      if (existing) {
+        const err = new Error(`This email is already in the register (${existing.referenceNo || existing.recordId}).`);
+        err.status = 409;
+        err.duplicates = [existing];
+        throw err;
+      }
+    }
+  }
   // Policy §26: a resolution dated before the meeting it belongs to is a
   // backdated entry, which the integrity clause forbids.
   if (key === 'resolutions' && payload.meetingId) {
