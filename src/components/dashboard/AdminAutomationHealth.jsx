@@ -45,7 +45,6 @@ export default function AdminAutomationHealth() {
   const email = health?.email || {};
   const reminders = health?.reminders || {};
   const audit = health?.audit || {};
-  const pending = health?.pending || {};
   const card = "rounded-2xl border border-[#EAF0F6] bg-white p-5";
 
   return <div className="space-y-5">
@@ -92,11 +91,7 @@ export default function AdminAutomationHealth() {
         <div className={card}>
           <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#176447]"><FaDatabase /> System</p>
           <p className="mt-2 flex items-center gap-2 text-lg font-black text-[#12345A]">{health?.database?.ok ? <><FaCheckCircle className="text-emerald-600" /> Database healthy</> : <><FaExclamationTriangle className="text-rose-600" /> Database issue</>}</p>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="rounded-xl bg-[#EAF0F6] p-2"><b className="block text-lg">{pending.members || 0}</b>Members</div>
-            <div className="rounded-xl bg-[#EAF0F6] p-2"><b className="block text-lg">{pending.volunteers || 0}</b>Volunteers</div>
-            <div className="rounded-xl bg-[#EAF0F6] p-2"><b className="block text-lg">{pending.internships || 0}</b>Interns</div>
-          </div>
+          <p className="mt-3 text-xs text-zinc-500">Operational member, volunteer and internship records are handled in SSF OneOffice (IMS).</p>
           <p className="mt-3 text-[11px] text-zinc-400">Last checked {when(health?.generatedAt)}</p>
         </div>
       </div>

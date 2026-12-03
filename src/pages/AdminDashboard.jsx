@@ -13,17 +13,15 @@ import {
 } from "react-icons/fa";
 import AdminUserManagement from "../components/AdminUserManagement";
 import AdminAutomationHealth from "../components/dashboard/AdminAutomationHealth";
-import { AdminAuditLog, AdminOverview } from "../components/dashboard/AdminOverview";
+import { AdminAuditLog } from "../components/dashboard/AdminOverview";
 import { SectionCard } from "../components/dashboard/DashboardUI";
 import AdminPageHeader from "../components/dashboard/AdminPageHeader";
 import AdminTopBar from "../components/dashboard/AdminTopBar";
-import AdminImsSnapshot from "../components/dashboard/AdminImsSnapshot";
-import { ENDPOINTS } from "../config/api";
 
 const TOKEN_KEY = "ssf_admin_token";
 
 const MODULES = [
-  { id: "overview", label: "Dashboard", hint: "System health & work queue", icon: FaChartLine, crumb: "Overview" },
+  { id: "overview", label: "Dashboard", hint: "System health & automation", icon: FaChartLine, crumb: "Overview" },
   { id: "users", label: "User Management", hint: "Accounts & access", icon: FaUserShield, crumb: "User Management" },
   { id: "automation", label: "Automation & Health", hint: "Email retry, reminders, audit", icon: FaSyncAlt, crumb: "Automation & Health" },
   { id: "audit", label: "Audit Log", hint: "Every admin change", icon: FaHistory, crumb: "Audit Log" },
@@ -164,11 +162,7 @@ export default function AdminDashboard() {
               />
             </div>
 
-            {active === "overview" && (<>
-              <AdminImsSnapshot />
-              <div className="h-5" />
-              <AdminOverview onOpenModule={open} />
-            </>)}
+            {active === "overview" && <AdminAutomationHealth />}
 
             {active === "users" && (
               <SectionCard eyebrow="Accounts & access" title="User management" subtitle="Website accounts, roles and account-level administration.">
@@ -190,29 +184,12 @@ export default function AdminDashboard() {
 }
 
 function AdminSettings({ onLogout }) {
-  const exportCsv = async (type) => {
-    const response = await fetch(ENDPOINTS.ADMIN_EXPORT_CSV(type), {
-      headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY) || ""}` },
-    });
-    if (!response.ok) return;
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `ssf-${type}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="space-y-5">
-      <SectionCard eyebrow="Data" title="Export records" subtitle="Download a CSV of any record set for offline reporting and record-keeping.">
+      <SectionCard eyebrow="Operations" title="Operational records & exports" subtitle="Members, volunteers, donors, internships and their exports belong to SSF OneOffice (IMS). The admin console only controls access, audit, automation and configuration.">
         <div className="flex flex-wrap gap-2">
-          {["members", "volunteers", "donors", "internships"].map((type) => (
-            <button key={type} type="button" onClick={() => exportCsv(type)} className="rounded-xl bg-[#12345A] text-white px-4 py-2.5 text-sm font-black capitalize">Export {type}</button>
-          ))}
+          <a href="/ims/download-center" className="inline-flex items-center gap-2 rounded-xl bg-[#12345A] text-white px-4 py-2.5 text-sm font-black">Open IMS Download Center <FaExternalLinkAlt className="text-xs" /></a>
+          <a href="/ims/data" className="inline-flex items-center gap-2 rounded-xl bg-[#EAF0F6] text-[#12345A] px-4 py-2.5 text-sm font-black">IMS import / export <FaExternalLinkAlt className="text-xs" /></a>
         </div>
       </SectionCard>
       <SectionCard eyebrow="Session" title="Admin session">
