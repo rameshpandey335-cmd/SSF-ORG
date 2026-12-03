@@ -7,6 +7,7 @@ const InternshipApplication = require('../models/InternshipApplication');
 const Interest = require('../models/Interest');
 const { requireAccountAuth } = require('../services/userAuth');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
+const submissions = require('../services/ims/submissions');
 
 const identity = require('../services/identityService');
 const REAL_MEMBERSHIP_TYPES = identity.REAL_MEMBERSHIP_TYPES;
@@ -40,6 +41,7 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
             email: member.email,
             phone: member.phone,
             memberType: membershipAccount ? plan : 'general',
+            purpose: member.purpose || null,
             plan,
             memberCategory,
             designation: registerEntry?.designation || member.designation || null,
@@ -99,6 +101,24 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
         console.error('❌ User portal error:', error);
         if (databaseUnavailableResponse(res, error)) return;
         return res.status(500).json({ message: 'Unable to load account portal data.' });
+    }
+});
+
+// Every form the signed-in person submitted, across every website register,
+// in one list. The unified submissions service reads the source tables live, so
+// a newly submitted form appears here without copying data anywhere.
+router.get('/user-portal/:id/submissions', requireAccountAuth((req) => req.params.id), async (req, res) => {
+    try {
+        const member = await Member.findByPk(req.params.id, { attributes: ['id', 'email'] });
+        if (!member) return res.status(404).json({ message: 'Account not found' });
+        const email = String(member.email || '').trim().toLowerCase();
+        const records = await submissions.list({ type: 'all', q: email, limit: 1000 });
+        const mine = records.filter((row) => String(row.email || '').trim().toLowerCase() === email);
+        return res.json({ records: mine, total: mine.length });
+    } catch (error) {
+        console.error('❌ User submissions error:', error);
+        if (databaseUnavailableResponse(res, error)) return;
+        return res.status(500).json({ message: 'Unable to load your submitted forms.' });
     }
 });
 module.exports = router;

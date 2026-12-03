@@ -86,6 +86,7 @@ export function SuccessPanel({ title, children, reference, actions }) {
       <div className="ssf-success-icon"><FaCheckCircle aria-hidden="true" /></div>
       <h3 className="text-2xl font-black text-[#12345A]">{title}</h3>
       {children && <p className="text-sm text-[#26343D] mt-2 max-w-md mx-auto leading-relaxed">{children}</p>}
+      <p className="text-sm text-[#617389] mt-2 max-w-md mx-auto">Thank you for submitting. Our team will get back to you as soon as possible.</p>
       {reference && <p className="text-sm text-[#617389] mt-2">Reference: <strong className="text-[#12345A]">{reference}</strong></p>}
       {actions && <div className="flex flex-wrap justify-center gap-3 mt-6">{actions}</div>}
     </div>

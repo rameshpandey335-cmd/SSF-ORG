@@ -151,7 +151,7 @@ router.patch('/admin/members/:id', requireAdminAuth, async (req, res) => {
     try {
         const member = await Member.findByPk(req.params.id);
         if (!member) return res.status(404).json({ message: 'Member not found' });
-        const allowed = ['fullName', 'email', 'phone', 'memberType', 'designation', 'guardianName', 'address', 'city', 'state', 'pinCode', 'joiningDate', 'message', 'status', 'paymentStatus', 'paymentMode', 'paymentReference', 'paymentId', 'paymentAmount', 'paymentLinkId', 'reviewNote', 'idProofType', 'identityNumber', 'memberId', 'idValidFrom', 'idValidTill', 'idActive'];
+        const allowed = ['fullName', 'email', 'phone', 'memberType', 'purpose', 'designation', 'guardianName', 'address', 'city', 'state', 'pinCode', 'joiningDate', 'message', 'status', 'paymentStatus', 'paymentMode', 'paymentReference', 'paymentId', 'paymentAmount', 'paymentLinkId', 'reviewNote', 'idProofType', 'identityNumber', 'memberId', 'idValidFrom', 'idValidTill', 'idActive'];
         const updates = {};
         for (const field of allowed) if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) updates[field] = req.body[field];
         if (updates.email) updates.email = String(updates.email).trim().toLowerCase();

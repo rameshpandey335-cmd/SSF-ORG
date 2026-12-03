@@ -13,6 +13,7 @@ export const ENDPOINTS = {
     RESET_PASSWORD: `${API_BASE_URL}/api/reset-password`,
     MEMBER_STATUS: (id) => `${API_BASE_URL}/api/member-status/${id}`,
     USER_PORTAL: (id) => `${API_BASE_URL}/api/user-portal/${id}`,
+    USER_SUBMISSIONS: (id) => `${API_BASE_URL}/api/user-portal/${encodeURIComponent(id)}/submissions`,
     MEMBER_PROFILE_PHOTO: (id) => `${API_BASE_URL}/api/member-profile/${encodeURIComponent(id)}/photo`,
     USER_DOCUMENT: (type, id, accountId) => `${API_BASE_URL}/api/user-document/${type}/${encodeURIComponent(id)}?account=${encodeURIComponent(accountId)}`,
     VERIFY: (code) => `${API_BASE_URL}/api/verify/${encodeURIComponent(code)}`,

@@ -4,16 +4,16 @@ import emailjs from "@emailjs/browser";
 import { FaTimes, FaUserPlus, FaSignInAlt, FaWhatsapp, FaEnvelope, FaArrowLeft, FaKey } from "react-icons/fa";
 import { CONTACT_INFO } from "../config/contact";
 import { ENDPOINTS } from "../config/api";
-import { Alert, Field, Input, SubmitButton } from "./forms/FormUI";
+import { Alert, Field, Input, Select, SubmitButton } from "./forms/FormUI";
 import { writeSession } from "../utils/userSession";
-const initialSignup = { fullName: "", email: "", phone: "", password: "" };
+const initialSignup = { fullName: "", email: "", phone: "", password: "", purpose: "volunteer" };
 const initialLogin = { email: "", password: "" };
 const initialForgot = { email: "" };
 
-export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = "signup", stayOnSuccess = false, variant = "modal" }) {
+export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = "signup", initialPurpose = "volunteer", stayOnSuccess = false, variant = "modal" }) {
     const navigate = useNavigate();
     const [mode, setMode] = useState(initialMode);
-    const [signupData, setSignupData] = useState(initialSignup);
+    const [signupData, setSignupData] = useState({ ...initialSignup, purpose: initialPurpose });
     const [loginData, setLoginData] = useState(initialLogin);
     const [forgotData, setForgotData] = useState(initialForgot);
     const [status, setStatus] = useState("idle");
@@ -24,8 +24,9 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
             setMode(initialMode);
             setStatus("idle");
             setMessage("");
+            setSignupData((prev) => ({ ...prev, purpose: prev.purpose || initialPurpose || "volunteer" }));
         }
-    }, [open, initialMode, variant]);
+    }, [open, initialMode, initialPurpose, variant]);
 
     useEffect(() => {
         if (import.meta.env.VITE_EMAILJS_PUBLIC_KEY) emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
@@ -35,7 +36,7 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
         const target = CONTACT_INFO.phones.primary.replace(/[^0-9]/g, "");
         const payload = mode === "signup" ? signupData : loginData;
         const text = mode === "signup"
-            ? `New Signup\nName: ${payload.fullName}\nEmail: ${payload.email}\nPhone: ${payload.phone}`
+            ? `New Signup\nName: ${payload.fullName}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nPurpose: ${payload.purpose || "Not selected"}`
             : `New Login\nEmail: ${payload.email}`;
         return `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
     }, [mode, signupData, loginData]);
@@ -52,6 +53,7 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
             name: payload.fullName || "N/A",
             email: payload.email,
             phone: payload.phone || "N/A",
+            purpose: payload.purpose || "Not selected",
             admin_email: CONTACT_INFO.primaryEmail
         });
     };
@@ -89,8 +91,9 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
         setStatus("submitting");
         setMessage("");
         try {
+            if (mode === "signup" && !signupData.purpose) throw new Error("Please select why you are joining SSF.");
             const payload = mode === "signup"
-                ? { fullName: signupData.fullName.trim(), email: signupData.email.trim().toLowerCase(), confirmEmail: signupData.email.trim().toLowerCase(), phone: signupData.phone.trim(), password: signupData.password, memberType: "website_signup", message: "Signup from website" }
+                ? { fullName: signupData.fullName.trim(), email: signupData.email.trim().toLowerCase(), confirmEmail: signupData.email.trim().toLowerCase(), phone: signupData.phone.trim(), password: signupData.password, memberType: "website_signup", purpose: signupData.purpose, message: "Signup from website" }
                 : { email: loginData.email.trim().toLowerCase(), password: loginData.password };
             const endpoint = mode === "signup" ? ENDPOINTS.MEMBER_SIGNUP : ENDPOINTS.MEMBER_LOGIN;
             let response;
@@ -145,6 +148,17 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
                     {mode === "signup" && <Field label="Full Name" required><Input required autoComplete="name" placeholder="Your full name" value={signupData.fullName} onChange={(e) => setSignupData(prev => ({ ...prev, fullName: e.target.value }))} /></Field>}
                     <Field label="Email" required><Input required type="email" autoComplete="email" placeholder="you@example.com" value={mode === "signup" ? signupData.email : loginData.email} onChange={(e) => mode === "signup" ? setSignupData(prev => ({ ...prev, email: e.target.value })) : setLoginData(prev => ({ ...prev, email: e.target.value }))} /></Field>
                     {mode === "signup" && <Field label="Mobile Number" required><Input required autoComplete="tel" inputMode="numeric" placeholder="Enter mobile number" value={signupData.phone} onChange={(e) => setSignupData(prev => ({ ...prev, phone: e.target.value.replace(/[^0-9 +()-]/g, "") }))} /></Field>}
+                    {mode === "signup" && <Field label="I want to join as" required hint="Your purpose is shared with the SSF team and saved in your dashboard.">
+                        <Select required value={signupData.purpose} onChange={(e) => setSignupData(prev => ({ ...prev, purpose: e.target.value }))}>
+                            <option value="">Select your purpose</option>
+                            <option value="volunteer">Volunteer</option>
+                            <option value="member">Membership</option>
+                            <option value="intern">Internship</option>
+                            <option value="donor">Donor</option>
+                            <option value="partner">Partner / CSR</option>
+                            <option value="other">Other</option>
+                        </Select>
+                    </Field>}
                     <Field label="Password" required hint={mode === "signup" ? "Minimum 8 characters" : undefined}><Input required minLength={8} type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder={mode === "signup" ? "Minimum 8 characters" : "Your password"} value={mode === "signup" ? signupData.password : loginData.password} onChange={(e) => mode === "signup" ? setSignupData(prev => ({ ...prev, password: e.target.value })) : setLoginData(prev => ({ ...prev, password: e.target.value }))} /></Field>
                     {mode === "login" && <button type="button" onClick={() => { setMode("forgot"); setStatus("idle"); setMessage(""); }} className="text-sm font-bold text-[#176447] hover:underline self-start">Forgot Password?</button>}
                     <SubmitButton busy={status === "submitting"} busyLabel="Please wait…">{mode === "signup" ? <><FaUserPlus /> Create Account</> : <><FaSignInAlt /> Login</>}</SubmitButton>

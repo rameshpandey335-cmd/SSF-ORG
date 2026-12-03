@@ -48,6 +48,8 @@ const COLUMNS = [
   { table: 'Members', column: 'identityNumber', type: 'VARCHAR(255)' },
   { table: 'Members', column: 'idDocumentPath', type: 'VARCHAR(255)' },
   { table: 'Members', column: 'reviewNote', type: 'TEXT' },
+  // Why the person joined (volunteer / membership / internship / donor / partner / CSR).
+  { table: 'Members', column: 'purpose', type: 'VARCHAR(255)' },
   // The admin command centre edits the full member profile, and an issued ID
   // card carries a validity window plus an active switch.
   { table: 'Members', column: 'designation', type: 'VARCHAR(255)' },

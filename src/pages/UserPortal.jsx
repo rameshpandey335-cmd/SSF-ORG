@@ -81,6 +81,7 @@ const TABS = [
   { id: "overview", label: "Overview", icon: FaIdCard },
   { id: "profile", label: "My Profile", icon: FaUserEdit },
   { id: "applications", label: "Applications", icon: FaClipboardList },
+  { id: "forms", label: "My Forms", icon: FaClipboardList },
   { id: "documents", label: "Documents", icon: FaFileAlt },
   { id: "payments", label: "Payments", icon: FaWallet },
   { id: "notifications", label: "Notifications", icon: FaBell },
@@ -90,6 +91,15 @@ const TABS = [
 // Header links deep-link into a tab (e.g. /UserPortal#contributions), so keep a
 // small alias table rather than renaming the tabs to match old links.
 const TAB_ALIASES = { contributions: "payments", donations: "payments", documents: "documents", certificates: "documents" };
+const FORM_SOURCE_LABELS = {
+  interest: "Join / Interest",
+  member: "Membership",
+  volunteer: "Volunteer",
+  donor: "Donation",
+  internship: "Internship",
+  contact: "Contact",
+  complaint: "Complaint / Grievance",
+};
 const tabFromHash = () => {
   const raw = String(window.location.hash || "").replace(/^#/, "").toLowerCase();
   if (!raw) return "overview";
@@ -106,6 +116,9 @@ export default function UserPortal() {
   const [sessionExpired, setSessionExpired] = useState(false);
   const [tab, setTab] = useState(tabFromHash);
   const [openForm, setOpenForm] = useState(null);
+  const [forms, setForms] = useState([]);
+  const [formsLoading, setFormsLoading] = useState(false);
+  const [formsError, setFormsError] = useState("");
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -130,6 +143,27 @@ export default function UserPortal() {
       writeSession(fresh);
     }
   }, []);
+
+  const loadForms = useCallback(async (session) => {
+    const current = session || readSession();
+    if (!current?.id || !current?.token) return;
+    setFormsLoading(true); setFormsError("");
+    try {
+      const response = await fetch(ENDPOINTS.USER_SUBMISSIONS(current.id), { headers: authHeaders() });
+      if (response.status === 401) { setFormsError("Your session has expired. Please log in again."); return; }
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || "Unable to load your submitted forms.");
+      setForms(Array.isArray(data.records) ? data.records : []);
+    } catch (e) {
+      setFormsError(e.message || "Unable to load your submitted forms.");
+    } finally {
+      setFormsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (tab === "forms" && user?.id) loadForms(user);
+  }, [tab, user, loadForms]);
 
   useEffect(() => {
     let alive = true;
@@ -460,7 +494,10 @@ export default function UserPortal() {
                   {volunteers.map((v) => (
                     <div key={v.id} className="rounded-2xl border border-[#D8E1EA] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div><p className="font-black text-[#12345A]">Volunteer — {v.volunteerType || "General"}</p><p className="text-sm text-zinc-500 mt-0.5">Submitted {dateText(v.createdAt)}</p>{v.reviewNote && v.status === "changes_requested" && <p className="text-xs text-amber-700 mt-1 font-semibold">Correction: {v.reviewNote}</p>}</div>
-                      <StatusChip status={v.status} />
+                      <div className="flex shrink-0 items-center gap-2">
+                        <StatusChip status={v.status} />
+                        {v.status === "changes_requested" && <button type="button" onClick={() => setOpenForm("volunteer")} className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white">Fix &amp; resubmit</button>}
+                      </div>
                     </div>
                   ))}
                   {internships.map((i) => (
@@ -481,6 +518,36 @@ export default function UserPortal() {
                 </div>
               </SectionCard>
             </>
+          )}
+
+          {tab === "forms" && (
+            <SectionCard eyebrow="All submissions" title="My Forms" subtitle="Every form you submitted across the website — membership, volunteer, internship, donation, contact, complaint and interest — in one place.">
+              {formsLoading ? (
+                <InlineAlert tone="loading">Loading your submitted forms…</InlineAlert>
+              ) : formsError ? (
+                <InlineAlert tone="error">{formsError}</InlineAlert>
+              ) : forms.length === 0 ? (
+                <EmptyState title="No forms submitted yet">Use the Applications tab to start your first form with SSF.</EmptyState>
+              ) : (
+                <div className="space-y-3">
+                  {forms.map((f) => (
+                    <div key={f.id} className="rounded-2xl border border-[#D8E1EA] bg-white p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div>
+                        <p className="font-black text-[#12345A]">{FORM_SOURCE_LABELS[f.sourceType] || f.sourceType}</p>
+                        <p className="text-sm text-zinc-600 mt-0.5">{f.detail || "—"}</p>
+                        <p className="text-xs text-zinc-500 mt-1">Submitted {dateText(f.createdAt)}</p>
+                        {f.remark && <p className="text-xs font-semibold text-amber-700 mt-1">SSF note: {f.remark}</p>}
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <StatusChip status={f.status || "new"} />
+                        {f.followUp && <span className="text-[11px] font-bold text-zinc-400">{f.followUp}</span>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <button type="button" onClick={() => goTab("applications")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#12345A] text-white px-5 py-3 font-bold">Fill another form <FaArrowRight /></button>
+            </SectionCard>
           )}
 
           {tab === "documents" && (
@@ -531,7 +598,7 @@ export default function UserPortal() {
           {tab === "settings" && <SettingsTab user={user} onLogout={logout} />}
         </div>
       </div>
-      <UserParticipationForms openForm={openForm} onClose={() => { setOpenForm(null); refresh(user); }} user={user} />
+      <UserParticipationForms openForm={openForm} onClose={() => { setOpenForm(null); refresh(user); if (tab === "forms") loadForms(user); }} user={user} />
     </main>
   );
 }
@@ -559,6 +626,7 @@ function ProfileTab({ user, onRefresh }) {
         <div className="ssf-form-grid ssf-form-grid-2">
           <label className="ssf-field"><span className="ssf-label">Full name</span><input className="ssf-input" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} required /></label>
           <label className="ssf-field"><span className="ssf-label">Email (login)</span><input className="ssf-input" value={user.email} readOnly /></label>
+          <label className="ssf-field"><span className="ssf-label">Joined for</span><input className="ssf-input" value={user.purpose || "—"} readOnly /></label>
           <label className="ssf-field"><span className="ssf-label">Mobile number</span><input className="ssf-input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
           <label className="ssf-field"><span className="ssf-label">Member ID</span><input className="ssf-input" value={user.memberId || "Not issued"} readOnly /></label>
           <label className="ssf-field"><span className="ssf-label">ID proof type</span>
@@ -706,6 +774,7 @@ function SettingsTab({ user, onLogout }) {
       <SectionCard eyebrow="Account" title="Account details">
         <dl className="grid sm:grid-cols-2 gap-4 text-sm max-w-2xl">
           <div><dt className="text-zinc-400 font-bold uppercase text-[10px] tracking-widest">Email</dt><dd className="font-semibold text-[#12345A] mt-1">{user.email}</dd></div>
+          <div><dt className="text-zinc-400 font-bold uppercase text-[10px] tracking-widest">Joined for</dt><dd className="font-semibold text-[#12345A] mt-1">{user.purpose || "—"}</dd></div>
           <div><dt className="text-zinc-400 font-bold uppercase text-[10px] tracking-widest">Account type</dt><dd className="font-semibold text-[#12345A] mt-1">{user.memberCategory || statusLabel(user.memberType || "general")}</dd></div>
           {user.designation && <div><dt className="text-zinc-400 font-bold uppercase text-[10px] tracking-widest">Post / designation</dt><dd className="font-semibold text-[#12345A] mt-1">{user.designation}</dd></div>}
           <div><dt className="text-zinc-400 font-bold uppercase text-[10px] tracking-widest">Member ID</dt><dd className="font-semibold text-[#12345A] mt-1">{user.memberId || "Not issued"}</dd></div>

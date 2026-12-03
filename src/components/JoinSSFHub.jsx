@@ -2,6 +2,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import { API_BASE_URL } from "../config/api";
 import { Alert, Field, FileField, FormHead, FormNote, Input, Select, SubmitButton, Textarea } from "./forms/FormUI";
+import AuthModal from "./AuthModal";
 
 const roles = [
   { id: "volunteer", title: "Volunteer for India", icon: "🤝", text: "Serve communities and support SSF activities." },
@@ -31,6 +32,7 @@ export default function JoinSSFHub() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [authOpen, setAuthOpen] = useState(false);
 
   useEffect(() => {
     let timer;
@@ -55,7 +57,14 @@ export default function JoinSSFHub() {
   const role = roles.find((r) => r.id === selected);
 
   const submit = async (e) => {
-    e.preventDefault(); setBusy(true); setMessage(""); setError("");
+    e.preventDefault();
+    const account = session();
+    if (!account?.id) {
+      setError("Please create your SSF account or log in first. After that your application will be linked to your dashboard.");
+      setAuthOpen(true);
+      return;
+    }
+    setBusy(true); setMessage(""); setError("");
     try {
       let data;
       if (selected === "volunteer") {
@@ -78,7 +87,7 @@ export default function JoinSSFHub() {
         if (form.message.trim().length < 10) throw new Error("Please tell us briefly how you would like to contribute (at least 10 characters).");
         data = await request(`${API_BASE_URL}/api/interest`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: selected, fullName: form.fullName, email: form.email, phone: form.phone, message: form.message }) });
       }
-      setMessage(data?.message || "Application submitted successfully. SSF will review it.");
+      setMessage(data?.message || `Thank you for applying as ${role?.title || "SSF participant"}. Your application is recorded and our team will get back to you as soon as possible.`);
       setForm((p) => ({ ...p, message: "" }));
       window.dispatchEvent(new CustomEvent("ssf-portal-refresh"));
     } catch (e) { setError(e.message || "Unable to submit the application."); }
@@ -86,6 +95,7 @@ export default function JoinSSFHub() {
   };
 
   const content = (
+    <>
     <section className="w-full px-4 sm:px-6 lg:px-8 py-6">
       <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#D8E1EA] bg-white shadow-xl">
         <div className="bg-[#12345A] px-6 py-7 text-white sm:px-8"><span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">JOIN SSF • TAKE PART</span><h2 className="mt-3 text-2xl font-bold sm:text-3xl">Choose how you want to be part of SSF</h2><p className="mt-2 text-sm leading-6 text-white/90 sm:text-base">Select an option below. The form will open right here — you will not be sent to another page.</p></div>
@@ -118,6 +128,24 @@ export default function JoinSSFHub() {
         </div>
       </div>
     </section>
+    <AuthModal
+      open={authOpen}
+      onClose={() => setAuthOpen(false)}
+      initialMode="signup"
+      initialPurpose={selected || "volunteer"}
+      stayOnSuccess
+      onAuthSuccess={(sessionData) => {
+        setAuthOpen(false);
+        setForm((prev) => ({
+          ...prev,
+          fullName: sessionData?.fullName || prev.fullName,
+          email: sessionData?.email || prev.email,
+          phone: sessionData?.phone || prev.phone,
+        }));
+        setError("");
+      }}
+    />
+    </>
   );
   return mountNode ? createPortal(content, mountNode) : null;
 }

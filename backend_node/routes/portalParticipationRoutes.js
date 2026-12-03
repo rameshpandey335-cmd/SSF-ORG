@@ -34,7 +34,18 @@ router.post('/portal-volunteer', requireAccountAuth((req) => (req.body || {}).ac
     if (cleanEmail(member.email) !== normalizedEmail) return res.status(403).json({ status: 'error', message: 'Account verification failed. Please log in again.' });
     if (!member.profilePhotoPath) return res.status(400).json({ status: 'error', message: 'Please add a profile photo in My Profile before applying as a volunteer.' });
     const duplicate = await Volunteer.findOne({ where: { [Op.or]: [{ email: normalizedEmail }, { phone: normalizedPhone }] } });
-    if (duplicate) return res.status(409).json({ status: 'error', message: 'A volunteer application with this email or mobile number already exists.' });
+    if (duplicate) {
+      if (cleanEmail(duplicate.email) === normalizedEmail && String(duplicate.status || '').toLowerCase() === 'changes_requested') {
+        await duplicate.update({
+          fullName: String(name).trim(), phone: normalizedPhone,
+          volunteerType: String(volunteer_type || 'field').trim() || 'field',
+          message: String(message || '').trim() || null,
+          status: 'pending', reviewNote: null, isVerified: false
+        });
+        return res.status(200).json({ status: 'success', message: 'Thank you for the correction. Your volunteer application has been resubmitted for review; our team will get back to you as soon as possible.', data: duplicate });
+      }
+      return res.status(409).json({ status: 'error', message: 'A volunteer application with this email or mobile number already exists.' });
+    }
     const volunteer = await Volunteer.create({
       fullName: String(name).trim(), email: normalizedEmail, phone: normalizedPhone,
       volunteerType: String(volunteer_type || 'field').trim() || 'field', position: 'General Volunteer',

@@ -41,6 +41,7 @@ const FIELD_LABELS = {
   phone: { en: 'Phone', hi: 'फ़ोन' },
   interestType: { en: 'Interest type', hi: 'रुचि प्रकार' },
   memberType: { en: 'Membership type', hi: 'सदस्यता प्रकार' },
+  purpose: { en: 'Purpose', hi: 'उद्देश्य' },
   volunteerType: { en: 'Volunteer type', hi: 'स्वयंसेवा प्रकार' },
   internshipType: { en: 'Internship type', hi: 'इंटर्नशिप प्रकार' },
   category: { en: 'Category', hi: 'श्रेणी' },

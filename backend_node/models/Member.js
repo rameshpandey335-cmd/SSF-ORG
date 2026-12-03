@@ -10,6 +10,7 @@ const Member = sequelize.define('Member', {
     resetTokenHash: { type: DataTypes.STRING, allowNull: true },
     resetTokenExpiresAt: { type: DataTypes.DATE, allowNull: true },
     memberType: { type: DataTypes.STRING, defaultValue: 'general' },
+    purpose: { type: DataTypes.STRING, allowNull: true },
     designation: { type: DataTypes.STRING, allowNull: true },
     guardianName: { type: DataTypes.STRING, allowNull: true },
     address: { type: DataTypes.TEXT, allowNull: true },

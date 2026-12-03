@@ -35,8 +35,8 @@ const SOURCES = {
     label: { en: 'Membership', hi: 'सदस्यता' },
     model: Member,
     name: (r) => r.fullName,
-    detail: (r) => [r.memberType, r.city, r.state].filter(Boolean).join(', '),
-    fields: ['fullName', 'email', 'phone', 'memberType', 'designation', 'city', 'state', 'message', 'status', 'paymentStatus'],
+    detail: (r) => [r.memberType, r.purpose, r.city, r.state].filter(Boolean).join(', '),
+    fields: ['fullName', 'email', 'phone', 'memberType', 'purpose', 'designation', 'city', 'state', 'message', 'status', 'paymentStatus'],
   },
   volunteer: {
     label: { en: 'Volunteer', hi: 'स्वयंसेवा' },
