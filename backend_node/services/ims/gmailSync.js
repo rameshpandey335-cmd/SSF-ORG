@@ -96,7 +96,7 @@ async function readFolder(client, path, direction, { days, limit, department }) 
         const cc = addressList(parsed.cc && parsed.cc.value);
         const bcc = addressList(parsed.bcc && parsed.bcc.value);
         const parsedDate = parsed.date || (msg.envelope && msg.envelope.date) || new Date();
-        const date = msg.internalDate || parsedDate;
+        const date = parsedDate || msg.internalDate;
         const dateObj = date instanceof Date ? date : new Date(date);
         if (Number.isNaN(dateObj.getTime()) || dateObj < since) continue;
         const subject = String(parsed.subject || (msg.envelope && msg.envelope.subject) || '(no subject)').slice(0, 500);
@@ -186,15 +186,19 @@ async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
     const sentPath = await findSentMailbox(client);
     const allPath = await findAllMailbox(client);
     const recentDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_RECENT_DAYS) || 30));
+    const sentDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_SENT_DAYS) || 90));
+    const inboxDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_INBOX_DAYS) || 30));
     if (!existing.has(allPath)) {
       // All Mail can be hidden in some accounts.
-      plan = [[INBOX, 'inward', recentDays, ''], [sentPath, 'outward', recentDays, '']];
+      plan = [[INBOX, 'inward', inboxDays, ''], [sentPath, 'outward', sentDays, '']];
     } else if (!plan.length) {
-      plan = [[allPath, null, recentDays, '']];
+      plan = [[allPath, null, recentDays, ''], [INBOX, 'inward', inboxDays, ''], [sentPath, 'outward', sentDays, '']];
     } else {
-      // New sent/received mail can be unlabelled; All Mail has both.
+      // New sent/received mail can be unlabelled; All Mail, Inbox and Sent cover both.
       const planned = new Set(plan.map(([path]) => path));
       if (!planned.has(allPath)) plan.push([allPath, null, recentDays, '']);
+      if (!planned.has(INBOX)) plan.push([INBOX, 'inward', inboxDays, '']);
+      if (!planned.has(sentPath)) plan.push([sentPath, 'outward', sentDays, '']);
     }
 
     for (const [path, direction, folderDays, folderDepartment] of plan) {
