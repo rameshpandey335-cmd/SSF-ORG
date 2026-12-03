@@ -1,6 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "swastiksrijan.in"
+        }
+      ],
+      "destination": "https://swastiksrijan.org/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.swastiksrijan.in"
+        }
+      ],
+      "destination": "https://swastiksrijan.org/:path*",
+      "permanent": true
+    },
+    {
       "source": "/RefundAndCancellation",
       "destination": "/DonationRefundPolicy",
       "permanent": true

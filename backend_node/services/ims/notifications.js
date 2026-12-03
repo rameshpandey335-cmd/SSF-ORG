@@ -16,6 +16,7 @@
 
 const { models } = require('../../models/ims');
 const { Op } = require('sequelize');
+const { appBaseUrl, absoluteLink } = require('../siteUrl');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -567,15 +568,6 @@ async function enrich(rows) {
 function adminRecipients() {
   return String(process.env.ADMIN_EMAILS || process.env.ADMIN_EMAIL || '')
     .split(',').map((s) => s.trim()).filter(Boolean);
-}
-
-function appBaseUrl() {
-  return String(process.env.APP_BASE_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
-}
-
-function absoluteLink(link) {
-  if (!link) return appBaseUrl();
-  return /^https?:/i.test(link) ? link : appBaseUrl() + link;
 }
 
 function emailBody(alert) {

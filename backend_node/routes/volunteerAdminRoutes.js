@@ -5,6 +5,7 @@ const fs = require('fs');
 const router = express.Router();
 const Volunteer = require('../models/Volunteer');
 const identity = require('../services/identityService');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 
 const getAdminToken = () => process.env.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-token';
 const requireAdminAuth = (req, res, next) => {
@@ -63,7 +64,7 @@ router.post('/admin/approve/:id', requireAdminAuth, async (req, res) => {
         await volunteer.update({ status: 'approved', isVerified: true, volunteerId, certId, approvedAt, reviewNote: null });
         await identity.reserve({ kind: 'volunteer', value: volunteerId, certValue: certId, recordId: volunteer.id, holderName: volunteer.fullName, holderEmail: volunteer.email });
 
-        const frontendUrl = (process.env.FRONTEND_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
+        const frontendUrl = canonicalSiteUrl(process.env.FRONTEND_URL);
         const verificationUrl = `${frontendUrl}/verify/${certId}`;
         let emailSent = true; let warning = null;
         try {

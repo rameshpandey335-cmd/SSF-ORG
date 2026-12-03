@@ -33,7 +33,7 @@
 - Database: Render Postgres `ssf-db` (`dpg-dc5inhajnfac73dbrfe0-a`, ohio, free plan). Schema + seeds (org profile, cost centres, finance foundation, official workbook) run automatically on server boot in `server.js`.
 - Admin credentials live in the Render env vars `ADMIN_USERNAME` / `ADMIN_PASSWORD`; IMS portal token in `ADMIN_PORTAL_TOKEN` (sent as `Authorization: Bearer`).
 - Routes are matched case-insensitively (`caseSensitive: false` in `src/router.jsx`) so `/Admin` and `/admin` both open the admin portal.
-- Legacy backend `ngo-backend-03hq.onrender.com` and its database belong to another Render account and are no longer used.
+- Legacy backend `ngo-backend-03hq.onrender.com` belongs to another Render account and is no longer used. It is nevertheless still live and answers `/api/ims/*` with `401 Unauthorized SSF-IMS access`, and the stale `swastiksrijan.in` build still points at it. Shut it down or redeploy it from this repo: otherwise it can keep sending mail with `.in` links.
 
 ### Deploy (Nov 2026, verified)
 - **Frontend**: `npx vite build && npx --yes vercel@latest deploy --prod --token="$VERCEL_TOKEN" --yes`
@@ -128,6 +128,14 @@ mails/day) plus `EMAIL_FROM`. Until a key exists, `sendMail()` writes the mail
 to `EmailOutboxes` instead of dropping it; `server.js` retries every
 `EMAIL_RETRY_MINUTES` (default 10) and the office can inspect or flush the queue
 at `GET /api/ims/system/outbox` and `POST /api/ims/system/outbox/flush`.
+
+Links inside those mails go through `services/siteUrl.js`, which rewrites the
+legacy `swastiksrijan.in` host to `https://swastiksrijan.org`. Keep
+`APP_BASE_URL` on Render set to the .org host: `.in` is a separate old
+deployment, and the admin token is stored per origin, so a reminder opened
+there shows "Unauthorized SSF-IMS access". `vercel.json` carries host redirects
+for .in, and `src/utils/canonicalHost.js` bounces the SPA if it is ever served
+from the legacy host.
 
 ## Health check
 

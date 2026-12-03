@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const Volunteer = require('../models/Volunteer');
 const Member = require('../models/Member');
 const identity = require('../services/identityService');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 const { Op } = require('sequelize');
 // `memberType` stays the bylaw plan the person chose (general / life / patron /
 // advisory) because the portal keys its membership-fee logic off it. The
@@ -328,7 +329,7 @@ router.post('/admin/approve/:id', requireAdminAuth, async (req, res) => {
             approvedAt: new Date()
         });
 
-        const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+        const frontendUrl = canonicalSiteUrl(process.env.FRONTEND_URL);
         const downloadUrl = `${frontendUrl}/verify/${certId}`;
 
         try {

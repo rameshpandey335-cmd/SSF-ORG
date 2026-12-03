@@ -18,6 +18,7 @@ const QuizAttempt = require('../models/QuizAttempt');
 const Member = require('../models/Member');
 const { buildQuiz, scoreQuiz, SUBJECTS, QUIZ_CATALOG } = require('../services/social/quizBank');
 const { authorizeAccount } = require('../services/userAuth');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 
 const wrap = (fn) => (req, r) => fn(req, r).catch((e) => { console.error('quiz error:', e); r.status(500).json({ message: 'Server Error' }); });
 
@@ -37,7 +38,7 @@ async function nextCertificateId() {
 }
 
 function verificationUrl(certificateId) {
-  const frontend = (process.env.FRONTEND_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
+  const frontend = canonicalSiteUrl(process.env.FRONTEND_URL);
   return `${frontend}/LearningCertificateVerify?code=${encodeURIComponent(certificateId)}`;
 }
 

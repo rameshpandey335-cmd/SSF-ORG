@@ -3,9 +3,10 @@ const crypto = require('crypto');
 const { sendMail, emailConfigured } = require('../services/mailer');
 const Member = require('../models/Member');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 
 const router = express.Router();
-const FRONTEND_URL = (process.env.FRONTEND_URL || process.env.FRONTEND_PUBLIC_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
+const FRONTEND_URL = canonicalSiteUrl(process.env.FRONTEND_URL || process.env.FRONTEND_PUBLIC_URL);
 const emailRecipients = () => String(process.env.EMAIL_USER || '').trim();
 
 const sendResetEmail = async (member, resetToken) => {

@@ -7,6 +7,7 @@ const sequelize = require('../config/database');
 const { Op } = require('sequelize');
 const identity = require('../services/identityService');
 const { sendMail, emailConfigured } = require('../services/mailer');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 
 const adminToken = () => process.env.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-token';
 const requireAdmin = (req, res, next) => {
@@ -158,7 +159,7 @@ router.patch('/admin/member-actions/:id', requireAdmin, async (req, res) => {
       if (['registered_post', 'speed_post', 'hand_delivery', 'email_and_post'].includes(method) && !dispatchReference) return res.status(400).json({ message: 'डाक रसीद/हैंड डिलीवरी प्रमाण का विवरण दर्ज करें।' });
       if (!row.noticeReference) await row.update({ noticeReference: await sequelize.transaction(t => nextNoticeReference(t)) });
       const rawToken = crypto.randomBytes(32).toString('hex');
-      const baseUrl = (process.env.FRONTEND_PUBLIC_URL || 'https://swastiksrijan.org').replace(/\/$/, '');
+      const baseUrl = canonicalSiteUrl(process.env.FRONTEND_PUBLIC_URL);
       const responseUrl = baseUrl + '/Members?notice=' + rawToken;
       const customNotice = String(row.noticeText || '').trim();
       const textBody = [

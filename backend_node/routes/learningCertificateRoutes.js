@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const LearningCertificate = require('../models/LearningCertificate');
 const Member = require('../models/Member');
+const { canonicalSiteUrl } = require('../services/siteUrl');
 
 const getAdminToken = () => process.env.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-token';
 const requireAdminAuth = (req,res,next) => {
@@ -52,7 +53,7 @@ router.patch('/admin/learning-certificates/:id/approve', requireAdminAuth, async
     const now=new Date();
     const certificateId='SSF-LCERT-'+String(now.getFullYear())+'-'+String(count+1).padStart(5,'0');
     await record.update({status:'issued',certificateId,certificateIssuedAt:now});
-    const frontend=(process.env.FRONTEND_URL||'https://swastiksrijan.org').replace(/\/$/,'');
+    const frontend=canonicalSiteUrl(process.env.FRONTEND_URL);
     res.json({status:'success',certificateId,verificationUrl:frontend+'/LearningCertificateVerify?code='+encodeURIComponent(certificateId),issuedAt:now});
   } catch(error){ console.error(error); res.status(500).json({message:'Server Error'}); }
 });
