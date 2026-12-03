@@ -74,7 +74,7 @@ async function readFolder(client, path, direction, { days, limit, department }) 
   const lock = await client.getMailboxLock(path);
   try {
     const since = new Date(Date.now() - days * 86400000);
-    const uids = await client.search({ since });
+    const uids = await client.search({ since }, { uid: true });
     if (!uids || !uids.length) return { rows, errors };
     // Gmail UIDs grow with arrival, so the tail is the newest mail in the window.
     const selected = uids.slice(-limit);
