@@ -86,6 +86,8 @@ async function readFolder(client, path, direction, { days, limit, department }) 
         const from = firstAddress(parsed.from && parsed.from.value);
         const labels = Array.from(msg.labels || []).map((label) => String(label).toLowerCase());
         if (labels.includes('\\draft') || labels.includes('\\spam') || labels.includes('\\trash')) continue;
+        const labelDepartment = Array.from(msg.labels || [])
+          .find((label) => /^0[1-8] - |^Legacy |^SSF |^Transaction/i.test(String(label)) && !/Subscriptions/i.test(String(label))) || '';
         const fromEmail = (from.email || '').toLowerCase();
         const isSent = labels.includes('\\sent') || (!!fromEmail && fromEmail === String(process.env.GMAIL_USER || '').toLowerCase());
         const dir = classified ? (isSent ? 'outward' : 'inward') : direction;
@@ -112,7 +114,7 @@ async function readFolder(client, path, direction, { days, limit, department }) 
         const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
         rows.push({
           direction: dir,
-          department: department !== undefined ? department : (classified ? path : ''),
+          department: department === undefined ? (classified ? path : '') : (labelDepartment || department),
           messageId,
           date: date instanceof Date ? date.toISOString() : String(date),
           sentAt: dir === 'outward' ? dateObj.toISOString() : null,
