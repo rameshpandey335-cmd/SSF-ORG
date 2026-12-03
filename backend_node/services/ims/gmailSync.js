@@ -60,10 +60,16 @@ async function readFolder(client, path, direction, { days, limit }) {
         const to = addressList(toList);
         const cc = addressList(parsed.cc && parsed.cc.value);
         const bcc = addressList(parsed.bcc && parsed.bcc.value);
-        const date = parsed.date || (msg.envelope && msg.envelope.date) || msg.internalDate || new Date();
+        const parsedDate = parsed.date || (msg.envelope && msg.envelope.date) || new Date();
+        const date = msg.internalDate || parsedDate;
+        const dateObj = date instanceof Date ? date : new Date(date);
+        if (Number.isNaN(dateObj.getTime()) || dateObj < since) continue;
         const subject = String(parsed.subject || (msg.envelope && msg.envelope.subject) || '(no subject)').slice(0, 500);
         const messageId = String(parsed.messageId || (msg.envelope && msg.envelope.messageId) || `imap-${direction}-${msg.uid}@ssf.local`).slice(0, 998);
         const threadId = msg.threadId ? String(msg.threadId) : '';
+        const lowerTo = to.toLowerCase();
+        const lowerSubject = subject.toLowerCase();
+        if (lowerTo.includes('unsubscribe') || lowerSubject === 'unsubscribe' || lowerSubject.startsWith('unsubscribe')) continue;
         const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
         rows.push({
           direction,
@@ -97,7 +103,7 @@ async function readFolder(client, path, direction, { days, limit }) {
   return { rows, errors };
 }
 
-async function syncGmail({ days = 30, limit = 200, dryRun = false } = {}) {
+async function syncGmail({ days = 3650, limit = 200, dryRun = false } = {}) {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
   if (!user || !pass) {
@@ -176,7 +182,7 @@ function startGmailSyncLoop() {
   if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return;
   if (String(process.env.GMAIL_SYNC_AUTOSTART || 'true').toLowerCase() === 'false') return;
 
-  const days = Math.max(1, Number(process.env.GMAIL_SYNC_DAYS) || 30);
+  const days = Math.max(1, Number(process.env.GMAIL_SYNC_DAYS) || 3650);
   const limit = Math.min(200, Math.max(1, Number(process.env.GMAIL_SYNC_LIMIT) || 200));
   const run = () => syncGmailSafe({ days, limit })
     .then((result) => {

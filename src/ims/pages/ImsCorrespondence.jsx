@@ -183,7 +183,7 @@ export default function ImsCorrespondence() {
   const syncGmail = async () => {
     setGmailSyncing(true); setErr(''); setGmailImportSummary(''); setGmailImportErrors([]);
     try {
-      const result = await ims.corrGmailSync({ days: 30, limit: 200 });
+      const result = await ims.corrGmailSync({ days: 3650, limit: 200 });
       if (result.busy) {
         setGmailImportSummary(lang === 'hi' ? 'Gmail सिंक पहले से चल रहा है — थोड़ी देर बाद देखें।' : 'Gmail sync is already running — check again shortly.');
         return;
