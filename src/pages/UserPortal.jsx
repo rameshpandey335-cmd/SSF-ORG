@@ -99,6 +99,9 @@ const FORM_SOURCE_LABELS = {
   internship: "Internship",
   contact: "Contact",
   complaint: "Complaint / Grievance",
+  governance: "Governance Verification",
+  training: "Training Registration",
+  learning: "Learning Certificate",
 };
 const tabFromHash = () => {
   const raw = String(window.location.hash || "").replace(/^#/, "").toLowerCase();

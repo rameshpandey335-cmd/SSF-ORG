@@ -16,6 +16,9 @@ mem.public.registerEnum('enum_Volunteers_status', ['pending', 'changes_requested
 mem.public.registerEnum('enum_InternshipApplications_status', ['pending', 'reviewed', 'selected', 'completed', 'rejected']);
 mem.public.registerEnum('enum_ContactMessages_status', ['new', 'contacted', 'closed']);
 mem.public.registerEnum('enum_Complaints_status', ['received', 'under_review', 'awaiting_information', 'resolved', 'closed']);
+mem.public.registerEnum('enum_GovernanceVerifications_requestType', ['existing_member', 'office_bearer']);
+mem.public.registerEnum('enum_GovernanceVerifications_status', ['pending', 'verified', 'changes_requested', 'rejected']);
+mem.public.registerEnum('enum_LearningCertificates_status', ['requested', 'approved', 'rejected', 'issued']);
 let rewritingDonors = false;
 mem.public.interceptQueries((sql) => {
   if (sql.includes('pg_enum') && /typname='enum_/.test(sql)) return [];
@@ -47,9 +50,12 @@ async function main() {
   const InternshipApplication = require('../models/InternshipApplication');
   const ContactMessage = require('../models/ContactMessage');
   const Complaint = require('../models/Complaint');
+  const GovernanceVerification = require('../models/GovernanceVerification');
+  const TrainingRegistration = require('../models/TrainingRegistration');
+  const LearningCertificate = require('../models/LearningCertificate');
   const { models } = require('../models/ims');
 
-  for (const m of [Interest, Member, Volunteer, Donor, InternshipApplication, ContactMessage, Complaint]) {
+  for (const m of [Interest, Member, Volunteer, Donor, InternshipApplication, ContactMessage, Complaint, GovernanceVerification, TrainingRegistration, LearningCertificate]) {
     await m.sync({ force: true });
   }
   await models.ImsSubmissionNote.sync({ force: true });

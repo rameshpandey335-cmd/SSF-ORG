@@ -18,6 +18,9 @@ const Donor = require('../../models/Donor');
 const InternshipApplication = require('../../models/InternshipApplication');
 const ContactMessage = require('../../models/ContactMessage');
 const Complaint = require('../../models/Complaint');
+const GovernanceVerification = require('../../models/GovernanceVerification');
+const TrainingRegistration = require('../../models/TrainingRegistration');
+const LearningCertificate = require('../../models/LearningCertificate');
 
 const FOLLOW_UP = ['new', 'contacted', 'follow_up', 'closed'];
 
@@ -73,6 +76,27 @@ const SOURCES = {
     detail: (r) => [r.reference, r.category, r.subject].filter(Boolean).join(' — '),
     fields: ['reference', 'fullName', 'email', 'phone', 'category', 'subject', 'description', 'status'],
   },
+  governance: {
+    label: { en: 'Governance Verification', hi: 'शासन सत्यापन' },
+    model: GovernanceVerification,
+    name: (r) => r.fullName,
+    detail: (r) => [r.requestType, r.designation, r.requestedChanges].filter(Boolean).join(' — '),
+    fields: ['fullName', 'email', 'phone', 'memberId', 'designation', 'requestType', 'requestedChanges', 'status', 'adminNote'],
+  },
+  training: {
+    label: { en: 'Training Registration', hi: 'प्रशिक्षण पंजीकरण' },
+    model: TrainingRegistration,
+    name: (r) => r.fullName,
+    detail: (r) => [r.programme, r.participantGroup, r.city].filter(Boolean).join(' — '),
+    fields: ['registrationNo', 'fullName', 'email', 'mobile', 'programme', 'participantGroup', 'city', 'state', 'status', 'message'],
+  },
+  learning: {
+    label: { en: 'Learning Certificate', hi: 'लर्निंग प्रमाणपत्र' },
+    model: LearningCertificate,
+    name: (r) => r.learnerName,
+    detail: (r) => [r.courseTitle, r.completionPercent != null ? `${r.completionPercent}%` : ''].filter(Boolean).join(' — '),
+    fields: ['learnerName', 'learnerEmail', 'courseTitle', 'completionPercent', 'status', 'reviewNote'],
+  },
 };
 
 const SOURCE_TYPES = Object.keys(SOURCES);
@@ -89,8 +113,8 @@ function normalise(sourceType, row) {
     sourceType,
     sourceId: String(plain.id),
     name: src.name(plain) || '(no name)',
-    email: plain.email || '',
-    phone: plain.phone || '',
+    email: plain.email || plain.learnerEmail || '',
+    phone: plain.phone || plain.mobile || '',
     detail: src.detail(plain) || '',
     status: plain.status || '',
     createdAt: plain.createdAt || null,
