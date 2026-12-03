@@ -8,11 +8,16 @@
 const nodemailer = require('nodemailer');
 
 const brevoKey = () => String(process.env.BREVO_API_KEY || '').trim();
-const fromEmail = () => String(process.env.EMAIL_FROM || process.env.EMAIL_USER || 'swastiksrijanfoundation@gmail.com').trim();
+// Gmail sync already keeps an app password in GMAIL_USER/GMAIL_APP_PASSWORD.
+// Reuse it when the dedicated mailer vars are absent so password reset and
+// other transactional mail do not silently become "not configured".
+const gmailUser = () => String(process.env.EMAIL_USER || process.env.GMAIL_USER || '').trim();
+const gmailPass = () => String(process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || '').trim();
+const fromEmail = () => String(process.env.EMAIL_FROM || gmailUser() || 'swastiksrijanfoundation@gmail.com').trim();
 const fromName = () => String(process.env.EMAIL_FROM_NAME || 'Swastik Srijan Foundation').trim();
 
 function emailConfigured() {
-  return Boolean(brevoKey() || (process.env.EMAIL_USER && process.env.EMAIL_PASS));
+  return Boolean(brevoKey() || (gmailUser() && gmailPass()));
 }
 
 // "Name" <a@b.com>  |  a@b.com  ->  { name, email }
@@ -58,8 +63,8 @@ async function sendViaBrevo(opts) {
 }
 
 async function sendViaGmail(opts) {
-  const user = process.env.EMAIL_USER;
-  const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: process.env.EMAIL_PASS } });
+  const user = gmailUser();
+  const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user, pass: gmailPass() } });
   return transporter.sendMail({
     from: opts.from || `"${fromName()}" <${user}>`,
     to: opts.to,
@@ -77,7 +82,7 @@ async function deliver(opts) {
       return { ok: true, provider: 'brevo', id: out && out.messageId };
     } catch (e) {
       console.error('⚠️ Brevo send failed:', e.message);
-      if (!(process.env.EMAIL_USER && process.env.EMAIL_PASS)) throw e;
+      if (!(gmailUser() && gmailPass())) throw e;
       console.warn('↩️ Brevo failed, falling back to Gmail SMTP');
     }
   }
