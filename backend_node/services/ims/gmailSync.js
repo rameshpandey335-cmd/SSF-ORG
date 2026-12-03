@@ -4,6 +4,7 @@ const gmailImport = require('./gmailImport');
 
 const INBOX = 'INBOX';
 const SENT_FALLBACK = '[Gmail]/Sent Mail';
+const ALL_FALLBACK = '[Gmail]/All Mail';
 const OFFICE_FOLDERS = [
   '01 - Government & Departments',
   '02 - Companies & CSR',
@@ -55,7 +56,18 @@ async function findSentMailbox(client) {
   }
 }
 
-async function readFolder(client, path, direction, { days, limit }) {
+async function findAllMailbox(client) {
+  try {
+    const mailboxes = await client.list();
+    const all = mailboxes.find((box) => String(box.specialUse || '').toLowerCase().includes('\\all'))
+      || mailboxes.find((box) => /all mail/i.test(box.path || ''));
+    return all ? all.path : ALL_FALLBACK;
+  } catch {
+    return ALL_FALLBACK;
+  }
+}
+
+async function readFolder(client, path, direction, { days, limit, department }) {
   const rows = [];
   const errors = [];
   const classified = direction == null;
@@ -100,7 +112,7 @@ async function readFolder(client, path, direction, { days, limit }) {
         const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
         rows.push({
           direction: dir,
-          department: classified ? path : '',
+          department: department !== undefined ? department : (classified ? path : ''),
           messageId,
           date: date instanceof Date ? date.toISOString() : String(date),
           sentAt: dir === 'outward' ? dateObj.toISOString() : null,
@@ -158,9 +170,10 @@ async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
   const sample = [];
   try {
     let plan = [];
+    let existing = new Set();
     try {
       const mailboxes = await client.list();
-      const existing = new Set(mailboxes.map((box) => box.path));
+      existing = new Set(mailboxes.map((box) => box.path));
       const requested = String(process.env.GMAIL_SYNC_FOLDERS || '')
         .split(',').map((path) => path.trim()).filter(Boolean);
       const desired = requested.length ? requested : OFFICE_FOLDERS;
@@ -169,20 +182,22 @@ async function syncGmail({ days = 3650, limit = 500, dryRun = false } = {}) {
       plan = [];
     }
     const sentPath = await findSentMailbox(client);
-    const sentDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_SENT_DAYS) || 90));
-    const inboxDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_INBOX_DAYS) || 30));
-    if (!plan.length) {
-      plan = [[INBOX, 'inward', inboxDays], [sentPath, 'outward', sentDays]];
+    const allPath = await findAllMailbox(client);
+    const recentDays = Math.min(days, Math.max(1, Number(process.env.GMAIL_RECENT_DAYS) || 30));
+    if (!existing.has(allPath)) {
+      // All Mail can be hidden in some accounts.
+      plan = [[INBOX, 'inward', recentDays, ''], [sentPath, 'outward', recentDays, '']];
+    } else if (!plan.length) {
+      plan = [[allPath, null, recentDays, '']];
     } else {
-      // New sent/received mail can be unlabelled, so read a recent window too.
+      // New sent/received mail can be unlabelled; All Mail has both.
       const planned = new Set(plan.map(([path]) => path));
-      if (!planned.has(sentPath)) plan.push([sentPath, 'outward', sentDays]);
-      if (!planned.has(INBOX)) plan.push([INBOX, 'inward', inboxDays]);
+      if (!planned.has(allPath)) plan.push([allPath, null, recentDays, '']);
     }
 
-    for (const [path, direction, folderDays] of plan) {
+    for (const [path, direction, folderDays, folderDepartment] of plan) {
       try {
-        const part = await readFolder(client, path, direction, { days: folderDays || days, limit });
+        const part = await readFolder(client, path, direction, { days: folderDays || days, limit, department: folderDepartment });
         folders.push(path);
         folderErrors.push(...part.errors);
         scanned += part.rows.length;
