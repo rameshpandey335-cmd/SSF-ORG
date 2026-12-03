@@ -263,6 +263,7 @@ export default function ImsCorrespondence() {
           filters={filters} setFilters={setFilters} page={page} setPage={setPage} pageSize={pageSize}
           onView={openReplies} onEdit={(r) => setDrawer({ mode: 'edit', initial: r })} onClose={closeRecord}
           onReply={(r) => setDrawer({ mode: 'create', initial: { direction: 'inward', linkedOutwardId: r.id, linkedOutwardRef: r.referenceNo || r.recordId, department: r.department || r.recipient || '', subject: `Re: ${r.subject || ''}` } })}
+          onUpdated={refresh} onError={setErr}
           onArchive={async (r) => {
             if (!confirm(`${lang === 'hi' ? 'हटाएँ / संग्रह करें' : 'Delete / Archive'}: ${r.referenceNo || r.recordId}?`)) return;
             try { await ims.archive('communications', r.id); refresh(); } catch (e) { setErr(e.message); }
@@ -318,8 +319,36 @@ function Dashboard({ stats, onOpen, lang }) {
 }
 
 // ---- Register table + filters ---------------------------------------------
-function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pageSize, onView, onEdit, onReply, onClose, onArchive }) {
+function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pageSize, onView, onEdit, onReply, onClose, onArchive, onUpdated, onError }) {
   const L = (en, hi) => (lang === 'hi' ? hi : en);
+  const [savingId, setSavingId] = useState(null);
+  const selectCls = 'w-full max-w-[150px] rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 focus:border-[#12345A] focus:outline-none disabled:opacity-50';
+  const quickUpdate = async (row, patch) => {
+    setSavingId(row.id);
+    try {
+      const payload = { ...patch };
+      if (patch.status === 'closed') {
+        payload.closedAt = new Date().toISOString();
+        payload.closureRemarks = row.closureRemarks || 'Closed from register';
+        payload.followUpStatus = 'closed';
+        payload.actionStatus = 'completed';
+        if (row.replyStatus === 'awaiting_reply') payload.replyStatus = 'reply_received';
+      }
+      if (patch.status === 'active') {
+        payload.closedAt = null;
+        payload.closureRemarks = '';
+      }
+      if (patch.followUpStatus === 'due' && !row.followUpDate) {
+        payload.followUpDate = new Date().toISOString().slice(0, 10);
+      }
+      await ims.update('communications', row.id, payload);
+      if (onUpdated) onUpdated();
+    } catch (e) {
+      if (onError) onError(e.message || 'Update failed');
+    } finally {
+      setSavingId(null);
+    }
+  };
   const set = (k, v) => { setPage(0); setFilters((f) => ({ ...f, [k]: v })); };
   const setYear = (year) => {
     const end = year === new Date().getFullYear() ? new Date().toISOString().slice(0, 10) : `${year}-12-31`;
@@ -337,6 +366,10 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
   return (
     <>
       <Card className="mb-3 p-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{L('Filters (optional)', 'फ़िल्टर (वैकल्पिक)')}</span>
+          <span className="text-[11px] text-slate-400">{L('Leave empty to show all', 'खाली = सभी दिखाएँ')}</span>
+        </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
           <input value={filters.search} onChange={(e) => set('search', e.target.value)}
             placeholder={lang === 'hi' ? 'संदर्भ / विभाग / विषय / ईमेल खोजें' : 'Search reference / dept / subject / email'}
@@ -372,8 +405,11 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
       {rows && rows.length === 0 && <Card><Empty /></Card>}
       {rows && rows.length > 0 && (
         <Card className="overflow-hidden">
+          <div className="border-b border-slate-100 bg-slate-50 px-4 py-2 text-xs text-slate-500">
+            {L('Latest date first. S.No. is the row number; Reference No. is permanent. Change Direction, Record Status, Delivery, Reply, Follow-up or Action Status directly from the dropdowns.', 'नवीनतम दिनांक पहले। S.No. पंक्ति संख्या है; Reference No. स्थायी है। दिशा, रिकॉर्ड स्थिति, डिलीवरी, उत्तर, अनुसरण या कार्य स्थिति सीधे ड्रॉपडाउन से बदलें।')}
+          </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1180px] text-sm">
+            <table className="w-full min-w-[1500px] text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500">
                   <th className="px-3 py-2.5 font-semibold">S.No.</th>
@@ -381,15 +417,16 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                   <th className="px-3 py-2.5 font-semibold">File No.</th>
                   <th className="px-3 py-2.5 font-semibold">Date</th>
                   <th className="px-3 py-2.5 font-semibold">Direction</th>
-                  <th className="px-3 py-2.5 font-semibold">Record</th>
+                  <th className="px-3 py-2.5 font-semibold">Record Status</th>
                   <th className="px-3 py-2.5 font-semibold">Department / Organization</th>
                   <th className="px-3 py-2.5 font-semibold">From Email</th>
                   <th className="px-3 py-2.5 font-semibold">To Email</th>
                   <th className="px-3 py-2.5 font-semibold">Subject</th>
                   <th className="px-3 py-2.5 font-semibold">Mode</th>
-                  <th className="px-3 py-2.5 font-semibold">Status</th>
-                  <th className="px-3 py-2.5 font-semibold">Reply Status</th>
+                  <th className="px-3 py-2.5 font-semibold">Delivery</th>
+                  <th className="px-3 py-2.5 font-semibold">Reply</th>
                   <th className="px-3 py-2.5 font-semibold">Follow-up</th>
+                  <th className="px-3 py-2.5 font-semibold">Action Status</th>
                   <th className="px-3 py-2.5 font-semibold">Linked Reference</th>
                   <th className="px-3 py-2.5 font-semibold text-right">Action</th>
                 </tr>
@@ -401,16 +438,45 @@ function Register({ rows, total, lang, t, filters, setFilters, page, setPage, pa
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.referenceNo || r.recordId}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-slate-600">{r.fileNo || '—'}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.correspondenceDate || '—'}</td>
-                    <td className="px-3 py-2.5"><Badge status={r.direction} label={labelOf(DIRECTION, r.direction, lang)} /></td>
-                    <td className="px-3 py-2.5"><Badge status={r.status} label={r.status || 'active'} /></td>
+                    <td className="px-3 py-2.5">
+                      <select value={r.direction || 'outward'} onChange={(e) => quickUpdate(r, { direction: e.target.value })} disabled={savingId === r.id} className={selectCls} title={L('Change direction', 'दिशा बदलें')}>
+                        {DIRECTION.map(([v, en, hi]) => <option key={v} value={v}>{lang === 'hi' ? hi : en}</option>)}
+                      </select>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <select value={r.status || 'active'} onChange={(e) => quickUpdate(r, { status: e.target.value })} disabled={savingId === r.id} className={selectCls}>
+                        <option value="active">{L('Active', 'सक्रिय')}</option>
+                        <option value="closed">{L('Closed', 'बंद')}</option>
+                      </select>
+                    </td>
                     <td className="px-3 py-2.5 text-slate-700">{r.department || r.recipient || '—'}</td>
                     <td className="px-3 py-2.5 text-slate-600">{from(r)}</td>
                     <td className="px-3 py-2.5 text-slate-600">{to(r)}</td>
                     <td className="max-w-[280px] px-3 py-2.5 text-slate-700"><span className="line-clamp-2">{r.subject || '—'}</span></td>
                     <td className="px-3 py-2.5 text-slate-600">{labelOf(MODES, r.mode, lang)}</td>
-                    <td className="px-3 py-2.5"><Badge status={r.deliveryStatus} label={labelOf(DELIVERY, r.deliveryStatus, lang)} /></td>
-                    <td className="px-3 py-2.5"><Badge status={r.replyStatus} label={labelOf(REPLY, r.replyStatus, lang)} /></td>
-                    <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">{r.followUpDate || '—'}</td>
+                    <td className="px-3 py-2.5">
+                      <select value={r.deliveryStatus || (r.direction === 'outward' ? 'sent' : 'not_applicable')} onChange={(e) => quickUpdate(r, { deliveryStatus: e.target.value })} disabled={savingId === r.id} className={selectCls}>
+                        {DELIVERY.map(([v, en, hi]) => <option key={v} value={v}>{lang === 'hi' ? hi : en}</option>)}
+                      </select>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <select value={r.replyStatus || 'not_required'} onChange={(e) => quickUpdate(r, { replyStatus: e.target.value })} disabled={savingId === r.id} className={selectCls}>
+                        {REPLY.map(([v, en, hi]) => <option key={v} value={v}>{lang === 'hi' ? hi : en}</option>)}
+                      </select>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">
+                      <div className="flex flex-col gap-1">
+                        <select value={r.followUpStatus || 'not_due'} onChange={(e) => quickUpdate(r, { followUpStatus: e.target.value })} disabled={savingId === r.id} className={selectCls}>
+                          {FOLLOWUP.map(([v, en, hi]) => <option key={v} value={v}>{lang === 'hi' ? hi : en}</option>)}
+                        </select>
+                        <span className="text-[10px] text-slate-400">{r.followUpDate || '—'}</span>
+                      </div>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <select value={r.actionStatus || 'pending'} onChange={(e) => quickUpdate(r, { actionStatus: e.target.value })} disabled={savingId === r.id} className={selectCls}>
+                        {ACTION_STATUS.map(([v, en, hi]) => <option key={v} value={v}>{lang === 'hi' ? hi : en}</option>)}
+                      </select>
+                    </td>
                     <td className="whitespace-nowrap px-3 py-2.5 text-slate-600">
                       {r.direction === 'outward'
                         ? (r.replyCount ? `${r.replyCount} ${lang === 'hi' ? 'उत्तर' : 'replies'}` : '—')
