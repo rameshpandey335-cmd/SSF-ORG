@@ -92,6 +92,7 @@ export default function ImsCorrespondence() {
   const [replies, setReplies] = useState(null);
   const gmailFileRef = useRef(null);
   const [gmailImporting, setGmailImporting] = useState(false);
+  const [gmailSyncing, setGmailSyncing] = useState(false);
   const [gmailImportSummary, setGmailImportSummary] = useState('');
   const [gmailImportErrors, setGmailImportErrors] = useState([]);
 
@@ -179,6 +180,25 @@ export default function ImsCorrespondence() {
     finally { setGmailImporting(false); }
   };
 
+  const syncGmail = async () => {
+    setGmailSyncing(true); setErr(''); setGmailImportSummary(''); setGmailImportErrors([]);
+    try {
+      const result = await ims.corrGmailSync({ days: 30, limit: 200 });
+      if (result.busy) {
+        setGmailImportSummary(lang === 'hi' ? 'Gmail सिंक पहले से चल रहा है — थोड़ी देर बाद देखें।' : 'Gmail sync is already running — check again shortly.');
+        return;
+      }
+      const errors = [
+        ...(Array.isArray(result.errors) ? result.errors : []),
+        ...(Array.isArray(result.folderErrors) ? result.folderErrors : []),
+      ];
+      setGmailImportSummary(`Gmail sync: ${result.scanned || 0} scanned, ${result.inserted || 0} added, ${result.skipped || 0} duplicates skipped, ${result.failed || 0} failed.`);
+      setGmailImportErrors(errors);
+      refresh();
+    } catch (e) { setErr(e.message || 'Gmail sync failed.'); }
+    finally { setGmailSyncing(false); }
+  };
+
   const openReplies = async (row) => {
     setViewing(row); setReplies(null);
     try { const d = await ims.corrReplies(row.id); setReplies(d.replies || []); } catch { setReplies([]); }
@@ -202,6 +222,9 @@ export default function ImsCorrespondence() {
         title={lang === 'hi' ? 'पत्राचार एवं संचार प्रबंधन' : 'Correspondence & Communication Management'}
         subtitle={lang === 'hi' ? 'एक ही मास्टर सिस्टम में जावक एवं आवक पत्राचार' : 'One master system for all outward and inward correspondence'}
         actions={<>
+          <Button icon="RefreshCw" variant="ghost" disabled={gmailSyncing} onClick={syncGmail}>
+            {gmailSyncing ? (lang === 'hi' ? 'सिंक हो रहा है…' : 'Syncing…') : (lang === 'hi' ? 'Gmail सिंक' : 'Sync Gmail')}
+          </Button>
           <input ref={gmailFileRef} type="file" accept=".json,application/json" className="hidden" onChange={importGmailFile} />
           <Button icon="Upload" variant="ghost" disabled={gmailImporting} onClick={() => gmailFileRef.current?.click()}>
             {gmailImporting ? (lang === 'hi' ? 'आयात हो रहा है…' : 'Importing…') : (lang === 'hi' ? 'Gmail डेटा आयात' : 'Import Gmail Data')}

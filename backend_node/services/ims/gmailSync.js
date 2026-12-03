@@ -1,0 +1,195 @@
+const { ImapFlow } = require('imapflow');
+const { simpleParser } = require('mailparser');
+const gmailImport = require('./gmailImport');
+
+const INBOX = 'INBOX';
+const SENT_FALLBACK = '[Gmail]/Sent Mail';
+let running = false;
+let timer = null;
+
+const htmlToText = (html) => String(html || '')
+  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/gi, ' ')
+  .replace(/&amp;/gi, '&')
+  .replace(/&lt;/gi, '<')
+  .replace(/&gt;/gi, '>')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const addressList = (value) => (Array.isArray(value) ? value : [])
+  .map((item) => item && item.address)
+  .filter(Boolean)
+  .join(', ');
+
+const firstAddress = (value) => {
+  const list = Array.isArray(value) ? value : [];
+  const first = list.find((item) => item && item.address) || {};
+  return { name: first.name || '', email: first.address || '' };
+};
+
+async function findSentMailbox(client) {
+  try {
+    const mailboxes = await client.list();
+    const sent = mailboxes.find((box) => String(box.specialUse || '').toLowerCase().includes('\\sent'))
+      || mailboxes.find((box) => /sent/i.test(box.path || '') && !/draft/i.test(box.path || ''));
+    return sent ? sent.path : SENT_FALLBACK;
+  } catch {
+    return SENT_FALLBACK;
+  }
+}
+
+async function readFolder(client, path, direction, { days, limit }) {
+  const rows = [];
+  const errors = [];
+  const lock = await client.getMailboxLock(path);
+  try {
+    const since = new Date(Date.now() - days * 86400000);
+    const uids = await client.search({ since });
+    if (!uids || !uids.length) return { rows, errors };
+    // Gmail UIDs grow with arrival, so the tail is the newest mail in the window.
+    const selected = uids.slice(-limit);
+    for await (const msg of client.fetch(selected, {
+      envelope: true, source: true, uid: true, threadId: true, internalDate: true,
+    }, { uid: true })) {
+      try {
+        const parsed = await simpleParser(msg.source);
+        const from = firstAddress(parsed.from && parsed.from.value);
+        const toList = (parsed.to && parsed.to.value) || [];
+        const to = addressList(toList);
+        const cc = addressList(parsed.cc && parsed.cc.value);
+        const bcc = addressList(parsed.bcc && parsed.bcc.value);
+        const date = parsed.date || (msg.envelope && msg.envelope.date) || msg.internalDate || new Date();
+        const subject = String(parsed.subject || (msg.envelope && msg.envelope.subject) || '(no subject)').slice(0, 500);
+        const messageId = String(parsed.messageId || (msg.envelope && msg.envelope.messageId) || `imap-${direction}-${msg.uid}@ssf.local`).slice(0, 998);
+        const threadId = msg.threadId ? String(msg.threadId) : '';
+        const body = (parsed.text && parsed.text.trim()) || htmlToText(parsed.html);
+        rows.push({
+          direction,
+          messageId,
+          date: date instanceof Date ? date.toISOString() : String(date),
+          subject,
+          sender: from.name,
+          senderEmail: from.email,
+          recipient: (toList[0] && toList[0].name) || '',
+          recipientEmail: (toList[0] && toList[0].address) || '',
+          toEmails: to,
+          ccEmails: cc,
+          bccEmails: bcc,
+          message: body.slice(0, 12000),
+          gmailThreadId: threadId,
+          gmailUrl: threadId ? `https://mail.google.com/mail/u/0/#all/${encodeURIComponent(threadId)}` : '',
+          attachments: (parsed.attachments || []).slice(0, 30).map((a) => ({
+            name: a.filename || '',
+            type: a.contentType || '',
+            size: a.size || 0,
+          })).filter((a) => a.name),
+        });
+      } catch (error) {
+        errors.push({ folder: path, uid: msg.uid, message: error.message || 'Could not parse message' });
+      }
+      if (rows.length >= limit) break;
+    }
+  } finally {
+    lock.release();
+  }
+  return { rows, errors };
+}
+
+async function syncGmail({ days = 30, limit = 200, dryRun = false } = {}) {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) {
+    const error = new Error('Gmail sync is not configured. Set GMAIL_USER and GMAIL_APP_PASSWORD.');
+    error.status = 400;
+    throw error;
+  }
+
+  const client = new ImapFlow({
+    host: 'imap.gmail.com',
+    port: 993,
+    secure: true,
+    auth: { user, pass },
+    logger: false,
+  });
+  await client.connect();
+
+  const folders = [INBOX];
+  const folderErrors = [];
+  try {
+    const sentPath = await findSentMailbox(client);
+    folders.push(sentPath);
+    const rows = [];
+    for (const [path, direction] of [[INBOX, 'inward'], [sentPath, 'outward']]) {
+      try {
+        const part = await readFolder(client, path, direction, { days, limit });
+        rows.push(...part.rows);
+        folderErrors.push(...part.errors);
+      } catch (error) {
+        folderErrors.push({ folder: path, message: error.message || 'Could not read folder' });
+      }
+    }
+
+    if (dryRun) {
+      return {
+        scanned: rows.length,
+        inserted: 0,
+        skipped: 0,
+        failed: 0,
+        dryRun: true,
+        folders,
+        folderErrors,
+        sample: rows.slice(0, 5).map((row) => ({
+          direction: row.direction,
+          date: row.date,
+          subject: row.subject,
+          senderEmail: row.senderEmail,
+          toEmails: row.toEmails,
+        })),
+      };
+    }
+
+    if (!rows.length) {
+      return { scanned: 0, inserted: 0, skipped: 0, failed: 0, folders, folderErrors };
+    }
+
+    const result = await gmailImport.importReviewed(rows, {});
+    return { ...result, scanned: rows.length, folders, folderErrors };
+  } finally {
+    try { await client.logout(); } catch { /* connection may already be closed */ }
+  }
+}
+
+async function syncGmailSafe(options) {
+  if (running) return { busy: true, scanned: 0, inserted: 0, skipped: 0, failed: 0 };
+  running = true;
+  try {
+    return await syncGmail(options);
+  } finally {
+    running = false;
+  }
+}
+
+function startGmailSyncLoop() {
+  if (timer || process.env.NODE_ENV === 'test') return;
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) return;
+  if (String(process.env.GMAIL_SYNC_AUTOSTART || 'true').toLowerCase() === 'false') return;
+
+  const days = Math.max(1, Number(process.env.GMAIL_SYNC_DAYS) || 30);
+  const limit = Math.min(200, Math.max(1, Number(process.env.GMAIL_SYNC_LIMIT) || 200));
+  const run = () => syncGmailSafe({ days, limit })
+    .then((result) => {
+      if (result && (result.inserted || result.failed || result.folderErrors?.length)) {
+        console.log(`📧 Gmail sync: scanned ${result.scanned || 0}, inserted ${result.inserted || 0}, skipped ${result.skipped || 0}, failed ${result.failed || 0}`);
+      }
+    })
+    .catch((error) => console.error('⚠️ Gmail sync failed:', error.message));
+
+  // Give the first deploy time for a manual dry run, then sync every five minutes.
+  setTimeout(run, 5 * 60 * 1000);
+  timer = setInterval(run, 5 * 60 * 1000);
+  if (timer.unref) timer.unref();
+}
+
+module.exports = { syncGmail, syncGmailSafe, startGmailSyncLoop };

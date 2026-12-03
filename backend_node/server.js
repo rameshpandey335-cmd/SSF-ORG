@@ -549,6 +549,11 @@ async function syncDatabase(attempts = 3) {
             }
             dbSynced = true;
             startEmailRetries();
+            try {
+                require('./services/ims/gmailSync').startGmailSyncLoop();
+            } catch (e) {
+                console.error('⚠️ Gmail sync not started:', e.message);
+            }
             return true;
         } catch (err) {
             console.error(`⚠️ Database sync attempt ${attempt}/${attempts} failed:`, err.message || err);

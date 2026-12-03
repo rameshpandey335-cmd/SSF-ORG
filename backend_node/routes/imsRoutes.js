@@ -407,6 +407,7 @@ router.delete('/ims/contacts/person/:id', wrap(async (req, r) => r.json(await co
 // these endpoints add reference numbering, dashboard, follow-up and reply linking.
 const correspondence = require('../services/ims/correspondence');
 const gmailImport = require('../services/ims/gmailImport');
+const gmailSync = require('../services/ims/gmailSync');
 
 router.get('/ims/correspondence/dashboard', wrap(async (_req, r) => r.json(await correspondence.dashboard())));
 router.get('/ims/correspondence/follow-ups', wrap(async (req, r) => r.json(await correspondence.followUps({ scope: req.query.scope }))));
@@ -429,6 +430,15 @@ router.get('/ims/correspondence', wrap(async (req, r) => r.json(await correspond
 router.post('/ims/correspondence/gmail-import', wrap(async (req, r) => {
   const out = await gmailImport.importReviewed((req.body || {}).records, req);
   r.status(out.failed ? 207 : 200).json(out);
+}));
+// Pull new Gmail messages directly from the configured mailbox (Inbox + Sent).
+// `dryRun` returns the scanned count/sample without writing to the register.
+router.post('/ims/correspondence/gmail-sync', wrap(async (req, r) => {
+  const body = req.body || {};
+  const days = Math.min(3650, Math.max(1, Number(body.days) || 30));
+  const limit = Math.min(200, Math.max(1, Number(body.limit) || 200));
+  const out = await gmailSync.syncGmailSafe({ days, limit, dryRun: !!body.dryRun });
+  r.status(out.busy ? 202 : 200).json(out);
 }));
 
 // ---- Correspondence attachments -------------------------------------------
