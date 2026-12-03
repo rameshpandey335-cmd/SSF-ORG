@@ -32,6 +32,11 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
         if (import.meta.env.VITE_EMAILJS_PUBLIC_KEY) emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
     }, []);
 
+    const supportWhatsAppLink = useMemo(() => {
+        const target = CONTACT_INFO.phones.primary.replace(/[^0-9]/g, "");
+        return `https://wa.me/${target}?text=${encodeURIComponent("I forgot my SSF account password and need a reset link.")}`;
+    }, []);
+
     const adminWhatsAppLink = useMemo(() => {
         const target = CONTACT_INFO.phones.primary.replace(/[^0-9]/g, "");
         const payload = mode === "signup" ? signupData : loginData;
@@ -144,6 +149,7 @@ export default function AuthModal({ open, onClose, onAuthSuccess, initialMode = 
                     <Field label="Registered Email" required><Input required type="email" autoComplete="email" placeholder="you@example.com" value={forgotData.email} onChange={(e) => setForgotData({ email: e.target.value })} /></Field>
                     <SubmitButton busy={status === "submitting"} busyLabel="Sending…"><FaKey /> Send Reset Link</SubmitButton>
                     <button type="button" onClick={showLogin} className="w-full py-2 text-sm font-bold text-[#12345A] inline-flex items-center justify-center gap-2"><FaArrowLeft /> Back to Login</button>
+                    {status === "error" && <a href={supportWhatsAppLink} target="_blank" rel="noreferrer" className="w-full py-2.5 rounded-xl bg-[#25D366] text-white font-bold text-sm inline-flex items-center justify-center gap-2"><FaWhatsapp /> Contact SSF support on WhatsApp</a>}
                 </form> : <form onSubmit={handleSubmit} className="ssf-form">
                     {mode === "signup" && <Field label="Full Name" required><Input required autoComplete="name" placeholder="Your full name" value={signupData.fullName} onChange={(e) => setSignupData(prev => ({ ...prev, fullName: e.target.value }))} /></Field>}
                     <Field label="Email" required><Input required type="email" autoComplete="email" placeholder="you@example.com" value={mode === "signup" ? signupData.email : loginData.email} onChange={(e) => mode === "signup" ? setSignupData(prev => ({ ...prev, email: e.target.value })) : setLoginData(prev => ({ ...prev, email: e.target.value }))} /></Field>

@@ -414,4 +414,22 @@ router.get('/verify/:certId', async (req, res, next) => {
 });
 
 function hashPassword(password) { const salt = crypto.randomBytes(16).toString('hex'); const hash = crypto.scryptSync(password, `${salt}${process.env.AUTH_PEPPER || ''}`, 64).toString('hex'); return `${salt}:${hash}`; }
+// Admin fallback for a member who cannot receive the automatic reset email.
+// The office copies this one-time link and sends it over WhatsApp/phone/email.
+router.post('/admin/members/:id/reset-link', requireAdminAuth, async (req, res) => {
+    try {
+        const member = await Member.findByPk(req.params.id);
+        if (!member) return res.status(404).json({ message: 'Member account not found.' });
+        const rawToken = crypto.randomBytes(32).toString('hex');
+        const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
+        const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
+        await member.update({ resetTokenHash: tokenHash, resetTokenExpiresAt: expiresAt });
+        const link = `${canonicalSiteUrl(process.env.FRONTEND_URL || process.env.FRONTEND_PUBLIC_URL)}/reset-password?token=${encodeURIComponent(rawToken)}`;
+        return res.json({ status: 'success', link, expiresAt, message: 'Reset link created. Copy it and send it to the member; it expires in 30 minutes.' });
+    } catch (error) {
+        console.error('❌ Admin reset-link error:', error);
+        return res.status(500).json({ message: 'Unable to create a password reset link right now.' });
+    }
+});
+
 module.exports = router;

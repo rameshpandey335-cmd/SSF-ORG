@@ -219,7 +219,7 @@ router.delete('/member-profile/:id/photo', requireAccountAuth((req) => req.param
 });
 
 router.get('/admin/members', requireAdminAuth, async (req, res) => {
-    try { const members = await Member.findAll({ attributes: { exclude: ['passwordHash'] }, order: [['createdAt', 'DESC']] }); const includeAccounts = String(req.query.includeAccounts || '').toLowerCase() === 'true'; const visible = includeAccounts ? members : members.filter(member => !isAccountOnly(member)); return res.json(visible.map(member => ({ ...member.toJSON(), profilePhotoPath: publicUploadUrl(member.profilePhotoPath), idDocumentPath: publicUploadUrl(member.idDocumentPath) }))); }
+    try { const members = await Member.findAll({ attributes: { exclude: ['passwordHash', 'resetTokenHash'] }, order: [['createdAt', 'DESC']] }); const includeAccounts = String(req.query.includeAccounts || '').toLowerCase() === 'true'; const visible = includeAccounts ? members : members.filter(member => !isAccountOnly(member)); return res.json(visible.map(member => ({ ...member.toJSON(), profilePhotoPath: publicUploadUrl(member.profilePhotoPath), idDocumentPath: publicUploadUrl(member.idDocumentPath) }))); }
     catch (error) { console.error('❌ Member admin list error:', error); return res.status(500).json({ message: 'Server Error' }); }
 });
 

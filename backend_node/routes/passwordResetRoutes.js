@@ -2,6 +2,7 @@ const express = require('express');
 const crypto = require('crypto');
 const { sendMail, emailConfigured } = require('../services/mailer');
 const Member = require('../models/Member');
+const ContactMessage = require('../models/ContactMessage');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 const { canonicalSiteUrl } = require('../services/siteUrl');
 
@@ -37,7 +38,13 @@ router.post('/forgot-password', async (req, res) => {
         } catch (emailError) {
             await member.update({ resetTokenHash: null, resetTokenExpiresAt: null });
             console.error('❌ Password reset email failed:', emailError.message);
-            return res.status(503).json({ status: 'error', code: 'RESET_EMAIL_NOT_CONFIGURED', message: 'Password reset email service is not configured on the server. Please contact SSF support or try again after the email service is configured.' });
+            // Keep the request visible to the office so an admin can send a
+            // one-time reset link even while the email provider is unavailable.
+            await ContactMessage.create({
+                firstName: 'Password', lastName: 'Reset', email,
+                message: `Password reset requested for ${email}, but the email service could not send the reset link. Please send the member a reset link from the admin portal.`
+            }).catch(() => {});
+            return res.status(503).json({ status: 'error', code: 'RESET_EMAIL_NOT_CONFIGURED', message: 'Password reset email could not be sent right now. Your request has been recorded for SSF support; the office can send you a reset link. Please contact SSF support.' });
         }
         return res.json({ status: 'success', message: 'If an account exists for this email, a password reset link has been sent.' });
     } catch (error) {
