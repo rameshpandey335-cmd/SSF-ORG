@@ -229,6 +229,7 @@ const imsRoutes = require('./routes/imsRoutes');
 const socialRoutes = require('./routes/socialRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const adminDashboardRoutes = require('./routes/adminDashboardRoutes');
+const adminAutomationRoutes = require('./routes/adminAutomationRoutes');
 const accountRoutes = require('./routes/accountRoutes');
 const governanceVerificationRoutes = require('./routes/governanceVerificationRoutes');
 const memberActionRoutes = require('./routes/memberActionRoutes');
@@ -298,6 +299,8 @@ app.use('/api', socialRoutes);
 app.use('/api', quizRoutes);
 // Admin command-centre: KPIs, audit trail, exports.
 app.use('/api', adminDashboardRoutes);
+// Admin control-plane automation health and safe manual triggers.
+app.use('/api', adminAutomationRoutes);
 // Logged-in user self-service: own profile + password.
 app.use('/api', accountRoutes);
 app.use('/api', governanceVerificationRoutes);
@@ -514,6 +517,30 @@ let emailRetryTimer = null;
 
 // Mail written while the provider was missing or down waits in EmailOutbox; this
 // loop sends it as soon as a provider is configured.
+let notificationAutomationTimer = null;
+
+// Reminder alerts are generated from real registers and delivered through the
+// configured channels. Startup does one pass; this loop keeps it current.
+function startNotificationAutomation() {
+    if (notificationAutomationTimer) return;
+    const hours = Math.max(1, Number(process.env.NOTIFICATION_SYNC_HOURS || 6));
+    const tick = async () => {
+        try {
+            const { syncNotifications, deliverNotifications } = require('./services/ims/notifications');
+            const synced = await syncNotifications();
+            const delivered = await deliverNotifications();
+            if (synced?.totalCreated || delivered?.sent || delivered?.failed) {
+                console.log(`🔔 Reminder automation: ${synced?.totalCreated || 0} new, ${delivered?.sent || 0} sent, ${delivered?.failed || 0} failed`);
+            }
+        } catch (error) {
+            console.error('⚠️ Reminder automation skipped:', error.message);
+        }
+    };
+    setTimeout(tick, 5 * 60 * 1000);
+    notificationAutomationTimer = setInterval(tick, hours * 60 * 60 * 1000);
+    if (notificationAutomationTimer.unref) notificationAutomationTimer.unref();
+}
+
 function startEmailRetries() {
     if (emailRetryTimer) return;
     const minutes = Number(process.env.EMAIL_RETRY_MINUTES || 10);
@@ -549,6 +576,7 @@ async function syncDatabase(attempts = 3) {
             }
             dbSynced = true;
             startEmailRetries();
+            startNotificationAutomation();
             try {
                 require('./services/ims/gmailSync').startGmailSyncLoop();
             } catch (e) {

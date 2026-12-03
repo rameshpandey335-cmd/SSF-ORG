@@ -43,6 +43,7 @@ export const NAV = [
       { key: 'resolutions', icon: 'Gavel', resource: 'resolutions' },
       { key: 'actions', icon: 'ListChecks', resource: 'actions' },
       { key: 'notices_cases', icon: 'AlertTriangle', path: '/ims/cases', resource: 'cases' },
+      { key: 'approvals', icon: 'ClipboardCheck', path: '/ims/approvals' },
     ],
   },
   {

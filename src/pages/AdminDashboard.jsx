@@ -9,13 +9,10 @@ import { useState } from "react";
 import {
   FaBars, FaCertificate, FaChartLine, FaClipboardList, FaCog, FaExternalLinkAlt,
   FaHistory, FaIdCard, FaSignOutAlt, FaUserShield, FaUsers, FaTimes, FaGavel,
+  FaHandsHelping, FaSyncAlt,
 } from "react-icons/fa";
-import AdminPortalV2 from "./AdminPortalV2";
-import MemberActionManager from "../components/MemberActionManager";
-import AdminApplicationDashboard from "../components/AdminApplicationDashboard";
-import AdminIdRegister from "../components/dashboard/AdminIdRegister";
 import AdminUserManagement from "../components/AdminUserManagement";
-import AdminLearningCertificates from "../components/AdminLearningCertificates";
+import AdminAutomationHealth from "../components/dashboard/AdminAutomationHealth";
 import { AdminAuditLog, AdminOverview } from "../components/dashboard/AdminOverview";
 import { SectionCard } from "../components/dashboard/DashboardUI";
 import AdminPageHeader from "../components/dashboard/AdminPageHeader";
@@ -26,17 +23,37 @@ import { ENDPOINTS } from "../config/api";
 const TOKEN_KEY = "ssf_admin_token";
 
 const MODULES = [
-  { id: "overview", label: "Dashboard", hint: "Live KPIs & work queue", icon: FaChartLine, crumb: "Overview" },
-  { id: "applications", label: "Applications", hint: "Intake, status & records", icon: FaClipboardList, crumb: "Applications" },
-  { id: "ids", label: "ID Register", hint: "Issued IDs & member register", icon: FaIdCard, crumb: "ID Register" },
-  { id: "people", label: "People & Roles", hint: "Members, volunteers, approvals", icon: FaUsers, crumb: "People & Roles" },
-  { id: "notices", label: "Notice Management", hint: "Notices, replies, hearings & decisions", icon: FaGavel, crumb: "Notice Management" },
+  { id: "overview", label: "Dashboard", hint: "System health & work queue", icon: FaChartLine, crumb: "Overview" },
   { id: "users", label: "User Management", hint: "Accounts & access", icon: FaUserShield, crumb: "User Management" },
-  { id: "learning", label: "Learning Certificates", hint: "Course completions", icon: FaCertificate, crumb: "Learning" },
+  { id: "automation", label: "Automation & Health", hint: "Email retry, reminders, audit", icon: FaSyncAlt, crumb: "Automation & Health" },
   { id: "audit", label: "Audit Log", hint: "Every admin change", icon: FaHistory, crumb: "Audit Log" },
-  { id: "grievances", label: "Complaint & Grievance Register", hint: "View and resolve public complaints", icon: FaClipboardList, crumb: "Grievances" },
   { id: "settings", label: "Settings", hint: "Session, exports & links", icon: FaCog, crumb: "Settings" },
 ];
+
+// Operational records live in SSF OneOffice (IMS). The admin panel links to
+// them instead of re-implementing the same CRUD in a second place.
+const IMS_OPERATIONS = [
+  { id: "approvals", label: "Approvals", hint: "Member & volunteer decisions", href: "/ims/approvals", icon: FaIdCard },
+  { id: "members", label: "Members", hint: "Member 360 & register", href: "/ims/members", icon: FaUsers },
+  { id: "volunteers", label: "Volunteers", hint: "Volunteer network", href: "/ims/r/volunteers", icon: FaHandsHelping },
+  { id: "submissions", label: "Submissions", hint: "All public forms", href: "/ims/submissions", icon: FaClipboardList },
+  { id: "notices", label: "Notices & Cases", hint: "Notice generator", href: "/ims/notice-generator", icon: FaGavel },
+  { id: "certificates", label: "Learning Certificates", hint: "Course completions", href: "/ims/learning-certificates", icon: FaCertificate },
+  { id: "complaints", label: "Complaints", hint: "Grievance register", href: "/ims/complaints", icon: FaClipboardList },
+  { id: "correspondence", label: "Correspondence", hint: "Inward / outward", href: "/ims/correspondence", icon: FaHistory },
+  { id: "reports", label: "Reports", hint: "Registers & reports", href: "/ims/reports", icon: FaChartLine },
+  { id: "funding", label: "Funding & CSR", hint: "Outreach pipeline", href: "/AdminFundingOutreach", icon: FaHandsHelping },
+];
+
+// Old module ids still used by overview cards / bookmarks.
+const IMS_ROUTES = {
+  applications: "/ims/submissions",
+  ids: "/ims/members",
+  people: "/ims/approvals",
+  notices: "/ims/notice-generator",
+  learning: "/ims/learning-certificates",
+  grievances: "/ims/complaints",
+};
 
 export default function AdminDashboard() {
   const [active, setActive] = useState(() => {
@@ -51,10 +68,9 @@ export default function AdminDashboard() {
   };
 
   const open = (id) => {
-    if (id === "grievances") {
-      window.location.assign("/ims/complaints");
-      return;
-    }
+    const imsTarget = IMS_ROUTES[id];
+    if (imsTarget) { window.location.assign(imsTarget); return; }
+    if (!MODULES.some((m) => m.id === id)) return;
     setActive(id);
     sessionStorage.setItem("ssf_admin_module", id);
     setNavOpen(false);
@@ -78,7 +94,7 @@ export default function AdminDashboard() {
                 <div className="relative">
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F7A814]">Swastik Srijan Foundation</p>
                   <h1 className="text-xl font-black mt-1">Admin Command Center</h1>
-                  <p className="text-xs text-white/60 mt-1.5">Full control over applications, people, records and the audit trail.</p>
+                  <p className="text-xs text-white/60 mt-1.5">Access, audit, automation and a clean hand-off to the IMS record system.</p>
                   <div className="mt-4 rounded-2xl bg-white/10 border border-white/10 px-3.5 py-3">
                     <p className="text-[10px] uppercase tracking-widest text-white/60 font-bold">System status</p>
                     <p className="font-black text-sm mt-0.5">Admin session active</p>
@@ -103,8 +119,17 @@ export default function AdminDashboard() {
                 ))}
               </nav>
 
-              <div className="rounded-3xl bg-white border border-[#EAF0F6] shadow-sm p-4 space-y-2">
-                <a href="/AdminFundingOutreach" className="flex items-center justify-between gap-2 rounded-2xl bg-[#12345A] text-white px-4 py-3 text-sm font-black">Funding & CSR Outreach <FaExternalLinkAlt className="text-xs" /></a>
+              <div className="rounded-3xl bg-white border border-[#EAF0F6] shadow-sm p-2.5">
+                <p className="px-3 pt-2 pb-1 text-[10px] font-black uppercase tracking-[0.18em] text-zinc-400">Operations · SSF OneOffice (IMS)</p>
+                {IMS_OPERATIONS.map(({ id, label, hint, href, icon: Icon }) => (
+                  <a key={id} href={href} className="w-full text-left rounded-2xl px-3.5 py-2.5 flex items-start gap-3 text-zinc-700 hover:bg-[#EAF0F6]">
+                    <Icon className="mt-0.5 text-[#176447]" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5 text-sm font-black leading-tight">{label} <FaExternalLinkAlt className="text-[8px] text-zinc-400" /></span>
+                      <span className="block text-[11px] mt-0.5 text-zinc-400">{hint}</span>
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
           </aside>
@@ -145,31 +170,13 @@ export default function AdminDashboard() {
               <AdminOverview onOpenModule={open} />
             </>)}
 
-            {active === "applications" && <AdminApplicationDashboard />}
-
-            {active === "ids" && <AdminIdRegister />}
-
-            {active === "people" && (
-              <div className="space-y-5">
-                <SectionCard eyebrow="People & roles" title="Members, volunteers & approvals" subtitle="Approve applications and issue official ID cards and certificates. Membership approval requires a confirmed fee.">
-                  <AdminPortalV2 />
-                </SectionCard>
-              </div>
-            )}
-
-            {active === "notices" && (
-              <SectionCard eyebrow="Governance & due process" title="Member / Office-bearer Notice Register" subtitle="Create and issue show-cause notices, receive replies, schedule hearings and record committee / General Body proceedings. This is a record workflow; it does not itself authorize removal.">
-                <MemberActionManager token={localStorage.getItem(TOKEN_KEY) || ""} />
-              </SectionCard>
-            )}
-
             {active === "users" && (
               <SectionCard eyebrow="Accounts & access" title="User management" subtitle="Website accounts, roles and account-level administration.">
                 <AdminUserManagement />
               </SectionCard>
             )}
 
-            {active === "learning" && <AdminLearningCertificates />}
+            {active === "automation" && <AdminAutomationHealth />}
 
             {active === "audit" && <AdminAuditLog />}
 

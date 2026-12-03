@@ -145,6 +145,7 @@ export const DICT = {
   reports: { en: 'Reports', hi: 'रिपोर्ट' },
   knowledge: { en: 'Institutional Knowledge', hi: 'संस्थागत ज्ञान' },
   admin: { en: 'Admin', hi: 'प्रशासन' },
+  approvals: { en: 'Approvals', hi: 'अनुमोदन' },
   users_perms: { en: 'Users & Permissions', hi: 'उपयोगकर्ता एवं अनुमतियाँ' },
   settings: { en: 'Settings', hi: 'सेटिंग्स' },
   audit_trail: { en: 'Audit Trail', hi: 'ऑडिट ट्रेल' },
