@@ -17,6 +17,7 @@ const { seedOfficeHistory } = require('../services/ims/officeHistorySeed');
 const { seedAnnualReports, annualReportRegister } = require('../services/ims/annualReportSeed');
 const { seedFinancialYearRegisters } = require('../services/ims/fyRegistersSeed');
 const { universalSearch, meta: searchMeta } = require('../services/ims/search');
+const { backfillCorrespondence } = require('../services/ims/correspondenceBackfill');
 const { volunteerDashboard } = require('../services/ims/volunteerNetwork');
 const { ROLES, DEFAULT_GRANTS } = require('../services/ims/rbac');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
@@ -438,6 +439,9 @@ router.post('/ims/correspondence/gmail-sync', wrap(async (req, r) => {
   const days = Math.min(3650, Math.max(1, Number(body.days) || 30));
   const limit = Math.min(500, Math.max(1, Number(body.limit) || 500));
   const out = await gmailSync.syncGmailSafe({ days, limit, dryRun: !!body.dryRun });
+  if (!body.dryRun && !out.busy) {
+    try { out.backfill = await backfillCorrespondence(); } catch (e) { out.backfillError = e.message; }
+  }
   r.status(out.busy ? 202 : 200).json(out);
 }));
 
