@@ -245,6 +245,41 @@ Events like 'Virasat' (Heritage) encourage creative expression and help in the a
 'विरासत' जैसे कार्यक्रम रचनात्मक अभिव्यक्ति को प्रोत्साहित करते हैं और इसमें शामिल हर बच्चे के चहुंमुखी व्यक्तित्व विकास में मदद करते हैं।`
     }
   }
+,
+  {
+    id: "sonauri-rural-self-employment",
+    title: {
+      en: "Rural Skills to Self-Employment: Mushroom & Cow-Dung-Based Livelihood Guidance",
+      hi: "कौशल विकास से स्वरोजगार तक – मशरूम एवं गोबर आधारित प्रशिक्षण"
+    },
+    date: "Sonauri, Rewa · Programme Update",
+    image: "/images/agriculture.png",
+    short: {
+      en: "A rural training and guidance initiative on mushroom cultivation and cow-dung-based self-employment opportunities in Sonauri, Rewa.",
+      hi: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती एवं गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण और मार्गदर्शन दिया गया।"
+    },
+    full: {
+      en: `Swastik Srijan Foundation Samiti conducted a rural training and guidance initiative in Gram Sonauri, District Rewa, Madhya Pradesh, focusing on mushroom cultivation and cow-dung-based self-employment opportunities.\n\nThe purpose was to introduce practical skills and encourage women, young people and rural families to explore livelihood opportunities using locally available resources. The initiative aims to help communities move beyond only seeking employment and consider ways to create work through their own skills and available resources.\n\nThe Foundation seeks to extend skill development, self-employment guidance and self-reliance initiatives to more rural families.`,
+      hi: `आज ग्राम सोनौरी, जिला रीवा (मध्य प्रदेश) में स्वस्तिक सृजन फाउंडेशन समिति द्वारा ग्रामीण परिवारों के लिए मशरूम की खेती एवं गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण एवं मार्गदर्शन दिया गया।\n\nइस पहल का उद्देश्य महिलाओं, बेटियों, युवाओं और ग्रामीण परिवारों को नए कौशल सिखाकर उन्हें स्वयं का काम शुरू करने के लिए सक्षम बनाना है। संस्था चाहती है कि ग्रामीण परिवार केवल रोजगार की तलाश न करें, बल्कि अपने हुनर और उपलब्ध संसाधनों के माध्यम से रोजगार के नए अवसर स्वयं तैयार कर सकें।\n\nसंस्था का प्रयास है कि अधिक से अधिक परिवारों तक कौशल विकास, स्वरोजगार और आत्मनिर्भरता की पहल पहुँचे।\n\nहमारा विश्वास है — हर व्यक्ति में हुनर है, जरूरत है उसे सही दिशा और अवसर देने की।\n\nस्थान: ग्राम सोनौरी, जिला रीवा, मध्य प्रदेश।\n\nस्वस्तिक सृजन फाउंडेशन समिति · सेवा • समर्पण • समग्र विकास।`
+    }
+  },
+  {
+    id: "ssf-nursery-50-plus-plants",
+    title: {
+      en: "SSF Nursery: An Initiative to Arrange 50+ Plants",
+      hi: "SSF NURSERY – 50+ पौधों की व्यवस्था हेतु पहल"
+    },
+    date: "Rewa · Programme Update",
+    image: "/images/plant.png",
+    short: {
+      en: "An initiative has been taken to make more than 50 plants available for the proposed SSF Nursery. Establishment work is in progress.",
+      hi: "प्रस्तावित SSF नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। नर्सरी की स्थापना की दिशा में कार्य प्रगति पर है।"
+    },
+    full: {
+      en: `Swastik Srijan Foundation Samiti has taken an initiative to arrange more than 50 plants for its proposed nursery. Work toward establishing and organising the nursery is in progress.\n\nThis is a step toward expanding greenery, encouraging environmental responsibility and supporting community participation. The nursery is under development and is not being presented as fully operational at this stage.\n\nA small step toward a greener environment, in the name of nature.`,
+      hi: `स्वस्तिक सृजन फाउंडेशन समिति द्वारा प्रस्तावित नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। नर्सरी की स्थापना की दिशा में कार्य प्रगति पर है।\n\nयह पहल हरियाली के विस्तार, पर्यावरण संरक्षण और प्रकृति के प्रति सामूहिक जिम्मेदारी की भावना को आगे बढ़ाने का एक प्रयास है। नर्सरी की स्थापना का कार्य अभी प्रगति पर है।\n\nहरियाली की ओर एक छोटा कदम, प्रकृति के नाम।\n\nस्वस्तिक सृजन फाउंडेशन समिति।`
+    }
+  }
 ];
 
 export default function Blogs() {
