@@ -82,6 +82,29 @@ export default function OurInitiativesPage() {
       </div>
     </section>
 
+    <section className="bg-[#F7FAF8] px-6 py-14 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="overflow-hidden rounded-[2rem] border border-[#DCE9E1] bg-white shadow-sm">
+          <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
+            <div className="flex min-h-64 flex-col items-center justify-center bg-[#176447] px-7 py-10 text-center text-white">
+              <FaSeedling className="text-5xl text-[#F7A814]" />
+              <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#EAF0F6]">Green Initiative</p>
+              <h2 className="mt-2 text-3xl font-black md:text-4xl">SSF NURSERY</h2>
+              <span className="mt-4 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold">50+ पौधों की व्यवस्था हेतु पहल</span>
+            </div>
+            <div className="flex flex-col justify-center px-7 py-9 md:px-10">
+              <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#176447]">Environment & Sustainability</p>
+              <h3 className="mt-3 text-2xl font-black text-[#12345A] md:text-3xl">हरियाली की दिशा में एक नई पहल</h3>
+              <p className="mt-4 leading-8 text-[#26343D]">स्वस्तिक सृजन फाउंडेशन समिति द्वारा प्रस्तावित नर्सरी की स्थापना की दिशा में 50 से अधिक पौधों की व्यवस्था हेतु पहल की गई है। नर्सरी को विकसित करने और व्यवस्थित रूप से प्रारंभ करने की दिशा में कार्य प्रगति पर है।</p>
+              <p className="mt-4 font-semibold leading-7 text-[#176447]">यह पहल पर्यावरण संरक्षण, हरियाली के विस्तार और प्रकृति के प्रति सामूहिक जिम्मेदारी की भावना को आगे बढ़ाने का एक प्रयास है।</p>
+              <p className="mt-5 border-t border-[#EAF0F6] pt-4 text-sm font-bold text-[#12345A]">हरियाली की ओर एक छोटा कदम, प्रकृति के नाम।</p>
+              <p className="mt-2 text-sm font-extrabold text-[#12345A]">स्वस्तिक सृजन फाउंडेशन समिति</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section className="bg-[#EAF0F6] px-6 py-14 md:py-20"><div className="mx-auto max-w-6xl">
       <div className="mb-12 max-w-3xl"><p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#12345A]">What We Do</p><h2 className="mt-2 text-3xl font-black md:text-4xl">A clear view of our initiatives</h2><p className="mt-4 text-lg leading-8 text-[#26343D]">Our initiatives reflect the Foundation’s broad registered objectives while presenting current public-facing work in a clear and responsible way. The scope of any particular activity depends on resources, volunteers, partnerships and local requirements.</p></div>
       <div className="grid gap-6 md:grid-cols-2">{initiatives.map((item) => { const Icon = item.icon; return <article id={item.anchor} key={item.title} className={`scroll-mt-28 group rounded-3xl border p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${item.featured ? 'border-[#F7A814]/35 bg-[#EAF0F6] md:col-span-2' : 'border-[#EAF0F6] bg-white'}`}><div className="flex items-start gap-5"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#12345A] text-2xl text-white shadow-md"><Icon /></div><div className="min-w-0 flex-1"><div className="mb-2 flex flex-wrap items-center gap-2"><h3 className="text-xl font-black md:text-2xl">{item.title}</h3><span className="rounded-full bg-[#EAF0F6] px-3 py-1 text-xs font-bold text-[#26343D]">{item.tag}</span></div><p className="leading-7 text-[#26343D]">{item.description}</p><ul className="mt-5 grid gap-2 sm:grid-cols-2">{item.points.map((point) => <li key={point} className="flex gap-2 text-sm font-semibold text-[#26343D]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#176447]" />{point}</li>)}</ul>{item.link && <Link to={item.link} className="mt-6 inline-flex items-center gap-2 font-extrabold text-[#12345A] hover:text-[#12345A]">{item.linkText}<FaArrowRight className="text-sm transition group-hover:translate-x-1" /></Link>}</div></div></article> })}</div>
