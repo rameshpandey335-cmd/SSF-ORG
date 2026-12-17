@@ -13,6 +13,7 @@ const initiatives = [
   { icon: FaFemale, title: 'Women Empowerment & Livelihood', anchor: 'women', tag: 'Skills & self-reliance', description: 'We promote participation, skills, opportunity awareness and pathways that may support women’s confidence and self-reliance.', points: ['Skill development awareness', 'Women’s participation', 'Livelihood guidance', 'Entrepreneurship and opportunity awareness'], link: '/SkillPrograms', linkText: 'Explore Skill Programs' },
   { icon: FaLeaf, title: 'Environment & Sustainability', anchor: 'environment', tag: 'Community action', description: 'Encouraging environmental responsibility through plantation, cleanliness and sustainable-living awareness activities.', points: ['Plantation activities', 'Cleanliness awareness', 'Environmental responsibility', 'Community participation'] },
   { icon: FaSeedling, title: 'Rural & Community Development', anchor: 'community', tag: 'Grassroots participation', description: 'Community participation, rural awareness and local initiatives that contribute to a vision of more self-reliant communities.', points: ['Rural awareness', 'Community participation', 'Self-reliant village vision', 'Local support activities'] },
+  { icon: FaSeedling, title: 'Rural Skills & Self-Employment', anchor: 'rural-livelihood', tag: 'Sonauri, Rewa', description: 'A rural training and guidance initiative covering mushroom cultivation and cow-dung-based self-employment opportunities for local families.', points: ['Mushroom cultivation guidance', 'Cow-dung-based livelihood guidance', 'Skills for women, youth and rural families', 'Exploring self-employment using local resources'], link: '/SkillPrograms', linkText: 'Explore Skill Development' },
   { icon: FaBullhorn, title: 'Social Awareness & Public Participation', anchor: 'awareness', tag: 'Citizen engagement', description: 'Awareness communication and public-interest engagement encouraging responsible citizenship, rights awareness and social participation.', points: ['Public-interest awareness', 'Citizen participation', 'Social responsibility campaigns', 'Rights and responsibilities awareness'] },
 ]
 
@@ -88,6 +89,7 @@ export default function OurInitiativesPage() {
           <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
             <div className="flex min-h-64 flex-col items-center justify-center bg-[#176447] px-7 py-10 text-center text-white">
               <FaSeedling className="text-5xl text-[#F7A814]" />
+              <img src="/images/plant.png" alt="Plant illustration for the proposed SSF Nursery" loading="lazy" className="mt-4 h-28 w-28 rounded-2xl bg-white/10 object-contain p-3" />
               <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#EAF0F6]">Green Initiative</p>
               <h2 className="mt-2 text-3xl font-black md:text-4xl">SSF NURSERY</h2>
               <span className="mt-4 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold">50+ पौधों की व्यवस्था हेतु पहल</span>
