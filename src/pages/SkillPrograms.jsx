@@ -117,6 +117,24 @@ export default function SkillPrograms() {
                 </div>
             </section>
 
+            {/* ================= RURAL LIVELIHOOD TRAINING ================= */}
+            <section className="bg-[#F7FAF8] px-4 py-20">
+                <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl border border-[#DCE9E1] bg-white p-6 shadow-sm md:grid-cols-2 md:p-10">
+                    <div className="overflow-hidden rounded-2xl bg-[#EAF0F6]">
+                        <img src="/images/agriculture.png" alt="Agriculture illustration representing rural livelihood training" loading="lazy" className="h-full min-h-64 w-full object-cover" />
+                    </div>
+                    <div>
+                        <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#176447]">Rural Skill Development · Rewa</p>
+                        <h2 className="mt-3 text-3xl font-black text-[#12345A] md:text-4xl">कौशल विकास से स्वरोजगार तक</h2>
+                        <p className="mt-2 text-lg font-bold text-[#176447]">मशरूम की खेती एवं गोबर आधारित स्वरोजगार प्रशिक्षण</p>
+                        <p className="mt-4 leading-8 text-zinc-700">ग्राम सोनौरी, जिला रीवा में स्वस्तिक सृजन फाउंडेशन समिति द्वारा ग्रामीण परिवारों को मशरूम की खेती एवं गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण और मार्गदर्शन दिया गया।</p>
+                        <p className="mt-3 leading-8 text-zinc-700">इस पहल का उद्देश्य महिलाओं, बेटियों, युवाओं और ग्रामीण परिवारों को नए कौशल से परिचित कराना तथा स्थानीय संसाधनों के आधार पर स्वरोजगार के अवसर तलाशने के लिए प्रोत्साहित करना है।</p>
+                        <div className="mt-5 rounded-xl bg-[#EAF0F6] p-4 text-sm font-bold text-[#12345A]">स्थान: ग्राम सोनौरी, जिला रीवा, मध्य प्रदेश</div>
+                        <Link to="/Blog" className="mt-6 inline-flex items-center gap-2 font-extrabold text-[#176447] hover:underline">कार्यक्रम का पूरा विवरण पढ़ें →</Link>
+                    </div>
+                </div>
+            </section>
+
             {/* ================= CTA ================= */}
             <section className="py-20 bg-[#12345A] text-white text-center px-4">
                 <h2 className="text-3xl font-black mb-4">
