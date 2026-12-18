@@ -388,8 +388,11 @@ function bodyHtml(f, lang) {
   // Closing notes sit after the programme so a notice can carry instructions
   // that only make sense once the schedule has been read.
   const closingParas = String(f.closing || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  // A state typed into both the department and the address fields must not be
+  // printed twice in the recipient block.
   const toBlock = [f.toName, f.toDesignation, f.toOrg, f.toAddress]
-    .map((v) => String(v || '').trim()).filter(Boolean);
+    .map((v) => String(v || '').trim()).filter(Boolean)
+    .filter((line, i, all) => all.indexOf(line) === i);
   const salutation = f.salutation || pick('Respected Sir/Madam,', 'आदरणीय महोदय / महोदया,', lang);
 
   // Ref. No. and Date live once, in the masthead's right-hand column. They are
