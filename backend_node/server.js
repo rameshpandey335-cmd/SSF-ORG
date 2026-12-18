@@ -138,7 +138,10 @@ app.get('/api/files/:key', async (req, res) => {
     res.setHeader('Content-Type', row.mimeType || 'application/octet-stream');
     res.setHeader('Content-Length', row.size || row.data.length);
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(row.originalName || 'file')}"`);
+    // In-app browsers (WhatsApp, Instagram) show a blank page for an inline PDF,
+    // so ?download=1 hands the file to the phone's download manager instead.
+    const asAttachment = req.query.download === '1' || req.query.download === 'true';
+    res.setHeader('Content-Disposition', `${asAttachment ? 'attachment' : 'inline'}; filename="${encodeURIComponent(row.originalName || 'file')}"`);
     return res.end(row.data);
   } catch (error) {
     console.error('File serve error:', error.message);
