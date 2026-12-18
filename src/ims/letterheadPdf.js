@@ -663,7 +663,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   const sign = inlineAccept ? null
     : await renderHost(`<div class="lh"><div class="lh-body">${signHtml(f, lang)}</div></div>`, { transparent: true });
   const body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
-    transparent: true, extraCss: inlineAccept ? '' : '.lh-sign{display:none}',
+    transparent: true, extraCss: inlineAccept ? '.lh-sign{margin-top:14px}' : '.lh-sign{display:none}',
   });
   const accept = f.acceptance && !f.acceptance.inline
     ? await renderHost(`<div class="lh"><div class="lh-body">${acceptanceHtml(f, lang)}</div></div>`, { transparent: true })
