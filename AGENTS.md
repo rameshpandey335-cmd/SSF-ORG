@@ -265,3 +265,10 @@ A typed reference number wins: `reserve()` returns the existing
 `data.referenceNo` instead of allocating a new one, so `SSF/HR/2026/015` can be
 kept while the register still holds the row. `?open=LTR-…` opens a saved letter
 directly, which is how a draft is finished from a link.
+
+The slip sits on the letter's own sheet by default (`acceptance.inline`); tick
+"अलग पृष्ठ पर" (`acceptancePage`) to give it a sheet of its own. An inline slip
+keeps the signature in the body flow, so the signature stamp is skipped and the
+whole body is scaled to one page. `toLine` prints a single recipient line such
+as "श्री राजीव पाण्डेय जी, मध्य प्रदेश" instead of the name/designation/address
+block, and a single-line duty prints as a sentence rather than a numbered list.
