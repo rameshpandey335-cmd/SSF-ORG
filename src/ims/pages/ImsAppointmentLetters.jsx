@@ -138,7 +138,7 @@ function buildSubject(f) {
   const post = postOf(f) || 'पद';
   const who = f.name || 'नाम';
   const hi = `${who} को ${post} पद पर ${natureLabel(f, 'hi')} नियुक्ति के संबंध में।`;
-  const en = `Appointment of ${who} as ${post} (${natureLabel(f, 'en')})`;
+  const en = `Appointment of ${who} as ${post} — ${natureLabel(f, 'en')}`;
   if (f.language === 'en') return en;
   if (f.language === 'both') return `${hi} / ${en}`;
   return hi;
@@ -259,6 +259,19 @@ export default function ImsAppointmentLetters() {
 
   const startNew = () => { setDraft(null); setF(initialForm()); setNotice(null); };
 
+  // Drafts written before this desk stored the fields keep their duties inside
+  // the body text; recover them so reopening a draft never drops a clause.
+  const dutiesFromBody = (body) => String(body || '').split('\n')
+    .filter((line) => /^\s*\d+[.)]\s+/.test(line))
+    .map((line) => line.replace(/^\s*\d+[.)]\s+/, '').trim())
+    .join('\n');
+  const natureFromBody = (body) => {
+    const t = String(body || '');
+    if (t.includes('सशुल्क')) return 'paid';
+    if (t.includes('मानद है')) return 'honorary';
+    return 'unpaid';
+  };
+
   const openRow = (r) => {
     const d = r.data || {};
     setF({
@@ -269,8 +282,8 @@ export default function ImsAppointmentLetters() {
       department: d.toOrg || '',
       location: d.toAddress || '',
       photoUrl: d.photoUrl || '',
-      nature: d.nature || 'unpaid',
-      duties: d.duties || '',
+      nature: d.nature || natureFromBody(d.body),
+      duties: d.duties || dutiesFromBody(d.body),
       note: d.note || '',
       signatoryName: d.signatoryName || 'Amit Kumar Pandey',
       signatoryDesignation: d.signatoryDesignation || 'Secretary',
