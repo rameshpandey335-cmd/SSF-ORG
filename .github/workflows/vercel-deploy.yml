@@ -48,15 +48,21 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
 
+      # The alias can lag behind the upload, so compare the entry bundle the
+      # site serves against the one this run just built.
       - name: Verify production bundle
         run: |
+          entry=$(grep -oE '/assets/index-[^"]*\.js' dist/index.html | head -1)
+          local_sha=$(sha256sum "dist$entry" | cut -d' ' -f1)
+          echo "built entry: $entry ($local_sha)"
           for attempt in 1 2 3 4 5 6; do
-            bundle=$(curl -sS https://swastiksrijan.org | grep -oE '/assets/index-[^"]*\.js' | head -1)
-            if curl -sS "https://swastiksrijan.org$bundle" | grep -qi 'sonauri'; then
-              echo "Production is serving the latest build ($bundle)"
+            live_entry=$(curl -sS https://swastiksrijan.org | grep -oE '/assets/index-[^"]*\.js' | head -1)
+            live_sha=$(curl -sS "https://swastiksrijan.org$live_entry" | sha256sum | cut -d' ' -f1)
+            if [ "$live_sha" = "$local_sha" ]; then
+              echo "Production is serving this build ($live_entry)"
               exit 0
             fi
-            echo "Attempt $attempt: production still on $bundle, waiting for the alias to switch"
+            echo "Attempt $attempt: production serves $live_entry, waiting for the alias to switch"
             sleep 20
           done
           echo "::error::Alias did not switch to the new build in time"
