@@ -198,6 +198,7 @@ function normalise(payload = {}) {
     photoUrl: text(merged.photoUrl, 500),
     letterKind: text(merged.letterKind, 40) || null,
     nature: text(merged.nature, 20) || null,
+    designationEn: text(merged.designationEn, 200),
     duties: text(merged.duties, 6000),
     terms: text(merged.terms, 6000),
     note: text(merged.note, 1200),
