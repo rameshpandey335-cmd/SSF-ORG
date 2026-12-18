@@ -149,7 +149,8 @@ function buildBody(f) {
 
 function buildAcceptance(f) {
   if (!f.acceptance) return null;
-  const who = f.name || '—';
+  // "श्री … जी" reads as an address; the acceptance sentence needs the bare name.
+  const who = (f.name || '—').replace(/\s*जी\s*$/, '');
   return {
     title: f.language === 'en' ? 'Acceptance of Appointment' : 'नियुक्ति स्वीकृति',
     body: f.language === 'en'
@@ -226,7 +227,8 @@ export default function ImsAppointmentLetters() {
     body: buildBody(f),
     toName: f.name,
     toDesignation: f.designation,
-    toOrg: f.department,
+    department: f.department,
+    toOrg: '',
     toAddress: f.location,
     salutation: f.language === 'en' ? 'Dear Sir/Madam,' : 'महोदय,',
     closing: f.language === 'en' ? 'Yours sincerely,' : 'सादर,',
@@ -340,7 +342,7 @@ export default function ImsAppointmentLetters() {
       name: d.toName || '',
       designation: d.toDesignation || '',
       designationEn: d.designationEn || '',
-      department: d.toOrg || '',
+      department: d.department || d.toOrg || '',
       location: d.toAddress || '',
       photoUrl: d.photoUrl || '',
       nature: d.nature || 'unpaid',
