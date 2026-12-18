@@ -574,6 +574,24 @@ const ALL_GALLERY = [...GALLERY_UPLOADS, ...ALL_IMAGES]
 
 const YOUTUBE_VIDEOS = [
   {
+    id: "JlV7zrRi-ow",
+    title: "SSF Agro — कृषि एवं एग्रो विकास",
+    desc: "मध्य प्रदेश में संस्था की कृषि एवं एग्रो विकास गतिविधियों की झलक।",
+    category: "Agro"
+  },
+  {
+    id: "PEUat4WJAvk",
+    title: "मशरूम प्रशिक्षण — SSF Agro",
+    desc: "ग्रामीण परिवारों के लिए मशरूम उत्पादन का प्रशिक्षण सत्र।",
+    category: "Agro Training"
+  },
+  {
+    id: "cd6hy4qH8XU",
+    title: "Agro Mushroom Training — Swastik Srijan Foundation",
+    desc: "जैविक खेती एवं मशरूम उत्पादन से स्वरोजगार की ओर एक प्रशिक्षण।",
+    category: "Agro Training"
+  },
+  {
     id: "yoBh0mb9GZE",
     title: "Ground Impact & Community Stories",
     desc: "A selection of community activity and programme documentation.",
