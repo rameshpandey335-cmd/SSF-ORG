@@ -27,7 +27,7 @@ export const teamMembers = [
   { id: 'a6', name: 'Mr. Chaman Rajora', role: 'Support & Advisory', location: 'Haryana', img: '/Teams_Images/chaman_rajora.jpg', group: 'advisory', visible: true },
 
   // Volunteers
-  { id: 'v1', name: 'Mr. Rajeev Pandey', role: 'Advisor & Volunteer', location: 'Madhya Pradesh', img: '/Teams_Images/rajeev_pandey.jpg', group: 'volunteer', visible: true },
+  { id: 'v1', name: 'Mr. Rajeev Pandey', role: 'State Head – Agro Development & Training', location: 'Madhya Pradesh', img: '/Teams_Images/rajeev_pandey.jpg', group: 'regional', visible: true },
   { id: 'v2', name: 'Ms. A. Gincy George', role: 'Head, Counselling Services', location: 'Mumbai, Maharashtra', img: '/Teams_Images/image_1.jpg', group: 'volunteer', visible: true },
   { id: 'v3', name: 'Ms. Aayushi Tyagi', role: 'Volunteer', location: 'Ghaziabad, Uttar Pradesh', img: '/Teams_Images/aayushi_tyagi.jpg', group: 'volunteer', visible: false },
   { id: 'v4', name: 'Mr. Krishna Kumar', role: 'Volunteer & Advisor', location: 'Hyderabad, Telangana', img: '/Teams_Images/krishna_kumar.jpg', group: 'volunteer', visible: true },
