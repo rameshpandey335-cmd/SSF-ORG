@@ -231,3 +231,25 @@ Unknown URLs render `src/components/NotFoundPage.jsx` (wired as
 `defaultNotFoundComponent`) and set `noindex`, because the static host answers them
 with HTTP 200. Printable form routes are listed in `NOINDEX_ROUTES` in the page-map
 script and are kept out of the sitemap.
+
+## IMS letters
+
+Two screens share one renderer (`src/ims/letterheadPdf.js`) and one register
+(`backend_node/services/ims/letters.js`):
+
+- `/ims/letterhead` — general letters, notices, orders. `ImsLetterhead.jsx`.
+- `/ims/appointment-letters` — appointment papers only. `ImsAppointmentLetters.jsx`
+  builds the subject and body from form fields, so a clause added to the form
+  belongs in `hindiParas` / `englishParas` as well.
+
+Letters are stored rows, not code: `GET /api/ims/letters` needs
+`Authorization: Bearer $ADMIN_PORTAL_TOKEN` and returns `{records, categories}`.
+The appointment desk filters on `data.letterKind === 'appointment'`; the photo
+prints from `data.photoUrl` (same-origin path, e.g. `/Teams_Images/rajeev_pandey.jpg`).
+Fields the composer must round-trip (`nature`, `duties`, `note`, `photoUrl`,
+`letterKind`) are whitelisted in `normalise()` — an unlisted key is silently dropped
+on save.
+
+Issuing is the only action that spends a reference number: draft → reserve →
+upload PDF → issue. The PDF is rasterised client-side with html2canvas, so a sheet
+change needs a frontend deploy, not a backend one.
