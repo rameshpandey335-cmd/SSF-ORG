@@ -242,6 +242,9 @@ const BASE_CSS = `
   .lh-body { position: relative; z-index: 1; display: flex; flex: 1 0 auto; flex-direction: column; padding: 0 ${PAD_PX}px 2mm; }
   .lh-to { font-size: 12px; line-height: 1.6; }
   .lh-to .lbl { font-weight: 800; color: ${NAVY}; }
+  .lh-to-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .lh-photo { flex: 0 0 auto; width: 88px; height: 108px; border: 1px solid ${SOFT_BLUE}; border-radius: 4px; overflow: hidden; background: #fff; }
+  .lh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   .lh-subject { margin-top: 11px; padding: 9px 13px; background: linear-gradient(100deg, #F1F5FA 0%, #FBFCFE 100%); border-left: 3px solid ${NAVY}; border-top: 1px solid ${SOFT_BLUE}; border-right: 1px solid ${SOFT_BLUE}; border-bottom: 1px solid ${SOFT_BLUE}; border-radius: 0 4px 4px 0; }
   .lh-heading { margin: 12px 0 8px; text-align: center; font-size: 15px; font-weight: 800; color: ${NAVY}; letter-spacing: .2px; }
@@ -386,9 +389,12 @@ function bodyHtml(f, lang) {
   // deliberately not repeated here: printing them twice on one sheet reads as a
   // layout mistake on formal stationery.
   return `<div class="lh-body">
-    ${toBlock.length ? `<div class="lh-to" data-safe>
-      <div class="lbl">${pick('To,', 'प्रति,', lang)}</div>
-      ${toBlock.map((line) => `<div>${esc(line).replace(/\n/g, '<br/>')}</div>`).join('')}
+    ${toBlock.length || f.photoUrl ? `<div class="lh-to-row" data-safe>
+      ${toBlock.length ? `<div class="lh-to">
+        <div class="lbl">${pick('To,', 'प्रति,', lang)}</div>
+        ${toBlock.map((line) => `<div>${esc(line).replace(/\n/g, '<br/>')}</div>`).join('')}
+      </div>` : '<div></div>'}
+      ${f.photoUrl ? `<div class="lh-photo"><img src="${esc(f.photoUrl)}" alt="${pick('Photograph', 'फोटो', lang)}" crossorigin="anonymous"/></div>` : ''}
     </div>` : ''}
     ${f.heading ? `<div class="lh-heading" data-safe>${esc(f.heading)}</div>` : ''}
     ${f.subject ? `<div class="lh-subject" data-safe>

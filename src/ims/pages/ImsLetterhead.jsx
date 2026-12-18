@@ -57,7 +57,7 @@ const initialLetter = () => ({
   category: 'NOTICE',
   issueDate: today(),
   letterType: LETTER_TYPES[0].en,
-  toName: '', toDesignation: '', toOrg: '', toAddress: '', toEmail: '',
+  toName: '', toDesignation: '', toOrg: '', toAddress: '', toEmail: '', photoUrl: '',
   heading: '', subject: '', salutation: 'आदरणीय महोदय / महोदया,', body: '', closing: '',
   enclosures: '', cc: '',
   meetings: [],
@@ -82,7 +82,7 @@ const rowToForm = (row) => {
     subject: d.subject || '',
     body: d.body || '',
     toName: d.toName || '', toDesignation: d.toDesignation || '', toOrg: d.toOrg || '',
-    toAddress: d.toAddress || '', toEmail: d.toEmail || '',
+    toAddress: d.toAddress || '', toEmail: d.toEmail || '', photoUrl: d.photoUrl || '',
     salutation: d.salutation || 'आदरणीय महोदय / महोदया,',
     closing: d.closing || '', enclosures: d.enclosures || '', cc: d.cc || '',
     meetings: Array.isArray(d.meetings) ? d.meetings : [],
@@ -133,7 +133,7 @@ export default function ImsLetterhead() {
     subject: f.subject,
     body: f.body,
     toName: f.toName, toDesignation: f.toDesignation, toOrg: f.toOrg,
-    toAddress: f.toAddress, toEmail: f.toEmail,
+    toAddress: f.toAddress, toEmail: f.toEmail, photoUrl: f.photoUrl,
     salutation: f.salutation, closing: f.closing, enclosures: f.enclosures, cc: f.cc,
     signatoryName, signatoryDesignation: f.signatoryDesignation, signatoryMode: f.signatoryMode,
     issueDate: f.issueDate, language: pdfLang, meetings: f.meetings,
@@ -440,6 +440,7 @@ export default function ImsLetterhead() {
               <div><label className={label}>{hindi ? 'पदनाम' : 'Designation'}</label><input className={cls} value={f.toDesignation} disabled={readonly} onChange={(e) => set('toDesignation', e.target.value)} /></div>
               <div><label className={label}>{hindi ? 'विभाग / संस्था' : 'Department / organisation'}</label><input className={cls} value={f.toOrg} disabled={readonly} onChange={(e) => set('toOrg', e.target.value)} /></div>
               <div><label className={label}>{hindi ? 'ई-मेल (साझा करने हेतु)' : 'Email (for sharing)'}</label><input className={cls} value={f.toEmail} disabled={readonly} onChange={(e) => set('toEmail', e.target.value)} /></div>
+              <div className="sm:col-span-2"><label className={label}>{hindi ? 'फोटो URL (वैकल्पिक — प्राप्तकर्ता के पास छपेगी)' : 'Photo URL (optional — prints beside the recipient block)'}</label><input className={cls} value={f.photoUrl} disabled={readonly} onChange={(e) => set('photoUrl', e.target.value)} placeholder="/Teams_Images/rajeev_pandey.jpg" /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'पता (हर पंक्ति अलग छपेगी)' : 'Address (each line prints on its own line)'}</label><textarea className={cls + ' min-h-[70px] resize-y leading-6'} value={f.toAddress} disabled={readonly} onChange={(e) => set('toAddress', e.target.value)} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'शीर्षक (वैकल्पिक — विषय के ऊपर छपेगा)' : 'Heading (optional — prints above the subject)'}</label><input className={cls} value={f.heading} disabled={readonly} onChange={(e) => set('heading', e.target.value)} placeholder={hindi ? 'जैसे: ग्रामीण विकास एवं जनभागीदारी पहल' : 'e.g. Rural development and public participation'} /></div>
               <div className="sm:col-span-2"><label className={label}>{hindi ? 'विषय' : 'Subject'}</label><input className={cls} value={f.subject} disabled={readonly} onChange={(e) => set('subject', e.target.value)} /></div>
