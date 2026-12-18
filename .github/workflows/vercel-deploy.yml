@@ -40,20 +40,36 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Build frontend
-        run: npm run build
-
-      - name: Deploy to production
+      # Vercel builds on its own side by default, which produces a different
+      # bundle than this runner's build. Pull the project settings and build
+      # here so the artifact we verify is the artifact that ships.
+      - name: Pull Vercel project settings
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+        run: npx --yes vercel@latest pull --yes --environment=production --token "$VERCEL_TOKEN"
+
+      - name: Build with Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@latest build --prod --yes --token "$VERCEL_TOKEN"
+
+      - name: Deploy prebuilt output
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@latest deploy --prebuilt --prod --yes --token "$VERCEL_TOKEN"
 
       # The alias can lag behind the upload, so compare the entry bundle the
       # site serves against the one this run just built.
       - name: Verify production bundle
         run: |
-          entry=$(grep -oE '/assets/index-[^"]*\.js' dist/index.html | head -1)
-          local_sha=$(sha256sum "dist$entry" | cut -d' ' -f1)
+          out=.vercel/output/static
+          entry=$(grep -oE '/assets/index-[^"]*\.js' "$out/index.html" | head -1)
+          if [ -z "$entry" ]; then
+            echo "::error::No entry bundle in $out/index.html"
+            ls -la "$out" | head -20
+            exit 1
+          fi
+          local_sha=$(sha256sum "$out$entry" | cut -d' ' -f1)
           echo "built entry: $entry ($local_sha)"
           for attempt in 1 2 3 4 5 6; do
             live_entry=$(curl -sS https://swastiksrijan.org | grep -oE '/assets/index-[^"]*\.js' | head -1)
