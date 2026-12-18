@@ -5,7 +5,7 @@
 // (unpaid / honorary / paid), the duties and the photograph that prints beside
 // the recipient block. The sheet is the same official letterhead, and issuing
 // files it in the correspondence register with the next LETTER reference.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Mail, Download, Save, Loader2, CheckCircle2, AlertTriangle, ExternalLink, FileText, Image as ImageIcon,
 } from 'lucide-react';
@@ -41,6 +41,9 @@ const STATUS_TONE = {
 
 const cls = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#12345A] focus:ring-2 focus:ring-[#12345A]/10';
 const label = 'mb-1 block text-xs font-bold text-slate-600';
+
+const A4_W_PX = 794;
+const A4_H_PX = 1123;
 
 const today = () => {
   const d = new Date();
@@ -153,6 +156,8 @@ export default function ImsAppointmentLetters() {
   const [notice, setNotice] = useState(null);
   const [sheet, setSheet] = useState('');
   const [refPreview, setRefPreview] = useState('');
+  const previewRef = useRef(null);
+  const [scale, setScale] = useState(1);
 
   const set = (key, value) => setF((old) => ({ ...old, [key]: value }));
   const say = (text, tone = 'ok') => setNotice({ text, tone });
@@ -163,6 +168,16 @@ export default function ImsAppointmentLetters() {
       .catch(() => setRows([]));
   }, []);
   useEffect(() => { loadRows(); }, [loadRows]);
+
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return undefined;
+    const fit = () => setScale(Math.min(1, el.clientWidth / A4_W_PX));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -415,9 +430,17 @@ export default function ImsAppointmentLetters() {
               <h2 className="text-sm font-black text-[#12345A]">{hindi ? 'A4 पूर्वावलोकन' : 'A4 preview'}</h2>
               <span className="text-[10px] font-bold text-slate-400">210 × 297 mm</span>
             </div>
-            {sheet
-              ? <iframe title="A4 preview" src={sheet} className="h-[760px] w-full rounded-xl border border-slate-200 bg-white" />
-              : <div className="grid h-[760px] place-items-center rounded-xl border border-slate-200 bg-white text-slate-400"><Loader2 size={20} className="animate-spin" /></div>}
+            <div ref={previewRef} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+              {sheet ? (
+                <div style={{ height: A4_H_PX * scale, position: 'relative' }}>
+                  <iframe
+                    title="A4 preview"
+                    src={sheet}
+                    style={{ width: A4_W_PX, height: A4_H_PX, border: 0, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+                  />
+                </div>
+              ) : <div className="grid h-[760px] place-items-center text-slate-400"><Loader2 size={20} className="animate-spin" /></div>}
+            </div>
           </section>
         </div>
 
