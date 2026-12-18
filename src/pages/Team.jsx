@@ -54,8 +54,11 @@ const advisory = [
   { name: "Mr. Harish Kumar", designation: "Legal Advisor", location: "Madhya Pradesh", img: "/Teams_Images/harish_kumar.jpg" },
 ];
 
+const stateLeadership = [
+  { name: "Mr. Rajeev Pandey", designation: "State Head – Agro Development & Training", location: "Madhya Pradesh", img: "/Teams_Images/rajeev_pandey.jpg" },
+];
+
 const volunteers = [
-  { name: "Mr. Rajeev Pandey", designation: "Advisor & Volunteer", location: "Madhya Pradesh", img: "/Teams_Images/rajeev_pandey.jpg" },
   { name: "Ms. A. Gincy George", designation: "Counselling Volunteer", location: "Mumbai, Maharashtra", img: "/Teams_Images/image_1.jpg" },
   { name: "Mr. Krishna Kumar", designation: "Volunteer & Advisor", location: "Hyderabad, Telangana", img: "/Teams_Images/krishna_kumar.jpg" },
   { name: "Ms. Sneha Ravishankar Pandey", designation: "Web & Technical Support Volunteer", location: "Mumbai, Maharashtra", img: "/Teams_Images/sneha_ravishankar_pandey.jpg" },
@@ -334,6 +337,13 @@ export default function Team() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Advisory Council" title="सलाहकार परिषद्" subtitle="Experienced professionals providing strategic, legal and institutional guidance to the Foundation." />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{advisory.map((person, index) => <MemberCard key={person.name} person={person} index={index} />)}</div>
+        </div>
+      </section>
+
+      <section className="bg-white px-5 py-16 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="State & Programme Leadership" title="राज्य एवं कार्यक्रम नेतृत्व" subtitle="State-level leads supporting the Foundation’s programme development, training and field coordination." />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{stateLeadership.map((person, index) => <MemberCard key={person.name} person={person} index={index} />)}</div>
         </div>
       </section>
 
