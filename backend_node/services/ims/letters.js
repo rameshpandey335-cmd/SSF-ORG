@@ -196,6 +196,7 @@ function normalise(payload = {}) {
     toAddress: text(merged.toAddress, 600),
     toEmail: text(merged.toEmail, 300),
     photoUrl: text(merged.photoUrl, 500),
+    letterKind: text(merged.letterKind, 40) || null,
     salutation: text(merged.salutation, 200),
     closing: text(merged.closing, 400),
     enclosures: text(merged.enclosures, 600),

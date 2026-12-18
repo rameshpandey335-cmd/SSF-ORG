@@ -18,7 +18,7 @@ export const NAV = [
       { key: 'org_structure', icon: 'Network', path: '/ims/org-structure' },
       { key: 'org_profile_pdf', icon: 'FileText', path: '/ims/org-profile-pdf' },
       { key: 'membership_contributions', icon: 'Coins', path: '/ims/membership-contributions', resource: 'membershipContributions' },
-      { key: 'appointment_letters', icon: 'Mail', path: '/ims/appointment-letters', resource: 'appointmentLetters' },
+      { key: 'appointment_letters', icon: 'Mail', path: '/ims/appointment-letters' },
       { key: 'official_documents', icon: 'FileCheck2', path: '/ims/official-documents', resource: 'officialDocuments' },
       { key: 'letterhead', icon: 'FileSignature', path: '/ims/letterhead' },
       { key: 'donor_slips', icon: 'Receipt', path: '/ims/donor-slips', resource: 'donorSlips' },
