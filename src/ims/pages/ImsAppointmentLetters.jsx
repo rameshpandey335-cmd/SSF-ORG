@@ -92,7 +92,8 @@ const postOf = (f) => [f.designation, f.department].filter(Boolean).join(' — '
 
 function hindiParas(f, duties) {
   const paras = ['सादर नमस्कार।'];
-  paras.push(`स्वास्तिक सृजन फाउंडेशन समिति की प्रबंधकारिणी समिति के निर्णय द्वारा आपको ${postOf(f) || 'उपरोक्त पद'} पद पर ${natureLabel(f, 'hi')} रूप से नियुक्त किया गया है।${f.effectiveFrom ? ` यह नियुक्ति दिनांक ${f.effectiveFrom} से प्रभावी होगी।` : ''}`);
+  const post = postOf(f);
+  paras.push(`स्वास्तिक सृजन फाउंडेशन समिति की प्रबंधकारिणी समिति के निर्णय द्वारा आपको ${post ? `${post} पद पर` : 'उपरोक्त पद पर'} ${natureLabel(f, 'hi')} रूप से नियुक्त किया गया है।${f.effectiveFrom ? ` यह नियुक्ति दिनांक ${f.effectiveFrom} से प्रभावी होगी।` : ''}`);
   paras.push(natureClause(f, 'hi'));
   if (duties.length) {
     paras.push(`इस पद पर आपसे निम्नलिखित दायित्वों के निर्वहन की अपेक्षा है:\n\n${duties.map((d, i) => `${i + 1}. ${d}`).join('\n')}`);
@@ -134,8 +135,8 @@ function buildBody(f) {
 }
 
 function buildSubject(f) {
-  const post = postOf(f) || '—';
-  const who = f.name || '—';
+  const post = postOf(f) || 'पद';
+  const who = f.name || 'नाम';
   const hi = `${who} को ${post} पद पर ${natureLabel(f, 'hi')} नियुक्ति के संबंध में।`;
   const en = `Appointment of ${who} as ${post} (${natureLabel(f, 'en')})`;
   if (f.language === 'en') return en;
