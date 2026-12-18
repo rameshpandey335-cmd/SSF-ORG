@@ -61,6 +61,11 @@ const DEFAULT_TERMS = [
 const cls = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#12345A] focus:ring-2 focus:ring-[#12345A]/10';
 const label = 'mb-1 block text-xs font-bold text-slate-600';
 
+const dmy = (iso) => {
+  const [y, m, d] = String(iso || '').split('-');
+  return y && m && d ? `${d}/${m}/${y}` : (iso || '');
+};
+
 const today = () => {
   const d = new Date();
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -74,12 +79,14 @@ const initialForm = () => ({
   designationEn: '',
   department: '',
   location: 'मध्य प्रदेश, भारत',
+  toLine: '',
   photoUrl: '',
   nature: 'unpaid',
   amount: '',
   duties: DEFAULT_DUTIES,
   terms: DEFAULT_TERMS,
   acceptance: true,
+  acceptancePage: false,
   signatoryName: 'Amit Kumar Pandey',
   signatoryDesignation: 'Secretary',
   language: 'hi',
@@ -108,9 +115,12 @@ function hindiParas(f) {
   const duties = toLines(f.duties);
   const terms = toLines(f.terms);
   const paras = [
-    `हमें यह बताते हुए प्रसन्नता है कि संस्था के उद्देश्यों एवं कृषि तथा ग्रामीण विकास संबंधी गतिविधियों में आपके सहयोग को ध्यान में रखते हुए आपको ${post}${enPart} के पद पर ${natureOf(f).hi} एवं स्वैच्छिक रूप से नियुक्त किया जाता है।`,
+    `संस्था के उद्देश्यों एवं आपके सहयोग को ध्यान में रखते हुए आपको ${post}${enPart} के पद पर ${natureOf(f).hi} एवं स्वैच्छिक रूप से नियुक्त किया जाता है।`,
   ];
-  if (duties.length) {
+  // One long duty reads as a sentence; a list only earns its numbers when the
+  // role has several separate charges.
+  if (duties.length === 1) paras.push(duties[0]);
+  else if (duties.length) {
     paras.push('इस पद पर आपके प्रमुख दायित्व होंगे:');
     paras.push(numbered(duties));
   }
@@ -118,7 +128,7 @@ function hindiParas(f) {
     paras.push('## नियुक्ति की शर्तें:');
     paras.push(numbered(terms));
   }
-  paras.push('हमें विश्वास है कि आप इस दायित्व का निर्वहन निष्ठा, ईमानदारी एवं पारदर्शिता के साथ करेंगे और संस्था के उद्देश्यों को आगे बढ़ाने में सहयोग प्रदान करेंगे।');
+  paras.push('हमें विश्वास है कि आप निष्ठा, ईमानदारी एवं पारदर्शिता के साथ अपने दायित्वों का निर्वहन करेंगे।');
   return paras;
 }
 
@@ -153,10 +163,11 @@ function buildAcceptance(f) {
   // "श्री … जी" reads as an address; the acceptance sentence needs the bare name.
   const who = (f.name || '—').replace(/\s*जी\s*$/, '');
   return {
+    inline: !f.acceptancePage,
     title: f.language === 'en' ? 'Acceptance of Appointment' : 'नियुक्ति स्वीकृति',
     body: f.language === 'en'
       ? `I, ${who}, have read and accept the ${natureOf(f).en} appointment described above together with the duties and the terms and conditions set out in it.`
-      : `मैं, ${who}, उपर्युक्त नियुक्ति एवं सभी शर्तों को पढ़कर स्वीकार करता हूँ।`,
+      : `मैं, ${who}, उपर्युक्त नियुक्ति एवं शर्तों को स्वीकार करता हूँ।`,
     signLabel: f.language === 'en' ? 'Signature' : 'हस्ताक्षर',
     dateLabel: f.language === 'en' ? 'Date' : 'दिनांक',
   };
@@ -229,6 +240,7 @@ export default function ImsAppointmentLetters() {
     department: f.department,
     toOrg: f.department,
     toAddress: f.location,
+    toLine: f.toLine,
     salutation: f.language === 'en' ? 'Dear Sir/Madam,' : 'महोदय,',
     closing: f.language === 'en' ? 'Yours sincerely,' : 'सादर,',
     signatoryName: f.signatoryName,
@@ -243,7 +255,7 @@ export default function ImsAppointmentLetters() {
   const pdfForm = useMemo(() => ({
     ...payload,
     letterNo: f.refManual.trim() || (draft && draft.data && draft.data.referenceNo) || refPreview || '',
-    date: f.issueDate,
+    date: dmy(f.issueDate),
     signature: f.signatoryName === SIGNATURE_HOLDER,
     seal: true,
     sealPosition: 'left',
@@ -343,11 +355,14 @@ export default function ImsAppointmentLetters() {
       designationEn: d.designationEn || '',
       department: d.department || d.toOrg || '',
       location: d.toAddress || '',
+      toLine: d.toLine || '',
       photoUrl: d.photoUrl || '',
       nature: d.nature || 'unpaid',
       duties: d.duties || recoverList(d.body, 'दायित्व होंगे:', 'नियुक्ति की शर्तें'),
       terms: d.terms || recoverList(d.body, 'नियुक्ति की शर्तें', 'हमें विश्वास है'),
       acceptance: true,
+      acceptancePage: !!(d.acceptancePage),
+  acceptancePage: false,
       signatoryName: d.signatoryName || 'Amit Kumar Pandey',
       signatoryDesignation: d.signatoryDesignation || 'Secretary',
       language: d.language || 'hi',
@@ -404,6 +419,10 @@ export default function ImsAppointmentLetters() {
               <div><label className={label}>{hindi ? 'पद (English, वैकल्पिक)' : 'Post (English, optional)'}</label><input className={cls} value={f.designationEn} onChange={(e) => set('designationEn', e.target.value)} placeholder="State Head – Agro Development & Training" /></div>
               <div><label className={label}>{hindi ? 'राज्य / विभाग' : 'State / department'}</label><input className={cls} value={f.department} onChange={(e) => set('department', e.target.value)} placeholder="मध्य प्रदेश" /></div>
               <div><label className={label}>{hindi ? 'सेवा में (पता)' : 'Address block'}</label><input className={cls} value={f.location} onChange={(e) => set('location', e.target.value)} /></div>
+              <div className="sm:col-span-2">
+                <label className={label}>{hindi ? 'सेवा में — एक पंक्ति (वैकल्पिक, भरने पर यही छपेगी)' : 'Recipient line (optional — printed instead of the block above)'}</label>
+                <input className={cls} value={f.toLine} onChange={(e) => set('toLine', e.target.value)} placeholder="श्री राजीव पाण्डेय जी, मध्य प्रदेश" />
+              </div>
 
               <div>
                 <label className={label}>{hindi ? 'नियुक्ति की प्रकृति' : 'Nature of appointment'}</label>
@@ -435,7 +454,11 @@ export default function ImsAppointmentLetters() {
 
               <div className="flex items-center gap-2 sm:col-span-2">
                 <input id="ssf-acceptance" type="checkbox" checked={f.acceptance} onChange={(e) => set('acceptance', e.target.checked)} className="h-4 w-4 rounded border-slate-300" />
-                <label htmlFor="ssf-acceptance" className="text-xs font-bold text-slate-600">{hindi ? 'नियुक्ति स्वीकृति की पर्ची अलग पृष्ठ पर लगाएँ' : 'Attach the acceptance slip on its own sheet'}</label>
+                <label htmlFor="ssf-acceptance" className="text-xs font-bold text-slate-600">{hindi ? 'नियुक्ति स्वीकृति की पर्ची लगाएँ' : 'Attach the acceptance slip'}</label>
+                <label className="ml-4 flex items-center gap-2 text-xs font-bold text-slate-600">
+                  <input type="checkbox" checked={f.acceptancePage} onChange={(e) => set('acceptancePage', e.target.checked)} className="h-4 w-4 rounded border-slate-300" disabled={!f.acceptance} />
+                  {hindi ? 'अलग पृष्ठ पर' : 'On a separate sheet'}
+                </label>
               </div>
 
               <div>
@@ -497,15 +520,15 @@ export default function ImsAppointmentLetters() {
           <section className="min-w-0 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
             <div className="flex items-center justify-between px-1">
               <h2 className="text-sm font-black text-[#12345A]">{hindi ? 'A4 पूर्वावलोकन' : 'A4 preview'}</h2>
-              <span className="text-[10px] font-bold text-slate-400">{f.acceptance ? '2 × A4' : '210 × 297 mm'}</span>
+              <span className="text-[10px] font-bold text-slate-400">{f.acceptance && f.acceptancePage ? '2 × A4' : '210 × 297 mm'}</span>
             </div>
             <div ref={previewRef} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
               {sheet ? (
-                <div style={{ height: A4_H_PX * scale * (f.acceptance ? 2.07 : 1), position: 'relative' }}>
+                <div style={{ height: A4_H_PX * scale * (f.acceptance && f.acceptancePage ? 2.07 : 1), position: 'relative' }}>
                   <iframe
                     title="A4 preview"
                     src={sheet}
-                    style={{ width: A4_W_PX, height: A4_H_PX * (f.acceptance ? 2.07 : 1), border: 0, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+                    style={{ width: A4_W_PX, height: A4_H_PX * (f.acceptance && f.acceptancePage ? 2.07 : 1), border: 0, transform: `scale(${scale})`, transformOrigin: 'top left' }}
                   />
                 </div>
               ) : <div className="grid h-[760px] place-items-center text-slate-400"><Loader2 size={20} className="animate-spin" /></div>}

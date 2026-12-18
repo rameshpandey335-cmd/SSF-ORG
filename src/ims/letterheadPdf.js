@@ -262,6 +262,8 @@ const BASE_CSS = `
   .lh-accept .line { border-bottom: 1px dotted #64748B; height: 14px; }
   .lh-accept .line.short { flex: 0 0 30%; }
   .lh-accept .k.gap { margin-left: 16px; }
+  .lh-accept-block { margin-top: 18px; border-top: 1px dashed #94A3B8; padding-top: 12px; }
+  .lh-accept-block .lh-heading { font-size: 14px; margin: 2px 0 0; }
   .lh-thanks { margin-top: 12px; font-size: 12.4px; }
 
   /* Keep the signature block at the end of the letter, above the fixed registered-office footer.
@@ -392,7 +394,8 @@ function bodyHtml(f, lang) {
   const closingParas = String(f.closing || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   // A state typed into both the department and the address fields must not be
   // printed twice in the recipient block.
-  const toBlock = [f.toName, f.toDesignation, f.toOrg, f.toAddress]
+  const toBlock = (f.toLine ? [String(f.toLine)]
+    : [f.toName, f.toDesignation, f.toOrg, f.toAddress])
     .map((v) => String(v || '').trim()).filter(Boolean)
     .filter((line, i, all) => all.indexOf(line) === i);
   const salutation = f.salutation || pick('Respected Sir/Madam,', 'आदरणीय महोदय / महोदया,', lang);
@@ -440,19 +443,20 @@ function bodyHtml(f, lang) {
       <span class="lbl">${pick('Copy to', 'प्रतिलिपि', lang)}:</span> ${esc(f.cc).replace(/\n/g, '<br/>')}
     </div>` : ''}
     ${signHtml(f, lang)}
+    ${f.acceptance && f.acceptance.inline
+      ? `<div class="lh-accept-block" data-safe>${acceptanceInner(f, lang)}</div>` : ''}
   </div>`;
 }
 
 
 
-/** The tear-off acceptance slip that follows an appointment letter. */
-function acceptanceHtml(f, lang) {
+/** The acceptance slip, either on a sheet of its own or below the signature. */
+function acceptanceInner(f, lang) {
   const a = f.acceptance || {};
   const signLabel = a.signLabel || pick('Signature', 'हस्ताक्षर', lang);
   const dateLabel = a.dateLabel || pick('Date', 'दिनांक', lang);
   const nameLabel = a.nameLabel || pick('Name', 'नाम', lang);
-  return `<div class="lh-body">
-    ${a.title ? `<div class="lh-heading" data-safe>${esc(a.title)}</div>` : ''}
+  return `${a.title ? `<div class="lh-heading" data-safe>${esc(a.title)}</div>` : ''}
     ${a.body ? `<div class="lh-p" data-safe>${esc(a.body)}</div>` : ''}
     <div class="lh-accept" data-safe>
       ${a.name ? `<div class="row"><span class="k">${esc(nameLabel)}:</span><span class="v">${esc(a.name)}</span></div>` : ''}
@@ -460,9 +464,10 @@ function acceptanceHtml(f, lang) {
         <span class="k">${esc(signLabel)}:</span><span class="v line"></span>
         <span class="k gap">${esc(dateLabel)}:</span><span class="v line short"></span>
       </div>
-    </div>
-  </div>`;
+    </div>`;
 }
+
+const acceptanceHtml = (f, lang) => `<div class="lh-body">${acceptanceInner(f, lang)}</div>`;
 
 function footerHtml(f, page, pages) {
   return `<div class="lh-foot">
@@ -502,10 +507,10 @@ export async function letterheadPreviewHtml(f, { lang = 'both', watermark = true
   <div class="sheet">
     ${mark ? `<img class="mark" src="${mark}" alt=""/>` : ''}
     <div class="inner">
-      <div class="lh">${headerHtml(f)}${bodyHtml(f, lang)}${footerHtml(f, 1, f.acceptance ? 2 : 1)}</div>
+      <div class="lh">${headerHtml(f)}${bodyHtml(f, lang)}${footerHtml(f, 1, f.acceptance && !f.acceptance.inline ? 2 : 1)}</div>
     </div>
   </div>
-  ${f.acceptance ? `<div class="sheet" style="margin-top:6mm">
+  ${f.acceptance && !f.acceptance.inline ? `<div class="sheet" style="margin-top:6mm">
     ${mark ? `<img class="mark" src="${mark}" alt=""/>` : ''}
     <div class="inner">
       <div class="lh">${headerHtml(f)}${acceptanceHtml(f, lang)}${footerHtml(f, 2, 2)}</div>
@@ -654,12 +659,13 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   // middle of a blank sheet.
   // Render the signature first: each host injects its own <style> into the
   // document, so the body's page-height rule would otherwise stretch this one.
-  const sign = await renderHost(`<div class="lh"><div class="lh-body">${signHtml(f, lang)}</div></div>`,
-    { transparent: true });
+  const inlineAccept = !!(f.acceptance && f.acceptance.inline);
+  const sign = inlineAccept ? null
+    : await renderHost(`<div class="lh"><div class="lh-body">${signHtml(f, lang)}</div></div>`, { transparent: true });
   const body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
-    transparent: true, extraCss: '.lh-sign{display:none}',
+    transparent: true, extraCss: inlineAccept ? '' : '.lh-sign{display:none}',
   });
-  const accept = f.acceptance
+  const accept = f.acceptance && !f.acceptance.inline
     ? await renderHost(`<div class="lh"><div class="lh-body">${acceptanceHtml(f, lang)}</div></div>`, { transparent: true })
     : null;
   const mark = watermark ? await watermarkDataUrl() : null;
@@ -668,7 +674,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
     const pageContentPx = Math.round((bodyBottom - bodyTop) * pxPerMm * scale);
     const mmPerPx = (PAGE_W_MM / PAGE_W_PX) / scale;
     const contentMm = bodyBottom - bodyTop;
-    const signMm = (sign.canvas.height / sign.canvas.width) * PAGE_W_MM;
+    const signMm = sign ? (sign.canvas.height / sign.canvas.width) * PAGE_W_MM : 0;
     const bodyMm = body.canvas.height * mmPerPx;
 
     // One sheet beats two. A notice that runs a few lines past the writing area
@@ -689,8 +695,10 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
       stampWatermark(pdf, mark);
       stampHeader(pdf, headerCanvas);
       pdf.addImage(body.canvas.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, bodyMm * fitK, undefined, 'FAST');
-      const signH = signMm * fitK;
-      pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signH, PAGE_W_MM, signH, undefined, 'FAST');
+      if (sign) {
+        const signH = signMm * fitK;
+        pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signH, PAGE_W_MM, signH, undefined, 'FAST');
+      }
     } else {
       const boundaries = [0, ...safeBoundaries(body.host, scale), body.canvas.height];
       const slices = [];
@@ -725,7 +733,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
           // PNG (not JPEG) — JPEG has no alpha channel and would erase the watermark.
           pdf.addImage(slice.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, h * mmPerPx, undefined, 'FAST');
         }
-        if (index === slices.length - 1) {
+        if (sign && index === slices.length - 1) {
           pdf.addImage(sign.canvas.toDataURL('image/png'), 'PNG', 0, bodyBottom - signMm, PAGE_W_MM, signMm, undefined, 'FAST');
         }
       });
@@ -754,7 +762,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
     return pdf;
   } finally {
     body.host.remove();
-    sign.host.remove();
+    if (sign) sign.host.remove();
     if (accept) accept.host.remove();
   }
 }
