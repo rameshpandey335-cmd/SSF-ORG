@@ -7,7 +7,7 @@
 // files it in the correspondence register with the next LETTER reference.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Mail, Download, Save, Loader2, CheckCircle2, AlertTriangle, ExternalLink, FileText, Image as ImageIcon,
+  Mail, Download, Save, Loader2, CheckCircle2, AlertTriangle, ExternalLink, FileText, Image as ImageIcon, Pencil,
 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
@@ -111,12 +111,14 @@ function hindiParas(f, duties) {
   return paras;
 }
 
-function englishParas(f, duties) {
+function englishParas(f, duties, listDuties = true) {
   const paras = ['Dear Sir/Madam,'];
   paras.push(`By a decision of the Managing Committee of Swastik Srijan Foundation Samiti, you have been appointed as ${postOf(f) || 'the post mentioned above'} on ${natureLabel(f, 'en')} terms.${f.effectiveFrom ? ` The appointment takes effect from ${f.effectiveFrom}.` : ''}`);
   paras.push(natureClause(f, 'en'));
   if (duties.length) {
-    paras.push(`Your duties in this role are:\n\n${duties.map((d, i) => `${i + 1}. ${d}`).join('\n')}`);
+    paras.push(listDuties
+      ? `Your duties in this role are:\n\n${duties.map((d, i) => `${i + 1}. ${d}`).join('\n')}`
+      : 'Your duties are those listed in the Hindi section above.');
   }
   const terms = [];
   if (f.tenure) terms.push(`Tenure: ${f.tenure}.`);
@@ -133,7 +135,7 @@ const dutiesOf = (f) => String(f.duties || '').split('\n').map((s) => s.trim()).
 function buildBody(f) {
   const duties = dutiesOf(f);
   if (f.language === 'en') return englishParas(f, duties).join('\n\n');
-  if (f.language === 'both') return [...hindiParas(f, duties), ...englishParas(f, duties)].join('\n\n');
+  if (f.language === 'both') return [...hindiParas(f, duties), ...englishParas(f, duties, false)].join('\n\n');
   return hindiParas(f, duties).join('\n\n');
 }
 
@@ -151,6 +153,7 @@ export default function ImsAppointmentLetters() {
   const { hindi } = useLang();
   const [f, setF] = useState(initialForm);
   const [draft, setDraft] = useState(null);
+  const [viewing, setViewing] = useState(null);
   const [rows, setRows] = useState([]);
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState(null);
@@ -272,7 +275,21 @@ export default function ImsAppointmentLetters() {
     say((hindi ? 'नियुक्ति पत्र जारी हो गया: ' : 'Appointment letter issued: ') + result.referenceNo);
   });
 
-  const startNew = () => { setDraft(null); setF(initialForm()); setNotice(null); };
+  const startNew = () => { setDraft(null); setViewing(null); setF(initialForm()); setNotice(null); };
+
+  const doAmend = async () => {
+    if (!viewing) return;
+    setBusy('amend'); setNotice(null);
+    try {
+      const created = await ims.letterAmend(viewing.id, { data: payload });
+      setDraft(created);
+      setViewing(null);
+      loadRows();
+      say((hindi ? 'संशोधन का मसौदा बन गया — अब "अंतिम रूप से जारी करें" दबाएँ। ' : 'Amendment draft created — now press Final issue. ') + created.recordId);
+    } catch (e) {
+      say((hindi ? 'संशोधन नहीं बना: ' : 'Amendment failed: ') + (e.message || 'Unknown error'), 'err');
+    } finally { setBusy(''); }
+  };
 
   // Drafts written before this desk stored the fields keep their duties inside
   // the body text; recover them so reopening a draft never drops a clause.
@@ -305,6 +322,7 @@ export default function ImsAppointmentLetters() {
       language: d.language || 'hi',
     });
     setDraft(r.status === 'draft' ? r : null);
+    setViewing(r.status === 'draft' ? null : r);
     setNotice(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -337,6 +355,7 @@ export default function ImsAppointmentLetters() {
               </div>
               <div className="flex items-center gap-2">
                 {draft && <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-600">{hindi ? 'मसौदा' : 'Draft'} · {draft.recordId}</span>}
+                {viewing && <span className="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-800">{hindi ? 'जारी' : 'Issued'} · {viewing.recordId}</span>}
                 <button type="button" onClick={startNew} className="rounded-full border border-slate-200 px-3 py-1 text-[10px] font-bold text-[#12345A] hover:bg-slate-50">{hindi ? 'नया' : 'New'}</button>
               </div>
             </div>
@@ -345,7 +364,7 @@ export default function ImsAppointmentLetters() {
               <div>
                 <label className={label}>{hindi ? 'संदर्भ क्रमांक' : 'Reference number'}</label>
                 <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 font-mono text-sm text-[#12345A]">
-                  {(draft && draft.data && draft.data.referenceNo) || (refPreview ? `${refPreview} *` : '—')}
+                  {(viewing && viewing.data && viewing.data.referenceNo) || (draft && draft.data && draft.data.referenceNo) || (refPreview ? `${refPreview} *` : '—')}
                 </div>
               </div>
               <div><label className={label}>{hindi ? 'दिनांक' : 'Date'}</label><input type="date" className={cls} value={f.issueDate} onChange={(e) => set('issueDate', e.target.value)} /></div>
@@ -409,13 +428,30 @@ export default function ImsAppointmentLetters() {
               <button type="button" onClick={doDownload} disabled={!!busy} className="inline-flex items-center gap-2 rounded-xl bg-[#12345A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0B1F3A] disabled:opacity-60">
                 {busy === 'pdf' ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} {hindi ? 'PDF डाउनलोड' : 'Download PDF'}
               </button>
-              <button type="button" onClick={doSaveDraft} disabled={!!busy} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-[#12345A] hover:bg-slate-50 disabled:opacity-60">
-                {busy === 'draft' ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} {hindi ? 'मसौदा सहेजें' : 'Save draft'}
-              </button>
-              <button type="button" onClick={doIssue} disabled={!!busy} className="inline-flex items-center gap-2 rounded-xl bg-[#176447] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0F4A34] disabled:opacity-60">
-                {busy === 'issue' ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />} {hindi ? 'अंतिम रूप से जारी करें' : 'Final issue'}
-              </button>
+              {viewing ? (
+                <button type="button" onClick={doAmend} disabled={!!busy} className="inline-flex items-center gap-2 rounded-xl bg-[#F7A814] px-4 py-2.5 text-sm font-bold text-[#0B1F3A] hover:bg-[#E09612] disabled:opacity-60">
+                  {busy === 'amend' ? <Loader2 size={15} className="animate-spin" /> : <Pencil size={15} />} {hindi ? 'संशोधन' : 'Amend'}
+                </button>
+              ) : (
+                <>
+                  <button type="button" onClick={doSaveDraft} disabled={!!busy} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-[#12345A] hover:bg-slate-50 disabled:opacity-60">
+                    {busy === 'draft' ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} {hindi ? 'मसौदा सहेजें' : 'Save draft'}
+                  </button>
+                  <button type="button" onClick={doIssue} disabled={!!busy} className="inline-flex items-center gap-2 rounded-xl bg-[#176447] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0F4A34] disabled:opacity-60">
+                    {busy === 'issue' ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />} {hindi ? 'अंतिम रूप से जारी करें' : 'Final issue'}
+                  </button>
+                </>
+              )}
             </div>
+
+            {viewing && (
+              <div className="flex items-start gap-2 rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+                <AlertTriangle size={16} className="mt-0.5 shrink-0" />
+                <span>{hindi
+                  ? `यह पत्र जारी हो चुका है (${(viewing.data && viewing.data.referenceNo) || viewing.recordId}) और बदला नहीं जा सकता। बदलाव के लिए "संशोधन" दबाएँ — पुराना संस्करण सुरक्षित रहेगा।`
+                  : `This letter is issued (${(viewing.data && viewing.data.referenceNo) || viewing.recordId}) and cannot be edited. Press "Amend" — the issued version stays in the file.`}</span>
+              </div>
+            )}
 
             {notice && (
               <div className={'flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-semibold ' + (notice.tone === 'err' ? 'bg-rose-50 text-rose-800' : notice.tone === 'warn' ? 'bg-amber-50 text-amber-900' : 'bg-emerald-50 text-emerald-800')}>
