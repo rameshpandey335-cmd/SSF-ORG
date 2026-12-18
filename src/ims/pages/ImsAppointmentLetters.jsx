@@ -173,6 +173,10 @@ export default function ImsAppointmentLetters() {
   const [sheet, setSheet] = useState('');
   const [refPreview, setRefPreview] = useState('');
   const previewRef = useRef(null);
+  const openedRef = useRef(false);
+  // ?open=LTR-2026-0014 links straight to a saved letter, so a draft can be
+  // finished from a bookmark or a chat message.
+  const pendingOpen = useMemo(() => new URLSearchParams(window.location.search).get('open') || '', []);
   const [scale, setScale] = useState(1);
 
   const set = (key, value) => setF((old) => ({ ...old, [key]: value }));
@@ -202,6 +206,12 @@ export default function ImsAppointmentLetters() {
       .catch(() => { if (alive) setRefPreview(''); });
     return () => { alive = false; };
   }, [f.issueDate]);
+
+  useEffect(() => {
+    if (!pendingOpen || openedRef.current || !rows.length) return;
+    const row = rows.find((r) => r.recordId === pendingOpen);
+    if (row) { openedRef.current = true; openRow(row); }
+  }, [rows, pendingOpen]);
 
   const payload = useMemo(() => ({
     category: 'LETTER',
