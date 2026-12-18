@@ -174,6 +174,9 @@ export default function ImsAppointmentLetters() {
   const payload = useMemo(() => ({
     category: 'LETTER',
     letterKind: 'appointment',
+    nature: f.nature,
+    duties: f.duties,
+    note: f.note,
     heading: f.language === 'en' ? 'Appointment Letter' : 'नियुक्ति पत्र',
     subject: buildSubject(f),
     body: buildBody(f),
@@ -254,6 +257,28 @@ export default function ImsAppointmentLetters() {
   });
 
   const startNew = () => { setDraft(null); setF(initialForm()); setNotice(null); };
+
+  const openRow = (r) => {
+    const d = r.data || {};
+    setF({
+      ...initialForm(),
+      issueDate: d.issueDate || d.letterDate || today(),
+      name: d.toName || '',
+      designation: d.toDesignation || '',
+      department: d.toOrg || '',
+      location: d.toAddress || '',
+      photoUrl: d.photoUrl || '',
+      nature: d.nature || 'unpaid',
+      duties: d.duties || '',
+      note: d.note || '',
+      signatoryName: d.signatoryName || 'Amit Kumar Pandey',
+      signatoryDesignation: d.signatoryDesignation || 'Secretary',
+      language: d.language || 'hi',
+    });
+    setDraft(r.status === 'draft' ? r : null);
+    setNotice(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <ImsLayout active="appointment_letters">
@@ -418,7 +443,10 @@ export default function ImsAppointmentLetters() {
                         <td className="px-2 py-2 text-slate-600">{d.issueDate || d.letterDate || '—'}</td>
                         <td className="px-2 py-2"><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || STATUS_TONE.draft)}>{r.status}</span></td>
                         <td className="px-2 py-2">
-                          {d.pdfUrl ? <a href={d.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#12345A] hover:underline"><FileText size={13} /> {hindi ? 'खोलें' : 'Open'}<ExternalLink size={11} /></a> : <span className="text-xs text-slate-400">—</span>}
+                          <div className="flex items-center gap-3">
+                            <button type="button" onClick={() => openRow(r)} className="text-xs font-bold text-[#12345A] hover:underline">{hindi ? 'खोलें' : 'Open'}</button>
+                            {d.pdfUrl && <a href={d.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#176447] hover:underline"><FileText size={13} /> PDF<ExternalLink size={11} /></a>}
+                          </div>
                         </td>
                       </tr>
                     );
