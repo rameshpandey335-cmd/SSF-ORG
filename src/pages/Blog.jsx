@@ -253,7 +253,7 @@ Events like 'Virasat' (Heritage) encourage creative expression and help in the a
       hi: "कौशल विकास से स्वरोजगार तक – मशरूम एवं गोबर आधारित प्रशिक्षण"
     },
     date: "Sonauri, Rewa · Programme Update",
-    image: "/images/agriculture.png",
+    image: "/images/real/community-education-meeting.jpg",
     short: {
       en: "A rural training and guidance initiative on mushroom cultivation and cow-dung-based self-employment opportunities in Sonauri, Rewa.",
       hi: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती एवं गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण और मार्गदर्शन दिया गया।"
@@ -270,7 +270,7 @@ Events like 'Virasat' (Heritage) encourage creative expression and help in the a
       hi: "SSF NURSERY – 50+ पौधों की व्यवस्था हेतु पहल"
     },
     date: "Rewa · Programme Update",
-    image: "/images/plant.png",
+    image: "/images/tree-planting-2.jpg",
     short: {
       en: "An initiative has been taken to make more than 50 plants available for the proposed SSF Nursery. Establishment work is in progress.",
       hi: "प्रस्तावित SSF नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। नर्सरी की स्थापना की दिशा में कार्य प्रगति पर है।"

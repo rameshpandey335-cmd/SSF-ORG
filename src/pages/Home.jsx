@@ -146,8 +146,8 @@ const activityCards = [
   },
 
   {
-    image: "/images/agriculture.png",
-    alt: "Agriculture illustration representing mushroom cultivation and rural self-employment guidance",
+    image: "/images/real/community-education-meeting.jpg",
+    alt: "Rural community training and guidance session in Rewa district",
     label: "कौशल एवं स्वरोजगार",
     title: "मशरूम एवं गोबर आधारित स्वरोजगार प्रशिक्षण",
     text: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती और गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण एवं मार्गदर्शन दिया गया।",
@@ -155,8 +155,8 @@ const activityCards = [
     link: "/Blog"
   },
   {
-    image: "/images/plant.png",
-    alt: "Plant illustration representing the SSF Nursery initiative",
+    image: "/images/tree-planting-2.jpg",
+    alt: "Young sapling planted for the SSF Nursery initiative",
     label: "पर्यावरण",
     title: "SSF Nursery – 50+ पौधों की पहल",
     text: "प्रस्तावित नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। स्थापना की दिशा में कार्य प्रगति पर है।",
