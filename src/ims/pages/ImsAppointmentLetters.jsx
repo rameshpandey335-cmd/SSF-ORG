@@ -227,7 +227,7 @@ export default function ImsAppointmentLetters() {
     toName: f.name,
     toDesignation: f.designation,
     department: f.department,
-    toOrg: '',
+    toOrg: f.department,
     toAddress: f.location,
     salutation: f.language === 'en' ? 'Dear Sir/Madam,' : 'महोदय,',
     closing: f.language === 'en' ? 'Yours sincerely,' : 'सादर,',
