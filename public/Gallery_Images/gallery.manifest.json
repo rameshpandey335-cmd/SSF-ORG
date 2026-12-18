@@ -6,7 +6,126 @@
     "category": "Education | Health | Women Empowerment | Events | Community | Distribution",
     "year": "e.g. 2024",
     "alt": "screen-reader description (use your best English description — helps search & SEO)",
-    "keywords": ["free", "search", "terms"]
+    "keywords": [
+      "free",
+      "search",
+      "terms"
+    ]
   },
-  "entries": {}
+  "entries": {
+    "sonauri-livelihood-training.jpg": {
+      "titleEn": "Livelihood training for rural families, Sonauri (Rewa)",
+      "titleHi": "ग्राम सोनौरी (रीवा) में स्वरोजगार प्रशिक्षण",
+      "category": "Women Empowerment",
+      "year": "2026",
+      "alt": "Trainer addressing village women during a mushroom cultivation and cow-dung based self-employment session in Sonauri, Rewa",
+      "keywords": [
+        "sonauri",
+        "livelihood",
+        "mushroom",
+        "training",
+        "rewa"
+      ]
+    },
+    "sonauri-training-poster.jpg": {
+      "titleEn": "Skill development and self-employment programme, Sonauri",
+      "titleHi": "कौशल विकास एवं स्वरोजगार प्रशिक्षण कार्यक्रम, सोनौरी",
+      "category": "Women Empowerment",
+      "year": "2026",
+      "alt": "Poster for the skill development and self-employment training held in Sonauri, Rewa",
+      "keywords": [
+        "sonauri",
+        "poster",
+        "skill",
+        "training"
+      ]
+    },
+    "ssf-nursery-plantation-drive.png": {
+      "titleEn": "More than 50 saplings planted for the SSF Nursery",
+      "titleHi": "एसएसएफ नर्सरी हेतु 50 से अधिक पौधों का रोपण",
+      "category": "Community",
+      "year": "2026",
+      "alt": "Poster documenting the planting of more than 50 saplings for the proposed SSF Nursery",
+      "keywords": [
+        "nursery",
+        "plantation",
+        "sapling",
+        "environment"
+      ]
+    },
+    "education-outdoor-class.jpg": {
+      "titleEn": "Outdoor community learning session",
+      "titleHi": "खुले में सामुदायिक शिक्षण सत्र",
+      "category": "Education",
+      "year": "2026",
+      "alt": "Children sitting on a mat during an outdoor class taken by a teacher",
+      "keywords": [
+        "education",
+        "class",
+        "children",
+        "learning"
+      ]
+    },
+    "children-learning-pledge.png": {
+      "titleEn": "Children with books at a learning pledge",
+      "titleHi": "शिक्षा संकल्प में पुस्तकों के साथ बच्चे",
+      "category": "Education",
+      "year": "2026",
+      "alt": "Group of children holding books and raising their hands during a learning session",
+      "keywords": [
+        "children",
+        "books",
+        "education",
+        "pledge"
+      ]
+    },
+    "foundation-welcome-banner.png": {
+      "titleEn": "Welcome to Swastik Srijan Foundation",
+      "titleHi": "स्वस्तिक सृजन फाउंडेशन में आपका स्वागत",
+      "category": "Events",
+      "year": "2026",
+      "alt": "Welcome banner showing children with books and a sapling under a sunrise",
+      "keywords": [
+        "welcome",
+        "banner",
+        "foundation"
+      ]
+    },
+    "foundation-banner-wide.png": {
+      "titleEn": "Swastik Srijan Foundation at a glance",
+      "titleHi": "स्वस्तिक सृजन फाउंडेशन एक नजर में",
+      "category": "Events",
+      "year": "2026",
+      "alt": "Wide banner summarising the foundation's work with registration and audit badges",
+      "keywords": [
+        "banner",
+        "overview",
+        "registration"
+      ]
+    },
+    "cultural-program.jpg": {
+      "titleEn": "Cultural programme with children",
+      "titleHi": "बच्चों के साथ सांस्कृतिक कार्यक्रम",
+      "category": "Events",
+      "year": "2024",
+      "alt": "Children and volunteers taking part in a cultural programme",
+      "keywords": [
+        "culture",
+        "event",
+        "children"
+      ]
+    },
+    "village-children-group.jpg": {
+      "titleEn": "Children from a village community",
+      "titleHi": "ग्राम समुदाय के बच्चे",
+      "category": "Community",
+      "year": "2024",
+      "alt": "Group of village children standing together outdoors",
+      "keywords": [
+        "village",
+        "children",
+        "community"
+      ]
+    }
+  }
 }

@@ -121,7 +121,7 @@ export default function SkillPrograms() {
             <section className="bg-[#F7FAF8] px-4 py-20">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl border border-[#DCE9E1] bg-white p-6 shadow-sm md:grid-cols-2 md:p-10">
                     <div className="overflow-hidden rounded-2xl bg-[#EAF0F6]">
-                        <img src="/images/real/community-education-meeting.jpg" alt="Rural community training and guidance session in Rewa district" loading="lazy" className="h-full min-h-64 w-full object-cover" />
+                        <img src="/images/real/sonauri-livelihood-training.jpg" alt="Livelihood training session with rural families in Sonauri, Rewa" loading="lazy" className="h-full min-h-64 w-full object-cover" />
                     </div>
                     <div>
                         <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#176447]">Rural Skill Development · Rewa</p>

@@ -121,8 +121,8 @@ const proofItems = [
 
 const activityCards = [
   { 
-    image: "/images/real/children-mat-session.jpg", 
-    alt: "Children taking part in a learning session", 
+    image: "/images/real/children-learning-pledge.jpg", 
+    alt: "Children raising their hands with books at a learning session", 
     label: "Education", 
     title: "Learning with the Community", 
     text: "A selected photograph from a past community learning activity; future sessions depend on resources and local planning.",
@@ -146,8 +146,8 @@ const activityCards = [
   },
 
   {
-    image: "/images/real/community-education-meeting.jpg",
-    alt: "Rural community training and guidance session in Rewa district",
+    image: "/images/real/sonauri-livelihood-training.jpg",
+    alt: "Livelihood training session with rural families in Sonauri, Rewa",
     label: "कौशल एवं स्वरोजगार",
     title: "मशरूम एवं गोबर आधारित स्वरोजगार प्रशिक्षण",
     text: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती और गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण एवं मार्गदर्शन दिया गया।",
@@ -155,8 +155,8 @@ const activityCards = [
     link: "/Blog"
   },
   {
-    image: "/images/tree-planting-2.jpg",
-    alt: "Young sapling planted for the SSF Nursery initiative",
+    image: "/images/real/ssf-nursery-plantation.jpg",
+    alt: "SSF Nursery drive that planted more than 50 saplings",
     label: "पर्यावरण",
     title: "SSF Nursery – 50+ पौधों की पहल",
     text: "प्रस्तावित नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। स्थापना की दिशा में कार्य प्रगति पर है।",

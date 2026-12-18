@@ -89,7 +89,7 @@ export default function OurInitiativesPage() {
           <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
             <div className="flex min-h-64 flex-col items-center justify-center bg-[#176447] px-7 py-10 text-center text-white">
               <FaSeedling className="text-5xl text-[#F7A814]" />
-              <img src="/images/tree-planting-2.jpg" alt="Young sapling planted for the proposed SSF Nursery" loading="lazy" className="mt-5 h-40 w-full rounded-2xl object-cover" />
+              <img src="/images/real/ssf-nursery-plantation.jpg" alt="SSF Nursery drive that planted more than 50 saplings" loading="lazy" className="mt-5 h-44 w-full rounded-2xl object-cover" />
               <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#EAF0F6]">Green Initiative</p>
               <h2 className="mt-2 text-3xl font-black md:text-4xl">SSF NURSERY</h2>
               <span className="mt-4 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold">50+ पौधों की व्यवस्था हेतु पहल</span>

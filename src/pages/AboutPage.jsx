@@ -293,8 +293,8 @@ export default function AboutPage() {
             >
               <div className="relative overflow-hidden rounded-[1.45rem] bg-[#12345A]">
                 <img
-                  src={footerImg1}
-                  alt="Community-focused work and the spirit of service at Swastik Srijan Foundation"
+                  src="/images/real/education-outdoor-class.jpg"
+                  alt="Children in an outdoor learning session with a teacher"
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
                 />

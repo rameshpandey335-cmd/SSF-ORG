@@ -44,9 +44,19 @@
     "image7.jpg": "gallery_043",
     "image8.jpg": "gallery_044",
     "image9.jpg": "gallery_045",
-    "ssf.jpg": "gallery_046"
+    "ssf.jpg": "gallery_046",
+    "children-learning-pledge.png": "gallery_001",
+    "cultural-program.jpg": "gallery_047",
+    "education-outdoor-class.jpg": "gallery_048",
+    "foundation-banner-wide.png": "gallery_049",
+    "foundation-welcome-banner.png": "gallery_050",
+    "sonauri-livelihood-training.jpg": "gallery_051",
+    "sonauri-training-poster.jpg": "gallery_052",
+    "ssf-nursery-plantation-drive.png": "gallery_053",
+    "village-children-group.jpg": "gallery_054"
   },
   "hashes": {
+    "children-learning-pledge.png": "84d884d8db70b272caf6cfb08fb96fa94da883ca939cb39c92cc324ee42fcb2f",
     "image10.jpg": "071f113e4338123298c71a471eb624deb91a99b28d928db28d3a0e360e3e4c5e",
     "image11.jpg": "ad833f833f833e923d5a19595b995ead5bea7b62686b0ced04d90ccf104f080b",
     "image12.jpg": "e7e7e767e767e3a7f2ae349c126890789f4c8bbf99b70c61b92cbf2e1f4a4296",
@@ -91,6 +101,14 @@
     "image7.jpg": "bb1c382dbcc93849be58c9acccdd48db0b1bc29d40df1c5b3c4e34e758c66866",
     "image8.jpg": "99989db9dcbd9ce59da2ac62aec3b7e2b582f181e5e1e3a1c9a3f9a1f350fb48",
     "image9.jpg": "a2e0c360a36021f023b6632a63a84be84fd44dd94d990d910d991c9a1c9e7c9f",
-    "ssf.jpg": "01df016d026f047f507f446b047b8479887f08e720331c7b327f0d3ff940e080"
+    "ssf.jpg": "01df016d026f047f507f446b047b8479887f08e720331c7b327f0d3ff940e080",
+    "cultural-program.jpg": "0928caae4697337093c093c453cc73a973bd53bc43accbaccbacc9bcc5bacdba",
+    "education-outdoor-class.jpg": "cb19d699d5aadc2b266b21d318c719d7c8b365b3616ea47066d468f448fc91f6",
+    "foundation-banner-wide.png": "c086c086e24ea5daa737833504d0a5b1a73122b4f2b4433a4563b4a596a73ae3",
+    "foundation-welcome-banner.png": "0bff03ff09ff05ef0dff1ebf1fbf1fff0cfe0ea352335ac69ca7742966d974cc",
+    "sonauri-livelihood-training.jpg": "ce7ac6b2c6b0c7b8c66cc74cccccda6c5b043146334e36ae36ae30d424a44ec1",
+    "sonauri-training-poster.jpg": "75b2bd06ed007ba36daeece063c6c94099da93a8ea594caed0aa6248ca08b496",
+    "ssf-nursery-plantation-drive.png": "329334d35d0396d9b6b8c736c698ce9aaccbb98a6b42ce6216226d999a761e37",
+    "village-children-group.jpg": "e0fccf6dc835153f2edb292f69b568e5e8c3e1d3d093c089c999c999c99899b8"
   }
 }
