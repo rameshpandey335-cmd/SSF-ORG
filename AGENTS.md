@@ -253,3 +253,15 @@ on save.
 Issuing is the only action that spends a reference number: draft → reserve →
 upload PDF → issue. The PDF is rasterised client-side with html2canvas, so a sheet
 change needs a frontend deploy, not a backend one.
+
+An appointment letter is composed from the Foundation's own wording: opening
+paragraph, duties, `## नियुक्ति की शर्तें एवं नियम`, closing, signature, then a
+`नियुक्ति स्वीकृति` slip on a sheet of its own. A body line starting with `## `
+renders as a bold sub-heading (`.lh-sub`); `f.acceptance` makes `buildLetterPdf`
+append that extra page, and the live preview shows it as a second sheet.
+`terms`, `designationEn` and `department` are whitelisted in `normalise()` too.
+
+A typed reference number wins: `reserve()` returns the existing
+`data.referenceNo` instead of allocating a new one, so `SSF/HR/2026/015` can be
+kept while the register still holds the row. `?open=LTR-…` opens a saved letter
+directly, which is how a draft is finished from a link.
