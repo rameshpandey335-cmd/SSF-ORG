@@ -1,13 +1,13 @@
 // SSF-IMS — Appointment letters (नियुक्ति पत्र).
 //
-// A desk of its own for appointment papers, kept apart from the general
-// letterhead studio: the person, the post, the nature of the appointment
-// (unpaid / honorary / paid), the duties and the photograph that prints beside
-// the recipient block. The sheet is the same official letterhead, and issuing
-// files it in the correspondence register with the next LETTER reference.
+// A desk of its own, kept apart from the general letterhead studio: the person,
+// the post, the nature of the appointment (unpaid / honorary / paid), the duties,
+// the terms, the photograph beside the recipient block and a tear-off acceptance
+// slip on its own sheet. Issuing files the number, the register entry and the PDF.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Mail, Download, Save, Loader2, CheckCircle2, AlertTriangle, ExternalLink, FileText, Image as ImageIcon, Pencil,
+  Mail, Download, Save, Loader2, CheckCircle2, AlertTriangle, ExternalLink, FileText,
+  Image as ImageIcon, Pencil,
 } from 'lucide-react';
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
@@ -16,6 +16,9 @@ import { PAGE_TITLE_ON_DARK } from '../ui';
 import {
   downloadLetterPdf, letterPdfBlob, letterFileName, letterheadPreviewHtml, SIGNATURE_HOLDER,
 } from '../letterheadPdf';
+
+const A4_W_PX = 794;
+const A4_H_PX = 1123;
 
 const SIGNATORIES = [
   { name: 'Amit Kumar Pandey', designation: 'Secretary', hi: 'सचिव' },
@@ -26,9 +29,9 @@ const SIGNATORIES = [
 ];
 
 const NATURES = [
-  { code: 'unpaid', hi: 'अवैतनिक (बिना वेतन)', en: 'unpaid (honorary)' },
-  { code: 'honorary', hi: 'मानद', en: 'honorary' },
-  { code: 'paid', hi: 'सशुल्क', en: 'paid' },
+  { code: 'unpaid', hi: 'अवैतनिक', full: 'अवैतनिक (बिना वेतन)', en: 'unpaid (honorary)' },
+  { code: 'honorary', hi: 'मानद', full: 'मानद', en: 'honorary' },
+  { code: 'paid', hi: 'सशुल्क', full: 'सशुल्क', en: 'paid' },
 ];
 
 const STATUS_TONE = {
@@ -39,11 +42,26 @@ const STATUS_TONE = {
   archived: 'bg-slate-100 text-slate-500',
 };
 
+const DEFAULT_DUTIES = [
+  'मध्य प्रदेश में संस्था की कृषि एवं एग्रो विकास संबंधी गतिविधियों के समन्वय में सहयोग करना।',
+  'किसानों, ग्रामीण परिवारों, महिलाओं एवं युवाओं के लिए कृषि आधारित प्रशिक्षण एवं मार्गदर्शन गतिविधियों की योजना बनाने में सहयोग करना।',
+  'जैविक एवं प्राकृतिक खेती, मशरूम उत्पादन, नर्सरी विकास तथा गोबर आधारित स्वरोजगार गतिविधियों को प्रोत्साहित करने में सहयोग करना।',
+  'जिला एवं ब्लॉक स्तर पर स्वयंसेवकों, प्रशिक्षकों और स्थानीय सहयोगियों के साथ समन्वय स्थापित करना।',
+  'संस्था द्वारा संचालित गतिविधियों की प्रगति एवं आवश्यक जानकारी समय-समय पर मुख्य कार्यालय को उपलब्ध कराना।',
+  'संस्था के नियमों, नीतियों, उद्देश्यों, पारदर्शिता एवं गरिमा का पालन करना।',
+].join('\n');
+
+const DEFAULT_TERMS = [
+  'यह नियुक्ति पूर्णतः अवैतनिक एवं स्वैच्छिक है। इसके लिए कोई नियमित वेतन, मानदेय अथवा पारिश्रमिक देय नहीं होगा।',
+  'भविष्य में किसी परियोजना या स्वीकृत बजट के अंतर्गत भुगतान आधारित अवसर उपलब्ध होने पर उस पर संस्था द्वारा अलग से निर्णय लिया जाएगा। इसकी कोई पूर्व गारंटी नहीं है।',
+  'संस्था की पूर्व लिखित अनुमति के बिना आप संस्था की ओर से कोई वित्तीय प्रतिबद्धता, अनुबंध, नियुक्ति, धन-संग्रह अथवा कानूनी समझौता नहीं कर सकेंगे।',
+  'संस्था के नाम, लोगो, दस्तावेजों एवं संसाधनों का उपयोग केवल अधिकृत संस्थागत कार्यों के लिए किया जाएगा।',
+  'यह नियुक्ति संस्था के नियमों एवं सक्षम प्राधिकारी की स्वीकृति के अधीन होगी। संस्था आवश्यकता के अनुसार इस दायित्व की समीक्षा, संशोधन अथवा समाप्ति कर सकती है।',
+  'आप अपने कार्यों एवं गतिविधियों के संबंध में संस्था के मुख्य कार्यालय को नियमित रूप से जानकारी एवं रिपोर्ट उपलब्ध कराएंगे।',
+].join('\n');
+
 const cls = 'w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#12345A] focus:ring-2 focus:ring-[#12345A]/10';
 const label = 'mb-1 block text-xs font-bold text-slate-600';
-
-const A4_W_PX = 794;
-const A4_H_PX = 1123;
 
 const today = () => {
   const d = new Date();
@@ -52,101 +70,96 @@ const today = () => {
 
 const initialForm = () => ({
   issueDate: today(),
+  refManual: '',
   name: '',
   designation: '',
+  designationEn: '',
   department: '',
   location: 'मध्य प्रदेश, भारत',
   photoUrl: '',
   nature: 'unpaid',
   amount: '',
-  effectiveFrom: '',
-  tenure: '',
-  reportingTo: '',
-  duties: 'संस्था के कार्यक्रमों में सलाह, मार्गदर्शन एवं स्वैच्छिक सहयोग प्रदान करना।\nसंस्था की नीतियों, मूल्यों एवं आचार संहिता का पालन करना।',
-  note: '',
+  duties: DEFAULT_DUTIES,
+  terms: DEFAULT_TERMS,
+  acceptance: true,
   signatoryName: 'Amit Kumar Pandey',
   signatoryDesignation: 'Secretary',
   language: 'hi',
 });
 
-const natureLabel = (f, lang) => {
-  const n = NATURES.find((x) => x.code === f.nature) || NATURES[0];
-  return lang === 'en' ? n.en : n.hi;
-};
-
-function natureClause(f, lang) {
-  const amount = String(f.amount || '').trim();
-  if (f.nature === 'paid') {
-    return lang === 'en'
-      ? `This is a paid position. ${amount ? `An honorarium of ₹${amount} per month is payable.` : 'The honorarium will be as decided by the Managing Committee.'}`
-      : `यह पद सशुल्क है। ${amount ? `इस पद हेतु ₹${amount} प्रतिमाह मानदेय देय होगा।` : 'मानदेय प्रबंधकारिणी समिति के निर्णयानुसार देय होगा।'}`;
-  }
-  if (f.nature === 'honorary') {
-    return lang === 'en'
-      ? 'This is an honorary position. No fixed salary or honorarium is payable; only approved out-of-pocket expenses may be reimbursed.'
-      : 'यह पद मानद है। कोई निश्चित वेतन अथवा मानदेय देय नहीं होगा; संस्था केवल स्वीकृत वास्तविक व्ययों की प्रतिपूर्ति कर सकती है।';
-  }
-  return lang === 'en'
-    ? 'This position is unpaid. No salary, honorarium, allowance or any other cash benefit is payable by the Foundation. Your services are rendered purely on a voluntary basis.'
-    : 'यह पद पूर्णतः अवैतनिक है। संस्था की ओर से इस पद हेतु किसी प्रकार का वेतन, मानदेय, भत्ता अथवा अन्य नकद लाभ देय नहीं होगा। आपकी सेवाएँ पूर्णतः स्वेच्छा से, सामाजिक सेवा की भावना से प्रदान की जाएँगी।';
-}
-
-const postOf = (f) => [f.designation, f.department].filter(Boolean).join(' — ') || (f.designation || '');
-
-function hindiParas(f, duties) {
-  const paras = ['सादर नमस्कार।'];
-  const post = postOf(f);
-  paras.push(`स्वास्तिक सृजन फाउंडेशन समिति की प्रबंधकारिणी समिति के निर्णय द्वारा आपको ${post ? `${post} पद पर` : 'उपरोक्त पद पर'} ${natureLabel(f, 'hi')} रूप से नियुक्त किया गया है।${f.effectiveFrom ? ` यह नियुक्ति दिनांक ${f.effectiveFrom} से प्रभावी होगी।` : ''}`);
-  paras.push(natureClause(f, 'hi'));
-  if (duties.length) {
-    paras.push(`इस पद पर आपसे निम्नलिखित दायित्वों के निर्वहन की अपेक्षा है:\n\n${duties.map((d, i) => `${i + 1}. ${d}`).join('\n')}`);
-  }
-  const terms = [];
-  if (f.tenure) terms.push(`कार्यकाल: ${f.tenure}।`);
-  if (f.reportingTo) terms.push(`आप ${f.reportingTo} को उत्तरदायी होंगे।`);
-  if (terms.length) paras.push(terms.join(' '));
-  paras.push('यह नियुक्ति संस्था की प्रबंधकारिणी समिति के विवेकाधिकार से कभी भी, बिना पूर्व सूचना के, समाप्त अथवा संशोधित की जा सकती है। इस अवधि में आपके द्वारा संस्था के लिए किया गया कार्य संस्था के स्वामित्व में रहेगा तथा संस्था से संबंधित किसी भी प्रकार की गोपनीय जानकारी बिना अनुमति सार्वजनिक नहीं की जाएगी।');
-  if (f.note) paras.push(f.note);
-  paras.push('हमें विश्वास है कि आपके सहयोग, अनुभव एवं मार्गदर्शन से संस्था को नई गति मिलेगी। आपके समर्पण एवं सेवाभाव के लिए हम हृदय से आभार व्यक्त करते हैं।');
-  return paras;
-}
-
-function englishParas(f, duties, listDuties = true) {
-  const paras = ['Dear Sir/Madam,'];
-  paras.push(`By a decision of the Managing Committee of Swastik Srijan Foundation Samiti, you have been appointed as ${postOf(f) || 'the post mentioned above'} on ${natureLabel(f, 'en')} terms.${f.effectiveFrom ? ` The appointment takes effect from ${f.effectiveFrom}.` : ''}`);
-  paras.push(natureClause(f, 'en'));
-  if (duties.length) {
-    paras.push(listDuties
-      ? `Your duties in this role are:\n\n${duties.map((d, i) => `${i + 1}. ${d}`).join('\n')}`
-      : 'Your duties are those listed in the Hindi section above.');
-  }
-  const terms = [];
-  if (f.tenure) terms.push(`Tenure: ${f.tenure}.`);
-  if (f.reportingTo) terms.push(`You will report to ${f.reportingTo}.`);
-  if (terms.length) paras.push(terms.join(' '));
-  paras.push('This appointment may be modified or withdrawn at any time at the discretion of the Managing Committee. Work produced for the Foundation during this engagement remains the Foundation\u2019s property, and confidential information may not be disclosed without permission.');
-  if (f.note) paras.push(f.note);
-  paras.push('We are confident that your experience and guidance will strengthen the Foundation\u2019s work. Thank you for your dedication and service.');
-  return paras;
-}
-
-const dutiesOf = (f) => String(f.duties || '').split('\n').map((s) => s.trim()).filter(Boolean);
-
-function buildBody(f) {
-  const duties = dutiesOf(f);
-  if (f.language === 'en') return englishParas(f, duties).join('\n\n');
-  if (f.language === 'both') return [...hindiParas(f, duties), ...englishParas(f, duties, false)].join('\n\n');
-  return hindiParas(f, duties).join('\n\n');
-}
+const natureOf = (f) => NATURES.find((x) => x.code === f.nature) || NATURES[0];
+const postOf = (f) => [f.designation, f.department].filter(Boolean).join(', ');
+const toLines = (value) => String(value || '').split('\n').map((s) => s.trim()).filter(Boolean);
+const numbered = (items) => items.map((item, i) => `${i + 1}. ${item}`).join('\n');
 
 function buildSubject(f) {
-  const post = postOf(f) || 'पद';
-  const who = f.name || 'नाम';
-  const hi = `${who} को ${post} पद पर ${natureLabel(f, 'hi')} नियुक्ति के संबंध में।`;
-  const en = `Appointment of ${who} as ${post} — ${natureLabel(f, 'en')}`;
-  if (f.language === 'en') return en;
-  if (f.language === 'both') return `${hi} / ${en}`;
-  return hi;
+  if (f.language === 'en') {
+    const post = f.designationEn || postOf(f) || 'the post mentioned above';
+    return `Appointment as ${post}${f.department ? `, ${f.department}` : ''} on ${natureOf(f).en} terms.`;
+  }
+  return `${postOf(f) || 'उपरोक्त पद'} के पद पर ${natureOf(f).hi} नियुक्ति।`;
+}
+
+function hindiParas(f) {
+  const post = postOf(f) || 'उपरोक्त पद';
+  const enPart = f.designationEn ? ` (${f.designationEn}${f.department ? `, ${f.department}` : ''})` : '';
+  const duties = toLines(f.duties);
+  const terms = toLines(f.terms);
+  const paras = [
+    `स्वास्तिक सृजन फाउंडेशन समिति को यह बताते हुए प्रसन्नता है कि संस्था के उद्देश्यों एवं ग्रामीण विकास, कृषि विकास तथा कौशल प्रशिक्षण संबंधी गतिविधियों को आगे बढ़ाने में आपके सहयोग और सहभागिता को ध्यान में रखते हुए आपको ${post}${enPart} के पद पर ${natureOf(f).full} रूप से नियुक्त किया जाता है।`,
+  ];
+  if (duties.length) {
+    paras.push('इस दायित्व के अंतर्गत आपसे निम्नलिखित कार्यों में सहयोग की अपेक्षा की जाती है:');
+    paras.push(numbered(duties));
+  }
+  if (terms.length) {
+    paras.push('## नियुक्ति की शर्तें एवं नियम');
+    paras.push(numbered(terms));
+  }
+  paras.push(`हमें आशा है कि आप अपनी जिम्मेदारी का निर्वहन निष्ठा, ईमानदारी, पारदर्शिता एवं सामाजिक प्रतिबद्धता के साथ करेंगे${f.department ? ` तथा ${f.department} में` : ' तथा'} संस्था के कृषि एवं ग्रामीण विकास संबंधी उद्देश्यों को आगे बढ़ाने में महत्वपूर्ण सहयोग प्रदान करेंगे।`);
+  paras.push('आपके सफल कार्यकाल के लिए हार्दिक शुभकामनाएं।');
+  return paras;
+}
+
+function englishParas(f) {
+  const post = f.designationEn || postOf(f) || 'the post mentioned above';
+  const duties = toLines(f.duties);
+  const terms = toLines(f.terms);
+  const paras = [
+    `Swastik Srijan Foundation Samiti is pleased to appoint you as ${post}${f.department ? `, ${f.department}` : ''} on ${natureOf(f).en} terms, in recognition of the support you extend to the Foundation's rural development, agriculture and skill-training work.`,
+  ];
+  if (duties.length) {
+    paras.push('Your duties in this role are:');
+    paras.push(numbered(duties));
+  }
+  if (terms.length) {
+    paras.push('## Terms and conditions');
+    paras.push(numbered(terms));
+  }
+  paras.push('We hope you will discharge this responsibility with integrity, honesty, transparency and social commitment, and that you will contribute substantially to the Foundation\u2019s agricultural and rural development objectives.');
+  paras.push('We wish you a successful tenure.');
+  return paras;
+}
+
+function buildBody(f) {
+  if (f.language === 'en') return englishParas(f).join('\n\n');
+  if (f.language === 'both') return [...hindiParas(f), ...englishParas(f)].join('\n\n');
+  return hindiParas(f).join('\n\n');
+}
+
+function buildAcceptance(f) {
+  if (!f.acceptance) return null;
+  const who = f.name || '—';
+  return {
+    title: f.language === 'en' ? 'Acceptance of Appointment' : 'नियुक्ति स्वीकृति',
+    body: f.language === 'en'
+      ? `I, ${who}, have read and accept the ${natureOf(f).en} appointment described above together with the duties and the terms and conditions set out in it.`
+      : `मैं, ${who}, उपर्युक्त पद पर दी गई ${natureOf(f).full} एवं स्वैच्छिक नियुक्ति तथा उसमें उल्लिखित शर्तों एवं नियमों को पढ़कर स्वीकार करता हूँ।`,
+    name: who,
+    nameLabel: f.language === 'en' ? 'Name' : 'नाम',
+    signLabel: f.language === 'en' ? 'Signature' : 'हस्ताक्षर',
+    dateLabel: f.language === 'en' ? 'Date' : 'दिनांक',
+  };
 }
 
 export default function ImsAppointmentLetters() {
@@ -195,34 +208,35 @@ export default function ImsAppointmentLetters() {
     letterKind: 'appointment',
     nature: f.nature,
     duties: f.duties,
-    note: f.note,
-    heading: f.language === 'en' ? 'Appointment Letter' : 'नियुक्ति पत्र',
+    terms: f.terms,
+    photoUrl: f.photoUrl,
+    heading: f.language === 'en' ? 'Appointment Letter' : `${natureOf(f).hi} नियुक्ति पत्र`,
     subject: buildSubject(f),
     body: buildBody(f),
     toName: f.name,
     toDesignation: f.designation,
     toOrg: f.department,
     toAddress: f.location,
-    photoUrl: f.photoUrl,
-    salutation: f.language === 'en' ? 'Dear Sir/Madam,' : 'आदरणीय महोदय / महोदया,',
-    closing: f.language === 'en' ? 'Please acknowledge receipt.\n\nYours sincerely,' : 'कृपया इस पत्र की प्राप्ति की पुष्टि करने की कृपा करें।\n\nभवदीय,',
-    cc: f.language === 'en' ? 'For office record.' : 'कार्यालयीन अभिलेख हेतु।',
+    salutation: f.language === 'en' ? 'Dear Sir/Madam,' : 'महोदय,',
+    closing: f.language === 'en' ? 'Yours sincerely,' : 'सादर,',
     signatoryName: f.signatoryName,
     signatoryDesignation: f.signatoryDesignation,
     signatoryMode: 'single',
     issueDate: f.issueDate,
     language: f.language,
     meetings: [],
+    ...(f.refManual.trim() ? { referenceNo: f.refManual.trim() } : {}),
   }), [f]);
 
   const pdfForm = useMemo(() => ({
     ...payload,
-    letterNo: (draft && draft.data && draft.data.referenceNo) || refPreview || '',
+    letterNo: f.refManual.trim() || (draft && draft.data && draft.data.referenceNo) || refPreview || '',
     date: f.issueDate,
     signature: f.signatoryName === SIGNATURE_HOLDER,
     seal: true,
     sealPosition: 'left',
-  }), [payload, draft, refPreview, f.issueDate, f.signatoryName]);
+    acceptance: buildAcceptance(f),
+  }), [payload, draft, refPreview, f]);
 
   useEffect(() => {
     let alive = true;
@@ -291,17 +305,19 @@ export default function ImsAppointmentLetters() {
     } finally { setBusy(''); }
   };
 
-  // Drafts written before this desk stored the fields keep their duties inside
-  // the body text; recover them so reopening a draft never drops a clause.
-  const dutiesFromBody = (body) => String(body || '').split('\n')
-    .filter((line) => /^\s*\d+[.)]\s+/.test(line))
-    .map((line) => line.replace(/^\s*\d+[.)]\s+/, '').trim())
-    .join('\n');
-  const natureFromBody = (body) => {
-    const t = String(body || '');
-    if (t.includes('सशुल्क')) return 'paid';
-    if (t.includes('मानद है')) return 'honorary';
-    return 'unpaid';
+  // Drafts written before this desk stored the fields keep their duties and terms
+  // inside the body; recover them so reopening a draft never drops a clause.
+  const recoverList = (body, startMarker, endMarker) => {
+    const text = String(body || '');
+    const from = text.indexOf(startMarker);
+    if (from < 0) return '';
+    const rest = text.slice(from + startMarker.length);
+    const to = endMarker ? rest.indexOf(endMarker) : -1;
+    const slice = to < 0 ? rest : rest.slice(0, to);
+    return toLines(slice)
+      .filter((line) => /^\d+[.)]\s+/.test(line))
+      .map((line) => line.replace(/^\d+[.)]\s+/, '').trim())
+      .join('\n');
   };
 
   const openRow = (r) => {
@@ -309,14 +325,17 @@ export default function ImsAppointmentLetters() {
     setF({
       ...initialForm(),
       issueDate: d.issueDate || d.letterDate || today(),
+      refManual: d.referenceNo || '',
       name: d.toName || '',
       designation: d.toDesignation || '',
+      designationEn: '',
       department: d.toOrg || '',
       location: d.toAddress || '',
       photoUrl: d.photoUrl || '',
-      nature: d.nature || natureFromBody(d.body),
-      duties: d.duties || dutiesFromBody(d.body),
-      note: d.note || '',
+      nature: d.nature || 'unpaid',
+      duties: d.duties || recoverList(d.body, 'सहयोग की अपेक्षा की जाती है:', 'नियुक्ति की शर्तें'),
+      terms: d.terms || recoverList(d.body, 'नियुक्ति की शर्तें एवं नियम', 'हमें आशा है'),
+      acceptance: true,
       signatoryName: d.signatoryName || 'Amit Kumar Pandey',
       signatoryDesignation: d.signatoryDesignation || 'Secretary',
       language: d.language || 'hi',
@@ -339,8 +358,8 @@ export default function ImsAppointmentLetters() {
               <h1 className={PAGE_TITLE_ON_DARK + ' leading-tight'}>{hindi ? 'नियुक्ति पत्र' : 'Appointment Letters'}</h1>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-white/75">
                 {hindi
-                  ? 'नाम, पद, नियुक्ति की प्रकृति (अवैतनिक / मानद / सशुल्क), दायित्व एवं फोटो भरें — A4 पत्र तैयार हो जाएगा। जारी करते ही क्रमांक, पत्राचार पंजिका प्रविष्टि एवं PDF सुरक्षित हो जाएँगे।'
-                  : 'Fill the name, post, nature of appointment (unpaid / honorary / paid), duties and photograph — the A4 sheet is composed for you. Issuing files the reference number, the register entry and the PDF together.'}
+                  ? 'नाम, पद, नियुक्ति की प्रकृति, दायित्व, शर्तें एवं फोटो भरें — पत्र और नियुक्ति स्वीकृति की पर्ची तैयार हो जाएगी। जारी करते ही क्रमांक, पंजिका प्रविष्टि एवं PDF सुरक्षित हो जाएँगे।'
+                  : 'Fill the name, post, nature, duties, terms and photograph — the letter and the acceptance slip are composed for you. Issuing files the number, the register entry and the PDF together.'}
               </p>
             </div>
           </div>
@@ -351,7 +370,7 @@ export default function ImsAppointmentLetters() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-black text-[#12345A]">{hindi ? 'नियुक्ति का विवरण' : 'Appointment details'}</h2>
-                <p className="mt-1 text-xs text-slate-500">{hindi ? 'क्रमांक जारी करते समय स्वतः दिया जाएगा।' : 'The reference number is assigned by the server when you issue.'}</p>
+                <p className="mt-1 text-xs text-slate-500">{hindi ? 'क्रमांक खाली छोड़ें तो सर्वर जारी करते समय देगा।' : 'Leave the number blank and the server assigns it on issue.'}</p>
               </div>
               <div className="flex items-center gap-2">
                 {draft && <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-600">{hindi ? 'मसौदा' : 'Draft'} · {draft.recordId}</span>}
@@ -362,34 +381,31 @@ export default function ImsAppointmentLetters() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className={label}>{hindi ? 'संदर्भ क्रमांक' : 'Reference number'}</label>
-                <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 font-mono text-sm text-[#12345A]">
-                  {(viewing && viewing.data && viewing.data.referenceNo) || (draft && draft.data && draft.data.referenceNo) || (refPreview ? `${refPreview} *` : '—')}
-                </div>
+                <label className={label}>{hindi ? 'पत्र क्रमांक (वैकल्पिक)' : 'Reference number (optional)'}</label>
+                <input className={cls + ' font-mono'} value={f.refManual} onChange={(e) => set('refManual', e.target.value)}
+                  placeholder={refPreview ? `${refPreview} *` : 'SSF/HR/2026/015'} />
               </div>
               <div><label className={label}>{hindi ? 'दिनांक' : 'Date'}</label><input type="date" className={cls} value={f.issueDate} onChange={(e) => set('issueDate', e.target.value)} /></div>
 
-              <div className="sm:col-span-2"><label className={label}>{hindi ? 'नाम' : 'Name'}</label><input className={cls} value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={hindi ? 'जैसे: श्री राजीव पांडेय' : 'e.g. Mr. Rajeev Pandey'} /></div>
-              <div><label className={label}>{hindi ? 'पद' : 'Post'}</label><input className={cls} value={f.designation} onChange={(e) => set('designation', e.target.value)} placeholder={hindi ? 'जैसे: राज्य प्रमुख — कृषि विकास एवं प्रशिक्षण' : 'e.g. State Head – Agro Development & Training'} /></div>
-              <div><label className={label}>{hindi ? 'विभाग / राज्य' : 'Department / state'}</label><input className={cls} value={f.department} onChange={(e) => set('department', e.target.value)} placeholder={hindi ? 'जैसे: मध्य प्रदेश' : 'e.g. Madhya Pradesh'} /></div>
-              <div><label className={label}>{hindi ? 'स्थान / पता' : 'Place / address'}</label><input className={cls} value={f.location} onChange={(e) => set('location', e.target.value)} /></div>
-              <div><label className={label}>{hindi ? 'प्रभावी तिथि' : 'Effective from'}</label><input type="date" className={cls} value={f.effectiveFrom} onChange={(e) => set('effectiveFrom', e.target.value)} /></div>
+              <div className="sm:col-span-2"><label className={label}>{hindi ? 'नाम' : 'Name'}</label><input className={cls} value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={hindi ? 'जैसे: श्री राजीव पाण्डेय' : 'e.g. Mr. Rajeev Pandey'} /></div>
+              <div><label className={label}>{hindi ? 'पद (हिंदी)' : 'Post (Hindi)'}</label><input className={cls} value={f.designation} onChange={(e) => set('designation', e.target.value)} placeholder="राज्य प्रमुख – एग्रो विकास एवं प्रशिक्षण" /></div>
+              <div><label className={label}>{hindi ? 'पद (English, वैकल्पिक)' : 'Post (English, optional)'}</label><input className={cls} value={f.designationEn} onChange={(e) => set('designationEn', e.target.value)} placeholder="State Head – Agro Development & Training" /></div>
+              <div><label className={label}>{hindi ? 'राज्य / विभाग' : 'State / department'}</label><input className={cls} value={f.department} onChange={(e) => set('department', e.target.value)} placeholder="मध्य प्रदेश" /></div>
+              <div><label className={label}>{hindi ? 'सेवा में (पता)' : 'Address block'}</label><input className={cls} value={f.location} onChange={(e) => set('location', e.target.value)} /></div>
 
               <div>
                 <label className={label}>{hindi ? 'नियुक्ति की प्रकृति' : 'Nature of appointment'}</label>
                 <select className={cls} value={f.nature} onChange={(e) => set('nature', e.target.value)}>
-                  {NATURES.map((n) => <option key={n.code} value={n.code}>{hindi ? n.hi : n.en}</option>)}
+                  {NATURES.map((n) => <option key={n.code} value={n.code}>{hindi ? n.full : n.en}</option>)}
                 </select>
               </div>
               <div>
                 <label className={label}>{hindi ? 'मानदेय (केवल सशुल्क में)' : 'Honorarium (paid only)'}</label>
-                <input className={cls} value={f.amount} onChange={(e) => set('amount', e.target.value)} placeholder={hindi ? 'जैसे: 5,000' : 'e.g. 5,000'} disabled={f.nature !== 'paid'} />
+                <input className={cls} value={f.amount} onChange={(e) => set('amount', e.target.value)} placeholder="5,000" disabled={f.nature !== 'paid'} />
               </div>
-              <div><label className={label}>{hindi ? 'कार्यकाल (वैकल्पिक)' : 'Tenure (optional)'}</label><input className={cls} value={f.tenure} onChange={(e) => set('tenure', e.target.value)} placeholder={hindi ? 'जैसे: एक वर्ष / अगली समीक्षा तक' : 'e.g. one year / until next review'} /></div>
-              <div><label className={label}>{hindi ? 'किसको रिपोर्ट करेंगे' : 'Reports to'}</label><input className={cls} value={f.reportingTo} onChange={(e) => set('reportingTo', e.target.value)} placeholder={hindi ? 'जैसे: सचिव' : 'e.g. the Secretary'} /></div>
 
               <div className="sm:col-span-2">
-                <label className={label}>{hindi ? 'फोटो URL (वैकल्पिक — प्राप्तकर्ता के पास छपेगी)' : 'Photo URL (optional — prints beside the recipient block)'}</label>
+                <label className={label}>{hindi ? 'फोटो URL (वैकल्पिक — प्रति ब्लॉक के पास छपेगी)' : 'Photo URL (optional)'}</label>
                 <div className="flex items-center gap-2">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400"><ImageIcon size={16} /></span>
                   <input className={cls} value={f.photoUrl} onChange={(e) => set('photoUrl', e.target.value)} placeholder="/Teams_Images/rajeev_pandey.jpg" />
@@ -398,11 +414,16 @@ export default function ImsAppointmentLetters() {
 
               <div className="sm:col-span-2">
                 <label className={label}>{hindi ? 'दायित्व (एक पंक्ति में एक)' : 'Duties (one per line)'}</label>
-                <textarea className={cls + ' min-h-[120px] resize-y leading-6'} value={f.duties} onChange={(e) => set('duties', e.target.value)} />
+                <textarea className={cls + ' min-h-[150px] resize-y leading-6'} value={f.duties} onChange={(e) => set('duties', e.target.value)} />
               </div>
               <div className="sm:col-span-2">
-                <label className={label}>{hindi ? 'अतिरिक्त टिप्पणी (वैकल्पिक)' : 'Extra note (optional)'}</label>
-                <textarea className={cls + ' min-h-[70px] resize-y leading-6'} value={f.note} onChange={(e) => set('note', e.target.value)} />
+                <label className={label}>{hindi ? 'नियुक्ति की शर्तें एवं नियम (एक पंक्ति में एक)' : 'Terms and conditions (one per line)'}</label>
+                <textarea className={cls + ' min-h-[170px] resize-y leading-6'} value={f.terms} onChange={(e) => set('terms', e.target.value)} />
+              </div>
+
+              <div className="flex items-center gap-2 sm:col-span-2">
+                <input id="ssf-acceptance" type="checkbox" checked={f.acceptance} onChange={(e) => set('acceptance', e.target.checked)} className="h-4 w-4 rounded border-slate-300" />
+                <label htmlFor="ssf-acceptance" className="text-xs font-bold text-slate-600">{hindi ? 'नियुक्ति स्वीकृति की पर्ची अलग पृष्ठ पर लगाएँ' : 'Attach the acceptance slip on its own sheet'}</label>
               </div>
 
               <div>
@@ -417,9 +438,9 @@ export default function ImsAppointmentLetters() {
               <div>
                 <label className={label}>{hindi ? 'पत्र की भाषा' : 'Letter language'}</label>
                 <select className={cls} value={f.language} onChange={(e) => set('language', e.target.value)}>
-                  <option value="hi">{hindi ? 'हिंदी' : 'Hindi'}</option>
-                  <option value="en">{hindi ? 'English' : 'English'}</option>
-                  <option value="both">{hindi ? 'हिंदी + English' : 'Hindi + English'}</option>
+                  <option value="hi">हिंदी</option>
+                  <option value="en">English</option>
+                  <option value="both">हिंदी + English</option>
                 </select>
               </div>
             </div>
@@ -464,15 +485,15 @@ export default function ImsAppointmentLetters() {
           <section className="min-w-0 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
             <div className="flex items-center justify-between px-1">
               <h2 className="text-sm font-black text-[#12345A]">{hindi ? 'A4 पूर्वावलोकन' : 'A4 preview'}</h2>
-              <span className="text-[10px] font-bold text-slate-400">210 × 297 mm</span>
+              <span className="text-[10px] font-bold text-slate-400">{f.acceptance ? '2 × A4' : '210 × 297 mm'}</span>
             </div>
             <div ref={previewRef} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
               {sheet ? (
-                <div style={{ height: A4_H_PX * scale, position: 'relative' }}>
+                <div style={{ height: A4_H_PX * scale * (f.acceptance ? 2.07 : 1), position: 'relative' }}>
                   <iframe
                     title="A4 preview"
                     src={sheet}
-                    style={{ width: A4_W_PX, height: A4_H_PX, border: 0, transform: `scale(${scale})`, transformOrigin: 'top left' }}
+                    style={{ width: A4_W_PX, height: A4_H_PX * (f.acceptance ? 2.07 : 1), border: 0, transform: `scale(${scale})`, transformOrigin: 'top left' }}
                   />
                 </div>
               ) : <div className="grid h-[760px] place-items-center text-slate-400"><Loader2 size={20} className="animate-spin" /></div>}
@@ -502,7 +523,7 @@ export default function ImsAppointmentLetters() {
                     <th className="px-2 py-2">{hindi ? 'पद' : 'Post'}</th>
                     <th className="px-2 py-2">{hindi ? 'दिनांक' : 'Date'}</th>
                     <th className="px-2 py-2">{hindi ? 'स्थिति' : 'Status'}</th>
-                    <th className="px-2 py-2">PDF</th>
+                    <th className="px-2 py-2">{hindi ? 'कार्य' : 'Action'}</th>
                   </tr>
                 </thead>
                 <tbody>

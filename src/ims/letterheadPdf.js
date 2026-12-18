@@ -253,6 +253,13 @@ const BASE_CSS = `
 
   .lh-salut { margin-top: 11px; font-size: 12.4px; font-weight: 700; color: ${INK}; }
   .lh-p { margin-top: 7px; font-size: 12.4px; text-align: justify; white-space: pre-wrap; }
+  .lh-sub { margin-top: 11px; font-size: 12.8px; font-weight: 800; color: ${NAVY}; letter-spacing: .2px; }
+  .lh-accept { margin-top: 16px; border: 1px solid #C7D2DE; border-radius: 3px; padding: 12px 14px; }
+  .lh-accept .row { display: flex; align-items: flex-end; gap: 8px; margin-top: 14px; font-size: 12.4px; }
+  .lh-accept .row:first-child { margin-top: 0; }
+  .lh-accept .k { font-weight: 700; color: ${NAVY}; white-space: nowrap; }
+  .lh-accept .v { flex: 1; }
+  .lh-accept .line { border-bottom: 1px dotted #64748B; height: 14px; }
   .lh-thanks { margin-top: 12px; font-size: 12.4px; }
 
   /* Keep the signature block at the end of the letter, above the fixed registered-office footer.
@@ -402,7 +409,9 @@ function bodyHtml(f, lang) {
       <div class="txt">${esc(f.subject)}</div>
     </div>` : ''}
     <div class="lh-salut" data-safe>${esc(salutation)}</div>
-    ${paragraphs.map((p) => `<div class="lh-p" data-safe>${esc(p)}</div>`).join('')}
+    ${paragraphs.map((p) => (p.startsWith('## ')
+      ? `<div class="lh-sub" data-safe>${esc(p.slice(3))}</div>`
+      : `<div class="lh-p" data-safe>${esc(p)}</div>`)).join('')}
     ${Array.isArray(f.meetings) && f.meetings.length ? `<div class="lh-meet" data-safe>
       <div class="lbl">${pick('Programme', 'कार्यक्रम', lang)}</div>
       ${f.meetings.map((m, i) => `<div class="item">
@@ -430,6 +439,23 @@ function bodyHtml(f, lang) {
 }
 
 
+
+/** The tear-off acceptance slip that follows an appointment letter. */
+function acceptanceHtml(f, lang) {
+  const a = f.acceptance || {};
+  const rows = [
+    [a.nameLabel || pick('Name', 'नाम', lang), esc(a.name || ''), false],
+    [a.signLabel || pick('Signature', 'हस्ताक्षर', lang), '', true],
+    [a.dateLabel || pick('Date', 'दिनांक', lang), '', true],
+  ];
+  return `<div class="lh-body">
+    ${a.title ? `<div class="lh-heading" data-safe>${esc(a.title)}</div>` : ''}
+    ${a.body ? `<div class="lh-p" data-safe>${esc(a.body)}</div>` : ''}
+    <div class="lh-accept" data-safe>
+      ${rows.map(([k, v, line]) => `<div class="row"><span class="k">${esc(k)}:</span><span class="v${line ? ' line' : ''}">${v}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
 
 function footerHtml(f, page, pages) {
   return `<div class="lh-foot">
@@ -469,9 +495,15 @@ export async function letterheadPreviewHtml(f, { lang = 'both', watermark = true
   <div class="sheet">
     ${mark ? `<img class="mark" src="${mark}" alt=""/>` : ''}
     <div class="inner">
-      <div class="lh">${headerHtml(f)}${bodyHtml(f, lang)}${footerHtml(f, 1, 1)}</div>
+      <div class="lh">${headerHtml(f)}${bodyHtml(f, lang)}${footerHtml(f, 1, f.acceptance ? 2 : 1)}</div>
     </div>
   </div>
+  ${f.acceptance ? `<div class="sheet" style="margin-top:6mm">
+    ${mark ? `<img class="mark" src="${mark}" alt=""/>` : ''}
+    <div class="inner">
+      <div class="lh">${headerHtml(f)}${acceptanceHtml(f, lang)}${footerHtml(f, 2, 2)}</div>
+    </div>
+  </div>` : ''}
 </body></html>`;
 }
 
@@ -620,6 +652,9 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   const body = await renderHost(`<div class="lh">${bodyHtml(f, lang)}</div>`, {
     transparent: true, extraCss: '.lh-sign{display:none}',
   });
+  const accept = f.acceptance
+    ? await renderHost(`<div class="lh"><div class="lh-body">${acceptanceHtml(f, lang)}</div></div>`, { transparent: true })
+    : null;
   const mark = watermark ? await watermarkDataUrl() : null;
   try {
     const scale = body.canvas.width / PAGE_W_PX;
@@ -689,6 +724,15 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
       });
     }
 
+    if (accept) {
+      pdf.addPage();
+      stampWatermark(pdf, mark);
+      stampHeader(pdf, headerCanvas);
+      const acceptMm = (accept.canvas.height / accept.canvas.width) * PAGE_W_MM;
+      const h = Math.min(acceptMm, contentMm);
+      pdf.addImage(accept.canvas.toDataURL('image/png'), 'PNG', 0, bodyTop, PAGE_W_MM, h, undefined, 'FAST');
+    }
+
     const pages = pdf.internal.getNumberOfPages();
     for (let p = 1; p <= pages; p++) {
       pdf.setPage(p);
@@ -704,6 +748,7 @@ export async function buildLetterPdf(f, { lang = 'both', watermark = true } = {}
   } finally {
     body.host.remove();
     sign.host.remove();
+    if (accept) accept.host.remove();
   }
 }
 
