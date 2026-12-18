@@ -179,6 +179,7 @@ export default function ImsAppointmentLetters() {
   const [draft, setDraft] = useState(null);
   const [viewing, setViewing] = useState(null);
   const [rows, setRows] = useState([]);
+  const [showHistory, setShowHistory] = useState(false);
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState(null);
   const [sheet, setSheet] = useState('');
@@ -187,6 +188,22 @@ export default function ImsAppointmentLetters() {
   const openedRef = useRef(false);
   // ?open=LTR-2026-0014 links straight to a saved letter, so a draft can be
   // finished from a bookmark or a chat message.
+  // An amended letter keeps every earlier version in the register; the desk shows
+  // only the live one so the same reference never appears twice.
+  const register = useMemo(() => {
+    const byRef = new Map();
+    rows.forEach((r) => {
+      const key = (r.data && r.data.referenceNo) || r.recordId;
+      if (!byRef.has(key)) byRef.set(key, []);
+      byRef.get(key).push(r);
+    });
+    return [...byRef.entries()].map(([ref, list]) => {
+      const current = list.find((r) => r.status !== 'superseded') || list[0];
+      return { ref, current, older: list.filter((r) => r !== current) };
+    });
+  }, [rows]);
+  const olderCount = register.reduce((n, g) => n + g.older.length, 0);
+
   const pendingOpen = useMemo(() => new URLSearchParams(window.location.search).get('open') || '', []);
   const [scale, setScale] = useState(1);
 
@@ -542,7 +559,14 @@ export default function ImsAppointmentLetters() {
               <h2 className="text-lg font-black text-[#12345A]">{hindi ? 'नियुक्ति पत्र पंजिका' : 'Appointment letter register'}</h2>
               <p className="mt-1 text-xs text-slate-500">{hindi ? 'इस अनुभाग से जारी प्रत्येक नियुक्ति पत्र।' : 'Every appointment letter issued from this desk.'}</p>
             </div>
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">{rows.length}</span>
+            <div className="flex items-center gap-2">
+              {olderCount > 0 && (
+                <button type="button" onClick={() => setShowHistory((v) => !v)} className="rounded-full border border-slate-200 px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-50">
+                  {showHistory ? (hindi ? 'पुराने संस्करण छिपाएँ' : 'Hide older versions') : (hindi ? `पुराने संस्करण (${olderCount})` : `Older versions (${olderCount})`)}
+                </button>
+              )}
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">{register.length}</span>
+            </div>
           </div>
           {rows.length === 0 ? (
             <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
@@ -562,23 +586,32 @@ export default function ImsAppointmentLetters() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map((r) => {
-                    const d = r.data || {};
-                    return (
-                      <tr key={r.id} className="border-b border-slate-100 last:border-0">
-                        <td className="px-2 py-2 font-mono text-xs text-[#12345A]">{d.referenceNo || r.recordId}</td>
-                        <td className="px-2 py-2 font-semibold text-slate-800">{d.toName || '—'}</td>
-                        <td className="px-2 py-2 text-slate-600">{d.toDesignation || '—'}</td>
-                        <td className="px-2 py-2 text-slate-600">{d.issueDate || d.letterDate || '—'}</td>
-                        <td className="px-2 py-2"><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || STATUS_TONE.draft)}>{r.status}</span></td>
-                        <td className="px-2 py-2">
-                          <div className="flex items-center gap-3">
-                            <button type="button" onClick={() => openRow(r)} className="text-xs font-bold text-[#12345A] hover:underline">{hindi ? 'खोलें' : 'Open'}</button>
-                            {d.pdfUrl && <a href={absoluteFileUrl(d.pdfUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#176447] hover:underline"><FileText size={13} /> PDF<ExternalLink size={11} /></a>}
-                          </div>
-                        </td>
-                      </tr>
-                    );
+                  {register.map(({ ref, current, older }) => {
+                    const shown = showHistory ? [current, ...older] : [current];
+                    return shown.map((r, i) => {
+                      const d = r.data || {};
+                      const muted = i > 0;
+                      return (
+                        <tr key={r.id} className={'border-b border-slate-100 last:border-0' + (muted ? ' bg-slate-50/60 text-slate-400' : '')}>
+                          <td className={'px-2 py-2 font-mono text-xs ' + (muted ? 'text-slate-400' : 'text-[#12345A]')}>{d.referenceNo || ref}</td>
+                          <td className={'px-2 py-2 font-semibold ' + (muted ? 'text-slate-400' : 'text-slate-800')}>{d.toName || '—'}</td>
+                          <td className={'px-2 py-2 ' + (muted ? 'text-slate-400' : 'text-slate-600')}>{d.toDesignation || '—'}</td>
+                          <td className={'px-2 py-2 ' + (muted ? 'text-slate-400' : 'text-slate-600')}>{d.issueDate || d.letterDate || '—'}</td>
+                          <td className="px-2 py-2"><span className={'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (STATUS_TONE[r.status] || STATUS_TONE.draft)}>{r.status}</span></td>
+                          <td className="px-2 py-2">
+                            <div className="flex items-center gap-3">
+                              <button type="button" onClick={() => openRow(r)} className="text-xs font-bold text-[#12345A] hover:underline">{hindi ? 'खोलें' : 'Open'}</button>
+                              {d.pdfUrl && (
+                                <>
+                                  <a href={absoluteFileUrl(d.pdfUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#176447] hover:underline"><FileText size={13} /> PDF<ExternalLink size={11} /></a>
+                                  <a href={`${absoluteFileUrl(d.pdfUrl)}?download=1`} className="inline-flex items-center gap-1 text-xs font-bold text-[#176447] hover:underline"><Download size={13} /> {hindi ? 'डाउनलोड' : 'Download'}</a>
+                                </>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    });
                   })}
                 </tbody>
               </table>
