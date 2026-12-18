@@ -12,6 +12,7 @@ import {
 import ImsLayout from '../ImsLayout';
 import { useLang } from '../LangContext';
 import { ims } from '../api';
+import { API_BASE_URL } from '../../config/api';
 import { PAGE_TITLE_ON_DARK } from '../ui';
 import {
   downloadLetterPdf, letterPdfBlob, letterFileName, letterheadPreviewHtml, SIGNATURE_HOLDER,
@@ -86,6 +87,10 @@ const initialForm = () => ({
   signatoryDesignation: 'Secretary',
   language: 'hi',
 });
+
+// The issued PDF lives on the API host, so a stored "/api/files/…" path has to
+// be made absolute before a browser on the site can open it.
+const absoluteFileUrl = (url) => (!url ? '' : url.startsWith('http') ? url : `${API_BASE_URL}${url}`);
 
 const natureOf = (f) => NATURES.find((x) => x.code === f.nature) || NATURES[0];
 const postOf = (f) => [f.designation, f.department].filter(Boolean).join(', ');
@@ -552,7 +557,7 @@ export default function ImsAppointmentLetters() {
                         <td className="px-2 py-2">
                           <div className="flex items-center gap-3">
                             <button type="button" onClick={() => openRow(r)} className="text-xs font-bold text-[#12345A] hover:underline">{hindi ? 'खोलें' : 'Open'}</button>
-                            {d.pdfUrl && <a href={d.pdfUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#176447] hover:underline"><FileText size={13} /> PDF<ExternalLink size={11} /></a>}
+                            {d.pdfUrl && <a href={absoluteFileUrl(d.pdfUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-[#176447] hover:underline"><FileText size={13} /> PDF<ExternalLink size={11} /></a>}
                           </div>
                         </td>
                       </tr>
