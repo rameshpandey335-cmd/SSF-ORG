@@ -260,6 +260,8 @@ const BASE_CSS = `
   .lh-accept .k { font-weight: 700; color: ${NAVY}; white-space: nowrap; }
   .lh-accept .v { flex: 1; }
   .lh-accept .line { border-bottom: 1px dotted #64748B; height: 14px; }
+  .lh-accept .line.short { flex: 0 0 30%; }
+  .lh-accept .k.gap { margin-left: 16px; }
   .lh-thanks { margin-top: 12px; font-size: 12.4px; }
 
   /* Keep the signature block at the end of the letter, above the fixed registered-office footer.
@@ -446,16 +448,18 @@ function bodyHtml(f, lang) {
 /** The tear-off acceptance slip that follows an appointment letter. */
 function acceptanceHtml(f, lang) {
   const a = f.acceptance || {};
-  const rows = [
-    [a.nameLabel || pick('Name', 'नाम', lang), esc(a.name || ''), false],
-    [a.signLabel || pick('Signature', 'हस्ताक्षर', lang), '', true],
-    [a.dateLabel || pick('Date', 'दिनांक', lang), '', true],
-  ];
+  const signLabel = a.signLabel || pick('Signature', 'हस्ताक्षर', lang);
+  const dateLabel = a.dateLabel || pick('Date', 'दिनांक', lang);
+  const nameLabel = a.nameLabel || pick('Name', 'नाम', lang);
   return `<div class="lh-body">
     ${a.title ? `<div class="lh-heading" data-safe>${esc(a.title)}</div>` : ''}
     ${a.body ? `<div class="lh-p" data-safe>${esc(a.body)}</div>` : ''}
     <div class="lh-accept" data-safe>
-      ${rows.map(([k, v, line]) => `<div class="row"><span class="k">${esc(k)}:</span><span class="v${line ? ' line' : ''}">${v}</span></div>`).join('')}
+      ${a.name ? `<div class="row"><span class="k">${esc(nameLabel)}:</span><span class="v">${esc(a.name)}</span></div>` : ''}
+      <div class="row">
+        <span class="k">${esc(signLabel)}:</span><span class="v line"></span>
+        <span class="k gap">${esc(dateLabel)}:</span><span class="v line short"></span>
+      </div>
     </div>
   </div>`;
 }
