@@ -102,7 +102,7 @@ function buildSubject(f) {
 
 function hindiParas(f) {
   const post = postOf(f) || 'उपरोक्त पद';
-  const enPart = f.designationEn ? ` (${f.designationEn}${f.department ? `, ${f.department}` : ''})` : '';
+  const enPart = f.designationEn ? ` (${f.designationEn})` : '';
   const duties = toLines(f.duties);
   const terms = toLines(f.terms);
   const paras = [
