@@ -1,0 +1,63 @@
+name: Deploy to Vercel
+
+# The Vercel project has no working Git connection, so a push to main does not
+# ship anything by itself; this workflow is what actually deploys production.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_5VYesUWKavbrmtHpRyCtIesg
+      VERCEL_PROJECT_ID: prj_6eDVnLSRAB4XZX9RfLmEsCt5tkse
+    steps:
+      - name: Check VERCEL_TOKEN secret
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Repository secret VERCEL_TOKEN is missing. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Deploy to production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
+
+      - name: Verify production bundle
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            bundle=$(curl -sS https://swastiksrijan.org | grep -oE '/assets/index-[^"]*\.js' | head -1)
+            if curl -sS "https://swastiksrijan.org$bundle" | grep -qi 'sonauri'; then
+              echo "Production is serving the latest build ($bundle)"
+              exit 0
+            fi
+            echo "Attempt $attempt: production still on $bundle, waiting for the alias to switch"
+            sleep 20
+          done
+          echo "::error::Alias did not switch to the new build in time"
+          exit 1
