@@ -298,6 +298,8 @@ export default function ImsRoleIds() {
           citation: row.metadata?.citation || '',
           documentNumber: row.documentNumber,
           issuedOn: row.issueDate,
+          signatoryName: 'Amit Kumar Pandey',
+          signatoryTitle: 'Secretary, Swastik Srijan Foundation',
         });
       } else {
         await generateCertificate(
