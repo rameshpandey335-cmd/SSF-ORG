@@ -13,6 +13,7 @@ export default function ImsActivities() {
   const [freeOnly, setFreeOnly] = useState(false);
   const { rows: activities, reload } = useResourceRecords('activities');
   const { rows: beneficiaries } = useResourceRecords('beneficiaries');
+  const { rows: transactions } = useResourceRecords('transactions');
   const [detail, setDetail] = useState(null);
   const [drawer, setDrawer] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -20,6 +21,17 @@ export default function ImsActivities() {
   const freeCount = (activities || []).filter((a) => a.isFree).length;
   const withOutcome = (activities || []).filter((a) => a.outcome).length;
   const participants = (activities || []).reduce((s, a) => s + (Number(a.participants) || 0), 0);
+
+  // Money spent against an activity is recorded once in Receipts & Payments and
+  // carries the activity's record id, so the register can show the real cost.
+  const costByActivity = useMemo(() => {
+    const map = new Map();
+    for (const t of transactions || []) {
+      if (t.direction !== 'out' || !t.sourceRecordId) continue;
+      map.set(t.sourceRecordId, (map.get(t.sourceRecordId) || 0) + (Number(t.amount) || 0));
+    }
+    return map;
+  }, [transactions]);
 
   const rows = useMemo(() => {
     let r = activities || [];
@@ -39,7 +51,17 @@ export default function ImsActivities() {
     { key: 'activityType', en: 'Type', render: (r) => r.activityType || '—' },
     { key: 'activityDate', en: 'Date', render: (r) => r.activityDate || '—' },
     { key: 'participants', en: 'Participants', render: (r) => r.participants ?? 0 },
-    { key: 'isFree', en: 'Cost', render: (r) => (r.isFree ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">₹0</span> : <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">Funded</span>) },
+    {
+      key: 'isFree',
+      en: 'Cost',
+      render: (r) => {
+        const spent = costByActivity.get(r.recordId) || 0;
+        if (spent > 0) return <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800">₹{spent.toLocaleString('en-IN')}</span>;
+        return r.isFree
+          ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">₹0</span>
+          : <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">Funded</span>;
+      },
+    },
     { key: 'outcome', en: 'Outcome', render: (r) => (r.outcome ? String(r.outcome).slice(0, 30) : '—') },
   ];
 
