@@ -235,6 +235,37 @@ export default function ImsRoleIds() {
     } finally { setBusy(''); }
   };
 
+  const RowActions = ({ row }) => (
+    <div className="flex flex-wrap gap-1.5">
+      <button type="button" onClick={() => download(row)} disabled={busy === `pdf-${row.id}`}
+        className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-[#12345A] hover:border-[#176447]">
+        PDF
+      </button>
+      {row.email && (
+        <button type="button" onClick={() => sendEmail(row)} disabled={busy === `mail-${row.id}`}
+          className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-[#176447]">
+          {hi ? 'ईमेल' : 'Email'}
+        </button>
+      )}
+      {row.validUntil && (
+        <button type="button" onClick={() => renew(row)} disabled={busy === `renew-${row.id}`}
+          className="rounded-lg border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-50">
+          {hi ? '+1 वर्ष' : '+1 year'}
+        </button>
+      )}
+      {row.status !== 'revoked' && (
+        <button type="button" onClick={() => revoke(row)} disabled={busy === `revoke-${row.id}`}
+          className="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-50">
+          {hi ? 'रद्द' : 'Revoke'}
+        </button>
+      )}
+      <button type="button" onClick={() => remove(row)} disabled={busy === `del-${row.id}`}
+        className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-500 hover:border-rose-300 hover:text-rose-700">
+        {hi ? 'हटाएँ' : 'Delete'}
+      </button>
+    </div>
+  );
+
   const download = async (row) => {
     setBusy(`pdf-${row.id}`);
     try {
@@ -497,7 +528,32 @@ export default function ImsRoleIds() {
         ) : !filtered.length ? (
           <Empty label={hi ? 'अभी कोई दस्तावेज़ जारी नहीं हुआ' : 'No document issued yet'} />
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="divide-y divide-slate-100 md:hidden">
+            {filtered.map((row) => {
+              const soon = row.status === 'active' && row.daysLeft !== null && row.daysLeft <= 30;
+              return (
+                <div key={`card-${row.id}`} className="p-3">
+                  <p className="font-mono text-[12px] font-bold text-[#12345A]">{row.documentNumber}</p>
+                  <p className="mt-1 font-bold text-[#12345A]">{row.fullName}</p>
+                  <p className="text-xs text-slate-500">{row.metadata?.designation || (ROLES[row.role] || {})[hi ? 'hi' : 'en'] || row.role}</p>
+                  <p className="mt-1 text-xs text-slate-600">{(DOCUMENTS[row.documentType] || {})[hi ? 'hi' : 'en'] || row.documentType}</p>
+                  <p className="mt-1 text-xs text-slate-600">
+                    {row.validUntil
+                      ? `${hi ? 'तक' : 'till'} ${day(row.validUntil)} · ${row.daysLeft >= 0 ? `${row.daysLeft} ${hi ? 'दिन शेष' : 'days left'}` : `${Math.abs(row.daysLeft)} ${hi ? 'दिन पहले समाप्त' : 'days overdue'}`}`
+                      : (hi ? 'स्थायी' : 'No expiry')}
+                  </p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <Badge status={STATUS_BADGE[row.status] || 'review'} label={(STATUS_LABEL[row.status] || {})[hi ? 'hi' : 'en'] || row.status} />
+                    {soon && <span className="text-[11px] font-bold text-amber-600">{hi ? 'नवीनीकरण' : 'Renew soon'}</span>}
+                  </div>
+                  <div className="mt-2"><RowActions row={row} /></div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
                 <tr>
@@ -545,34 +601,7 @@ export default function ImsRoleIds() {
                         <Badge status={STATUS_BADGE[row.status] || 'review'} label={(STATUS_LABEL[row.status] || {})[hi ? 'hi' : 'en'] || row.status} />
                       </td>
                       <td className="px-3 py-2">
-                        <div className="flex flex-wrap justify-end gap-1.5">
-                          <button type="button" onClick={() => download(row)} disabled={busy === `pdf-${row.id}`}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-[#12345A] hover:border-[#176447]">
-                            {hi ? 'PDF' : 'PDF'}
-                          </button>
-                          {row.email && (
-                            <button type="button" onClick={() => sendEmail(row)} disabled={busy === `mail-${row.id}`}
-                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-[#176447]">
-                              {hi ? 'ईमेल' : 'Email'}
-                            </button>
-                          )}
-                          {row.validUntil && (
-                            <button type="button" onClick={() => renew(row)} disabled={busy === `renew-${row.id}`}
-                              className="rounded-lg border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-50">
-                              {hi ? '+1 वर्ष' : '+1 year'}
-                            </button>
-                          )}
-                          {row.status !== 'revoked' && (
-                            <button type="button" onClick={() => revoke(row)} disabled={busy === `revoke-${row.id}`}
-                              className="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-50">
-                              {hi ? 'रद्द' : 'Revoke'}
-                            </button>
-                          )}
-                          <button type="button" onClick={() => remove(row)} disabled={busy === `del-${row.id}`}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-500 hover:border-rose-300 hover:text-rose-700">
-                            {hi ? 'हटाएँ' : 'Delete'}
-                          </button>
-                        </div>
+                        <div className="flex justify-end"><RowActions row={row} /></div>
                       </td>
                     </tr>
                   );
@@ -580,6 +609,7 @@ export default function ImsRoleIds() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </Card>
     </ImsLayout>
