@@ -73,6 +73,7 @@ const emptyForm = () => ({
   projectId: '',
   costCentreId: '',
   partyId: '',
+  activityId: '',
   referenceNo: '',
   subCategory: '',
   particulars: '',
@@ -142,6 +143,7 @@ export default function ImsFinanceEntry() {
         costCentreId: form.costCentreId,
         partyId: form.partyId,
         narration: composeNarration(),
+        ...(form.activityId ? { sourceModule: 'ims_activity', sourceRecordId: form.activityId } : {}),
       };
       for (const k of ['cashAccountId', 'bankAccountId', 'accountId', 'fundId', 'projectId', 'partyId', 'costCentreId']) {
         if (!payload[k]) delete payload[k];
@@ -268,6 +270,9 @@ export default function ImsFinanceEntry() {
             </div>
 
             <RefSelect label={[t('cost_centres'), 'लागत केंद्र']} resource="costCentres" value={form.costCentreId} onChange={(v) => set('costCentreId', v)} nameKey="name" />
+            {kind === 'payment' && (
+              <RefSelect label={['Activity (optional)', 'गतिविधि']} resource="activities" value={form.activityId} onChange={(v) => set('activityId', v)} nameKey="title" valueKey="recordId" />
+            )}
 
             <L label={[t('purpose'), 'उद्देश्य']}><input className={inp} value={form.purpose} onChange={(e) => set('purpose', e.target.value)} placeholder={t('optional')} /></L>
 
@@ -362,7 +367,7 @@ function L({ label, req, children }) {
   );
 }
 
-function RefSelect({ label, resource, value, onChange, nameKey = 'name' }) {
+function RefSelect({ label, resource, value, onChange, nameKey = 'name', valueKey = 'id' }) {
   const [opts, setOpts] = useState([]);
   useEffect(() => {
     let live = true;
@@ -373,7 +378,7 @@ function RefSelect({ label, resource, value, onChange, nameKey = 'name' }) {
     <L label={label}>
       <select className={inp} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">—</option>
-        {opts.map((o) => <option key={o.id} value={o.id}>{o[nameKey] || o.recordId}</option>)}
+        {opts.map((o) => <option key={o.id} value={o[valueKey]}>{o[nameKey] || o.recordId}</option>)}
       </select>
     </L>
   );
