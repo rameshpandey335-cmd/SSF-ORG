@@ -72,7 +72,9 @@ async function sendViaGmail(opts) {
   return transporter.sendMail({
     from: opts.from || `"${fromName()}" <${user}>`,
     to: opts.to,
-    subject: opts.subject,
+    // Gmail answers 550 "Missing subject field" and drops the mail, so never
+    // send an empty subject even when a call site forgets one.
+    subject: opts.subject || '(no subject)',
     text: opts.text,
     html: opts.html,
     replyTo: opts.replyTo,

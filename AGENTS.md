@@ -292,3 +292,16 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   set to the activity, and set `isFree: false` so it is not counted as a ₹0 activity.
 - `GET /ims/finance/receipts-payments` joins the voucher narration onto each row;
   the narration lives on `ImsVoucher`, not on `ImsTransaction`.
+
+## Funding proposals (`/ims/proposals`)
+
+- `ImsProposal` (prefix `PROP`) records each application filed on a funder
+  portal: programme, funder, RFP/scheme, budget, portal status and form status,
+  submission date + time, and the next action. Budgets are stored in rupees and
+  rendered in crores on the screen.
+- Rows are seeded once from `services/ims/proposalSeed.js` (idempotent on
+  `recordId` then `programName`) and edited afterwards in the IMS; the page's
+  Edit drawer writes through `PUT /api/ims/proposals/:id`.
+- Statuses are plain strings, so the page owns their labels (`STATUS` map in
+  `ImsProposals.jsx`); the generic register at `/ims/r/proposals` shows the raw
+  value. Add a new status in both places.
