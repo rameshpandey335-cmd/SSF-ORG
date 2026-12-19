@@ -5,7 +5,7 @@
 // administration, learning certificates, the audit log and settings). The three
 // placeholder sections that only held a paragraph and a jump button have been
 // removed — their data is reachable where it actually lives.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FaBars, FaCertificate, FaChartLine, FaClipboardList, FaCog, FaExternalLinkAlt,
   FaHistory, FaIdCard, FaSignOutAlt, FaUserShield, FaUsers, FaTimes, FaGavel,
@@ -17,6 +17,7 @@ import { AdminAuditLog } from "../components/dashboard/AdminOverview";
 import { SectionCard } from "../components/dashboard/DashboardUI";
 import AdminPageHeader from "../components/dashboard/AdminPageHeader";
 import AdminTopBar from "../components/dashboard/AdminTopBar";
+import { API_BASE_URL } from "../config/api";
 
 const TOKEN_KEY = "ssf_admin_token";
 
@@ -54,6 +55,67 @@ const IMS_ROUTES = {
   learning: "/ims/learning-certificates",
   grievances: "/ims/complaints",
 };
+
+// The operations menu lives in the sidebar, which is collapsed on a phone, so
+// the same destinations sit in the content area on every screen and device.
+function AdminQuickAccess() {
+  const [counts, setCounts] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    const token = localStorage.getItem(TOKEN_KEY) || "";
+    fetch(`${API_BASE_URL}/api/admin/role-documents`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((rows) => {
+        if (!alive || !Array.isArray(rows)) return;
+        const active = rows.filter((r) => r.status === "active");
+        setCounts({
+          total: rows.length,
+          active: active.length,
+          soon: active.filter((r) => r.daysLeft !== null && r.daysLeft <= 30).length,
+        });
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const tiles = [
+    {
+      href: "/ims/role-ids",
+      label: "Role IDs & Certificates",
+      hint: counts
+        ? `${counts.active} active · ${counts.soon} expiring in 30 days · ${counts.total} total`
+        : "Issue, renew, download & verify IDs",
+      icon: FaIdCard,
+      tone: "bg-[#176447] text-white",
+    },
+    { href: "/ims/approvals", label: "Approvals", hint: "Member & volunteer decisions", icon: FaIdCard, tone: "bg-white text-[#12345A]" },
+    { href: "/ims/join-requests", label: "Join Requests", hint: "Movement, CSR & interest forms", icon: FaClipboardList, tone: "bg-white text-[#12345A]" },
+    { href: "/ims/members", label: "Members", hint: "Member 360 & register", icon: FaUsers, tone: "bg-white text-[#12345A]" },
+  ];
+
+  return (
+    <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {tiles.map(({ href, label, hint, icon: Icon, tone }) => (
+        <a
+          key={href}
+          href={href}
+          className={`group rounded-2xl border border-[#D8E1EA] p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${tone}`}
+        >
+          <div className="flex items-start gap-3">
+            <Icon className="mt-0.5 text-lg opacity-90" />
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 text-sm font-black leading-tight">
+                {label} <FaExternalLinkAlt className="text-[8px] opacity-50" />
+              </p>
+              <p className="mt-1 text-[11px] font-medium opacity-75">{hint}</p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export default function AdminDashboard() {
   const [active, setActive] = useState(() => {
@@ -163,6 +225,8 @@ export default function AdminDashboard() {
                 }
               />
             </div>
+
+            <AdminQuickAccess />
 
             {active === "overview" && <AdminAutomationHealth />}
 
