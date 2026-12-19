@@ -59,7 +59,7 @@ export default function ImsMoneyChain() {
     });
     const f = arr.filter((r) => (dir === 'all' ? true : r.direction === dir));
     if (!q) return f;
-    return f.filter((r) => `${r.transactionNo} ${r.who} ${r.transactionType} ${r.paymentMode} ${r.sourceModule}`.toLowerCase().includes(q.toLowerCase()));
+    return f.filter((r) => `${r.transactionNo} ${r.who} ${r.transactionType} ${r.paymentMode} ${r.sourceModule} ${r.narration || ''}`.toLowerCase().includes(q.toLowerCase()));
   });
 
   const totalIn = (rows || []).filter((r) => r.direction === 'in').reduce((s, r) => s + Number(r.amount || 0), 0);
@@ -69,7 +69,7 @@ export default function ImsMoneyChain() {
 
   const exportCsv = () => {
     const head = ['Date', 'Ref', 'Direction', 'From / To', 'Purpose', 'Mode', 'Amount', 'Voucher', 'Ledger lines'];
-    const body = list.map((r) => [r.txnDate, r.transactionNo, r.direction, r.who, r.transactionType, r.paymentMode, r.amount, r.voucherId || '', r.lines]);
+    const body = list.map((r) => [r.txnDate, r.transactionNo, r.direction, r.who, r.narration || r.transactionType, r.paymentMode, r.amount, r.voucherId || '', r.lines]);
     const csv = [head, ...body].map((a) => a.map(csvCell).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a');
@@ -156,7 +156,9 @@ export default function ImsMoneyChain() {
                     <td className="px-4 py-2.5 text-slate-600">{r.txnDate}</td>
                     <td className="px-4 py-2.5 font-mono text-[11px] text-slate-500">{r.transactionNo}</td>
                     <td className="px-4 py-2.5 font-semibold text-[#12345A]">{r.who}</td>
-                    <td className="px-4 py-2.5 text-slate-600">{hi ? (TYPE_HI[r.transactionType] || r.transactionType) : r.transactionType}</td>
+                    <td className="px-4 py-2.5 text-slate-600" title={r.narration || ''}>
+                      {r.narration ? String(r.narration).slice(0, 46) : (hi ? (TYPE_HI[r.transactionType] || r.transactionType) : r.transactionType)}
+                    </td>
                     <td className="px-4 py-2.5 text-slate-600">{hi ? (MODE_HI[r.paymentMode] || r.paymentMode) : r.paymentMode}</td>
                     <td className={`px-4 py-2.5 text-right font-bold ${r.direction === 'in' ? 'text-emerald-700' : 'text-rose-700'}`}>
                       {r.direction === 'in' ? '+' : '−'}{money(r.amount)}
