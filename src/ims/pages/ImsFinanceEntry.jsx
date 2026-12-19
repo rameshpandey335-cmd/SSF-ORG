@@ -193,7 +193,7 @@ export default function ImsFinanceEntry() {
         <StatStrip items={[
           { labelKey: 'income', label: t('income'), value: `₹${Number(k.income || 0).toLocaleString('en-IN')}`, icon: 'TrendingUp', tone: 'green' },
           { labelKey: 'expenses', label: t('expenses'), value: `₹${Number(k.expense || 0).toLocaleString('en-IN')}`, icon: 'TrendingDown', tone: 'red' },
-          { label: t('balance'), value: `₹${Number(k.net || 0).toLocaleString('en-IN')}`, icon: 'Scale', tone: 'navy' },
+          { label: 'Cash + bank in hand', value: `₹${Number((k.cashInHand || 0) + (k.bankBalance || 0)).toLocaleString('en-IN')}`, icon: 'Scale', tone: 'navy' },
           { label: t('financial_years'), value: k.financialYear || '—', icon: 'CalendarRange', tone: 'orange' },
         ]} />
       </div>

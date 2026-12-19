@@ -253,7 +253,7 @@ router.get('/ims/finance/receipts-payments', wrap(async (req, r) => {
   const limit = Math.min(Number(req.query.limit) || 100, 500);
   const rows = await models.ImsTransaction.findAll({
     where: { status: { [Op.ne]: 'archived' } },
-    order: [['id', 'DESC']],
+    order: [['txnDate', 'DESC'], ['id', 'DESC']],
     limit,
   });
   // The narration lives on the voucher, so the register carries it across.

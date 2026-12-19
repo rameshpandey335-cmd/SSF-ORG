@@ -115,7 +115,7 @@ export default function ImsActivities() {
         ]} />
       )}
 
-      <ActivityDetail item={detail} onClose={() => setDetail(null)} />
+      <ActivityDetail item={detail} spent={detail ? (costByActivity.get(detail.recordId) || 0) : 0} onClose={() => setDetail(null)} />
 
       <FormDrawer open={drawer} title={t('new_record')} schema={schemaFor('activities')} initial={{}} saving={saving}
         onClose={() => setDrawer(false)} onSubmit={create} />
@@ -123,7 +123,7 @@ export default function ImsActivities() {
   );
 }
 
-function ActivityDetail({ item, onClose }) {
+function ActivityDetail({ item, spent, onClose }) {
   if (!item) return null;
   return (
     <DetailModal open onClose={onClose} wide title={item.title || item.recordId} subtitle={`${item.recordId} · ${item.activityType || ''}`}
@@ -133,7 +133,7 @@ function ActivityDetail({ item, onClose }) {
           <Field2 label={['Date', 'दिनांक']} value={item.activityDate} />
           <Field2 label={['Participants', 'प्रतिभागी']} value={item.participants} />
           <Field2 label={['Project', 'परियोजना']} value={item.projectId ? `#${item.projectId}` : '—'} />
-          <Field2 label={['Cost', 'लागत']} value={item.isFree ? '₹0 (no cost)' : 'Funded'} />
+          <Field2 label={['Cost', 'लागत']} value={spent > 0 ? `₹${spent.toLocaleString('en-IN')}` : (item.isFree ? '₹0 (no cost)' : 'Funded')} />
         </div>
         <Block title={['Outcome', 'परिणाम']} text={item.outcome} />
       </div>

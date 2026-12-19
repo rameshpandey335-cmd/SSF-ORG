@@ -37,6 +37,15 @@ async function financeDashboard() {
     models.ImsLedgerEntry.sum('debit', { where: { ...active, entryDate: { [Op.gte]: today.slice(0, 7) + '-01' } } }),
     models.ImsLedgerEntry.sum('credit', { where: { ...active, entryDate: { [Op.gte]: today.slice(0, 7) + '-01' } } }),
   ]);
+  // Cash and bank are read off the trial balance, so the entry screen shows the
+  // money actually in hand instead of income minus expense.
+  const balanceOf = (code) => {
+    const row = tb.accounts.find((a) => a.accountCode === code);
+    return row ? row.debit - row.credit : 0;
+  };
+  const cashInHand = balanceOf('1000');
+  const bankBalance = balanceOf('1100');
+
   const unreviewed = await models.ImsTransaction.count({ where: { ...active, needsReview: true } });
   const pendingVouchers = await models.ImsVoucher.count({ where: { ...active, status: { [Op.notIn]: ['approved', 'posted'] } } });
 
@@ -46,7 +55,7 @@ async function financeDashboard() {
     kpis: {
       financialYear: fy ? fy.label : null,
       income, expense, net: income - expense,
-      assets, liabilities,
+      assets, liabilities, cashInHand, bankBalance,
       funds, projects, accounts, vouchers, budgets,
       monthReceipts: money(receipts), monthPayments: money(payments),
       unreviewed, pendingVouchers,
