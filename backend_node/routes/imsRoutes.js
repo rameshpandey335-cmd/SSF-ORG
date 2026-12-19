@@ -256,7 +256,16 @@ router.get('/ims/finance/receipts-payments', wrap(async (req, r) => {
     order: [['id', 'DESC']],
     limit,
   });
-  r.json({ records: rows, total: rows.length });
+  // The narration lives on the voucher, so the register carries it across.
+  const voucherIds = [...new Set(rows.map((x) => x.voucherId).filter(Boolean))];
+  const vouchers = voucherIds.length
+    ? await models.ImsVoucher.findAll({ where: { id: { [Op.in]: voucherIds } }, attributes: ['id', 'narration'] })
+    : [];
+  const narrationOf = new Map(vouchers.map((v) => [v.id, v.narration]));
+  r.json({
+    records: rows.map((x) => ({ ...x.toJSON(), narration: narrationOf.get(x.voucherId) || '' })),
+    total: rows.length,
+  });
 }));
 
 router.get('/ims/finance/trial-balance', wrap(async (req, r) => r.json(await accounting.trialBalance({
