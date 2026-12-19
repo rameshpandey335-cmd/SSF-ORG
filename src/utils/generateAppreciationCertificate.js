@@ -155,8 +155,8 @@ export const generateAppreciationCertificate = async ({
     : 'in sincere appreciation of your valuable contribution to the mission of Swastik Srijan Foundation Samiti.';
   const body = String(citation || '').trim() || fallback;
 
-  doc.setFont('times', 'normal');
-  doc.setFontSize(11.6);
+  doc.setFont('times', 'italic');
+  doc.setFontSize(11.8);
   doc.setTextColor(INK);
   const lines = doc.splitTextToSize(body, W - 92);
   doc.text(lines.slice(0, 4), cx, 118, { align: 'center', lineHeightFactor: 1.45 });
@@ -164,15 +164,27 @@ export const generateAppreciationCertificate = async ({
   // Event line sits under the citation so the occasion is on the certificate.
   if (eventTitle || eventDate) {
     const occasion = [eventTitle, longDate(eventDate)].filter(Boolean).join('  •  ');
+    const occasionY = 118 + lines.slice(0, 4).length * 6 + 4;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.2);
+    doc.setFontSize(5.6);
+    doc.setTextColor(GOLD);
+    doc.setCharSpace(0.8);
+    doc.text('PRESENTED ON THE OCCASION OF', cx, occasionY, { align: 'center' });
+    doc.setCharSpace(0);
+    doc.setFontSize(8.6);
     doc.setTextColor(NAVY);
-    doc.text(occasion.toUpperCase(), cx, 118 + lines.slice(0, 4).length * 6 + 6, { align: 'center' });
+    doc.text(occasion.toUpperCase(), cx, occasionY + 5.4, { align: 'center' });
+    doc.setDrawColor(GOLD_LIGHT);
+    doc.setLineWidth(0.4);
+    doc.line(cx - 34, occasionY + 8.6, cx - 3, occasionY + 8.6);
+    doc.line(cx + 3, occasionY + 8.6, cx + 34, occasionY + 8.6);
+    doc.setFillColor(GOLD);
+    doc.circle(cx, occasionY + 8.6, 0.9, 'F');
   }
 
   // ---- Seal -------------------------------------------------------------
   const sealX = cx;
-  const sealY = 160;
+  const sealY = 166;
   doc.setDrawColor(GOLD);
   doc.setLineWidth(0.9);
   doc.circle(sealX, sealY, 12, 'S');

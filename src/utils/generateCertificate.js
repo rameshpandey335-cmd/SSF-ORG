@@ -94,7 +94,11 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
       doc.setFont("helvetica", "bold"); doc.setFontSize(5); doc.setTextColor("#26343D"); doc.text("PHOTO", photoX + photoW / 2, photoY + photoH / 2, { align: "center" });
     }
   } else {
-    doc.setFont("helvetica", "bold"); doc.setFontSize(5); doc.setTextColor("#26343D"); doc.text("PHOTO", photoX + photoW / 2, photoY + photoH / 2, { align: "center" });
+    const initials = String(name || "").trim().split(/\s+/).map((word) => word[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "SSF";
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(navy);
+    doc.text(initials, photoX + photoW / 2, photoY + photoH / 2 + 1.2, { align: "center" });
+    doc.setFontSize(2.8); doc.setTextColor(muted);
+    doc.text("PHOTO", photoX + photoW / 2, photoY + photoH / 2 + 5, { align: "center" });
   }
   doc.setDrawColor(gold); doc.setLineWidth(0.7); doc.roundedRect(photoX, photoY, photoW, photoH, 1.8, 1.8);
   doc.setFillColor(navy); doc.roundedRect(photoX, 42.5, photoW, 2.5, 0.8, 0.8, "F");
@@ -142,9 +146,9 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
   doc.setFillColor("#EAF0F6"); doc.roundedRect(6, 17, 74, 8.8, 1.8, 1.8, "F");
   doc.setFont("helvetica", "bold"); doc.setFontSize(4.2); doc.setTextColor(navy); doc.text("CARD STATUS", 9, 20.7);
   doc.setFont("helvetica", "normal"); doc.setFontSize(3.8); doc.setTextColor(ink); doc.text("Issued only after official approval by Swastik Srijan Foundation Samiti.", 9, 23.2);
-  const notes = ["This card is the property of Swastik Srijan Foundation Samiti.", "It may be withdrawn when the volunteer or membership authorization ends.", "If found, please return this card to the Foundation. Do not alter or misuse it."];
+  const notes = ["This card is the property of Swastik Srijan Foundation Samiti.", kind ? "It may be withdrawn when the role tenure ends or the card is revoked." : "It may be withdrawn when the volunteer or membership authorization ends.", "If found, please return this card to the Foundation. Do not alter or misuse it."];
   doc.setFont("helvetica", "normal"); doc.setFontSize(3.8); doc.setTextColor(ink); notes.forEach((note, index) => doc.text(`• ${note}`, 8, 30 + index * 4.4));
-  if (certId) { doc.setFont("helvetica", "bold"); doc.setFontSize(3.6); doc.setTextColor(muted); doc.text("CERTIFICATE ID", 8, 44.2); doc.setFont("helvetica", "normal"); doc.setTextColor(navy); doc.setFontSize(4.1); doc.text(String(certId), 8, 47.2); }
+  if (certId) { doc.setFont("helvetica", "bold"); doc.setFontSize(3.6); doc.setTextColor(muted); doc.text(kind ? "DOCUMENT ID" : "CERTIFICATE ID", 8, 44.2); doc.setFont("helvetica", "normal"); doc.setTextColor(navy); doc.setFontSize(4.1); doc.text(String(certId), 8, 47.2); }
   try { const signature = await loadImage(`${SIGNATURE_URL}?v=2`); doc.addImage(signature, "PNG", 62, 36.2, 16, 7.2); } catch { /* no fake signature */ }
   doc.setDrawColor(navy); doc.setLineWidth(0.35); doc.line(57, 45, 80, 45);
   doc.setFont("helvetica", "bold"); doc.setFontSize(3.8); doc.setTextColor(navy); doc.text("Authorized Signatory", 68.5, 48.2, { align: "center" });
