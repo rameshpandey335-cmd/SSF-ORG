@@ -216,8 +216,7 @@ router.post('/member-signup', async (req, res) => {
             passwordHash: isWebsiteAccount ? hashPassword(password) : null,
             memberType,
             message,
-            status: 'pending',
-            ...(isWebsiteAccount ? { lastLoginAt: new Date(), loginCount: 1 } : {})
+            status: 'pending'
         });
 
         const notify = await sendAdminNotification({
