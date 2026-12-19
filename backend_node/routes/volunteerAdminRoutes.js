@@ -200,6 +200,9 @@ router.delete('/admin/volunteers/:id', requireAdminAuth, async (req, res) => {
         removeUploadedFile(volunteer.idDocumentPath);
         removeUploadedFile(volunteer.profilePhotoPath);
         await volunteer.destroy();
+        // The number stays in the ledger but must not read as live once its
+        // holder is gone.
+        await identity.revokeFor('volunteer', req.params.id, 'Volunteer record deleted');
         return res.json({ status: 'success', message: 'Volunteer application deleted permanently.' });
     } catch (error) {
         console.error('❌ Volunteer delete error:', error);
