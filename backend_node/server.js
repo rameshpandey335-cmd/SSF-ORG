@@ -381,6 +381,14 @@ async function runSeeds() {
     } catch (e) {
         console.error('⚠️ Policy seed skipped:', e.message);
     }
+    // Proposals already filed with funders: seeded once, then edited in the IMS.
+    try {
+        const { seedProposals } = require('./services/ims/proposalSeed');
+        const pr = await seedProposals();
+        if (pr.created) console.log(`✅ Funding proposals: ${pr.created} record(s)`);
+    } catch (e) {
+        console.error('⚠️ Proposal seed skipped:', e.message);
+    }
     try {
         const { seedOfficeHistory } = require('./services/ims/officeHistorySeed');
         const oh = await seedOfficeHistory();

@@ -52,6 +52,7 @@ export const NAV = [
       { key: 'programmes', icon: 'Layers', resource: 'programmes' },
       { key: 'projects', icon: 'FolderKanban', resource: 'projects' },
       { key: 'activities', icon: 'Activity', path: '/ims/activities', resource: 'activities' },
+      { key: 'proposals', icon: 'FileSignature', path: '/ims/proposals', resource: 'proposals' },
       { key: 'beneficiaries', icon: 'HeartHandshake', resource: 'beneficiaries' },
       { key: 'impact', icon: 'TrendingUp', path: '/ims/impact' },
       { key: 'training_registrations', icon: 'ClipboardList', path: '/ims/training-registrations' },

@@ -24,6 +24,7 @@ const KEY_PAGES = [
   { href: '/ims/meetings', icon: 'CalendarClock', en: 'Meetings', hi: 'बैठकें' },
   { href: '/ims/r/resolutions', icon: 'Gavel', en: 'Resolutions', hi: 'संकल्प' },
   { href: '/ims/members', icon: 'IdCard', en: 'Members', hi: 'सदस्य' },
+  { href: '/ims/proposals', icon: 'FileSignature', en: 'Funding proposals', hi: 'अनुदान प्रस्ताव' },
   { href: '/ims/money-chain', icon: 'ArrowLeftRight', en: 'Money chain', hi: 'पैसे की कड़ी' },
   { href: '/ims/fee-collection', icon: 'Coins', en: 'Fee collection', hi: 'शुल्क संग्रह' },
   { href: '/ims/r/policies', icon: 'FileText', en: 'Policies', hi: 'नीतियाँ' },

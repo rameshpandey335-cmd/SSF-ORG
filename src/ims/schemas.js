@@ -208,6 +208,22 @@ export const SCHEMAS = {
       F('fcra', 'FCRA', 'एफ.सी.आर.ए.', 'checkbox'),
     ],
   },
+  proposals: {
+    titleKey: 'proposals', icon: 'FileSignature',
+    fields: [
+      F('programName', 'Programme / Proposal', 'कार्यक्रम / प्रस्ताव', 'text', { required: true }),
+      F('funder', 'Funder / Portal', 'दाता / पोर्टल'),
+      F('scheme', 'RFP / Scheme', 'आर.एफ.पी. / योजना'),
+      F('budgetRequested', 'Budget Requested (₹)', 'अनुरोधित बजट (₹)', 'number'),
+      F('proposalStatus', 'Status', 'स्थिति', 'select', { options: ['draft', 'submitted', 'under_review', 'stage1_failed', 'stage1_passed', 'approved', 'rejected', 'withdrawn'] }),
+      F('formStatus', 'Form Status', 'फ़ॉर्म स्थिति', 'select', { options: ['draft', 'submitted', 'resubmission_required', 'locked'] }),
+      F('submittedOn', 'Submitted On', 'जमा तिथि', 'date'),
+      F('submittedTime', 'Submitted At (time)', 'जमा समय'),
+      F('portalRef', 'Portal Reference', 'पोर्टल संदर्भ'),
+      F('nextAction', 'Next Action', 'अगला कदम', 'textarea'),
+      F('notes', 'Notes', 'टिप्पणी', 'textarea'),
+    ],
+  },
   grants: {
     titleKey: 'grants', icon: 'BadgeDollarSign',
     fields: [
@@ -728,6 +744,7 @@ export const PRIMARY_FIELD = {
   persons: 'fullName', members: 'memberNo', meetings: 'title', resolutions: 'title',
   actions: 'title', cases: 'title', projects: 'name', activities: 'title', transactions: 'transactionNo',
   vouchers: 'voucherNo', donations: 'receiptNo', donors: 'donorType', grants: 'utilisationCertNo',
+  proposals: 'programName',
   funds: 'name', accounts: 'name', financialYears: 'label', assets: 'name', documents: 'title',
   compliance: 'obligation', audits: 'auditor', risks: 'title', policies: 'title',
   governanceRules: 'key', committeeMembers: 'position', committees: 'name', organisations: 'name',

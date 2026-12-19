@@ -85,6 +85,7 @@ export const SECTIONS = {
         { key: 'programmes', icon: 'Layers', resource: 'programmes' },
         { key: 'projects', icon: 'FolderKanban', resource: 'projects' },
         { key: 'activities', icon: 'Activity', path: '/ims/activities', resource: 'activities' },
+        { key: 'proposals', icon: 'FileSignature', path: '/ims/proposals', resource: 'proposals' },
         { key: 'volunteer_activities', icon: 'HandHeart', resource: 'activities' },
       ] },
       { labelKey: 'grp_impact', items: [

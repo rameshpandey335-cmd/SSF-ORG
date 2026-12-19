@@ -528,6 +528,22 @@ const ImsGrant = sequelize.define('ImsGrant', {
   grantStatus: { type: DataTypes.STRING, defaultValue: 'active' },
 }, S);
 
+// ---- 10b. Funding proposal (application to a funder / portal) --------------
+const ImsProposal = sequelize.define('ImsProposal', {
+  ...idCols,
+  programName: DataTypes.STRING,
+  funder: DataTypes.STRING,          // who we applied to (portal / CSR partner)
+  scheme: DataTypes.STRING,          // RFP or scheme the application answers
+  budgetRequested: DataTypes.DECIMAL(16, 2),
+  proposalStatus: { type: DataTypes.STRING, defaultValue: 'draft' },
+  formStatus: DataTypes.STRING,      // portal's own form state
+  submittedOn: DataTypes.DATEONLY,
+  submittedTime: DataTypes.STRING,
+  portalRef: DataTypes.STRING,
+  nextAction: DataTypes.TEXT,
+  notes: DataTypes.TEXT,
+}, S);
+
 // ---- 11. Assets / Inventory ------------------------------------------------
 const ImsAsset = sequelize.define('ImsAsset', {
   ...idCols,
@@ -940,7 +956,7 @@ const models = {
   ImsBeneficiary, ImsFinancialYear, ImsFund, ImsCostCentre, ImsAccount, ImsParty,
   ImsBankAccount, ImsCashAccount, ImsTransaction, ImsVoucher, ImsLedgerEntry, ImsBudget,
   ImsDonor, ImsDonation,
-  ImsGrant, ImsAsset, ImsInventoryItem, ImsEmployee, ImsVolunteer, ImsAttendance,
+  ImsGrant, ImsProposal, ImsAsset, ImsInventoryItem, ImsEmployee, ImsVolunteer, ImsAttendance,
   ImsChapter, ImsChapterMember, ImsVolunteerTask, ImsVolunteerFund,
   ImsCompliance, ImsAgreement, ImsAudit, ImsRisk, ImsDocument, ImsCommunication,
   ImsOfficeHistory,

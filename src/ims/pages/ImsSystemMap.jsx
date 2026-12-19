@@ -69,6 +69,7 @@ const MAP = [
       { r: 'programmes', en: 'Programmes', hi: 'कार्यक्रम', p: 'Long-running thematic work', href: '/ims/activities' },
       { r: 'projects', en: 'Projects', hi: 'परियोजनाएँ', p: 'Funded, time-bound work with a proposal' },
       { r: 'activities', en: 'Activities', hi: 'गतिविधियाँ', p: 'Dated events with attendance and cost', href: '/ims/activities' },
+      { r: 'proposals', en: 'Funding proposals', hi: 'अनुदान प्रस्ताव', p: 'Applications filed with funders and their stage', href: '/ims/proposals' },
       { r: 'beneficiaries', en: 'Beneficiaries', hi: 'लाभार्थी', p: 'Household-level support record' },
     ],
   },

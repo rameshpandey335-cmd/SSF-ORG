@@ -51,6 +51,7 @@ const GROUPS = [
     en: 'Programmes', hi: 'कार्यक्रम', icon: 'Sprout',
     items: [
       { href: '/ims/activities', icon: 'Activity', en: 'Activities & programmes', hi: 'गतिविधियाँ एवं कार्यक्रम' },
+      { href: '/ims/proposals', icon: 'FileSignature', en: 'Funding proposals', hi: 'अनुदान प्रस्ताव' },
       { href: '/ims/impact', icon: 'TrendingUp', en: 'Impact & outcomes', hi: 'प्रभाव एवं परिणाम' },
       { href: '/ims/learning-certificates', icon: 'GraduationCap', en: 'Learning certificates', hi: 'प्रशिक्षण प्रमाणपत्र' },
       { href: '/ims/submissions', icon: 'Inbox', en: 'Applications received from the website', hi: 'वेबसाइट से प्राप्त आवेदन' },

@@ -90,6 +90,7 @@ import { Route as ImsSearchRouteImport } from './routes/ims/search'
 import { Route as ImsRoleIdsRouteImport } from './routes/ims/role-ids'
 import { Route as ImsReportsRouteImport } from './routes/ims/reports'
 import { Route as ImsRegistersRouteImport } from './routes/ims/registers'
+import { Route as ImsProposalsRouteImport } from './routes/ims/proposals'
 import { Route as ImsProcurementRouteImport } from './routes/ims/procurement'
 import { Route as ImsPoliciesRouteImport } from './routes/ims/policies'
 import { Route as ImsPermissionsRouteImport } from './routes/ims/permissions'
@@ -557,6 +558,11 @@ const ImsRegistersRoute = ImsRegistersRouteImport.update({
   path: '/ims/registers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsProposalsRoute = ImsProposalsRouteImport.update({
+  id: '/ims/proposals',
+  path: '/ims/proposals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsProcurementRoute = ImsProcurementRouteImport.update({
   id: '/ims/procurement',
   path: '/ims/procurement',
@@ -975,6 +981,7 @@ export interface FileRoutesByFullPath {
   '/ims/permissions': typeof ImsPermissionsRoute
   '/ims/policies': typeof ImsPoliciesRoute
   '/ims/procurement': typeof ImsProcurementRoute
+  '/ims/proposals': typeof ImsProposalsRoute
   '/ims/registers': typeof ImsRegistersRoute
   '/ims/reports': typeof ImsReportsRoute
   '/ims/role-ids': typeof ImsRoleIdsRoute
@@ -1116,6 +1123,7 @@ export interface FileRoutesByTo {
   '/ims/permissions': typeof ImsPermissionsRoute
   '/ims/policies': typeof ImsPoliciesRoute
   '/ims/procurement': typeof ImsProcurementRoute
+  '/ims/proposals': typeof ImsProposalsRoute
   '/ims/registers': typeof ImsRegistersRoute
   '/ims/reports': typeof ImsReportsRoute
   '/ims/role-ids': typeof ImsRoleIdsRoute
@@ -1259,6 +1267,7 @@ export interface FileRoutesById {
   '/ims/permissions': typeof ImsPermissionsRoute
   '/ims/policies': typeof ImsPoliciesRoute
   '/ims/procurement': typeof ImsProcurementRoute
+  '/ims/proposals': typeof ImsProposalsRoute
   '/ims/registers': typeof ImsRegistersRoute
   '/ims/reports': typeof ImsReportsRoute
   '/ims/role-ids': typeof ImsRoleIdsRoute
@@ -1403,6 +1412,7 @@ export interface FileRouteTypes {
     | '/ims/permissions'
     | '/ims/policies'
     | '/ims/procurement'
+    | '/ims/proposals'
     | '/ims/registers'
     | '/ims/reports'
     | '/ims/role-ids'
@@ -1544,6 +1554,7 @@ export interface FileRouteTypes {
     | '/ims/permissions'
     | '/ims/policies'
     | '/ims/procurement'
+    | '/ims/proposals'
     | '/ims/registers'
     | '/ims/reports'
     | '/ims/role-ids'
@@ -1686,6 +1697,7 @@ export interface FileRouteTypes {
     | '/ims/permissions'
     | '/ims/policies'
     | '/ims/procurement'
+    | '/ims/proposals'
     | '/ims/registers'
     | '/ims/reports'
     | '/ims/role-ids'
@@ -1825,6 +1837,7 @@ export interface RootRouteChildren {
   ImsPermissionsRoute: typeof ImsPermissionsRoute
   ImsPoliciesRoute: typeof ImsPoliciesRoute
   ImsProcurementRoute: typeof ImsProcurementRoute
+  ImsProposalsRoute: typeof ImsProposalsRoute
   ImsRegistersRoute: typeof ImsRegistersRoute
   ImsReportsRoute: typeof ImsReportsRoute
   ImsRoleIdsRoute: typeof ImsRoleIdsRoute
@@ -2419,6 +2432,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsRegistersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/proposals': {
+      id: '/ims/proposals'
+      path: '/ims/proposals'
+      fullPath: '/ims/proposals'
+      preLoaderRoute: typeof ImsProposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/procurement': {
       id: '/ims/procurement'
       path: '/ims/procurement'
@@ -2977,6 +2997,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsPermissionsRoute: ImsPermissionsRoute,
   ImsPoliciesRoute: ImsPoliciesRoute,
   ImsProcurementRoute: ImsProcurementRoute,
+  ImsProposalsRoute: ImsProposalsRoute,
   ImsRegistersRoute: ImsRegistersRoute,
   ImsReportsRoute: ImsReportsRoute,
   ImsRoleIdsRoute: ImsRoleIdsRoute,

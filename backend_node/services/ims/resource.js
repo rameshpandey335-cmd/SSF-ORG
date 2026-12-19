@@ -38,6 +38,7 @@ const RESOURCES = {
   donors:       { model: models.ImsDonor,         prefix: 'DON',     name: 'donorType', dup: [] },
   donations:    { model: models.ImsDonation,      prefix: 'DONATION',name: 'receiptNo', dup: [] },
   grants:       { model: models.ImsGrant,         prefix: 'GRANT',   name: 'utilisationCertNo', dup: [] },
+  proposals:    { model: models.ImsProposal,      prefix: 'PROP',    name: 'programName', dup: [] },
   assets:       { model: models.ImsAsset,         prefix: 'ASSET',   name: 'name', dup: [] },
   inventory:    { model: models.ImsInventoryItem, prefix: 'INV',     name: 'name', dup: [] },
   employees:    { model: models.ImsEmployee,      prefix: 'EMP',     name: 'designation', dup: [] },
