@@ -4,6 +4,7 @@ const router = express.Router();
 const { Op } = require('sequelize');
 const RoleDocument = require('../models/RoleDocument');
 const { canonicalSiteUrl } = require('../services/siteUrl');
+const { sendMail } = require('../services/mailer');
 
 const getAdminToken = () => process.env.ADMIN_PORTAL_TOKEN || 'ssf-admin-portal-token';
 const requireAdminAuth = (req, res, next) => {
@@ -48,12 +49,58 @@ router.post('/admin/role-documents', requireAdminAuth, async (req, res) => {
         const defaultValidity = VALIDITY_YEARS[documentType] ? addYears(now, VALIDITY_YEARS[documentType]) : null;
         const document = await RoleDocument.create({ personId: String(personId), fullName: String(fullName).trim(), email: email ? String(email).trim().toLowerCase() : null, role, documentType, documentNumber, issueDate: now, validUntil: validUntil || defaultValidity, metadata: metadata || null, verificationCode, status: 'active' });
         const frontendUrl = canonicalSiteUrl(process.env.FRONTEND_URL);
-        return res.status(201).json({ status: 'success', document: document.toJSON(), verificationUrl: `${frontendUrl}/verify/${documentNumber}` });
+        const emailSent = await emailDocument(document);
+        return res.status(201).json({ status: 'success', document: document.toJSON(), verificationUrl: `${frontendUrl}/verify/${documentNumber}`, emailSent });
     } catch (error) {
         console.error('❌ Role document issuance error:', error);
         return res.status(500).json({ message: 'Unable to issue document.' });
     }
 });
+
+const DOC_LABEL = {
+    identity_card: 'Role ID Card',
+    joining_letter: 'Joining / Appointment Letter',
+    appreciation_certificate: 'Certificate of Appreciation',
+    training_certificate: 'Training Certificate',
+    participation_certificate: 'Participation Certificate',
+    completion_certificate: 'Completion Certificate',
+    certificate: 'Certificate',
+    outstanding_contribution_certificate: 'Outstanding Contribution Certificate',
+    partner_recognition: 'Partner Recognition',
+};
+
+const emailDocument = async (document) => {
+    if (!document.email) return false;
+    const site = canonicalSiteUrl(process.env.FRONTEND_URL);
+    const label = DOC_LABEL[document.documentType] || 'Official document';
+    const designation = document.metadata?.designation || document.role.replace(/_/g, ' ');
+    const verifyUrl = `${site}/verify/${document.documentNumber}`;
+    const validity = document.validUntil
+        ? `Valid till ${new Date(document.validUntil).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })}.`
+        : 'This document does not carry an expiry date.';
+    const text = `Dear ${document.fullName}, your ${label} (${document.documentNumber}) has been issued by Swastik Srijan Foundation Samiti as ${designation}. ${validity} Verify it here: ${verifyUrl}`;
+    const html = `<div style="font-family:sans-serif;max-width:600px;margin:auto;padding:20px;border:1px solid #eee;border-radius:10px">
+      <h2 style="color:#12345A;margin:0 0 8px">Your ${label} is ready</h2>
+      <p>Dear <strong>${document.fullName}</strong>,</p>
+      <p>Swastik Srijan Foundation Samiti has issued your <strong>${label}</strong> in the capacity of <strong>${designation}</strong>.</p>
+      <div style="background:#FAF9F5;border:1px solid #E8E2D4;border-radius:10px;padding:18px;text-align:center;margin:18px 0">
+        <p style="margin:0;color:#6B7B85;font-size:12px;letter-spacing:1px">DOCUMENT NUMBER</p>
+        <p style="margin:6px 0 0;color:#12345A;font-size:20px;font-weight:bold;letter-spacing:1px">${document.documentNumber}</p>
+        <p style="margin:10px 0 0;color:#6B7B85;font-size:12px">${validity}</p>
+      </div>
+      <p style="text-align:center;margin:22px 0">
+        <a href="${verifyUrl}" style="background:#176447;color:#fff;padding:12px 24px;text-decoration:none;border-radius:6px;font-weight:bold;display:inline-block">Verify this document</a>
+      </p>
+      <p style="font-size:12px;color:#888">Anyone can confirm this document at ${verifyUrl}. Sign in to your SSF account to download the PDF copy.</p>
+    </div>`;
+    try {
+        const result = await sendMail({ to: document.email, subject: `Your ${label} — ${document.documentNumber}`, text, html });
+        return Boolean(result && result.ok);
+    } catch (error) {
+        console.error('⚠️ Role document email failed:', error.message);
+        return false;
+    }
+};
 
 const expireLapsed = async () => {
     const today = new Date().toISOString().slice(0, 10);
@@ -78,6 +125,19 @@ router.get('/admin/role-documents', requireAdminAuth, async (_req, res) => {
     } catch (error) {
         console.error('❌ Role document list error:', error);
         return res.status(500).json({ message: 'Unable to load role documents.' });
+    }
+});
+
+router.post('/admin/role-documents/:id/email', requireAdminAuth, async (req, res) => {
+    try {
+        const document = await RoleDocument.findByPk(req.params.id);
+        if (!document) return res.status(404).json({ message: 'Document not found.' });
+        if (!document.email) return res.status(400).json({ message: 'This document has no email address to send to.' });
+        const emailSent = await emailDocument(document);
+        return res.json({ status: 'success', emailSent });
+    } catch (error) {
+        console.error('❌ Role document email error:', error);
+        return res.status(500).json({ message: 'Unable to send the document email.' });
     }
 });
 

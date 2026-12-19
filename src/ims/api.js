@@ -75,6 +75,8 @@ export const ims = {
   roleDocuments: () => fetch(`${API_BASE_URL}/api/admin/role-documents`, { headers: headers() }).then(handle),
   issueRoleDocument: (body) =>
     fetch(`${API_BASE_URL}/api/admin/role-documents`, { method: 'POST', headers: headers(), body: JSON.stringify(body) }).then(handle),
+  emailRoleDocument: (id) =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents/${id}/email`, { method: 'POST', headers: headers() }).then(handle),
   renewRoleDocument: (id, years = 1) =>
     fetch(`${API_BASE_URL}/api/admin/role-documents/${id}/renew`, {
       method: 'POST', headers: headers(), body: JSON.stringify({ years }),

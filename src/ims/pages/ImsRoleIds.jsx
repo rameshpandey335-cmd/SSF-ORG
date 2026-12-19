@@ -149,6 +149,18 @@ export default function ImsRoleIds() {
     } finally { setBusy(''); }
   };
 
+  const sendEmail = async (row) => {
+    setBusy(`mail-${row.id}`);
+    try {
+      const result = await ims.emailRoleDocument(row.id);
+      flash(result?.emailSent
+        ? (hi ? `ईमेल भेज दिया: ${row.email}` : `Email sent to ${row.email}`)
+        : (hi ? 'ईमेल नहीं जा सका' : 'The email could not be sent'));
+    } catch (e) {
+      flash(e.message || (hi ? 'ईमेल नहीं जा सका' : 'The email could not be sent'));
+    } finally { setBusy(''); }
+  };
+
   const revoke = async (row) => {
     if (!window.confirm(hi ? 'यह दस्तावेज़ रद्द करें?' : 'Revoke this document?')) return;
     setBusy(`revoke-${row.id}`);
@@ -403,6 +415,12 @@ export default function ImsRoleIds() {
                             className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-[#12345A] hover:border-[#176447]">
                             {hi ? 'PDF' : 'PDF'}
                           </button>
+                          {row.email && (
+                            <button type="button" onClick={() => sendEmail(row)} disabled={busy === `mail-${row.id}`}
+                              className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-[#176447]">
+                              {hi ? 'ईमेल' : 'Email'}
+                            </button>
+                          )}
                           {row.validUntil && (
                             <button type="button" onClick={() => renew(row)} disabled={busy === `renew-${row.id}`}
                               className="rounded-lg border border-emerald-200 px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-50">
