@@ -128,6 +128,86 @@ router.get('/admin/role-documents', requireAdminAuth, async (_req, res) => {
     }
 });
 
+// Issuing one card at a time does not scale to a whole district team, so the
+// desk accepts a list. Each row is numbered in turn; a bad row never blocks
+// the rest of the list.
+router.post('/admin/role-documents/bulk', requireAdminAuth, async (req, res) => {
+    const rows = Array.isArray(req.body?.rows) ? req.body.rows : [];
+    if (!rows.length) return res.status(400).json({ message: 'Send at least one row.' });
+    if (rows.length > 200) return res.status(400).json({ message: 'Up to 200 rows per batch.' });
+    const defaults = req.body || {};
+    const created = [];
+    const failed = [];
+    for (const [index, row] of rows.entries()) {
+        const fullName = String(row.fullName || row.name || '').trim();
+        const role = String(row.role || defaults.role || '').trim();
+        const documentType = String(row.documentType || defaults.documentType || '').trim();
+        if (!fullName) { failed.push({ row: index + 1, name: '', message: 'Name is missing.' }); continue; }
+        if (!roleCodes[role] || !documentCodes[documentType]) { failed.push({ row: index + 1, name: fullName, message: 'Unsupported role or document type.' }); continue; }
+        try {
+            const issuedOn = row.issueDate || defaults.issueDate || new Date().toISOString().slice(0, 10);
+            const now = new Date(issuedOn);
+            if (Number.isNaN(now.getTime())) { failed.push({ row: index + 1, name: fullName, message: 'Invalid issue date.' }); continue; }
+            const number = await nextNumber(role, documentType);
+            const documentNumber = `SSF-${roleCodes[role]}-${documentCodes[documentType]}-${period(now)}-${number}`;
+            const years = Number(row.validityYears ?? defaults.validityYears) || 0;
+            const validUntil = VALIDITY_YEARS[documentType]
+                ? (years > 0 ? addYears(now, years) : addYears(now, VALIDITY_YEARS[documentType]))
+                : null;
+            const email = String(row.email || '').trim().toLowerCase() || null;
+            const document = await RoleDocument.create({
+                personId: email || `role:${fullName.toLowerCase().replace(/\s+/g, '-')}`,
+                fullName,
+                email,
+                role,
+                documentType,
+                documentNumber,
+                issueDate: issuedOn,
+                validUntil,
+                verificationCode: crypto.randomBytes(12).toString('hex'),
+                metadata: {
+                    designation: String(row.designation || defaults.designation || '').trim() || null,
+                    eventTitle: String(row.eventTitle || defaults.eventTitle || '').trim() || null,
+                    eventDate: row.eventDate || defaults.eventDate || null,
+                    citation: String(row.citation || defaults.citation || '').trim() || null,
+                    validityYears: years || null,
+                },
+                status: 'active',
+            });
+            const emailSent = email ? await emailDocument(document) : false;
+            created.push({ documentNumber, fullName, email, emailSent, validUntil });
+        } catch (error) {
+            failed.push({ row: index + 1, name: fullName, message: error.message });
+        }
+    }
+    return res.status(created.length ? 201 : 400).json({ status: created.length ? 'success' : 'failed', created, failed });
+});
+
+// A document issued to the wrong person must be removable, otherwise a typo
+// sits in the register forever. The number generator counts rows, so removing
+// the last document of a series leaves no gap.
+router.delete('/admin/role-documents/:id', requireAdminAuth, async (req, res) => {
+    try {
+        const document = await RoleDocument.findByPk(req.params.id);
+        if (!document) return res.status(404).json({ message: 'Document not found.' });
+        await document.destroy();
+        return res.json({ status: 'success' });
+    } catch (error) {
+        console.error('❌ Role document delete error:', error);
+        return res.status(500).json({ message: 'Unable to delete the document.' });
+    }
+});
+
+router.post('/admin/role-documents/run-reminders', requireAdminAuth, async (_req, res) => {
+    try {
+        const result = await require('../services/roleDocumentReminders').tick();
+        return res.json({ status: 'success', ...result });
+    } catch (error) {
+        console.error('❌ Role reminder run error:', error);
+        return res.status(500).json({ message: 'Unable to run the reminder job.' });
+    }
+});
+
 router.post('/admin/role-documents/:id/email', requireAdminAuth, async (req, res) => {
     try {
         const document = await RoleDocument.findByPk(req.params.id);

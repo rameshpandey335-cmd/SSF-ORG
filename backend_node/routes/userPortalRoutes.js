@@ -5,6 +5,8 @@ const Volunteer = require('../models/Volunteer');
 const Donor = require('../models/Donor');
 const InternshipApplication = require('../models/InternshipApplication');
 const Interest = require('../models/Interest');
+const RoleDocument = require('../models/RoleDocument');
+const { Op } = require('sequelize');
 const { requireAccountAuth } = require('../services/userAuth');
 const { databaseUnavailableResponse } = require('../services/dbHealth');
 const submissions = require('../services/ims/submissions');
@@ -76,28 +78,42 @@ router.get('/user-portal/:id', requireAccountAuth((req) => req.params.id), async
 
         // Account/profile data must never disappear just because an optional
         // activity table/query is unavailable. Load each activity independently.
-        const [volunteersResult, donorsResult, internshipsResult, interestsResult] = await Promise.allSettled([
+        const [volunteersResult, donorsResult, internshipsResult, interestsResult, roleDocsResult] = await Promise.allSettled([
             Volunteer.findAll({ where: { email }, attributes: ['id','fullName','email','phone','volunteerType','position','status','isVerified','volunteerId','certId','approvedAt','reviewNote','idType','identityNumber','createdAt'], order: [['createdAt','DESC']] }),
             Donor.findAll({ where: { email }, attributes: ['id','donorId','fullName','email','amount','donationPurpose','paymentMode','paymentStatus','status','createdAt'], order: [['createdAt','DESC']] }),
             InternshipApplication.findAll({ where: { email }, attributes: ['id','fullName','email','college','course','internshipType','duration','startDate','status','internId','joiningLetterId','completionCertId','selectedAt','completedAt','createdAt'], order: [['createdAt','DESC']] }),
-            Interest.findAll({ where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt'], order: [['createdAt','DESC']] })
+            Interest.findAll({ where: { email }, attributes: ['id','interestType','fullName','email','phone','category','message','status','createdAt'], order: [['createdAt','DESC']] }),
+            // Role IDs, joining letters and appreciation certificates issued by
+            // the office desk belong to the same person in their own account.
+            RoleDocument.findAll({
+                where: { [Op.or]: [{ email }, { personId: String(member.id) }] },
+                attributes: ['id','fullName','role','documentType','documentNumber','issueDate','validUntil','status','metadata'],
+                order: [['createdAt','DESC']],
+            })
         ]);
 
         const volunteers = volunteersResult.status === 'fulfilled' ? volunteersResult.value : [];
         const donors = donorsResult.status === 'fulfilled' ? donorsResult.value : [];
         const internships = internshipsResult.status === 'fulfilled' ? internshipsResult.value : [];
         const interests = interestsResult.status === 'fulfilled' ? interestsResult.value : [];
+        const roleDocuments = roleDocsResult.status === 'fulfilled' ? roleDocsResult.value : [];
 
         if (volunteersResult.status === 'rejected') console.error('User portal volunteer query failed:', volunteersResult.reason);
         if (donorsResult.status === 'rejected') console.error('User portal donor query failed:', donorsResult.reason);
         if (internshipsResult.status === 'rejected') console.error('User portal internship query failed:', internshipsResult.reason);
         if (interestsResult.status === 'rejected') console.error('User portal interest query failed:', interestsResult.reason);
+        if (roleDocsResult.status === 'rejected') console.error('User portal role document query failed:', roleDocsResult.reason);
 
         const safeVolunteers = volunteers.map(v => ({ ...v.toJSON(), idCardUrl: v.status === 'approved' && v.volunteerId ? documentUrl('volunteer-id', v.volunteerId, member.id, req.account.token) : null, certificateUrl: v.status === 'approved' && v.certId ? documentUrl('volunteer-certificate', v.certId, member.id, req.account.token) : null }));
         const safeDonors = donors.map(d => ({ ...d.toJSON(), receiptUrl: ['paid','offline'].includes(String(d.paymentStatus).toLowerCase()) && d.donorId ? documentUrl('donation-receipt', d.donorId, member.id, req.account.token) : null, idCardUrl: ['paid','offline'].includes(String(d.paymentStatus).toLowerCase()) && d.donorId ? documentUrl('donor-id', d.donorId, member.id, req.account.token) : null, certificateUrl: ['paid','offline'].includes(String(d.paymentStatus).toLowerCase()) && (d.certId || d.donorId) ? documentUrl('donor-certificate', d.donorId, member.id, req.account.token) : null }));
         const safeInternships = internships.map(i => ({ ...i.toJSON(), idCardUrl: ['selected','completed'].includes(String(i.status).toLowerCase()) && i.internId ? documentUrl('intern-id', i.internId, member.id, req.account.token) : null, joiningLetterUrl: ['selected','completed'].includes(String(i.status).toLowerCase()) && i.joiningLetterId ? documentUrl('intern-letter', i.id, member.id, req.account.token) : null, completionCertificateUrl: String(i.status).toLowerCase() === 'completed' && i.completionCertId ? documentUrl('intern-certificate', i.id, member.id, req.account.token) : null }));
 
-        return res.json({ account, activities: { volunteers: safeVolunteers, donors: safeDonors, internships: safeInternships, interests } });
+        const safeRoleDocuments = roleDocuments.map((doc) => ({
+            ...doc.toJSON(),
+            documentUrl: documentUrl('role-document', doc.documentNumber, member.id, req.account.token),
+        }));
+
+        return res.json({ account, activities: { volunteers: safeVolunteers, donors: safeDonors, internships: safeInternships, interests, roleDocuments: safeRoleDocuments } });
     } catch (error) {
         console.error('❌ User portal error:', error);
         if (databaseUnavailableResponse(res, error)) return;

@@ -63,6 +63,10 @@ export default function ImsRoleIds() {
   const [toast, setToast] = useState('');
   const [form, setForm] = useState(blank);
   const [open, setOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [bulkText, setBulkText] = useState('');
+  const [bulkDefaults, setBulkDefaults] = useState({ role: 'block_coordinator', documentType: 'identity_card', issueDate: today(), validity: '1' });
+  const [bulkResult, setBulkResult] = useState(null);
   const [q, setQ] = useState('');
 
   const load = useCallback(async () => {
@@ -138,6 +142,52 @@ export default function ImsRoleIds() {
     } finally { setBusy(''); }
   };
 
+  // One line per person: Name, Email, Designation. The designation is optional.
+  const parseBulk = () => bulkText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [fullName = '', email = '', ...rest] = line.split(',').map((part) => part.trim());
+      return { fullName, email, designation: rest.join(', ') };
+    })
+    .filter((row) => row.fullName);
+
+  const issueBulk = async () => {
+    const rows = parseBulk();
+    if (!rows.length) return flash(hi ? 'कम से कम एक नाम लिखें' : 'Add at least one name');
+    setBusy('bulk');
+    setBulkResult(null);
+    try {
+      const result = await ims.bulkRoleDocuments({
+        role: bulkDefaults.role,
+        documentType: bulkDefaults.documentType,
+        issueDate: bulkDefaults.issueDate || today(),
+        validityYears: Number(bulkDefaults.validity) || 0,
+        rows,
+      });
+      setBulkResult(result);
+      await load();
+      flash(`${hi ? 'जारी हुए' : 'Issued'}: ${result?.created?.length || 0}`);
+    } catch (e) {
+      setBulkResult(e.rows ? e : null);
+      flash(e.message || (hi ? 'जारी नहीं हो सके' : 'Could not issue the batch'));
+    } finally { setBusy(''); }
+  };
+
+  const runReminders = async () => {
+    setBusy('remind');
+    try {
+      const result = await ims.runRoleReminders();
+      await load();
+      flash(hi
+        ? `समाप्त: ${result.expired || 0}, याद-दिलाई भेजी: ${result.sent || 0}`
+        : `Expired ${result.expired || 0}, reminders sent ${result.sent || 0}`);
+    } catch (e) {
+      flash(e.message || (hi ? 'रिमाइंडर नहीं चले' : 'The reminder job did not run'));
+    } finally { setBusy(''); }
+  };
+
   const renew = async (row) => {
     setBusy(`renew-${row.id}`);
     try {
@@ -170,6 +220,18 @@ export default function ImsRoleIds() {
       flash(hi ? 'रद्द कर दिया' : 'Revoked');
     } catch (e) {
       flash(e.message || (hi ? 'रद्द नहीं हो सका' : 'Could not revoke'));
+    } finally { setBusy(''); }
+  };
+
+  const remove = async (row) => {
+    if (!window.confirm(hi ? 'यह प्रविष्टि सूची से हटा दें? (वापस नहीं आएगी)' : 'Remove this entry from the register? This cannot be undone.')) return;
+    setBusy(`del-${row.id}`);
+    try {
+      await ims.deleteRoleDocument(row.id);
+      await load();
+      flash(hi ? 'हटा दिया' : 'Removed');
+    } catch (e) {
+      flash(e.message || (hi ? 'हटाया नहीं जा सका' : 'Could not remove the entry'));
     } finally { setBusy(''); }
   };
 
@@ -230,8 +292,14 @@ export default function ImsRoleIds() {
         tone="navy"
         actions={(
           <div className="flex flex-wrap gap-2">
-            <Button variant="hero" icon={open ? 'X' : 'Plus'} onClick={() => setOpen((v) => !v)}>
+            <Button variant="hero" icon={open ? 'X' : 'Plus'} onClick={() => { setOpen((v) => !v); setBulkOpen(false); }}>
               {open ? (hi ? 'बंद करें' : 'Close') : (hi ? 'नया जारी करें' : 'Issue new')}
+            </Button>
+            <Button variant="hero" icon={bulkOpen ? 'X' : 'Upload'} onClick={() => { setBulkOpen((v) => !v); setOpen(false); }}>
+              {hi ? 'सूची से जारी' : 'Bulk issue'}
+            </Button>
+            <Button variant="hero" icon="BellRing" onClick={runReminders} disabled={busy === 'remind'}>
+              {hi ? 'रिमाइंडर' : 'Run reminders'}
             </Button>
             <Button variant="hero" icon="RefreshCw" onClick={load} disabled={loading}>
               {hi ? 'ताज़ा करें' : 'Refresh'}
@@ -344,6 +412,73 @@ export default function ImsRoleIds() {
         </Card>
       )}
 
+      {bulkOpen && (
+        <Card className="mb-4 p-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <span className={label}>{hi ? 'भूमिका' : 'Role'}</span>
+              <select className={field} value={bulkDefaults.role} onChange={(e) => setBulkDefaults({ ...bulkDefaults, role: e.target.value })}>
+                {Object.entries(ROLES).map(([key, v]) => <option key={key} value={key}>{hi ? v.hi : v.en}</option>)}
+              </select>
+            </div>
+            <div>
+              <span className={label}>{hi ? 'दस्तावेज़' : 'Document'}</span>
+              <select className={field} value={bulkDefaults.documentType} onChange={(e) => setBulkDefaults({ ...bulkDefaults, documentType: e.target.value })}>
+                {Object.entries(DOCUMENTS).map(([key, v]) => <option key={key} value={key}>{hi ? v.hi : v.en}</option>)}
+              </select>
+            </div>
+            <div>
+              <span className={label}>{hi ? 'जारी दिनांक' : 'Issue date'}</span>
+              <input type="date" className={field} value={bulkDefaults.issueDate} onChange={(e) => setBulkDefaults({ ...bulkDefaults, issueDate: e.target.value })} />
+            </div>
+            <div>
+              <span className={label}>{hi ? 'वैधता (वर्ष)' : 'Validity (years)'}</span>
+              <select className={field} value={bulkDefaults.validity} onChange={(e) => setBulkDefaults({ ...bulkDefaults, validity: e.target.value })}>
+                <option value="1">{hi ? '1 वर्ष' : '1 year'}</option>
+                <option value="2">{hi ? '2 वर्ष' : '2 years'}</option>
+                <option value="3">{hi ? '3 वर्ष' : '3 years'}</option>
+                <option value="0">{hi ? 'कोई समाप्ति नहीं' : 'No expiry'}</option>
+              </select>
+            </div>
+            <div className="sm:col-span-2 lg:col-span-4">
+              <span className={label}>{hi ? 'एक पंक्ति में एक व्यक्ति: नाम, ईमेल, पद' : 'One person per line: name, email, designation'}</span>
+              <textarea
+                rows={6}
+                className={field}
+                value={bulkText}
+                onChange={(e) => setBulkText(e.target.value)}
+                placeholder={'Rajeev Pandey, rp2384155@gmail.com, State Head – Agro\nAnita Sharma, anita@example.com, Block Coordinator'}
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-4">
+              <Button icon="Upload" onClick={issueBulk} disabled={busy === 'bulk'}>
+                {busy === 'bulk'
+                  ? (hi ? 'जारी हो रहे हैं…' : 'Issuing…')
+                  : `${hi ? 'जारी करें' : 'Issue'} (${parseBulk().length})`}
+              </Button>
+              <span className="text-xs text-slate-500">
+                {hi ? 'हर पंक्ति को अलग नंबर मिलेगा; गलत पंक्ति बाक़ी को नहीं रोकेगी।' : 'Each row gets its own number; one bad row never blocks the rest.'}
+              </span>
+            </div>
+          </div>
+          {bulkResult && (
+            <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+              <p className="font-bold text-[#12345A]">
+                {hi ? 'बने' : 'Created'}: {bulkResult.created?.length || 0} · {hi ? 'विफल' : 'Failed'}: {bulkResult.failed?.length || 0}
+              </p>
+              {!!bulkResult.created?.length && (
+                <p className="mt-1 text-slate-600">{bulkResult.created.map((c) => c.documentNumber).join(', ')}</p>
+              )}
+              {!!bulkResult.failed?.length && (
+                <ul className="mt-1 list-disc pl-4 text-rose-700">
+                  {bulkResult.failed.map((f) => <li key={`${f.row}-${f.name}`}>{f.row}. {f.name || '—'}: {f.message}</li>)}
+                </ul>
+              )}
+            </div>
+          )}
+        </Card>
+      )}
+
       <Card className="mb-3 p-3">
         <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
           <Icons.Search size={16} className="text-slate-400" />
@@ -433,6 +568,10 @@ export default function ImsRoleIds() {
                               {hi ? 'रद्द' : 'Revoke'}
                             </button>
                           )}
+                          <button type="button" onClick={() => remove(row)} disabled={busy === `del-${row.id}`}
+                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-500 hover:border-rose-300 hover:text-rose-700">
+                            {hi ? 'हटाएँ' : 'Delete'}
+                          </button>
                         </div>
                       </td>
                     </tr>

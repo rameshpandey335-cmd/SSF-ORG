@@ -696,6 +696,25 @@ async function socialMissedAlert() {
 // One catch-up shortly after boot (in case we woke after a slot time)…
 setTimeout(socialTick, 15000);
 // …then keep checking every 5 minutes for as long as the instance is awake.
+// Role IDs and joining letters run for a year. Check them every six hours so a
+// lapsed card is marked expired and the holder is reminded before the date.
+let roleReminderRunning = false;
+async function roleReminderTick() {
+    if (roleReminderRunning) return;
+    roleReminderRunning = true;
+    try {
+        const result = await require('./services/roleDocumentReminders').tick();
+        if (result.expired || result.sent) console.log(`✅ Role document reminders: ${JSON.stringify(result)}`);
+    } catch (error) {
+        console.error('⚠️ Role document reminder job failed:', error.message);
+    } finally {
+        roleReminderRunning = false;
+    }
+}
+const roleReminderTimer = setInterval(roleReminderTick, 6 * 60 * 60 * 1000);
+if (roleReminderTimer.unref) roleReminderTimer.unref();
+setTimeout(roleReminderTick, 90 * 1000).unref?.();
+
 const socialTimer = setInterval(socialTick, 5 * 60 * 1000);
 if (socialTimer.unref) socialTimer.unref();
 

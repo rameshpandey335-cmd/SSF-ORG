@@ -75,6 +75,12 @@ export const ims = {
   roleDocuments: () => fetch(`${API_BASE_URL}/api/admin/role-documents`, { headers: headers() }).then(handle),
   issueRoleDocument: (body) =>
     fetch(`${API_BASE_URL}/api/admin/role-documents`, { method: 'POST', headers: headers(), body: JSON.stringify(body) }).then(handle),
+  deleteRoleDocument: (id) =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents/${id}`, { method: 'DELETE', headers: headers() }).then(handle),
+  bulkRoleDocuments: (body) =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents/bulk`, { method: 'POST', headers: headers(), body: JSON.stringify(body) }).then(handle),
+  runRoleReminders: () =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents/run-reminders`, { method: 'POST', headers: headers() }).then(handle),
   emailRoleDocument: (id) =>
     fetch(`${API_BASE_URL}/api/admin/role-documents/${id}/email`, { method: 'POST', headers: headers() }).then(handle),
   renewRoleDocument: (id, years = 1) =>

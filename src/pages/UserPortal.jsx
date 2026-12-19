@@ -14,6 +14,7 @@ import {
 import { API_BASE_URL, ENDPOINTS } from "../config/api";
 import { authHeaders, clearSession, readSession, writeSession, withToken } from "../utils/userSession";
 import { generateCertificate, generateIdentityCard } from "../utils/generateCertificate";
+import { generateAppreciationCertificate } from "../utils/generateAppreciationCertificate";
 import UserParticipationForms from "../components/UserParticipationForms";
 import HeaderBanner, { BannerAction } from "../components/dashboard/HeaderBanner";
 import { EmptyState, InlineAlert, ProgressRing, SectionCard, StatCard, StatusChip, Timeline, statusLabel } from "../components/dashboard/DashboardUI";
@@ -75,6 +76,18 @@ const downloadMembershipReceipt = (user, receipt) => {
   for (const [label, value] of lines) { doc.setFont("helvetica", "bold"); doc.text(label + ":", 18, y); doc.setFont("helvetica", "normal"); doc.text(String(value), 75, y, { maxWidth: 115 }); y += 11; }
   doc.setFontSize(9); doc.text("This receipt acknowledges the contribution recorded by the Foundation. It is not a certificate of tax-deductible donation or an 80G claim.", 18, y + 10, { maxWidth: 174 });
   doc.save(`${receipt.receiptNumber || "SSF-contribution-receipt"}.pdf`);
+};
+
+const ROLE_DOCUMENT_LABELS = {
+  identity_card: "Role ID Card",
+  joining_letter: "Joining / Appointment Letter",
+  appreciation_certificate: "Certificate of Appreciation",
+  training_certificate: "Training Certificate",
+  participation_certificate: "Participation Certificate",
+  completion_certificate: "Completion Certificate",
+  certificate: "Certificate",
+  outstanding_contribution_certificate: "Outstanding Contribution Certificate",
+  partner_recognition: "Partner Recognition",
 };
 
 const TABS = [
@@ -298,6 +311,7 @@ export default function UserPortal() {
   const donors = portal?.activities?.donors || [];
   const internships = portal?.activities?.internships || [];
   const interests = portal?.activities?.interests || [];
+  const roleDocuments = portal?.activities?.roleDocuments || [];
 
   const memberApproved = user?.status === "approved" && !!user?.memberId;
   const approvedVolunteer = volunteers.find((item) => item.status === "approved");
@@ -317,7 +331,19 @@ export default function UserPortal() {
     selectedIntern?.internId && { title: "Internship ID Card", id: selectedIntern.internId, href: selectedIntern.idCardUrl, kind: "intern-id" },
     selectedIntern?.joiningLetterId && { title: "Internship Joining Letter", id: selectedIntern.joiningLetterId, href: selectedIntern.joiningLetterUrl, kind: "intern-letter" },
     selectedIntern?.completionCertId && { title: "Internship Completion Certificate", id: selectedIntern.completionCertId, href: selectedIntern.completionCertificateUrl, kind: "intern-cert" },
-  ].filter(Boolean), [memberApproved, user, approvedVolunteer, donors, selectedIntern]);
+    // Role IDs, joining letters and appreciation certificates issued by the office.
+    ...roleDocuments.map((doc) => ({
+      title: ROLE_DOCUMENT_LABELS[doc.documentType] || "Official Document",
+      id: doc.documentNumber,
+      href: doc.documentUrl,
+      kind: doc.documentType === "identity_card" ? "role-id" : doc.documentType === "appreciation_certificate" ? "role-appreciation" : "role-other",
+      subtitle: [doc.metadata?.designation, doc.status !== "active" ? doc.status : null].filter(Boolean).join(" • ") || null,
+      validTill: doc.validUntil,
+      issueDate: doc.issueDate,
+      active: doc.status === "active",
+      metadata: doc.metadata,
+    })),
+  ].filter(Boolean), [memberApproved, user, approvedVolunteer, donors, selectedIntern, roleDocuments]);
 
   // The applicant-facing story: what happened, in order, and what is next.
   const timeline = useMemo(() => {
@@ -390,6 +416,29 @@ export default function UserPortal() {
     catch (e) { setError(e.message || "Unable to generate the certificate PDF."); }
   };
   const openOfficial = (href) => window.open(withToken(href, user.id), "_blank", "noopener,noreferrer");
+  const downloadRoleDocument = async (doc) => {
+    try {
+      const designation = doc.metadata?.designation || "Role Holder";
+      if (doc.kind === "role-id") {
+        await generateIdentityCard({
+          name: user.fullName, role: designation, date: dateText(doc.issueDate),
+          officialId: doc.documentNumber, certId: doc.documentNumber,
+          validFrom: doc.issueDate, validTill: doc.validTill, active: doc.active !== false,
+          photoUrl: photo, idKind: "ROLE",
+        });
+      } else if (doc.kind === "role-appreciation") {
+        await generateAppreciationCertificate({
+          name: user.fullName, role: designation,
+          eventTitle: doc.metadata?.eventTitle || "", eventDate: doc.metadata?.eventDate || doc.issueDate,
+          citation: doc.metadata?.citation || "", documentNumber: doc.documentNumber, issuedOn: doc.issueDate,
+        });
+      } else {
+        await generateCertificate(user.fullName, designation, dateText(doc.issueDate), doc.documentNumber, null, "Appointment");
+      }
+    } catch (e) {
+      setError(e.message || "Unable to generate the document PDF.");
+    }
+  };
 
   if (!user) return null;
 
@@ -613,9 +662,9 @@ export default function UserPortal() {
               ) : (
                 <div className="grid sm:grid-cols-2 gap-3">
                   {documents.map((doc) => (
-                    <div key={doc.kind} className="rounded-2xl border border-[#D8E1EA] bg-[#FAF9F5] p-4">
+                    <div key={`${doc.kind}-${doc.id || doc.title}`} className="rounded-2xl border border-[#D8E1EA] bg-[#FAF9F5] p-4">
                       <div className="flex items-start justify-between gap-3">
-                        <div><p className="font-black text-[#12345A]">{doc.title}</p><p className="text-xs text-zinc-500 mt-1 break-all">ID: {doc.id || "—"}</p>{doc.subtitle && <p className="text-xs font-bold text-[#176447] mt-1">{doc.subtitle}</p>}</div>
+                        <div><p className="font-black text-[#12345A]">{doc.title}</p><p className="text-xs text-zinc-500 mt-1 break-all">ID: {doc.id || "—"}</p>{doc.subtitle && <p className="text-xs font-bold text-[#176447] mt-1">{doc.subtitle}</p>}{doc.validTill && <p className="text-xs text-zinc-500 mt-1">Valid till {dateText(doc.validTill)}</p>}</div>
                         <FaDownload className="text-[#176447] mt-1" />
                       </div>
                       <div className="flex flex-wrap gap-2 mt-4">
@@ -625,6 +674,7 @@ export default function UserPortal() {
                         {doc.kind === "vol-id" && <button type="button" onClick={downloadVolunteerIdCard} className="rounded-xl bg-[#12345A] text-white px-4 py-2 text-sm font-bold">Download PDF</button>}
                         {doc.kind === "donor-id" && <button type="button" onClick={() => downloadDonorIdCard(doc.donor)} className="rounded-xl bg-[#12345A] text-white px-4 py-2 text-sm font-bold">Download PDF</button>}
                         {doc.kind === "donor-cert" && <button type="button" onClick={() => downloadDonorCertificate(doc.donor)} className="rounded-xl bg-[#12345A] text-white px-4 py-2 text-sm font-bold">Download PDF</button>}
+                        {["role-id", "role-appreciation", "role-other"].includes(doc.kind) && <button type="button" onClick={() => downloadRoleDocument(doc)} className="rounded-xl bg-[#12345A] text-white px-4 py-2 text-sm font-bold">Download PDF</button>}
                         {doc.href && <button type="button" onClick={() => openOfficial(doc.href)} className="rounded-xl bg-white border border-[#D8E1EA] text-[#12345A] px-4 py-2 text-sm font-bold">Official copy</button>}
                       </div>
                     </div>
