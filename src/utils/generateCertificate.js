@@ -30,9 +30,13 @@ const deriveVolunteerId = (certId) => {
   return null;
 };
 
-// jsPDF accepts either an HTMLImageElement or a URL/data-URL string; passing the
-// string keeps the same code working in the browser and in an offline render.
-const imageRef = (img) => (img && img.src ? img.src : img);
+// jsPDF accepts an HTMLImageElement or a URL/data-URL string. The element is
+// passed through in a browser (the path the logo and signature already use);
+// anything else falls back to its data URL so an offline render still works.
+const imageRef = (img) =>
+  typeof HTMLImageElement !== "undefined" && img instanceof HTMLImageElement
+    ? img
+    : (img && img.src ? img.src : img);
 
 const getImageFormat = (url) => {
   const match = String(url || "").match(/^data:image\/([a-z0-9.+-]+);/i);

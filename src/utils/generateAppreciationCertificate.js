@@ -14,7 +14,8 @@ const CREAM = '#FDFAF2';
 const INK = '#2B3A45';
 const MUTED = '#6E7C88';
 
-const imageRef = (img) => (img && img.src ? img.src : img);
+const imageRef = (img) =>
+  typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement ? img : img && img.src ? img.src : img;
 
 const loadImage = (url) =>
   new Promise((resolve, reject) => {
