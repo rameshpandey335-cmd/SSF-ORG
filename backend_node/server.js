@@ -286,14 +286,16 @@ app.use('/api', volunteerRoutes);
 // Logged-in portal participation routes (volunteer/membership applications).
 app.use('/api', portalParticipationRoutes);
 app.use('/api', userPortalRoutes);
+// Role documents verify through their own SSF-<role>-<doc>-... prefix, and the
+// generic document verifier answers 404 for anything it does not recognise, so
+// this router has to be reached first.
+app.use('/api', roleDocumentRoutes);
 app.use('/api', userDocumentRoutes);
 app.use('/api', interestRoutes);
 app.use('/api', contactRoutes);
 app.use('/api', complaintRoutes);
 app.use('/api', internshipRoutes);
 app.use('/api', donorRoutes);
-// Reusable IDs/certificates/letters for roles that do not have a dedicated document flow yet.
-app.use('/api', roleDocumentRoutes);
 // Account password recovery.
 app.use('/api', passwordResetRoutes);
 app.use('/api', imsRoutes);

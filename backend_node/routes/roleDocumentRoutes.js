@@ -117,8 +117,22 @@ router.get('/verify/:documentNumber', async (req, res, next) => {
     if (!documentNumber.startsWith('SSF-')) return next();
     try {
         const document = await RoleDocument.findOne({ where: { documentNumber } });
-        if (!document) return res.status(404).json({ verified: false, message: 'Document not found.' });
-        return res.json({ verified: document.status === 'active', documentNumber: document.documentNumber, fullName: document.fullName, role: document.role, documentType: document.documentType, issueDate: document.issueDate, validUntil: document.validUntil, status: document.status });
+        if (!document) return next();
+        const today = new Date().toISOString().slice(0, 10);
+        const lapsed = document.validUntil && String(document.validUntil) < today;
+        const verified = document.status === 'active' && !lapsed;
+        return res.json({
+            verified,
+            status: lapsed && document.status === 'active' ? 'expired' : document.status,
+            documentNumber: document.documentNumber,
+            fullName: document.fullName,
+            role: document.role,
+            documentType: document.documentType,
+            designation: document.metadata?.designation || null,
+            issueDate: document.issueDate,
+            validUntil: document.validUntil,
+            ...(verified ? {} : { message: lapsed ? 'This document has expired.' : 'This document is not active.' }),
+        });
     } catch (error) {
         console.error('❌ Role document verification error:', error);
         return res.status(500).json({ message: 'Unable to verify document.' });
