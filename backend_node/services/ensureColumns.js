@@ -30,6 +30,11 @@ const COLUMNS = [
   { table: 'Donors', column: 'certId', type: 'VARCHAR(255)' },
   // Membership approval is gated on a confirmed payment, so the payment mode
   // and the UPI/UTR/receipt reference are recorded for audit.
+  // Every successful sign-in is stamped, so "is this account actually used?"
+  // has an answer in the admin console instead of a guess.
+  { table: 'Members', column: 'lastLoginAt', type: 'TIMESTAMP WITH TIME ZONE' },
+  { table: 'Members', column: 'loginCount', type: 'INTEGER DEFAULT 0' },
+  { table: 'Members', column: 'lastLoginIp', type: 'VARCHAR(255)' },
   { table: 'Members', column: 'paymentMode', type: 'VARCHAR(255)' },
   { table: 'Members', column: 'paymentReference', type: 'VARCHAR(255)' },
   { table: 'Members', column: 'paymentUrl', type: 'VARCHAR(500)' },

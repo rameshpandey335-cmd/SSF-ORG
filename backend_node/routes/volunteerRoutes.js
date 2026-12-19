@@ -216,7 +216,8 @@ router.post('/member-signup', async (req, res) => {
             passwordHash: isWebsiteAccount ? hashPassword(password) : null,
             memberType,
             message,
-            status: 'pending'
+            status: 'pending',
+            ...(isWebsiteAccount ? { lastLoginAt: new Date(), loginCount: 1 } : {})
         });
 
         const notify = await sendAdminNotification({
@@ -254,6 +255,14 @@ router.post('/member-login', async (req, res) => {
         const member = await Member.findOne({ where: { email } });
         if (!member || !member.passwordHash || !verifyPassword(password, member.passwordHash)) {
             return res.status(401).json({ status: 'error', message: 'Invalid email or password' });
+        }
+
+        const loginIp = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || null;
+        try {
+            await member.update({ lastLoginAt: new Date(), loginCount: (member.loginCount || 0) + 1, lastLoginIp: loginIp });
+        } catch (stampError) {
+            // A failed stamp must not block a valid sign-in.
+            console.error('⚠️ Could not record login:', stampError.message);
         }
 
         return res.json({

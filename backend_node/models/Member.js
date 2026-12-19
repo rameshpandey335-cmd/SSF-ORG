@@ -48,7 +48,12 @@ const Member = sequelize.define('Member', {
     // off without deleting the person's record.
     idValidFrom: { type: DataTypes.DATEONLY, allowNull: true },
     idValidTill: { type: DataTypes.DATEONLY, allowNull: true },
-    idActive: { type: DataTypes.BOOLEAN, defaultValue: true }
+    idActive: { type: DataTypes.BOOLEAN, defaultValue: true },
+    // Every successful sign-in is stamped so the office can see whether an
+    // account is actually in use, instead of guessing from the signup date.
+    lastLoginAt: { type: DataTypes.DATE, allowNull: true },
+    loginCount: { type: DataTypes.INTEGER, defaultValue: 0 },
+    lastLoginIp: { type: DataTypes.STRING, allowNull: true }
 }, { timestamps: true });
 
 // A website signup creates only an SSF account. It is not a membership application.
