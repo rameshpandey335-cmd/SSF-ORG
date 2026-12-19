@@ -37,6 +37,7 @@ const IMS_OPERATIONS = [
   { id: "join", label: "Join Requests", hint: "Movement, CSR & interest forms", href: "/ims/join-requests", icon: FaClipboardList },
   { id: "submissions", label: "Submissions", hint: "All public forms", href: "/ims/submissions", icon: FaClipboardList },
   { id: "notices", label: "Notices & Cases", hint: "Notice generator", href: "/ims/notice-generator", icon: FaGavel },
+  { id: "role_ids", label: "Role IDs & Certificates", hint: "Issue, renew & verify IDs", href: "/ims/role-ids", icon: FaIdCard },
   { id: "certificates", label: "Learning Certificates", hint: "Course completions", href: "/ims/learning-certificates", icon: FaCertificate },
   { id: "complaints", label: "Complaints", hint: "Grievance register", href: "/ims/complaints", icon: FaClipboardList },
   { id: "correspondence", label: "Correspondence", hint: "Inward / outward", href: "/ims/correspondence", icon: FaHistory },
