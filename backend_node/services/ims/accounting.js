@@ -87,8 +87,10 @@ async function buildLines(payload) {
     throw e;
   }
   // The money account: explicit accountId, else the bank/cash account's linked COA account.
+  // The comparison is textual because the UI posts ids as strings, and 26 !== '26'
+  // would make the head its own counter account (Dr = Cr, cash never moves).
   let moneyAccount = null;
-  if (kind !== 'contra' && payload.accountId && counter.id !== payload.accountId) {
+  if (kind !== 'contra' && payload.accountId && String(counter.id) !== String(payload.accountId)) {
     moneyAccount = await models.ImsAccount.findByPk(payload.accountId);
   }
   if (!moneyAccount) {
