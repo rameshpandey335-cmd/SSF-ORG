@@ -279,10 +279,11 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   (`services/ims/accounting.js#postVoucher`). It creates the voucher, the
   transaction and the balanced ledger lines, so the Cash Book, Day Book, Trial
   Balance and Money Chain all follow — never insert `ImsTransaction` rows by hand.
-- Send **explicit `lines`** for a cash expense: `[{accountId: <expense head>,
-  debit}, {accountId: 1, credit}]` (`1` = COA `1000` Cash in Hand). Passing
-  `accountId` alone is wrong: `buildLines()` uses it as the counter account *and*
-  as the money account, so the posting becomes Dr = Cr on the same head.
+- For a cash expense send `accountId` (the expense head) plus `cashAccountId`
+  (CSH-000001): `buildLines()` treats `accountId` as the counter account and
+  resolves the money account from `cashAccountId` to COA `1000`. Explicit
+  `lines` (`[{accountId: <head>, debit}, {accountId: 1, credit}]`) also work and
+  are what a script should use when the head must be exact.
 - The Cash Book reads ledger lines on COA `1000` only, so the cash leg must point
   at that account; `cashAccountId` (CSH-000001) is for the register column.
 - The Activity Register has no cost column of its own: `ImsActivities.jsx` sums
