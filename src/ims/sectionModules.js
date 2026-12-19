@@ -204,6 +204,7 @@ export const SECTIONS = {
     titleKey: 'records', icon: 'Files', tone: 'blue', module: 'records',
     subgroups: [
       { labelKey: 'grp_records', items: [
+        { key: 'join_requests', icon: 'UserPlus', path: '/ims/join-requests' },
         { key: 'submissions', icon: 'Inbox', path: '/ims/submissions' },
         { key: 'correspondence', icon: 'MessageSquare', path: '/ims/correspondence' },
         { key: 'inward_register', icon: 'Inbox', path: '/ims/correspondence?tab=inward' },

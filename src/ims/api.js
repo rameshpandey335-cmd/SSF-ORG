@@ -263,6 +263,13 @@ export const ims = {
     return fetch(`${API_BASE_URL}/api/ims/submissions?${qs.toString()}`, { headers: headers() }).then(handle);
   },
   submissionsSummary: () => fetch(`${API_BASE_URL}/api/ims/submissions/summary`, { headers: headers() }).then(handle),
+  // Status lives on the source row, so it is changed through the admin route
+  // that owns the record rather than a copy in the register.
+  interestStatus: (id, status) => fetch(`${API_BASE_URL}/api/admin/interests/${encodeURIComponent(id)}/status`, {
+    method: 'PATCH',
+    headers: headers(),
+    body: JSON.stringify({ status }),
+  }).then(handle),
   submissionsUpdateNote: (id, payload) => fetch(`${API_BASE_URL}/api/ims/submissions/note/${encodeURIComponent(id)}`, {
     method: 'PUT', headers: headers(), body: JSON.stringify(payload),
   }).then(handle),

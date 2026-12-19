@@ -107,6 +107,7 @@ import { Route as ImsLoginRouteImport } from './routes/ims/login'
 import { Route as ImsLetterheadRouteImport } from './routes/ims/letterhead'
 import { Route as ImsLearningCertificatesRouteImport } from './routes/ims/learning-certificates'
 import { Route as ImsKnowledgeRouteImport } from './routes/ims/knowledge'
+import { Route as ImsJoinRequestsRouteImport } from './routes/ims/join-requests'
 import { Route as ImsIntegrityRouteImport } from './routes/ims/integrity'
 import { Route as ImsImpactRouteImport } from './routes/ims/impact'
 import { Route as ImsHistoryRouteImport } from './routes/ims/history'
@@ -641,6 +642,11 @@ const ImsKnowledgeRoute = ImsKnowledgeRouteImport.update({
   path: '/ims/knowledge',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImsJoinRequestsRoute = ImsJoinRequestsRouteImport.update({
+  id: '/ims/join-requests',
+  path: '/ims/join-requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImsIntegrityRoute = ImsIntegrityRouteImport.update({
   id: '/ims/integrity',
   path: '/ims/integrity',
@@ -944,6 +950,7 @@ export interface FileRoutesByFullPath {
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
+  '/ims/join-requests': typeof ImsJoinRequestsRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
   '/ims/letterhead': typeof ImsLetterheadRoute
@@ -1083,6 +1090,7 @@ export interface FileRoutesByTo {
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
+  '/ims/join-requests': typeof ImsJoinRequestsRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
   '/ims/letterhead': typeof ImsLetterheadRoute
@@ -1224,6 +1232,7 @@ export interface FileRoutesById {
   '/ims/history': typeof ImsHistoryRoute
   '/ims/impact': typeof ImsImpactRoute
   '/ims/integrity': typeof ImsIntegrityRoute
+  '/ims/join-requests': typeof ImsJoinRequestsRoute
   '/ims/knowledge': typeof ImsKnowledgeRoute
   '/ims/learning-certificates': typeof ImsLearningCertificatesRoute
   '/ims/letterhead': typeof ImsLetterheadRoute
@@ -1366,6 +1375,7 @@ export interface FileRouteTypes {
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
+    | '/ims/join-requests'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
     | '/ims/letterhead'
@@ -1505,6 +1515,7 @@ export interface FileRouteTypes {
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
+    | '/ims/join-requests'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
     | '/ims/letterhead'
@@ -1645,6 +1656,7 @@ export interface FileRouteTypes {
     | '/ims/history'
     | '/ims/impact'
     | '/ims/integrity'
+    | '/ims/join-requests'
     | '/ims/knowledge'
     | '/ims/learning-certificates'
     | '/ims/letterhead'
@@ -1782,6 +1794,7 @@ export interface RootRouteChildren {
   ImsHistoryRoute: typeof ImsHistoryRoute
   ImsImpactRoute: typeof ImsImpactRoute
   ImsIntegrityRoute: typeof ImsIntegrityRoute
+  ImsJoinRequestsRoute: typeof ImsJoinRequestsRoute
   ImsKnowledgeRoute: typeof ImsKnowledgeRoute
   ImsLearningCertificatesRoute: typeof ImsLearningCertificatesRoute
   ImsLetterheadRoute: typeof ImsLetterheadRoute
@@ -2512,6 +2525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImsKnowledgeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ims/join-requests': {
+      id: '/ims/join-requests'
+      path: '/ims/join-requests'
+      fullPath: '/ims/join-requests'
+      preLoaderRoute: typeof ImsJoinRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ims/integrity': {
       id: '/ims/integrity'
       path: '/ims/integrity'
@@ -2918,6 +2938,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImsHistoryRoute: ImsHistoryRoute,
   ImsImpactRoute: ImsImpactRoute,
   ImsIntegrityRoute: ImsIntegrityRoute,
+  ImsJoinRequestsRoute: ImsJoinRequestsRoute,
   ImsKnowledgeRoute: ImsKnowledgeRoute,
   ImsLearningCertificatesRoute: ImsLearningCertificatesRoute,
   ImsLetterheadRoute: ImsLetterheadRoute,

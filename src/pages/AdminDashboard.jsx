@@ -34,6 +34,7 @@ const IMS_OPERATIONS = [
   { id: "approvals", label: "Approvals", hint: "Member & volunteer decisions", href: "/ims/approvals", icon: FaIdCard },
   { id: "members", label: "Members", hint: "Member 360 & register", href: "/ims/members", icon: FaUsers },
   { id: "volunteers", label: "Volunteers", hint: "Volunteer network", href: "/ims/r/volunteers", icon: FaHandsHelping },
+  { id: "join", label: "Join Requests", hint: "Movement, CSR & interest forms", href: "/ims/join-requests", icon: FaClipboardList },
   { id: "submissions", label: "Submissions", hint: "All public forms", href: "/ims/submissions", icon: FaClipboardList },
   { id: "notices", label: "Notices & Cases", hint: "Notice generator", href: "/ims/notice-generator", icon: FaGavel },
   { id: "certificates", label: "Learning Certificates", hint: "Course completions", href: "/ims/learning-certificates", icon: FaCertificate },

@@ -93,7 +93,9 @@ export default function ImsSubmissions() {
   const hi = lang === 'hi';
   const L = useCallback((obj, fallback = '—') => (obj ? (hi ? obj.hi : obj.en) : fallback), [hi]);
 
-  const [tab, setTab] = useState('all');
+  // The admin panel links straight here with ?type=interest, so the register
+  // opens on the join requests instead of making the reader hunt for the tab.
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get('type') || 'all');
   const [query, setQuery] = useState('');
   const [rows, setRows] = useState(null);
   const [summary, setSummary] = useState(null);
