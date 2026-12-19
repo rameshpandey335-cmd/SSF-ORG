@@ -30,6 +30,10 @@ const deriveVolunteerId = (certId) => {
   return null;
 };
 
+// jsPDF accepts either an HTMLImageElement or a URL/data-URL string; passing the
+// string keeps the same code working in the browser and in an offline render.
+const imageRef = (img) => (img && img.src ? img.src : img);
+
 const getImageFormat = (url) => {
   const match = String(url || "").match(/^data:image\/([a-z0-9.+-]+);/i);
   if (match) {
@@ -49,116 +53,215 @@ const getRoleLabel = (role, isMember) => {
 // generators need to recognise the role instead of defaulting to "Volunteer".
 const isDonorRole = (role) => String(role || "").trim().toLowerCase().includes("donor");
 
-export const generateIdentityCard = async ({ name, role, date, officialId, certId, photoUrl, validFrom = null, validTill = null, active = true, idKind = null }) => {
+export const generateIdentityCard = async ({ name, role, date, officialId, certId, photoUrl, validFrom = null, validTill = null, active = true, idKind = null, location = null }) => {
   const normalizedRole = String(role || "volunteer").toLowerCase();
   const isMember = normalizedRole === "member" || normalizedRole.includes("membership");
   const isDonor = !isMember && normalizedRole.includes("donor");
   const isIntern = !isMember && !isDonor && normalizedRole.includes("intern");
   const kind = idKind ? String(idKind).trim().toUpperCase() : null;
   const typeLabel = kind || (isMember ? "MEMBERSHIP" : isDonor ? "DONOR" : isIntern ? "INTERNSHIP" : "VOLUNTEER");
-  const idLabel = kind ? `${kind} ID` : isMember ? "MEMBER ID" : isDonor ? "DONOR ID" : isIntern ? "INTERN ID" : "VOLUNTEER ID";
+  const idLabel = kind ? `${kind} ID NO.` : isMember ? "MEMBER ID NO." : isDonor ? "DONOR ID NO." : isIntern ? "INTERN ID NO." : "VOLUNTEER ID NO.";
   const cardLabel = kind || (isMember ? "MEMBER" : isDonor ? "DONOR" : isIntern ? "INTERN" : "VOLUNTEER");
   const roleLabel = isDonor ? "Donor" : getRoleLabel(role, isMember);
   const verificationUrl = certId ? `https://swastiksrijan.org/verify/${encodeURIComponent(certId)}` : null;
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [86, 54] });
   const W = 86; const H = 54;
-  const navy = "#12345A"; const blue = "#12345A"; const gold = "#F7A814"; const cream = "#FAF9F5"; const ink = "#26343D"; const muted = "#26343D";
+  const navy = "#12345A"; const navyDeep = "#0B2440"; const gold = "#C79A2E"; const goldLight = "#E8C766";
+  const cream = "#FDFBF4"; const ink = "#26343D"; const muted = "#6B7B85";
 
-  // FRONT — premium photo-ID design
+  const drawPhoto = async (x, y, w, h) => {
+    doc.setFillColor("#FFFFFF"); doc.roundedRect(x, y, w, h, 1.6, 1.6, "F");
+    let placed = false;
+    if (photoUrl) {
+      try {
+        const photo = await loadImage(photoUrl);
+        const sourceRatio = photo.width / photo.height; const boxRatio = w / h;
+        let drawW = w; let drawH = h; let drawX = x; let drawY = y;
+        // Fit inside the frame instead of bleeding over it: a card photo must
+        // never cover the gold border or the label plate below.
+        if (sourceRatio > boxRatio) { drawW = w; drawH = w / sourceRatio; drawY = y + (h - drawH) / 2; }
+        else { drawH = h; drawW = h * sourceRatio; drawX = x + (w - drawW) / 2; }
+        doc.addImage(imageRef(photo), getImageFormat(photoUrl), drawX, drawY, drawW, drawH);
+        placed = true;
+      } catch { /* initials below carry the card */ }
+    }
+    if (!placed) {
+      const initials = String(name || "").trim().split(/\s+/).map((word) => word[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "SSF";
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(navy);
+      doc.text(initials, x + w / 2, y + h / 2 + 1.2, { align: "center" });
+      doc.setFontSize(2.7); doc.setTextColor(muted);
+      doc.text("PHOTO", x + w / 2, y + h / 2 + 5.2, { align: "center" });
+    }
+    doc.setDrawColor(gold); doc.setLineWidth(0.6); doc.roundedRect(x, y, w, h, 1.6, 1.6);
+  };
+
+  // ---------- FRONT ----------
   doc.setFillColor(cream); doc.rect(0, 0, W, H, "F");
-  doc.setFillColor(navy); doc.roundedRect(0, 0, W, 15, 0, 0, "F");
-  doc.setFillColor(gold); doc.rect(0, 13.5, W, 1.5, "F");
-  doc.setDrawColor(gold); doc.setLineWidth(0.55); doc.roundedRect(2, 2, W - 4, H - 4, 2, 2);
+  // Fine engine-turned diagonals: the same trick a printed card uses so a
+  // photocopy never looks like the original.
+  doc.setDrawColor("#F8F2E2"); doc.setLineWidth(0.1);
+  for (let x = -H; x < W; x += 3.4) doc.line(x, H, x + H, 0);
+
+  doc.setFillColor(navyDeep); doc.rect(0, 0, W, 14.2, "F");
+  doc.setFillColor(navy); doc.rect(0, 0, W, 12.2, "F");
+  doc.setFillColor(gold); doc.rect(0, 12.2, W, 0.9, "F");
+  doc.setFillColor(goldLight); doc.rect(0, 13.1, W, 0.35, "F");
+
   try {
     const logo = await loadImage(officialLogo);
-    const logoW = 9; const logoH = Math.min((logo.height / logo.width) * logoW, 9);
-    doc.addImage(logo, "PNG", 5, 2.7, logoW, logoH);
-  } catch { /* branding text remains */ }
-  doc.setFont("helvetica", "bold"); doc.setTextColor("#FFFFFF"); doc.setFontSize(6.2);
-  doc.text("SWASTIK SRIJAN FOUNDATION SAMITI", 16, 6.6);
-  doc.setFontSize(3.8); doc.setTextColor("#EAF0F6");
-  doc.text(kind ? "OFFICIAL ROLE IDENTITY CARD" : isMember ? "OFFICIAL MEMBERSHIP IDENTITY CARD" : isDonor ? "OFFICIAL DONOR IDENTITY CARD" : "OFFICIAL VOLUNTEER IDENTITY CARD", 16, 10.7);
-  doc.setFontSize(3.1); doc.setTextColor("#FFFFFF"); doc.text(typeLabel, W - 5, 6.6, { align: "right" });
+    const logoW = 9.5; const logoH = Math.min((logo.height / logo.width) * logoW, 9.5);
+    doc.addImage(imageRef(logo), "PNG", 4.4, 1.6, logoW, logoH);
+  } catch { /* the wordmark below still identifies the card */ }
 
-  const photoX = 5; const photoY = 18; const photoW = 22; const photoH = 27;
-  doc.setFillColor("#EAF0F6"); doc.roundedRect(photoX, photoY, photoW, photoH, 1.8, 1.8, "F");
-  if (photoUrl) {
-    try {
-      const photo = await loadImage(photoUrl);
-      const sourceRatio = photo.width / photo.height; const boxRatio = photoW / photoH;
-      let drawW = photoW; let drawH = photoH; let drawX = photoX; let drawY = photoY;
-      if (sourceRatio > boxRatio) { drawW = photoH * sourceRatio; drawX = photoX - (drawW - photoW) / 2; }
-      else { drawH = photoW / sourceRatio; drawY = photoY - (drawH - photoH) / 2; }
-      doc.addImage(photo, getImageFormat(photoUrl), drawX, drawY, drawW, drawH);
-    } catch {
-      doc.setFont("helvetica", "bold"); doc.setFontSize(5); doc.setTextColor("#26343D"); doc.text("PHOTO", photoX + photoW / 2, photoY + photoH / 2, { align: "center" });
-    }
-  } else {
-    const initials = String(name || "").trim().split(/\s+/).map((word) => word[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "SSF";
-    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(navy);
-    doc.text(initials, photoX + photoW / 2, photoY + photoH / 2 + 1.2, { align: "center" });
-    doc.setFontSize(2.8); doc.setTextColor(muted);
-    doc.text("PHOTO", photoX + photoW / 2, photoY + photoH / 2 + 5, { align: "center" });
+  doc.setFont("helvetica", "bold"); doc.setCharSpace(0.12); doc.setTextColor("#FFFFFF"); doc.setFontSize(5.5);
+  doc.text("SWASTIK SRIJAN FOUNDATION SAMITI", 15.6, 5.9);
+  doc.setCharSpace(0);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(3.1); doc.setTextColor("#D7E3EE");
+  doc.text("REGISTERED NON-PROFIT  •  REWA, MADHYA PRADESH  •  PAN INDIA", 15.6, 9.1);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(3.2); doc.setTextColor(goldLight);
+  doc.text(`${typeLabel} IDENTITY CARD`, W - 4.4, 11.4, { align: "right" });
+
+  const photoX = 4.4; const photoY = 16.6; const photoW = 20.4; const photoH = 24.4;
+  await drawPhoto(photoX, photoY, photoW, photoH);
+  doc.setFillColor(gold); doc.roundedRect(photoX, 42.6, photoW, 3.1, 0.7, 0.7, "F");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(3.1); doc.setTextColor("#FFFFFF");
+  doc.setCharSpace(0.4); doc.text(cardLabel, photoX + photoW / 2, 44.65, { align: "center" }); doc.setCharSpace(0);
+
+  const dx = 27.6;
+  doc.setFont("helvetica", "bold"); doc.setTextColor(navy);
+  fitText(doc, String(name || "Member"), 32, 9.2, 5.6);
+  doc.text(String(name || "Member"), dx, 21.2);
+
+  doc.setFont("helvetica", "normal"); doc.setFontSize(4.0); doc.setTextColor(muted);
+  const roleLines = doc.splitTextToSize(String(roleLabel || "Role Holder"), 32).slice(0, 2);
+  doc.text(roleLines, dx, 25.0, { lineHeightFactor: 1.25 });
+
+  if (location) {
+    doc.setFillColor(gold); doc.circle(dx + 0.9, 31.0, 0.85, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(3.6); doc.setTextColor(ink);
+    doc.text(String(location).toUpperCase(), dx + 2.6, 31.6);
   }
-  doc.setDrawColor(gold); doc.setLineWidth(0.7); doc.roundedRect(photoX, photoY, photoW, photoH, 1.8, 1.8);
-  doc.setFillColor(navy); doc.roundedRect(photoX, 42.5, photoW, 2.5, 0.8, 0.8, "F");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(3.2); doc.setTextColor("#FFFFFF");
-  doc.text(cardLabel, photoX + photoW / 2, 44.25, { align: "center" });
 
-  const detailsX = 30;
-  doc.setFont("helvetica", "bold"); doc.setTextColor(navy); fitText(doc, String(name || "Member"), 31, 9, 6); doc.text(String(name || "Member"), detailsX, 21.8);
-  doc.setFontSize(3.4); doc.setTextColor(muted); doc.text("OFFICIAL IDENTITY", detailsX, 25.2);
-  doc.setFillColor("#EAF0F6"); doc.roundedRect(detailsX, 27, 31, 8.2, 1.4, 1.4, "F");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(3.4); doc.setTextColor(muted); doc.text(idLabel, detailsX + 2.2, 30);
-  doc.setFontSize(6.1); doc.setTextColor(navy); doc.text(String(officialId || "PENDING"), detailsX + 2.2, 33.3);
-  doc.setFontSize(3.6); doc.setTextColor(muted); doc.text("ROLE", detailsX, 39.2);
-  doc.setFont("helvetica", "normal"); doc.setTextColor(ink); fitText(doc, roleLabel, 30, 4.7, 3.4); doc.text(roleLabel, detailsX, 42.1);
-  doc.setFont("helvetica", "bold"); doc.setFontSize(3.6); doc.setTextColor(muted); doc.text("ISSUED", detailsX, 46.1);
-  doc.setFont("helvetica", "normal"); doc.setFontSize(4.1); doc.setTextColor(ink); doc.text(String(date || "—"), detailsX, 48.7);
+  doc.setFillColor("#F2F5F8"); doc.roundedRect(dx, 33.6, 32.4, 7.6, 1.2, 1.2, "F");
+  doc.setFillColor(navy); doc.rect(dx, 33.6, 1.0, 7.6, "F");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(2.9); doc.setTextColor(muted);
+  doc.text(idLabel, dx + 2.4, 36.2);
+  doc.setFontSize(6.0); doc.setTextColor(navy);
+  doc.text(String(officialId || "PENDING"), dx + 2.4, 39.9);
 
-  const qrBoxX = 64; const qrBoxY = 17.2;
-  doc.setFillColor("#FFFFFF"); doc.setDrawColor("#EAF0F6"); doc.setLineWidth(0.35); doc.roundedRect(qrBoxX, qrBoxY, 17, 23.2, 1.5, 1.5, "FD");
-  if (verificationUrl) {
-    try { const qr = await loadImage(`${QR_CODE_API}${encodeURIComponent(verificationUrl)}`); doc.addImage(qr, "PNG", qrBoxX + 1.3, qrBoxY + 1.2, 14.4, 14.4); }
-    catch { doc.setFont("helvetica", "bold"); doc.setFontSize(3.6); doc.setTextColor(muted); doc.text("VERIFY ONLINE", qrBoxX + 8.5, qrBoxY + 9, { align: "center" }); }
-    doc.setFont("helvetica", "bold"); doc.setFontSize(3.1); doc.setTextColor(blue); doc.text("SCAN TO VERIFY", qrBoxX + 8.5, qrBoxY + 20.3, { align: "center" });
-  } else {
-    doc.setFont("helvetica", "bold"); doc.setFontSize(3.5); doc.setTextColor(muted); doc.text("VERIFICATION", qrBoxX + 8.5, qrBoxY + 10, { align: "center" }); doc.text("AVAILABLE AFTER ISSUE", qrBoxX + 8.5, qrBoxY + 14, { align: "center" });
-  }
-  // The validity line replaces the old "valid after official approval" note:
-  // an issued card now carries the real window an admin set, or states that the
-  // card has been switched off.
   const validFromText = validFrom ? new Date(validFrom).toLocaleDateString("en-IN") : null;
   const validTillText = validTill ? new Date(validTill).toLocaleDateString("en-IN") : null;
-  const validityText = !active
-    ? "ID card deactivated — not valid"
-    : validTillText
-      ? `Valid ${validFromText ? `from ${validFromText} ` : ""}till ${validTillText}`
-      : validFromText ? `Valid from ${validFromText}` : "Valid after official approval";
-  doc.setFont("helvetica", "normal"); doc.setFontSize(3.1); doc.setTextColor(active ? muted : "#B45309"); doc.text(validityText, W / 2, 51.4, { align: "center" });
+  doc.setFont("helvetica", "bold"); doc.setFontSize(2.9); doc.setTextColor(muted);
+  doc.text(active ? "VALID TILL" : "STATUS", dx, 43.9);
+  doc.setFontSize(4.4); doc.setTextColor(active ? navy : "#B45309");
+  doc.text(active ? (validTillText || "No expiry") : "DEACTIVATED", dx, 47.0);
+  if (active && validFromText) {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(3.0); doc.setTextColor(muted);
+    doc.text(`Issued ${validFromText}`, dx, 49.9);
+  }
 
-  // BACK — official instructions and signature
+  const qrBoxX = 63.6; const qrBoxY = 16.6;
+  doc.setFillColor("#FFFFFF"); doc.setDrawColor(goldLight); doc.setLineWidth(0.4);
+  doc.roundedRect(qrBoxX, qrBoxY, 17.6, 18.4, 1.4, 1.4, "FD");
+  if (verificationUrl) {
+    try {
+      const qr = await loadImage(`${QR_CODE_API}${encodeURIComponent(verificationUrl)}`);
+      doc.addImage(imageRef(qr), "PNG", qrBoxX + 1.4, qrBoxY + 1.3, 14.8, 14.8);
+    } catch {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(3.4); doc.setTextColor(muted);
+      doc.text("VERIFY ONLINE", qrBoxX + 8.8, qrBoxY + 9, { align: "center" });
+    }
+    doc.setFont("helvetica", "bold"); doc.setFontSize(2.7); doc.setTextColor(navy);
+    doc.text("SCAN TO VERIFY", qrBoxX + 8.8, qrBoxY + 17.4, { align: "center" });
+  } else {
+    doc.setFont("helvetica", "bold"); doc.setFontSize(3.2); doc.setTextColor(muted);
+    doc.text("VERIFICATION", qrBoxX + 8.8, qrBoxY + 8, { align: "center" });
+    doc.text("AFTER ISSUE", qrBoxX + 8.8, qrBoxY + 11.6, { align: "center" });
+  }
+
+  try {
+    const signature = await loadImage(`${SIGNATURE_URL}?v=2`);
+    const sigW = 13.5; const sigH = Math.min((signature.height / signature.width) * sigW, 6);
+    doc.addImage(imageRef(signature), "PNG", qrBoxX + 8.8 - sigW / 2, 38.2, sigW, sigH);
+  } catch { /* the ruled line below still marks the signatory */ }
+  doc.setDrawColor(navy); doc.setLineWidth(0.3);
+  doc.line(qrBoxX + 1.6, 45.2, qrBoxX + 16, 45.2);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(2.7); doc.setTextColor(navy);
+  doc.text("AUTHORISED SIGNATORY", qrBoxX + 8.8, 47.8, { align: "center" });
+
+  doc.setDrawColor(goldLight); doc.setLineWidth(0.3);
+  doc.line(4.4, 51.2, W - 4.4, 51.2);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(2.6); doc.setTextColor(muted);
+  doc.text("Property of Swastik Srijan Foundation Samiti  •  swastiksrijan.org", W / 2, 53.2, { align: "center" });
+
+  // ---------- BACK ----------
   doc.addPage([86, 54], "landscape");
-  doc.setFillColor(cream); doc.rect(0, 0, W, H, "F"); doc.setFillColor(navy); doc.rect(0, 0, W, 12.5, "F"); doc.setFillColor(gold); doc.rect(0, 12.5, W, 1.2, "F");
-  doc.setDrawColor(gold); doc.setLineWidth(0.55); doc.roundedRect(2, 2, W - 4, H - 4, 2, 2);
-  doc.setFont("helvetica", "bold"); doc.setTextColor("#FFFFFF"); doc.setFontSize(6.1); doc.text("SWASTIK SRIJAN FOUNDATION SAMITI", W / 2, 6.5, { align: "center" });
-  doc.setFontSize(3.6); doc.setTextColor("#EAF0F6"); doc.text("OFFICIAL ID CARD • REVERSE", W / 2, 10, { align: "center" });
-  doc.setFillColor("#EAF0F6"); doc.roundedRect(6, 17, 74, 8.8, 1.8, 1.8, "F");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(4.2); doc.setTextColor(navy); doc.text("CARD STATUS", 9, 20.7);
-  doc.setFont("helvetica", "normal"); doc.setFontSize(3.8); doc.setTextColor(ink); doc.text("Issued only after official approval by Swastik Srijan Foundation Samiti.", 9, 23.2);
-  const notes = ["This card is the property of Swastik Srijan Foundation Samiti.", kind ? "It may be withdrawn when the role tenure ends or the card is revoked." : "It may be withdrawn when the volunteer or membership authorization ends.", "If found, please return this card to the Foundation. Do not alter or misuse it."];
-  doc.setFont("helvetica", "normal"); doc.setFontSize(3.8); doc.setTextColor(ink); notes.forEach((note, index) => doc.text(`• ${note}`, 8, 30 + index * 4.4));
-  if (certId) { doc.setFont("helvetica", "bold"); doc.setFontSize(3.6); doc.setTextColor(muted); doc.text(kind ? "DOCUMENT ID" : "CERTIFICATE ID", 8, 44.2); doc.setFont("helvetica", "normal"); doc.setTextColor(navy); doc.setFontSize(4.1); doc.text(String(certId), 8, 47.2); }
-  try { const signature = await loadImage(`${SIGNATURE_URL}?v=2`); doc.addImage(signature, "PNG", 62, 36.2, 16, 7.2); } catch { /* no fake signature */ }
-  doc.setDrawColor(navy); doc.setLineWidth(0.35); doc.line(57, 45, 80, 45);
-  doc.setFont("helvetica", "bold"); doc.setFontSize(3.8); doc.setTextColor(navy); doc.text("Authorized Signatory", 68.5, 48.2, { align: "center" });
-  doc.setFont("helvetica", "normal"); doc.setFontSize(3.1); doc.setTextColor(muted); doc.text("Swastik Srijan Foundation Samiti", 68.5, 50.2, { align: "center" });
-  // Use a Blob download for the ID card so browsers do not silently ignore jsPDF's direct save.
+  doc.setFillColor(cream); doc.rect(0, 0, W, H, "F");
+  doc.setDrawColor("#F8F2E2"); doc.setLineWidth(0.1);
+  for (let x = -H; x < W; x += 3.4) doc.line(x, H, x + H, 0);
+
+  doc.setFillColor(navyDeep); doc.rect(0, 0, W, 11.6, "F");
+  doc.setFillColor(navy); doc.rect(0, 0, W, 9.8, "F");
+  doc.setFillColor(gold); doc.rect(0, 9.8, W, 0.9, "F");
+  doc.setFont("helvetica", "bold"); doc.setCharSpace(0.2); doc.setFontSize(5.2); doc.setTextColor("#FFFFFF");
+  doc.text("SWASTIK SRIJAN FOUNDATION SAMITI", W / 2, 4.9, { align: "center" });
+  doc.setCharSpace(0);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(3.2); doc.setTextColor("#D7E3EE");
+  doc.text("OFFICIAL IDENTITY CARD  •  REVERSE", W / 2, 8.2, { align: "center" });
+
+  doc.setFont("helvetica", "bold"); doc.setFontSize(3.2); doc.setTextColor(gold);
+  doc.setCharSpace(0.5); doc.text("FOUNDATION OFFICE", 6, 15.4); doc.setCharSpace(0);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(3.4); doc.setTextColor(ink);
+  doc.text("Rewa, Madhya Pradesh, India", 6, 18.6);
+  doc.text("swastiksrijan.org  •  info@swastiksrijan.org", 6, 21.6);
+
+  doc.setFont("helvetica", "bold"); doc.setFontSize(3.2); doc.setTextColor(gold);
+  doc.setCharSpace(0.5); doc.text("CONDITIONS OF USE", 6, 26.6); doc.setCharSpace(0);
+  const notes = [
+    "This card is the property of the Foundation and must be produced on request.",
+    kind ? "It is valid only while the holder continues in this role." : "It is valid only while the authorisation remains in force.",
+    "Misuse, alteration or transfer of this card is prohibited.",
+  ];
+  doc.setFont("helvetica", "normal"); doc.setFontSize(3.2); doc.setTextColor(ink);
+  notes.forEach((note, index) => doc.text(`•  ${note}`, 6, 29.9 + index * 3.1));
+
+  doc.setFillColor("#F2F5F8"); doc.roundedRect(6, 39.4, 38, 8.4, 1.2, 1.2, "F");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(2.8); doc.setTextColor(muted);
+  doc.text(kind ? "DOCUMENT NO." : "CERTIFICATE NO.", 7.6, 41.9);
+  doc.setFontSize(4.2); doc.setTextColor(navy);
+  doc.text(String(certId || officialId || "—"), 7.6, 45.4);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(2.8); doc.setTextColor(muted);
+  doc.text(`Issued ${String(date || "—")}`, 7.6, 47.2);
+
+  try {
+    const signature = await loadImage(`${SIGNATURE_URL}?v=2`);
+    const sigW = 15; const sigH = Math.min((signature.height / signature.width) * sigW, 6.6);
+    doc.addImage(imageRef(signature), "PNG", W - 27, 33.4, sigW, sigH);
+  } catch { /* signature line still prints */ }
+  doc.setDrawColor(navy); doc.setLineWidth(0.3);
+  doc.line(W - 33, 40.6, W - 6, 40.6);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(3.1); doc.setTextColor(navy);
+  doc.text("AUTHORISED SIGNATORY", W - 19.5, 43.4, { align: "center" });
+  doc.setFont("helvetica", "normal"); doc.setFontSize(2.7); doc.setTextColor(muted);
+  doc.text("Swastik Srijan Foundation Samiti", W - 19.5, 45.8, { align: "center" });
+
+  // A deterministic bar strip: same card number always prints the same bars.
+  let seed = 7;
+  for (const char of String(certId || officialId || "SSF")) seed = (seed * 31 + char.charCodeAt(0)) % 100000;
+  let barX = 6;
+  doc.setFillColor(navy);
+  while (barX < 52) {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    const barW = 0.22 + (seed % 3) * 0.2;
+    doc.rect(barX, 49.6, barW, 2.6, "F");
+    barX += barW + 0.3;
+  }
+
   const pdfBlob = doc.output("blob");
   const blobUrl = URL.createObjectURL(pdfBlob);
   const link = document.createElement("a");
   link.href = blobUrl;
-  link.download = `SSF_${kind ? "Role" : isMember ? "Member" : "Volunteer"}_ID_${safeFileName(name)}.pdf`;
+  link.download = `SSF_${kind ? "Role" : isMember ? "Member" : isDonor ? "Donor" : isIntern ? "Intern" : "Volunteer"}_ID_${safeFileName(name)}.pdf`;
   link.rel = "noopener";
   document.body.appendChild(link);
   link.click();

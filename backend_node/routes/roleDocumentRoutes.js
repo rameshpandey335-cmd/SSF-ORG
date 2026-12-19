@@ -167,6 +167,7 @@ router.post('/admin/role-documents/bulk', requireAdminAuth, async (req, res) => 
                 verificationCode: crypto.randomBytes(12).toString('hex'),
                 metadata: {
                     designation: String(row.designation || defaults.designation || '').trim() || null,
+                    location: String(row.location || defaults.location || '').trim() || null,
                     eventTitle: String(row.eventTitle || defaults.eventTitle || '').trim() || null,
                     eventDate: row.eventDate || defaults.eventDate || null,
                     citation: String(row.citation || defaults.citation || '').trim() || null,
@@ -181,6 +182,29 @@ router.post('/admin/role-documents/bulk', requireAdminAuth, async (req, res) => 
         }
     }
     return res.status(created.length ? 201 : 400).json({ status: created.length ? 'success' : 'failed', created, failed });
+});
+
+// A designation, posting or event line can be corrected after issue without
+// touching the document number, which is what the holder has already quoted.
+router.patch('/admin/role-documents/:id', requireAdminAuth, async (req, res) => {
+    try {
+        const document = await RoleDocument.findByPk(req.params.id);
+        if (!document) return res.status(404).json({ message: 'Document not found.' });
+        const allowed = ['designation', 'location', 'eventTitle', 'eventDate', 'citation'];
+        const next = { ...(document.metadata || {}) };
+        for (const key of allowed) {
+            if (req.body && req.body[key] !== undefined) next[key] = String(req.body[key] || '').trim() || null;
+        }
+        const patch = { metadata: next };
+        if (req.body && req.body.fullName) patch.fullName = String(req.body.fullName).trim();
+        if (req.body && req.body.email !== undefined) patch.email = String(req.body.email || '').trim().toLowerCase() || null;
+        if (req.body && req.body.validUntil !== undefined) patch.validUntil = req.body.validUntil || null;
+        await document.update(patch);
+        return res.json({ status: 'success', document });
+    } catch (error) {
+        console.error('❌ Role document update error:', error);
+        return res.status(500).json({ message: 'Unable to update the document.' });
+    }
 });
 
 // A document issued to the wrong person must be removable, otherwise a typo

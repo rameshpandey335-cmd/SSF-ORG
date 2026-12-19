@@ -6,6 +6,7 @@ import { useLang } from '../LangContext';
 import { ims } from '../api';
 import { generateIdentityCard, generateCertificate } from '../../utils/generateCertificate';
 import { generateAppreciationCertificate } from '../../utils/generateAppreciationCertificate';
+import { teamPhotoFor, teamLocationFor } from '../../utils/personPhoto';
 
 const ROLES = {
   state_head: { en: 'State Head', hi: 'प्रदेश प्रमुख' },
@@ -50,7 +51,7 @@ const STATUS_LABEL = {
 
 const blank = () => ({
   fullName: '', email: '', role: 'state_head', designation: '', documentType: 'identity_card',
-  issueDate: today(), validity: '1', eventTitle: '', eventDate: '', citation: '',
+  issueDate: today(), validity: '1', location: '', eventTitle: '', eventDate: '', citation: '',
 });
 
 export default function ImsRoleIds() {
@@ -65,7 +66,7 @@ export default function ImsRoleIds() {
   const [open, setOpen] = useState(false);
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkText, setBulkText] = useState('');
-  const [bulkDefaults, setBulkDefaults] = useState({ role: 'block_coordinator', documentType: 'identity_card', issueDate: today(), validity: '1' });
+  const [bulkDefaults, setBulkDefaults] = useState({ role: 'block_coordinator', documentType: 'identity_card', issueDate: today(), validity: '1', location: '' });
   const [bulkResult, setBulkResult] = useState(null);
   const [q, setQ] = useState('');
 
@@ -127,6 +128,7 @@ export default function ImsRoleIds() {
         validUntil,
         metadata: {
           designation: form.designation.trim() || null,
+          location: form.location.trim() || null,
           eventTitle: form.eventTitle.trim() || null,
           eventDate: form.eventDate || null,
           citation: form.citation.trim() || null,
@@ -164,6 +166,7 @@ export default function ImsRoleIds() {
         documentType: bulkDefaults.documentType,
         issueDate: bulkDefaults.issueDate || today(),
         validityYears: Number(bulkDefaults.validity) || 0,
+        location: bulkDefaults.location.trim() || null,
         rows,
       });
       setBulkResult(result);
@@ -282,6 +285,9 @@ export default function ImsRoleIds() {
           validTill: row.validUntil,
           active: row.status === 'active',
           idKind: LEADERSHIP_ROLES.has(row.role) ? 'ROLE' : null,
+          // The team page already holds an approved photograph and posting.
+          photoUrl: teamPhotoFor(row.fullName),
+          location: row.metadata?.location || teamLocationFor(row.fullName) || null,
         });
       } else if (row.documentType === 'appreciation_certificate') {
         await generateAppreciationCertificate({
@@ -402,6 +408,10 @@ export default function ImsRoleIds() {
               <span className={label}>{hi ? 'जारी दिनांक' : 'Issue date'}</span>
               <input type="date" className={field} value={form.issueDate} onChange={(e) => setForm({ ...form, issueDate: e.target.value })} />
             </div>
+            <div>
+              <span className={label}>{hi ? 'स्थान / क्षेत्र' : 'Location / posting'}</span>
+              <input className={field} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Madhya Pradesh" />
+            </div>
             {tenure && (
               <div>
                 <span className={label}>{hi ? 'वैधता' : 'Validity'}</span>
@@ -471,6 +481,10 @@ export default function ImsRoleIds() {
                 <option value="0">{hi ? 'कोई समाप्ति नहीं' : 'No expiry'}</option>
               </select>
             </div>
+            <div>
+              <span className={label}>{hi ? 'स्थान / क्षेत्र' : 'Location / posting'}</span>
+              <input className={field} value={bulkDefaults.location} onChange={(e) => setBulkDefaults({ ...bulkDefaults, location: e.target.value })} placeholder="Madhya Pradesh" />
+            </div>
             <div className="sm:col-span-2 lg:col-span-4">
               <span className={label}>{hi ? 'एक पंक्ति में एक व्यक्ति: नाम, ईमेल, पद' : 'One person per line: name, email, designation'}</span>
               <textarea
@@ -537,6 +551,7 @@ export default function ImsRoleIds() {
                   <p className="font-mono text-[12px] font-bold text-[#12345A]">{row.documentNumber}</p>
                   <p className="mt-1 font-bold text-[#12345A]">{row.fullName}</p>
                   <p className="text-xs text-slate-500">{row.metadata?.designation || (ROLES[row.role] || {})[hi ? 'hi' : 'en'] || row.role}</p>
+                  {row.metadata?.location && <p className="text-xs text-slate-500">{row.metadata.location}</p>}
                   <p className="mt-1 text-xs text-slate-600">{(DOCUMENTS[row.documentType] || {})[hi ? 'hi' : 'en'] || row.documentType}</p>
                   <p className="mt-1 text-xs text-slate-600">
                     {row.validUntil
@@ -575,6 +590,9 @@ export default function ImsRoleIds() {
                       <td className="px-3 py-2">
                         <p className="font-bold text-[#12345A]">{row.fullName}</p>
                         {row.email && <p className="text-xs text-slate-500">{row.email}</p>}
+                        {row.metadata?.location && (
+                          <p className="text-xs text-slate-500">{row.metadata.location}</p>
+                        )}
                         {row.metadata?.eventTitle && (
                           <p className="text-xs text-slate-500">{row.metadata.eventTitle}</p>
                         )}
