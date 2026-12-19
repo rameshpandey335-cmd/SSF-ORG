@@ -302,26 +302,29 @@ export const generateAppreciationCertificate = async ({
   star(sealX, sealY - 4.6, 1.5, 0.6, 5);
 
   // ---- Signature --------------------------------------------------------
+  // The signature sits below the ribbon: a long citation pushes the ribbon down,
+  // and the signature image has an opaque background that would cover the text.
   const sigX = W - 80;
+  const sigTop = Math.max(147.5, ribbonY + (eventTitle || eventDate ? 9.6 : 0) + 5);
   try {
     const signature = await loadImage(`${SIGNATURE_URL}?v=2`);
     const sigW = 36;
     const sigH = Math.min((signature.height / signature.width) * sigW, 13);
-    doc.addImage(imageRef(signature), 'PNG', sigX - sigW / 2, 147.5, sigW, sigH);
+    doc.addImage(imageRef(signature), 'PNG', sigX - sigW / 2, sigTop, sigW, sigH);
   } catch {
     /* a missing signature file must never block the download */
   }
   doc.setDrawColor('#9AA7AF');
   doc.setLineWidth(0.4);
-  doc.line(sigX - 27, 162, sigX + 27, 162);
+  doc.line(sigX - 27, sigTop + 14.5, sigX + 27, sigTop + 14.5);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.8);
   doc.setTextColor(NAVY);
-  doc.text(signatoryName, sigX, 167, { align: 'center' });
+  doc.text(signatoryName, sigX, sigTop + 19.5, { align: 'center' });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(5.8);
   doc.setTextColor(MUTED);
-  doc.text(signatoryTitle, sigX, 171, { align: 'center' });
+  doc.text(signatoryTitle, sigX, sigTop + 23.5, { align: 'center' });
 
   // ---- Register details -------------------------------------------------
   doc.setFillColor('#FBF6E9');
