@@ -33,6 +33,7 @@ export default function ImsProposals() {
   const { rows, reload } = useResourceRecords('proposals');
   const [detail, setDetail] = useState(null);
   const [drawer, setDrawer] = useState(false);
+  const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
 
   const initial = useMemo(() => ({ funder: PORTAL.name, proposalStatus: 'draft', formStatus: 'draft' }), []);
@@ -44,6 +45,16 @@ export default function ImsProposals() {
   const create = async (form) => {
     setSaving(true);
     try { await ims.create('proposals', form); setDrawer(false); reload(); } finally { setSaving(false); }
+  };
+
+  const saveEdit = async (form) => {
+    setSaving(true);
+    try {
+      await ims.update('proposals', editing.id, form);
+      setEditing(null);
+      setDetail(null);
+      reload();
+    } finally { setSaving(false); }
   };
 
   const cols = [
@@ -127,7 +138,14 @@ export default function ImsProposals() {
       </p>
 
       {detail && (
-        <DetailModal open onClose={() => setDetail(null)} wide title={detail.programName || detail.recordId} subtitle={`${detail.recordId} · ${detail.scheme || ''}`}>
+        <DetailModal
+          open
+          onClose={() => setDetail(null)}
+          wide
+          title={detail.programName || detail.recordId}
+          subtitle={`${detail.recordId} · ${detail.scheme || ''}`}
+          actions={<Button icon="Pencil" onClick={() => setEditing(detail)}>{hi ? 'संपादित करें' : 'Edit'}</Button>}
+        >
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <Field2 label={['Budget requested', 'अनुरोधित बजट']} value={crore(detail.budgetRequested)} />
@@ -150,6 +168,16 @@ export default function ImsProposals() {
           </div>
         </DetailModal>
       )}
+
+      <FormDrawer
+        open={Boolean(editing)}
+        title={hi ? 'प्रस्ताव संपादित करें' : 'Edit proposal'}
+        schema={schemaFor('proposals')}
+        initial={editing || {}}
+        saving={saving}
+        onClose={() => setEditing(null)}
+        onSubmit={saveEdit}
+      />
 
       <FormDrawer
         open={drawer}

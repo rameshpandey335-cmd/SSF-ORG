@@ -62,6 +62,7 @@ export const DICT = {
   programmes: { en: 'Programmes', hi: 'कार्यक्रम' },
   projects: { en: 'Projects', hi: 'परियोजनाएँ' },
   activities: { en: 'Activities', hi: 'गतिविधियाँ' },
+  proposals: { en: 'Funding proposals', hi: 'अनुदान प्रस्ताव' },
   beneficiaries: { en: 'Beneficiaries', hi: 'लाभार्थी' },
   impact: { en: 'Impact', hi: 'प्रभाव' },
   finance: { en: 'Finance', hi: 'वित्त' },
