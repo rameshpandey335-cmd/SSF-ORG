@@ -107,13 +107,15 @@ router.post('/member-signup', multipart([
     if (!isWebsiteAccount && !profilePhoto) { removeFile(profilePhoto); removeFile(idDocument); return res.status(400).json({ status: 'error', message: 'Please upload a profile photo.' }); }
     if (profilePhoto && profilePhoto.size > 2 * 1024 * 1024) { removeFile(profilePhoto); removeFile(idDocument); return res.status(400).json({ status: 'error', message: 'Profile photo must be 2MB or smaller.' }); }
     if (idDocument && idDocument.size > 5 * 1024 * 1024) { removeFile(profilePhoto); removeFile(idDocument); return res.status(400).json({ status: 'error', message: 'Identity document must be 5MB or smaller.' }); }
+    const signupIp = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || null;
+    const signedInNow = { lastLoginAt: new Date(), loginCount: 1, lastLoginIp: signupIp };
     const existing = await Member.findOne({ where: { [Op.or]: [{ email: primaryEmail }, { phone: normalizedPhone }] } });
     if (existing) {
       const sameEmail = cleanEmail(existing.email) === primaryEmail;
       if (!sameEmail && cleanPhone(existing.phone) === normalizedPhone) { removeFile(profilePhoto); removeFile(idDocument); return res.status(409).json({ status: 'error', message: 'An SSF account already exists with this mobile number. Please use the existing account email.' }); }
       if (isWebsiteAccount) {
         if (existing.passwordHash) { removeFile(profilePhoto); removeFile(idDocument); return res.status(409).json({ status: 'error', message: 'An account with this email already exists. Please log in.' }); }
-        await existing.update({ passwordHash: hashPassword(password), phone: normalizedPhone, memberType: 'website_signup', purpose: String(purpose || '').trim() || existing.purpose || null, message: 'Signup from website', status: 'approved', paymentStatus: 'not_required' });
+        await existing.update({ passwordHash: hashPassword(password), phone: normalizedPhone, memberType: 'website_signup', purpose: String(purpose || '').trim() || existing.purpose || null, message: 'Signup from website', status: 'approved', paymentStatus: 'not_required', ...signedInNow });
         return res.status(200).json({ status: 'success', message: 'Account created successfully. You are now signed in.', token: issueToken(existing), user: { id: existing.id, fullName: existing.fullName, email: existing.email, phone: existing.phone, memberType: existing.memberType, purpose: existing.purpose, status: existing.status } });
       }
       if (isAccountOnly(existing)) {
@@ -130,7 +132,7 @@ router.post('/member-signup', multipart([
       removeFile(profilePhoto); removeFile(idDocument);
       return res.status(409).json({ status: 'error', message: 'A membership application with this email already exists.' });
     }
-    const newMember = await Member.create({ fullName: fullName.trim(), email: primaryEmail, phone: normalizedPhone, passwordHash: hashPassword(password), memberType, purpose: String(purpose || '').trim() || null, message: message?.trim() || null, profilePhotoPath: profilePhoto ? storedUrl(profilePhoto, 'submissions') : null, idProofType: idProofType || null, identityNumber: String(identityNumber || '').trim() || null, idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : null, status: 'pending', paymentStatus: memberType === 'advisory' ? 'not_required' : 'pending' });
+    const newMember = await Member.create({ fullName: fullName.trim(), email: primaryEmail, phone: normalizedPhone, passwordHash: hashPassword(password), memberType, purpose: String(purpose || '').trim() || null, message: message?.trim() || null, profilePhotoPath: profilePhoto ? storedUrl(profilePhoto, 'submissions') : null, idProofType: idProofType || null, identityNumber: String(identityNumber || '').trim() || null, idDocumentPath: idDocument ? storedUrl(idDocument, 'submissions') : null, status: 'pending', paymentStatus: memberType === 'advisory' ? 'not_required' : 'pending', ...(isWebsiteAccount ? signedInNow : {}) });
     const emailSent = await notifyAdmin(`New Membership Application: ${fullName.trim()}`, `New membership application received.\nName: ${fullName.trim()}\nType: ${memberType}\nEmail: ${primaryEmail}\nPhone: ${normalizedPhone}`);
     return res.status(201).json({ status: 'success', message: 'Membership application submitted successfully', emailSent, data: newMember, token: issueToken(newMember), user: { id: newMember.id, fullName: newMember.fullName, email: newMember.email, phone: newMember.phone, memberType: newMember.memberType, purpose: newMember.purpose, status: newMember.status } });
   } catch (error) {
