@@ -30,5 +30,12 @@ const recover = (message) => {
 
 window.addEventListener("error", (event) => recover(event?.message || event?.error?.message));
 window.addEventListener("unhandledrejection", (event) => recover(event?.reason?.message || event?.reason));
+// Vite's preload helper raises this for a lazy route chunk that no longer
+// exists after a deploy; without preventDefault the router shows its raw error
+// screen instead of the tab recovering.
+window.addEventListener("vite:preloadError", (event) => {
+  event?.preventDefault?.();
+  recover("Failed to fetch dynamically imported module");
+});
 
 export default recover;

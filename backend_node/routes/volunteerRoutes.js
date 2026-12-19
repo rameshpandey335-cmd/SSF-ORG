@@ -327,14 +327,23 @@ router.post('/admin/approve/:id', requireAdminAuth, async (req, res) => {
         if (!volunteer) return res.status(404).json({ message: 'Volunteer not found' });
         if (volunteer.status === 'approved') return res.status(400).json({ message: 'Already approved' });
 
-        const approvedCount = await Volunteer.count({ where: { status: 'approved' } });
-        const certId = `SSF-VOL-2026-${String(approvedCount + 1).padStart(4, '0')}`;
+        const volunteerId = volunteer.volunteerId || await identity.nextVolunteerId(Volunteer);
+        const certId = volunteer.certId || identity.volunteerCertIdFor(volunteerId);
 
         await volunteer.update({
             status: 'approved',
             isVerified: true,
+            volunteerId,
             certId,
             approvedAt: new Date()
+        });
+        await identity.reserve({
+            kind: 'volunteer',
+            value: volunteerId,
+            certValue: certId,
+            recordId: volunteer.id,
+            holderName: volunteer.fullName,
+            holderEmail: volunteer.email
         });
 
         const frontendUrl = canonicalSiteUrl(process.env.FRONTEND_URL);
@@ -345,12 +354,12 @@ router.post('/admin/approve/:id', requireAdminAuth, async (req, res) => {
                 volunteer.email,
                 'Your Volunteer Application Approved - Swastik Srijan Foundation',
                 `Congratulations! You have been approved. Your Certificate ID is ${certId}. Download it here: ${downloadUrl}`,
-                `<div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;"><h2 style="color: #003366;">Application Approved!</h2><p>Welcome to the team, <strong>${volunteer.fullName}</strong>.</p><p>Your application for <strong>${volunteer.volunteerType}</strong> has been verified by our team.</p><div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center;"><p style="margin-bottom: 10px; color: #666;">Official Certificate ID</p><h1 style="margin: 0; color: #003366; letter-spacing: 2px;">${certId}</h1></div><div style="text-align: center; margin-top: 30px;"><a href="${downloadUrl}" style="background: #FF6600; color: #fff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Download Your Certificate</a></div><p style="margin-top: 30px; font-size: 12px; color: #888;">If the button above doesn't work, copy and paste this link into your browser:<br><a href="${downloadUrl}">${downloadUrl}</a></p></div>`
+                `<div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;"><h2 style="color: #003366;">Application Approved!</h2><p>Welcome to the team, <strong>${volunteer.fullName}</strong>.</p><p>Your application for <strong>${volunteer.volunteerType}</strong> has been verified by our team.</p><div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: center;"><p style="margin-bottom: 10px; color: #666;">Official Certificate ID</p><h1 style="margin: 0; color: #003366; letter-spacing: 2px;">${certId}</h1></div><div style="text-align: center; margin-top: 30px;"><a href="${downloadUrl}" style="background: #FF6600; color: #fff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Download Your Certificate</a></div><div style="background:#F2F7F4;border-radius:12px;padding:16px;margin-top:20px"><p style="margin:0 0 8px"><strong>Volunteer ID card: ${volunteerId}</strong></p><p style="margin:0 0 12px">Sign in to your SSF account to download the ID card and certificate as PDF.</p><a href="${frontendUrl}/UserPortal" style="background:#176447;color:#fff;padding:12px 22px;text-decoration:none;border-radius:6px;font-weight:bold;display:inline-block">Open my SSF account</a></div><p style="margin-top: 30px; font-size: 12px; color: #888;">If the button above doesn't work, copy and paste this link into your browser:<br><a href="${downloadUrl}">${downloadUrl}</a></p></div>`
             );
-            res.json({ status: 'success', certId, emailSent: true });
+            res.json({ status: 'success', volunteerId, certId, emailSent: true });
         } catch (emailErr) {
             console.error('⚠️ Approval successful but email failed:', emailErr.message);
-            res.json({ status: 'success', certId, emailSent: false, warning: 'Approved but email failed. Check EMAIL_USER and EMAIL_PASS.' });
+            res.json({ status: 'success', volunteerId, certId, emailSent: false, warning: 'Approved but email failed. Check EMAIL_USER and EMAIL_PASS.' });
         }
     } catch (error) {
         console.error(error);
