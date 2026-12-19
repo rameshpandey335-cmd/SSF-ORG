@@ -54,34 +54,41 @@ export default function ImsJoinRequests() {
   useEffect(() => { load(); }, [load]);
 
   const keyOf = useCallback((r) => `${digits(r.phone)}|${String(r.name || '').toLowerCase().trim()}`, []);
+  // Same person + same type + same role is a genuine repeat of one application;
+  // the same person asking for three different roles is not a duplicate.
+  const appKey = useCallback(
+    (r) => `${keyOf(r)}|${r.data?.interestType || ''}|${String(r.data?.category || '').trim().toLowerCase()}`,
+    [keyOf],
+  );
 
-  // The public form has no duplicate guard, so the same person can appear
-  // several times. Counting by phone + name lets the office see that at a
-  // glance instead of calling the same applicant three times.
-  const dupCount = useMemo(() => {
-    const map = new Map();
-    for (const r of rows || []) map.set(keyOf(r), (map.get(keyOf(r)) || 0) + 1);
-    return map;
-  }, [rows, keyOf]);
+  const { personCount, dupCount } = useMemo(() => {
+    const people = new Map();
+    const apps = new Map();
+    for (const r of rows || []) {
+      people.set(keyOf(r), (people.get(keyOf(r)) || 0) + 1);
+      apps.set(appKey(r), (apps.get(appKey(r)) || 0) + 1);
+    }
+    return { personCount: people, dupCount: apps };
+  }, [rows, keyOf, appKey]);
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return (rows || []).filter((r) => {
       if (type !== 'all' && r.data?.interestType !== type) return false;
       if (status !== 'all' && r.status !== status) return false;
-      if (onlyDup && (dupCount.get(keyOf(r)) || 0) < 2) return false;
+      if (onlyDup && (dupCount.get(appKey(r)) || 0) < 2) return false;
       if (!needle) return true;
       return [r.name, r.email, r.phone, r.detail, r.data?.category, r.data?.message]
         .join(' ').toLowerCase().includes(needle);
     });
-  }, [rows, q, type, status, onlyDup, dupCount, keyOf]);
+  }, [rows, q, type, status, onlyDup, dupCount, appKey]);
 
   const stats = useMemo(() => {
     const all = rows || [];
     const byStatus = (s) => all.filter((r) => r.status === s).length;
     const extra = [...dupCount.values()].reduce((sum, n) => sum + (n > 1 ? n - 1 : 0), 0);
-    return { total: all.length, fresh: byStatus('new'), contacted: byStatus('contacted'), extra };
-  }, [rows, dupCount]);
+    return { total: all.length, fresh: byStatus('new'), contacted: byStatus('contacted'), extra, people: personCount.size };
+  }, [rows, dupCount, personCount]);
 
   const changeStatus = async (row, next) => {
     const id = row.sourceId;
@@ -143,7 +150,7 @@ export default function ImsJoinRequests() {
         </p>
       </SectionHero>
 
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Card className="p-4">
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{hi ? 'कुल आवेदन' : 'Total requests'}</p>
           <p className="mt-1 text-2xl font-black text-[#12345A]">{rows ? stats.total : '—'}</p>
@@ -157,7 +164,11 @@ export default function ImsJoinRequests() {
           <p className="mt-1 text-2xl font-black text-blue-600">{rows ? stats.contacted : '—'}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{hi ? 'दोहराए आवेदन' : 'Duplicate rows'}</p>
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{hi ? 'कुल व्यक्ति' : 'Unique people'}</p>
+          <p className="mt-1 text-2xl font-black text-[#176447]">{rows ? stats.people : '—'}</p>
+        </Card>
+        <Card className="p-4">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{hi ? 'दोहरा आवेदन' : 'Repeat applications'}</p>
           <p className="mt-1 text-2xl font-black text-rose-600">{rows ? stats.extra : '—'}</p>
         </Card>
       </div>
@@ -199,6 +210,18 @@ export default function ImsJoinRequests() {
         <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700">{err}</div>
       )}
 
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-sm font-bold text-[#12345A]">
+          {hi ? `दिख रहे ${filtered.length} आवेदन` : `Showing ${filtered.length} requests`}
+          <span className="font-normal text-slate-500">
+            {hi ? ` (कुल ${rows?.length ?? 0} · ${stats.people} व्यक्ति)` : ` (of ${rows?.length ?? 0} · ${stats.people} people)`}
+          </span>
+        </p>
+        <p className="text-xs text-slate-500">
+          {hi ? 'पंक्ति दबाकर पूरा संदेश पढ़ें' : 'Hover a message to read it in full'}
+        </p>
+      </div>
+
       <Card className="overflow-hidden">
         {loading ? (
           <div className="grid place-items-center gap-2 py-14 text-slate-400">
@@ -222,17 +245,22 @@ export default function ImsJoinRequests() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((r) => {
-                  const dups = dupCount.get(keyOf(r)) || 1;
+                  const dups = dupCount.get(appKey(r)) || 1;
+                  const people = personCount.get(keyOf(r)) || 1;
                   return (
                     <tr key={r.id} className="align-top hover:bg-slate-50/70">
                       <td className="whitespace-nowrap px-4 py-3 text-slate-500">{day(r.createdAt)}</td>
                       <td className="px-4 py-3">
                         <div className="font-bold text-[#12345A]">{r.name || '—'}</div>
-                        {dups > 1 && (
+                        {dups > 1 ? (
                           <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
-                            <Icons.Copy size={10} /> {hi ? `दोहराया ×${dups}` : `duplicate ×${dups}`}
+                            <Icons.Copy size={10} /> {hi ? `दोहरा आवेदन ×${dups}` : `repeat ×${dups}`}
                           </span>
-                        )}
+                        ) : people > 1 ? (
+                          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                            <Icons.User size={10} /> {hi ? `इस व्यक्ति के ${people} आवेदन` : `${people} requests`}
+                          </span>
+                        ) : null}
                       </td>
                       <td className="px-4 py-3">
                         <Badge status="review" label={(TYPES[r.data?.interestType] || {})[hi ? 'hi' : 'en'] || r.data?.interestType || '—'} />
@@ -254,9 +282,11 @@ export default function ImsJoinRequests() {
                           </div>
                         )}
                       </td>
-                      <td className="max-w-[320px] px-4 py-3">
+                      <td className="max-w-[300px] px-4 py-3">
                         {r.data?.category && <div className="font-semibold text-slate-700">{r.data.category}</div>}
-                        <div className="text-slate-500">{r.data?.message || r.detail || '—'}</div>
+                        <div className="line-clamp-2 text-slate-500" title={r.data?.message || r.detail || ''}>
+                          {r.data?.message || r.detail || '—'}
+                        </div>
                       </td>
                       <td className="px-4 py-3">
                         <select
@@ -281,12 +311,6 @@ export default function ImsJoinRequests() {
           </div>
         )}
       </Card>
-
-      <p className="mt-3 text-xs text-slate-500">
-        {hi
-          ? `कुल ${filtered.length} आवेदन दिख रहे हैं (सभी ${rows?.length ?? 0} में से)।`
-          : `Showing ${filtered.length} of ${rows?.length ?? 0} requests.`}
-      </p>
     </ImsLayout>
   );
 }
