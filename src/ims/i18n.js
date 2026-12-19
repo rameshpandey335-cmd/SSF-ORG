@@ -479,6 +479,7 @@ export const DICT = {
   grp_learning_admin: { en: 'Learning Hub Management', hi: 'शिक्षण केंद्र प्रबंधन' },
   coming_soon: { en: 'Coming soon', hi: 'जल्द आ रहा है' },
   investments: { en: 'Investments', hi: 'निवेश' },
+  role_ids: { en: 'Role IDs & Appreciation', hi: 'भूमिका पहचान पत्र एवं प्रशंसा' },
   certificates_letters: { en: 'Certificates & Letters', hi: 'प्रमाणपत्र एवं पत्र' },
   member_certificates: { en: 'Membership Certificates', hi: 'सदस्यता प्रमाणपत्र' },
   donor_certificates: { en: 'Donor Certificates', hi: 'दानकर्ता प्रमाणपत्र' },

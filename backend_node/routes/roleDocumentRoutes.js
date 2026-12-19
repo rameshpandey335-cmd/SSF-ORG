@@ -1,6 +1,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const router = express.Router();
+const { Op } = require('sequelize');
 const RoleDocument = require('../models/RoleDocument');
 const { canonicalSiteUrl } = require('../services/siteUrl');
 
@@ -13,7 +14,8 @@ const requireAdminAuth = (req, res, next) => {
 };
 
 const roleCodes = {
-    donor: 'DON', intern: 'INT', student: 'STU', volunteer_teacher: 'EDU', skill_volunteer: 'SKV', ambassador: 'AMB'
+    donor: 'DON', intern: 'INT', student: 'STU', volunteer_teacher: 'EDU', skill_volunteer: 'SKV', ambassador: 'AMB',
+    state_head: 'SH', district_coordinator: 'DC', block_coordinator: 'BC', programme_head: 'PH', trainer: 'TRN', advisor: 'ADV'
 };
 const documentCodes = {
     identity_card: 'ID', certificate: 'CERT', joining_letter: 'JOIN', completion_certificate: 'CCERT',
@@ -21,6 +23,12 @@ const documentCodes = {
     outstanding_contribution_certificate: 'OCERT', partner_recognition: 'PREC'
 };
 
+const VALIDITY_YEARS = { identity_card: 1, joining_letter: 1 };
+const addYears = (date, years) => {
+    const next = new Date(date.getTime());
+    next.setFullYear(next.getFullYear() + years);
+    return next.toISOString().slice(0, 10);
+};
 const period = (date = new Date()) => `${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getFullYear()).slice(-2)}`;
 const nextNumber = async (role, documentType) => {
     const count = await RoleDocument.count({ where: { role, documentType } });
@@ -37,7 +45,8 @@ router.post('/admin/role-documents', requireAdminAuth, async (req, res) => {
         const number = await nextNumber(role, documentType);
         const documentNumber = `SSF-${roleCodes[role]}-${documentCodes[documentType]}-${period(now)}-${number}`;
         const verificationCode = crypto.randomBytes(12).toString('hex');
-        const document = await RoleDocument.create({ personId: String(personId), fullName: String(fullName).trim(), email: email ? String(email).trim().toLowerCase() : null, role, documentType, documentNumber, issueDate: now, validUntil: validUntil || null, metadata: metadata || null, verificationCode, status: 'active' });
+        const defaultValidity = VALIDITY_YEARS[documentType] ? addYears(now, VALIDITY_YEARS[documentType]) : null;
+        const document = await RoleDocument.create({ personId: String(personId), fullName: String(fullName).trim(), email: email ? String(email).trim().toLowerCase() : null, role, documentType, documentNumber, issueDate: now, validUntil: validUntil || defaultValidity, metadata: metadata || null, verificationCode, status: 'active' });
         const frontendUrl = canonicalSiteUrl(process.env.FRONTEND_URL);
         return res.status(201).json({ status: 'success', document: document.toJSON(), verificationUrl: `${frontendUrl}/verify/${documentNumber}` });
     } catch (error) {
@@ -46,13 +55,46 @@ router.post('/admin/role-documents', requireAdminAuth, async (req, res) => {
     }
 });
 
+const expireLapsed = async () => {
+    const today = new Date().toISOString().slice(0, 10);
+    await RoleDocument.update(
+        { status: 'expired' },
+        { where: { status: 'active', validUntil: { [Op.lt]: today } } }
+    );
+};
+
 router.get('/admin/role-documents', requireAdminAuth, async (_req, res) => {
     try {
+        await expireLapsed();
         const documents = await RoleDocument.findAll({ order: [['createdAt', 'DESC']] });
-        return res.json(documents);
+        const today = new Date(new Date().toISOString().slice(0, 10));
+        return res.json(documents.map((document) => {
+            const row = document.toJSON();
+            row.daysLeft = row.validUntil
+                ? Math.round((new Date(row.validUntil) - today) / 86400000)
+                : null;
+            return row;
+        }));
     } catch (error) {
         console.error('❌ Role document list error:', error);
         return res.status(500).json({ message: 'Unable to load role documents.' });
+    }
+});
+
+// Renewal keeps the same number: the person's ID should not change every year.
+router.post('/admin/role-documents/:id/renew', requireAdminAuth, async (req, res) => {
+    try {
+        const document = await RoleDocument.findByPk(req.params.id);
+        if (!document) return res.status(404).json({ message: 'Document not found.' });
+        const years = Number(req.body?.years) > 0 ? Number(req.body.years) : 1;
+        const today = new Date().toISOString().slice(0, 10);
+        const from = document.validUntil && document.validUntil > today ? document.validUntil : today;
+        const validUntil = addYears(new Date(from), years);
+        await document.update({ validUntil, status: 'active' });
+        return res.json({ status: 'success', document: document.toJSON() });
+    } catch (error) {
+        console.error('❌ Role document renewal error:', error);
+        return res.status(500).json({ message: 'Unable to renew document.' });
     }
 });
 

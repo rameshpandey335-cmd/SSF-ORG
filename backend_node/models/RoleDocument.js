@@ -7,7 +7,11 @@ const RoleDocument = sequelize.define('RoleDocument', {
     fullName: { type: DataTypes.STRING, allowNull: false },
     email: { type: DataTypes.STRING, allowNull: true },
     role: {
-        type: DataTypes.ENUM('donor', 'intern', 'student', 'volunteer_teacher', 'skill_volunteer', 'ambassador'),
+        type: DataTypes.ENUM(
+            'donor', 'intern', 'student', 'volunteer_teacher', 'skill_volunteer', 'ambassador',
+            // Office-bearer and field-leadership roles carry a time-bound role ID.
+            'state_head', 'district_coordinator', 'block_coordinator', 'programme_head', 'trainer', 'advisor'
+        ),
         allowNull: false
     },
     documentType: {

@@ -215,6 +215,7 @@ export const SECTIONS = {
         { key: 'knowledge', icon: 'BookMarked', path: '/ims/knowledge' },
       ] },
       { labelKey: 'grp_certificates', items: [
+        { key: 'role_ids', icon: 'IdCard', path: '/ims/role-ids' },
         { key: 'certificates_letters', shortKey: 'certificates_letters', icon: 'Award', path: '/ims/learning-certificates' },
         P('member_certificates', 'IdCard'),
         P('donor_certificates', 'Heart'),

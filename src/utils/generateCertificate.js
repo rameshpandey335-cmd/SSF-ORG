@@ -49,14 +49,15 @@ const getRoleLabel = (role, isMember) => {
 // generators need to recognise the role instead of defaulting to "Volunteer".
 const isDonorRole = (role) => String(role || "").trim().toLowerCase().includes("donor");
 
-export const generateIdentityCard = async ({ name, role, date, officialId, certId, photoUrl, validFrom = null, validTill = null, active = true }) => {
+export const generateIdentityCard = async ({ name, role, date, officialId, certId, photoUrl, validFrom = null, validTill = null, active = true, idKind = null }) => {
   const normalizedRole = String(role || "volunteer").toLowerCase();
   const isMember = normalizedRole === "member" || normalizedRole.includes("membership");
   const isDonor = !isMember && normalizedRole.includes("donor");
   const isIntern = !isMember && !isDonor && normalizedRole.includes("intern");
-  const typeLabel = isMember ? "MEMBERSHIP" : isDonor ? "DONOR" : isIntern ? "INTERNSHIP" : "VOLUNTEER";
-  const idLabel = isMember ? "MEMBER ID" : isDonor ? "DONOR ID" : isIntern ? "INTERN ID" : "VOLUNTEER ID";
-  const cardLabel = isMember ? "MEMBER" : isDonor ? "DONOR" : isIntern ? "INTERN" : "VOLUNTEER";
+  const kind = idKind ? String(idKind).trim().toUpperCase() : null;
+  const typeLabel = kind || (isMember ? "MEMBERSHIP" : isDonor ? "DONOR" : isIntern ? "INTERNSHIP" : "VOLUNTEER");
+  const idLabel = kind ? `${kind} ID` : isMember ? "MEMBER ID" : isDonor ? "DONOR ID" : isIntern ? "INTERN ID" : "VOLUNTEER ID";
+  const cardLabel = kind || (isMember ? "MEMBER" : isDonor ? "DONOR" : isIntern ? "INTERN" : "VOLUNTEER");
   const roleLabel = isDonor ? "Donor" : getRoleLabel(role, isMember);
   const verificationUrl = certId ? `https://swastiksrijan.org/verify/${encodeURIComponent(certId)}` : null;
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [86, 54] });
@@ -76,7 +77,7 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
   doc.setFont("helvetica", "bold"); doc.setTextColor("#FFFFFF"); doc.setFontSize(6.2);
   doc.text("SWASTIK SRIJAN FOUNDATION SAMITI", 16, 6.6);
   doc.setFontSize(3.8); doc.setTextColor("#EAF0F6");
-  doc.text(isMember ? "OFFICIAL MEMBERSHIP IDENTITY CARD" : isDonor ? "OFFICIAL DONOR IDENTITY CARD" : "OFFICIAL VOLUNTEER IDENTITY CARD", 16, 10.7);
+  doc.text(kind ? "OFFICIAL ROLE IDENTITY CARD" : isMember ? "OFFICIAL MEMBERSHIP IDENTITY CARD" : isDonor ? "OFFICIAL DONOR IDENTITY CARD" : "OFFICIAL VOLUNTEER IDENTITY CARD", 16, 10.7);
   doc.setFontSize(3.1); doc.setTextColor("#FFFFFF"); doc.text(typeLabel, W - 5, 6.6, { align: "right" });
 
   const photoX = 5; const photoY = 18; const photoW = 22; const photoH = 27;
@@ -153,7 +154,7 @@ export const generateIdentityCard = async ({ name, role, date, officialId, certI
   const blobUrl = URL.createObjectURL(pdfBlob);
   const link = document.createElement("a");
   link.href = blobUrl;
-  link.download = `SSF_${isMember ? "Member" : "Volunteer"}_ID_${safeFileName(name)}.pdf`;
+  link.download = `SSF_${kind ? "Role" : isMember ? "Member" : "Volunteer"}_ID_${safeFileName(name)}.pdf`;
   link.rel = "noopener";
   document.body.appendChild(link);
   link.click();

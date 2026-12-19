@@ -72,6 +72,17 @@ export const ims = {
   volunteerNetwork: () => fetch(`${API_BASE_URL}/api/ims/volunteer-network`, { headers: headers() }).then(handle),
   person360: (id) => fetch(`${API_BASE_URL}/api/ims/person360/${id}`, { headers: headers() }).then(handle),
   contacts: () => fetch(`${API_BASE_URL}/api/ims/contacts/emails`, { headers: headers() }).then(handle),
+  roleDocuments: () => fetch(`${API_BASE_URL}/api/admin/role-documents`, { headers: headers() }).then(handle),
+  issueRoleDocument: (body) =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents`, { method: 'POST', headers: headers(), body: JSON.stringify(body) }).then(handle),
+  renewRoleDocument: (id, years = 1) =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents/${id}/renew`, {
+      method: 'POST', headers: headers(), body: JSON.stringify({ years }),
+    }).then(handle),
+  setRoleDocumentStatus: (id, status) =>
+    fetch(`${API_BASE_URL}/api/admin/role-documents/${id}/status`, {
+      method: 'PATCH', headers: headers(), body: JSON.stringify({ status }),
+    }).then(handle),
   contactsSyncRegisters: () =>
     fetch(`${API_BASE_URL}/api/ims/contacts/sync-registers`, { method: 'POST', headers: headers() }).then(handle),
   contactsUpdate: (id, body) =>

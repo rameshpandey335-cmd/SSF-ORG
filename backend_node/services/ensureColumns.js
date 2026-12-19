@@ -146,6 +146,8 @@ const COLUMNS = [
 const ENUM_VALUES = [
   { type: 'enum_MemberActions_actionScope', values: ['volunteer_review', 'staff_review', 'general_notice'] },
   { type: 'enum_Interests_interestType', values: ['role'] },
+  // A role ID can be issued to a field leader, not only to a donor or intern.
+  { type: 'enum_RoleDocuments_role', values: ['state_head', 'district_coordinator', 'block_coordinator', 'programme_head', 'trainer', 'advisor'] },
 ];
 
 async function ensureEnumValues() {
