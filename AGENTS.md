@@ -272,3 +272,22 @@ keeps the signature in the body flow, so the signature stamp is skipped and the
 whole body is scaled to one page. `toLine` prints a single recipient line such
 as "श्री राजीव पाण्डेय जी, मध्य प्रदेश" instead of the name/designation/address
 block, and a single-line duty prints as a sentence rather than a numbered list.
+
+## IMS money entries (activity + cash expense)
+
+- Every rupee is written once, through `POST /api/ims/finance/receipts-payments`
+  (`services/ims/accounting.js#postVoucher`). It creates the voucher, the
+  transaction and the balanced ledger lines, so the Cash Book, Day Book, Trial
+  Balance and Money Chain all follow — never insert `ImsTransaction` rows by hand.
+- Send **explicit `lines`** for a cash expense: `[{accountId: <expense head>,
+  debit}, {accountId: 1, credit}]` (`1` = COA `1000` Cash in Hand). Passing
+  `accountId` alone is wrong: `buildLines()` uses it as the counter account *and*
+  as the money account, so the posting becomes Dr = Cr on the same head.
+- The Cash Book reads ledger lines on COA `1000` only, so the cash leg must point
+  at that account; `cashAccountId` (CSH-000001) is for the register column.
+- The Activity Register has no cost column of its own: `ImsActivities.jsx` sums
+  the `direction: 'out'` transactions whose `sourceRecordId` equals the
+  activity's `recordId`. Post the expense with `sourceModule`/`sourceRecordId`
+  set to the activity, and set `isFree: false` so it is not counted as a ₹0 activity.
+- `GET /ims/finance/receipts-payments` joins the voucher narration onto each row;
+  the narration lives on `ImsVoucher`, not on `ImsTransaction`.
