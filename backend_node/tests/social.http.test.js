@@ -75,6 +75,14 @@ async function main() {
     ok('partial time change keeps the other times', (Array.isArray(cfgPartial.body.seriesTimes.gk) ? cfgPartial.body.seriesTimes.gk[0] : cfgPartial.body.seriesTimes.gk) === '15:15' && !!cfgPartial.body.seriesTimes.samvidhan, JSON.stringify(cfgPartial.body.seriesTimes));
     ok('POST config reports course times back', Array.isArray(cfgPartial.body.courseTimes), JSON.stringify(cfgPartial.body.courseTimes));
     await send('/api/social/config', 'POST', { seriesEnabled: { gk: true } });
+    {
+      const dashCfg = await get('/api/social/dashboard', auth);
+      const cfgNow = await get('/api/social/config', auth);
+      const seriesSlots = Object.entries(cfgNow.body.seriesEnabled || {}).filter(([, v]) => v)
+        .reduce((n, [k]) => { const t = cfgNow.body.seriesTimes[k]; return n + (Array.isArray(t) ? t.length : 1); }, 0);
+      const want = (cfgNow.body.dailyAwareness === false ? 0 : 1) + (cfgNow.body.courseTimes || []).length + seriesSlots + (cfgNow.body.membersEnabled ? 1 : 0);
+      ok('dashboard per-day count matches the configured slots', dashCfg.body.scheduledPerDay === want, `got=${dashCfg.body.scheduledPerDay} want=${want}`);
+    }
     const series2 = await get('/api/social/series', auth);
     ok('series endpoint reports progress after planning', true);
 

@@ -157,6 +157,7 @@ async function dashboard() {
 
   const courseTimesCfg = await getConfig('courseTimes', COURSE_TIMES);
   const courseSlots = Array.isArray(courseTimesCfg) ? courseTimesCfg.length : 0;
+  const seriesTimeCfg = await seriesTimes();
   const membersOn = (await getConfig('members_enabled', true)) !== false;
 
   const failedPosts = all.filter((p) => p.status === 'failed' || p.status === 'partial').slice(0, 10).map((row) => {
@@ -168,7 +169,7 @@ async function dashboard() {
     times, autoApprove, postSeq: seq, timezone: tz,
     today, todayLocalTime: local.hhmm, nextScheduledAt: nextAt, dailyTime,
     channels: startupChannels,
-    scheduledPerDay: (dailyAwareness === false ? 0 : 1) + courseSlots + seriesSlotsPerDay(seriesOn) + (membersOn ? 1 : 0),
+    scheduledPerDay: (dailyAwareness === false ? 0 : 1) + courseSlots + seriesSlotsPerDay(seriesTimeCfg, seriesOn) + (membersOn ? 1 : 0),
     dailyAwareness: dailyAwareness !== false,
     stats: { total: all.length, published, partial, draft, failed },
     heartbeat,
