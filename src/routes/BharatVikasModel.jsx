@@ -150,6 +150,7 @@ function BharatVikasModelPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#vision" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#F7A814] px-5 py-3 text-sm font-extrabold text-[#102b42] transition hover:bg-[#FFD27A]">Explore the vision <FaArrowRight /></a>
               <a href="#partnership" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">Explore partnerships</a>
+              <a href="#master-plan" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">Master plan & DPR framework</a>
             </div>
           </div>
           <div className="mt-12"><ConceptCampusIllustration /></div>
@@ -539,6 +540,72 @@ function BharatVikasModelPage() {
           <div className="mt-7 rounded-2xl bg-[#eaf3ef] p-6">
             <h3 className="font-black text-[#12345A]">Indicative milestones to be set after feasibility</h3>
             <p className="mt-2 text-sm leading-7 text-slate-700">Baseline and community assessment → Detailed Project Report and cost estimates → land/site and regulatory due diligence → resource mobilisation and written partnerships → pilot launch → periodic learning and safeguarding reviews → independent evaluation → evidence-based expansion decision. No calendar dates, budgets or outcomes are promised on this concept page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="master-plan" className="scroll-mt-24 bg-[#f5f8fb] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="Master concept note & DPR framework" title="Turn the vision into a responsible, fundable and measurable plan" text="This framework sets out what must be studied and documented before any land commitment, construction, funding request or implementation decision. It is a planning framework—not a completed DPR, cost estimate, approval or funding commitment." />
+          <div className="grid gap-5 lg:grid-cols-3">
+            <article className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+              <p className="text-xs font-black uppercase tracking-wider text-[#176447]">A. Master concept note</p>
+              <h3 className="mt-2 text-xl font-black text-[#12345A]">Define the case for change</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                {["Vision, mission, objectives and theory of change","Rewa context, needs assessment and baseline evidence","Target groups, inclusion approach and beneficiary selection","20 integrated learning and development pillars","Options appraisal: centre, school, hub and phased campus","Governance, partnerships, risks and sustainability"].map(x=><li key={x} className="flex gap-2"><FaCheckCircle className="mt-1 shrink-0 text-[#176447]"/>{x}</li>)}
+              </ul>
+            </article>
+            <article className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+              <p className="text-xs font-black uppercase tracking-wider text-[#176447]">B. Detailed Project Report</p>
+              <h3 className="mt-2 text-xl font-black text-[#12345A]">Prove feasibility and cost</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                {["Site, land title/lease, survey and access due diligence","Demand, enrolment, capacity and academic feasibility","Architectural concept, engineering and utility plans","Item-wise BOQ, quotations and capital cost estimates","Staffing, salaries, maintenance and annual operating costs","Statutory approvals, environment, fire and safety requirements"].map(x=><li key={x} className="flex gap-2"><FaCheckCircle className="mt-1 shrink-0 text-[#176447]"/>{x}</li>)}
+              </ul>
+            </article>
+            <article className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+              <p className="text-xs font-black uppercase tracking-wider text-[#176447]">C. Implementation & assurance</p>
+              <h3 className="mt-2 text-xl font-black text-[#12345A]">Deliver, measure and report</h3>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                {["Phase-wise schedule, dependencies and procurement plan","Outcome indicators, baseline and evaluation design","Child protection, inclusion, data privacy and grievance systems","Funding plan, cash flow, risk register and contingencies","Monitoring, utilisation certificates and audit/reporting formats","Exit, continuity, maintenance and post-project sustainability"].map(x=><li key={x} className="flex gap-2"><FaCheckCircle className="mt-1 shrink-0 text-[#176447]"/>{x}</li>)}
+              </ul>
+            </article>
+          </div>
+          <div className="mt-7 rounded-3xl border border-[#dce6ee] bg-white p-6 sm:p-8">
+            <h3 className="text-xl font-black text-[#12345A]">Proposed first-stage work packages for Rewa</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-600">The first implementation decision should be a manageable, evidence-led pilot. These work packages are proposed for assessment and prioritisation—not a promise that each will launch together.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["01 · Community baseline","Household and stakeholder consultation, education access, local needs and existing services."],
+                ["02 · Education pilot design","Age groups, curriculum alignment, teaching approach, learning materials and assessment."],
+                ["03 · Skills & practical learning","Select a small set of safe, age-appropriate digital, science, agriculture or livelihood modules."],
+                ["04 · Site & compliance","Assess available premises, accessibility, utilities, safety, permissions and alternative sites."],
+                ["05 · People & partnerships","Define leadership, qualified teachers, safeguarding roles, technical advisers and partner responsibilities."],
+                ["06 · Cost & resource plan","Obtain actual quotations, estimate recurring costs and identify lawful, confirmed funding sources."]
+              ].map(([h,p])=><div key={h} className="rounded-2xl bg-[#f5f8fb] p-4"><h4 className="font-extrabold text-[#12345A]">{h}</h4><p className="mt-2 text-sm leading-6 text-slate-600">{p}</p></div>)}
+            </div>
+          </div>
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
+            <div className="rounded-3xl bg-[#12345A] p-7 text-white">
+              <h3 className="text-xl font-black">Indicative DPR cost heads</h3>
+              <p className="mt-2 text-sm leading-6 text-white/70">Amounts will be inserted only after site assessment, design and vendor quotations.</p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-white/85">
+                {["Land / lease & due diligence","Civil works & interiors","Furniture & learning resources","Labs, IT & equipment","Sports, arts & activity spaces","Water, power & sanitation","Staffing & training","Transport & accessibility","Operations & maintenance","Safeguarding & insurance","Monitoring, audit & evaluation","Contingency & escalation"].map(x=><li key={x} className="before:mr-2 before:text-[#FFD27A] before:content-['•']">{x}</li>)}
+              </ul>
+            </div>
+            <div className="rounded-3xl border border-[#dce6ee] bg-white p-7">
+              <h3 className="text-xl font-black text-[#12345A]">Decision gates before implementation</h3>
+              <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+                {["Needs and stakeholder assessment reviewed","Site, title/lease and technical feasibility verified","Academic, child-safety and statutory pathway confirmed","DPR, item-wise budget and operating plan independently reviewed","Funding and partner commitments documented in writing","Board approval and implementation controls in place"].map((x,i)=><li key={x} className="flex gap-3"><span className="font-black text-[#176447]">{String(i+1).padStart(2,"0")}</span>{x}</li>)}
+              </ol>
+            </div>
+          </div>
+          <div className="mt-7 rounded-2xl border border-[#e7d5a9] bg-[#fffaf0] p-5 text-sm leading-7 text-[#624a1c]">
+            <strong>Important:</strong> No project cost, land availability, construction start date, student capacity, government approval, CSR eligibility or funding source is confirmed by this framework. Any formal proposal will be prepared only after primary evidence, quotations, legal review and the Foundation’s internal approvals are available.
+          </div>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link to="/CSRPartnership" className="inline-flex min-h-12 items-center rounded-xl bg-[#12345A] px-6 py-3 text-sm font-extrabold text-white">Institutional / CSR discussion <FaArrowRight className="ml-2"/></Link>
+            <Link to="/Campaign" className="inline-flex min-h-12 items-center rounded-xl border border-[#12345A]/20 px-6 py-3 text-sm font-extrabold text-[#12345A]">View current campaigns <FaArrowRight className="ml-2"/></Link>
+            <Link to="/Contact" className="inline-flex min-h-12 items-center rounded-xl border border-[#12345A]/20 px-6 py-3 text-sm font-extrabold text-[#12345A]">Contact SSF <FaArrowRight className="ml-2"/></Link>
           </div>
         </div>
       </section>
