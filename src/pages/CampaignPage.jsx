@@ -417,8 +417,7 @@ export default function Campaign() {
             <FaHandsHelping className="text-3xl text-[#B87500] mb-5" />
             <h3 className="text-xl font-bold text-[#12345A] mb-3">Public Fundraising</h3>
             <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-6">
-              Domestic support from individuals, families, friends, previous contacts and the wider community. Public
-              contributions must be linked to a clearly described purpose and a verified institutional payment and receipt process.
+              Domestic support from individuals, families, friends, previous contacts and the wider community may be discussed through verified institutional channels. At present, this is general organisational-support information, not a project-specific appeal for the Rewa education pilot. The pilot’s public fundraising request will be published only after written permission, local assessment, an item-wise budget and payment/receipt checks are complete.
             </p>
             <Link to="/DonateAndSupport" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               View support information <FaArrowRight />
