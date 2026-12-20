@@ -142,15 +142,16 @@ function BharatVikasModelPage() {
         <div className="absolute inset-0 opacity-[.12]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px)", backgroundSize: "42px 42px" }} />
         <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36">
           <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD27A]/40 bg-white/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#FFD27A]">A long-term national vision of Swastik Srijan Foundation</span>
-            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">BHARAT VIKAS <span className="text-[#F7A814]">MODEL</span></h1>
-            <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed text-white sm:text-2xl">समग्र शिक्षा • कौशल • अनुसंधान • उत्पादन • आत्मनिर्भरता</p>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-white/75 sm:text-lg">A proposed integrated ecosystem that connects education with life, science with discovery, agriculture with enterprise, and individual growth with the development of villages, cities and the nation.</p>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/65">रीवा, मध्य प्रदेश से शुरुआत करने की परिकल्पना — सीखकर, प्रमाणित करके और चरणबद्ध तरीके से पूरे भारत तक विस्तार की दीर्घकालीन आकांक्षा।</p>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD27A]/40 bg-white/10 px-4 py-2 text-[10px] font-extrabold tracking-[.08em] text-[#FFD27A]">स्वस्तिक सृजन फाउंडेशन की दीर्घकालिक राष्ट्रीय परिकल्पना</span>
+            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">भारत विकास <span className="text-[#F7A814]">मॉडल</span></h1>
+            <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed text-white sm:text-2xl">शिक्षा से आत्मनिर्भरता तक — समग्र विकास की एक नई परिकल्पना</p>
+            <p className="mt-4 max-w-3xl text-sm font-semibold leading-7 text-[#FFD27A] sm:text-base">ज्ञान • विज्ञान • कौशल • स्वास्थ्य • अनुसंधान • नवाचार • रोजगार • सामाजिक विकास</p>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-white/80 sm:text-lg">एक ऐसा प्रस्तावित एकीकृत विकास तंत्र, जहाँ शिक्षा जीवन से जुड़े, कौशल नए अवसरों में बदले, अनुसंधान नवाचार को दिशा दे और विकास का लाभ समाज के हर वर्ग तक पहुँचे।</p>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70">रीवा, मध्य प्रदेश से प्रस्तावित शुरुआत — स्थानीय आवश्यकताओं को समझते हुए, प्रमाण और व्यवहारिकता के आधार पर चरणबद्ध विकास तथा आगे भारत के अन्य क्षेत्रों तक विस्तार की दीर्घकालिक आकांक्षा।</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#vision" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#F7A814] px-5 py-3 text-sm font-extrabold text-[#102b42] transition hover:bg-[#FFD27A]">Explore the vision <FaArrowRight /></a>
-              <a href="#partnership" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">Explore partnerships</a>
-              <a href="#master-plan" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">Master plan & DPR framework</a>
+              <a href="#vision" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#F7A814] px-5 py-3 text-sm font-extrabold text-[#102b42] transition hover:bg-[#FFD27A]">परिकल्पना को जानें <FaArrowRight /></a>
+              <a href="#partnership" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">सहयोग के क्षेत्र</a>
+              <a href="#master-plan" className="inline-flex min-h-12 items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#FFD27A] hover:text-[#FFD27A]">मास्टर प्लान एवं DPR</a>
             </div>
           </div>
           <div className="mt-12"><ConceptCampusIllustration /></div>
