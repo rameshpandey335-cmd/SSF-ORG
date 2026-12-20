@@ -299,7 +299,7 @@ export default function Campaign() {
               Education for Every Child — Learning Without Barriers
             </h2>
             <p className="text-[#40515E] leading-relaxed mb-5">
-              The proposed programme combines foundational education support with digital and experiential learning. The first local assessment area is Gram Dadar, Post Rahat, District Rewa, Madhya Pradesh, where SSF will first verify operational government schools and consult nearby communities. School participation, written permissions, learner needs and delivery capacity are not yet confirmed. No project-specific public fundraising amount is being requested at this preparation stage; an appeal will open only after the need, beneficiaries, item-wise budget, permissions and payment/receipt process are verified.
+              The proposed programme combines foundational education support with digital and experiential learning. The first local assessment area is Dadar village, Dadar Gram Panchayat, Huzur tehsil, Post Rahat BO, Rewa district, Madhya Pradesh 486446, where SSF will first verify operational government schools and consult nearby communities. School participation, written permissions, learner needs and delivery capacity are not yet confirmed. No project-specific public fundraising amount is being requested at this preparation stage; an appeal will open only after the need, beneficiaries, item-wise budget, permissions and payment/receipt process are verified.
             </p>
             <div className="flex flex-wrap gap-3 mb-6">
               <span className="rounded-full bg-[#F4F7FA] border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
@@ -387,7 +387,7 @@ export default function Campaign() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#E1E9EF]">
             {[
-              ["Education pilot", "Proposed · Gram Dadar, Post Rahat, Rewa"],
+              ["Education pilot", "Proposed · Dadar GP, Huzur, Rewa (PIN 486446)"],
               ["School verification & permissions", "Pending local visits and written approval"],
               ["Item-wise budget", "Being prepared from actual costs and quotations"],
               ["Funding / impact figures", "Not published until verified"],
