@@ -384,7 +384,7 @@ export default function Campaign() {
           <p className="text-[#52616D]">Public donations, monthly support and institutional partnerships are handled separately, with project-wise accounting.</p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-          <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
+          <article id="public-support" className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
             <FaHandsHelping className="text-3xl text-[#B87500] mb-5" />
             <h3 className="text-xl font-bold text-[#12345A] mb-3">Public Fundraising</h3>
             <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-6">
@@ -396,7 +396,7 @@ export default function Campaign() {
             </Link>
             <CampaignShare title="Public Fundraising — Domestic Support" description="Learn about SSF and verified ways to support its proposed social-impact work in India. Contributions are subject to verified project details and payment arrangements." slug="public-support" />
           </article>
-          <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
+          <article id="monthly-giving" className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
             <FaCalendarAlt className="text-3xl text-[#12345A] mb-5" />
             <h3 className="text-xl font-bold text-[#12345A] mb-3">SSF Monthly Giving Circle</h3>
             <p className="text-sm text-[#52616D] leading-relaxed mb-5">
@@ -420,7 +420,7 @@ export default function Campaign() {
             </Link>
             <CampaignShare title="SSF Monthly Giving Circle" description="An optional proposed monthly giving community. Contributions are voluntary and subject to clear consent, receipts and transparent updates." slug="monthly-giving" />
           </article>
-          <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
+          <article id="csr-partnership" className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
             <FaBuilding className="text-3xl text-[#176447] mb-5" />
             <h3 className="text-xl font-bold text-[#12345A] mb-3">CSR & Institutional Partnerships</h3>
             <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-6">
