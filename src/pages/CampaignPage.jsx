@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   FaBook,
   FaStethoscope,
@@ -14,14 +15,69 @@ import {
   FaGraduationCap,
   FaClipboardCheck,
   FaHeart,
+  FaShareAlt,
+  FaWhatsapp,
+  FaFacebookF,
+  FaLink,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import PageHero from "../components/PageHero";
+
+
+function CampaignShare({ title, description, slug }) {
+  const [copied, setCopied] = useState(false);
+  const shareUrl = `https://swastiksrijan.org/Campaign/${slug}`;
+  const shareText = `${title} — Swastik Srijan Foundation Samiti. ${description} ${shareUrl}`;
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+    } catch {
+      window.prompt("Copy this campaign link:", shareUrl);
+    }
+  };
+
+  const shareNative = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text: description, url: shareUrl });
+        return;
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+      }
+    }
+    await copyLink();
+  };
+
+  return (
+    <div className="mt-5 border-t border-[#EAF0F6] pt-4">
+      <p className="text-xs font-bold uppercase tracking-wider text-[#52616D] mb-3 flex items-center gap-2">
+        <FaShareAlt className="text-[#176447]" /> Share this campaign
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={shareNative} className="rounded-full bg-[#12345A] px-3 py-2 text-xs font-bold text-white hover:bg-[#176447] transition">
+          <FaShareAlt className="inline mr-1.5" /> Share
+        </button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#DCE5EC] px-3 py-2 text-xs font-bold text-[#176447] hover:bg-[#EAF5EF] transition">
+          <FaWhatsapp className="inline mr-1.5" /> WhatsApp
+        </a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#DCE5EC] px-3 py-2 text-xs font-bold text-[#12345A] hover:bg-[#EAF0F6] transition">
+          <FaFacebookF className="inline mr-1.5" /> Facebook
+        </a>
+        <button type="button" onClick={copyLink} className="rounded-full border border-[#DCE5EC] px-3 py-2 text-xs font-bold text-[#52616D] hover:bg-[#F4F7FA] transition">
+          <FaLink className="inline mr-1.5" /> {copied ? "Link copied" : "Copy link"}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function Campaign() {
   const focusAreas = [
     {
       id: "education",
+      shareSlug: "education",
       title: "Education for Every Child | शिक्षा",
       icon: <FaBook />,
       image: "/images/rural-education.jpg",
@@ -31,6 +87,7 @@ export default function Campaign() {
     },
     {
       id: "digital-learning",
+      shareSlug: "digital-learning",
       title: "Digital Experiential Learning | डिजिटल शिक्षा",
       icon: <FaLaptop />,
       image: "/images/rural-education.jpg",
@@ -40,6 +97,7 @@ export default function Campaign() {
     },
     {
       id: "health",
+      shareSlug: "health",
       title: "Health Awareness | स्वास्थ्य जागरूकता",
       icon: <FaStethoscope />,
       image: "/images/health-program-masks.jpg",
@@ -49,6 +107,7 @@ export default function Campaign() {
     },
     {
       id: "women-empowerment",
+      shareSlug: "women-empowerment",
       title: "Women Empowerment & Skill Development | महिला सशक्तिकरण",
       icon: <FaGraduationCap />,
       image: "/images/real/children-gathering.jpg",
@@ -58,6 +117,7 @@ export default function Campaign() {
     },
     {
       id: "rural-development",
+      shareSlug: "rural-development",
       title: "Rural Development | ग्रामीण विकास",
       icon: <FaHandsHelping />,
       image: "/images/real/cloth-distribution.jpg",
@@ -67,6 +127,7 @@ export default function Campaign() {
     },
     {
       id: "environment",
+      shareSlug: "environment",
       title: "Environment | पर्यावरण",
       icon: <FaSeedling />,
       image: "/images/tree-planting-1.jpg",
@@ -76,6 +137,7 @@ export default function Campaign() {
     },
     {
       id: "child-development",
+      shareSlug: "child-development",
       title: "Child & Community Welfare | बाल एवं सामुदायिक कल्याण",
       icon: <FaUsers />,
       image: "/images/real/children-gathering.jpg",
@@ -85,6 +147,7 @@ export default function Campaign() {
     },
     {
       id: "direct-assistance",
+      shareSlug: "direct-assistance",
       title: "Direct Assistance | प्रत्यक्ष सहायता",
       icon: <FaHeart />,
       image: "/images/real/direct-aid-mask.jpg",
@@ -216,6 +279,7 @@ export default function Campaign() {
                 <div className="p-6 flex-grow">
                   <h3 className="text-lg font-bold text-[#12345A] mb-3">{area.title}</h3>
                   <p className="text-sm text-[#52616D] leading-relaxed">{area.description}</p>
+                <CampaignShare title={area.title} description={area.description} slug={area.shareSlug} />
                 </div>
               </motion.article>
             ))}
@@ -247,6 +311,7 @@ export default function Campaign() {
                 Proposed location: Rewa, Madhya Pradesh
               </span>
             </div>
+            <CampaignShare title="Education for Every Child — Learning Without Barriers" description="Proposed three-month education and digital learning pilot in Rewa, subject to local assessment, permission, a verified budget and delivery capacity." slug="education-pilot" />
             <p className="text-sm text-[#52616D] leading-relaxed">
               These are planning parameters, not confirmed enrolment or an active funded project. The final age group,
               learner count and location will be set after local assessment and permission.
@@ -329,6 +394,7 @@ export default function Campaign() {
             <Link to="/DonateAndSupport" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               View support information <FaArrowRight />
             </Link>
+            <CampaignShare title="Public Fundraising — Domestic Support" description="Learn about SSF and verified ways to support its proposed social-impact work in India. Contributions are subject to verified project details and payment arrangements." slug="public-support" />
           </article>
           <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
             <FaCalendarAlt className="text-3xl text-[#12345A] mb-5" />
@@ -352,6 +418,7 @@ export default function Campaign() {
             <Link to="/Contact" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               Discuss monthly support <FaArrowRight />
             </Link>
+            <CampaignShare title="SSF Monthly Giving Circle" description="An optional proposed monthly giving community. Contributions are voluntary and subject to clear consent, receipts and transparent updates." slug="monthly-giving" />
           </article>
           <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
             <FaBuilding className="text-3xl text-[#176447] mb-5" />
@@ -364,6 +431,7 @@ export default function Campaign() {
             <Link to="/Contact" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               Start an institutional discussion <FaArrowRight />
             </Link>
+            <CampaignShare title="CSR & Institutional Partnership Discussion" description="An institutional introduction and preliminary discussion only. CSR implementing-agency eligibility and all legal requirements must be verified before any CSR funding request." slug="csr-partnership" />
           </article>
         </div>
         <p className="text-xs text-[#52616D] text-center mt-7">
