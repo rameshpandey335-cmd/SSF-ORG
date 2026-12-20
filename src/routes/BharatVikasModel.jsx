@@ -311,7 +311,10 @@ function BharatVikasModelPage() {
             <FaHandsHelping className="mx-auto text-3xl text-[#176447]" />
             <h3 className="mt-4 text-2xl font-black text-[#12345A]">Help shape the first Rewa chapter</h3>
             <p className="mx-auto mt-3 max-w-2xl leading-7 text-slate-600">We invite serious conversations with institutions and experts who can contribute knowledge, technical guidance, research, infrastructure, mentorship or responsible funding to the next stages of planning.</p>
-            <Link to="/Contact" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#12345A] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-[#176447]">Contact Swastik Srijan Foundation <FaArrowRight /></Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link to="/CSRPartnership" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#12345A] px-6 py-3 text-sm font-extrabold text-white transition hover:bg-[#176447]">Explore CSR partnerships <FaArrowRight /></Link>
+              <Link to="/Campaign" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#12345A]/20 px-6 py-3 text-sm font-extrabold text-[#12345A] transition hover:bg-[#f5f8fb]">Explore campaigns <FaArrowRight /></Link>
+            </div>
           </div>
         </div>
       </section>
@@ -565,7 +568,13 @@ function BharatVikasModelPage() {
           <h2 className="mt-4 text-3xl font-black leading-tight sm:text-5xl">From one beginning in Rewa to a stronger, more capable India.</h2>
           <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-white/80">We believe that villages and cities develop when people have access to quality education, useful skills, science, opportunity, healthy communities and dignified livelihoods. The Bharat Vikas Model is a long-term effort to connect these elements—one responsible step at a time.</p>
           <p className="mt-7 text-lg font-bold text-[#FFD27A]">Swastik Srijan Foundation Samiti • Rewa, Madhya Pradesh • India</p>
-          <Link to="/Contact" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-extrabold text-[#12345A] transition hover:bg-[#FFD27A]">Start a conversation <FaArrowRight /></Link>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/Contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-extrabold text-[#12345A] transition hover:bg-[#FFD27A]">Start a conversation <FaArrowRight /></Link>
+            <Link to="/CSRPartnership" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/40 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-white/10">CSR & institutional partnership <FaArrowRight /></Link>
+            <Link to="/Campaign" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/40 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-white/10">View campaigns <FaArrowRight /></Link>
+            <Link to="/DonateAndSupport" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#F7A814] px-6 py-3 text-sm font-extrabold text-[#102b42] transition hover:bg-[#FFD27A]">Donate / Support SSF <FaArrowRight /></Link>
+          </div>
+          <p className="mx-auto mt-4 max-w-3xl text-xs leading-6 text-white/70">Donations are voluntary domestic support for the Foundation’s stated charitable work and are subject to applicable approvals, payment-channel verification and published terms. This is not a project-specific funding commitment or a claim that the Bharat Vikas Model is already funded. Foreign contributions are not invited.</p>
         </div>
       </section>
 
