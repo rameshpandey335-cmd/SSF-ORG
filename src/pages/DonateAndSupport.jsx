@@ -33,10 +33,10 @@ export default function DonateAndSupport() {
   ];
 
   const impactTiers = [
-    { amount: 1000, desc: "Educational supplies for 2 children", descHi: "2 बच्चों के लिए शैक्षिक सामग्री", color: "bg-[#12345A]/5 border-[#12345A]/20 text-[#12345A]" },
-    { amount: 2500, desc: "Health checkup camp for 20 villagers", descHi: "20 ग्रामीणों के लिए स्वास्थ्य जांच शिविर", color: "bg-green-50 border-green-200 text-green-800" },
-    { amount: 5000, desc: "Vocational training for 1 woman", descHi: "1 महिला के लिए व्यावसायिक प्रशिक्षण", color: "bg-purple-50 border-purple-200 text-purple-800" },
-    { amount: 10000, desc: "Digital classroom setup support", descHi: "डिजिटल क्लासरूम सेटअप सहायता", color: "bg-orange-50 border-orange-200 text-orange-800" },
+    { amount: 1000, desc: "A flexible contribution towards verified project needs", descHi: "सत्यापित परियोजना आवश्यकताओं के लिए स्वैच्छिक सहयोग", color: "bg-[#12345A]/5 border-[#12345A]/20 text-[#12345A]" },
+    { amount: 2500, desc: "Support towards documented learning or community activity costs", descHi: "दर्ज शैक्षिक या सामुदायिक गतिविधि लागत में सहयोग", color: "bg-green-50 border-green-200 text-green-800" },
+    { amount: 5000, desc: "Help meet an approved and documented project expense", descHi: "स्वीकृत और दर्ज परियोजना व्यय में सहयोग", color: "bg-purple-50 border-purple-200 text-purple-800" },
+    { amount: 10000, desc: "A larger voluntary contribution towards approved priorities", descHi: "स्वीकृत प्राथमिकताओं के लिए बड़ा स्वैच्छिक योगदान", color: "bg-orange-50 border-orange-200 text-orange-800" },
   ];
 
   return (
