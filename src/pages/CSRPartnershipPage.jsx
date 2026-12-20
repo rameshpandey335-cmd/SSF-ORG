@@ -4,10 +4,18 @@ import CSRProposalForm from "../components/CSRProposalForm";
 import orgProfilePdf from "../assets/Swastik-Srijan-Profile-2026.pdf";
 
 const focusAreas = [
-  { icon: GraduationCap, title: "Education & digital learning", detail: "Foundational learning support, digital access, school-linked resources, reading and computer learning." },
-  { icon: HeartPulse, title: "Health & community well-being", detail: "Preventive health awareness, nutrition, community outreach and access-oriented initiatives." },
-  { icon: Users, title: "Women, youth & skills", detail: "Practical skills, digital and financial literacy, employability and women’s economic participation." },
-  { icon: Sprout, title: "Rural development & environment", detail: "Community-led local development, environmental awareness, water, sanitation and climate resilience." },
+  { icon: GraduationCap, title: "Education & knowledge", detail: "School education, adult and continuing education, literacy, digital learning, libraries, educational access, scholarships and learning resources." },
+  { icon: HeartPulse, title: "Medical relief & public health", detail: "Healthcare access, preventive and community health, health awareness, nutrition, sanitation, disability support and medical relief for people in need." },
+  { icon: Users, title: "Poverty relief & social protection", detail: "Relief of poverty, support for disadvantaged communities, essential needs, inclusion, rehabilitation and access to public welfare services." },
+  { icon: Sprout, title: "Environment, water & biodiversity", detail: "Environmental protection, water conservation, watershed development, forests, wildlife, biodiversity, climate resilience and sustainable practices." },
+  { icon: BookOpenCheck, title: "Women, children & family well-being", detail: "Women’s empowerment, child welfare, safety, nutrition, equal opportunity, family support and community-based development." },
+  { icon: Handshake, title: "Skills, livelihoods & employment", detail: "Vocational and life skills, entrepreneurship, employability, financial and digital literacy, livelihood development and economic participation." },
+  { icon: Building2, title: "Rural & urban community development", detail: "Village and urban-neighbourhood development, community infrastructure, access to essential services and participatory local development." },
+  { icon: HeartPulse, title: "Yoga, wellness & healthy living", detail: "Yoga, physical activity, mental well-being awareness and community programmes that promote healthy lifestyles." },
+  { icon: Sprout, title: "Agriculture & animal welfare", detail: "Sustainable agriculture, farmer and rural livelihood support, animal health awareness and allied community initiatives, subject to applicable objects and permissions." },
+  { icon: Users, title: "Youth, sports & civic awareness", detail: "Youth development, sports and recreation, responsible citizenship, public awareness, community participation and leadership." },
+  { icon: BookOpenCheck, title: "Disaster relief & humanitarian support", detail: "Relief, rehabilitation, preparedness and community support during natural or other disasters, subject to lawful approvals." },
+  { icon: FileText, title: "Research, innovation & public utility", detail: "Surveys, needs assessments, pilot models, documentation, public-interest research and other charitable objects of general public utility." },
 ];
 
 const proposalItems = [
@@ -50,12 +58,12 @@ export default function CSRPartnershipPage() {
           <div>
             <h1 className="max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl">CSR partnerships built on clear projects, evidence and accountability.</h1>
             <p className="mt-5 text-xl font-semibold text-white/90">कंपनियों के साथ मिलकर, मापने योग्य सामाजिक कार्य</p>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-white/80 md:text-lg">We invite CSR teams, corporate foundations, public-sector enterprises and institutional partners to understand our work, share their priorities and explore carefully designed community projects. Each proposal will be location-specific, costed, measurable and subject to due diligence and applicable law.</p>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-white/80 md:text-lg">We invite CSR teams, corporate foundations, public-sector enterprises and institutional partners across India to explore projects aligned with their CSR priorities and our registered charitable objects. Our work is not restricted to one theme or one state: project proposals may be developed for suitable locations anywhere in India, subject to need assessment, resources, local permissions, due diligence and applicable law.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#csr-enquiry" className="inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-6 py-3 font-bold text-[#17212b]">Discuss a CSR project <ArrowRight size={18}/></a>
               <a href="#proposal-pack" className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3 font-bold text-white">What a company receives <FileText size={18}/></a>
             </div>
-            <p className="mt-5 text-sm text-white/65">Based in Rewa, Madhya Pradesh · Foundation journey since 2013 · Registered society with All-India area of operation as recorded in its governing documents.</p>
+            <p className="mt-5 text-sm text-white/65">Headquartered in Rewa, Madhya Pradesh · Working scope across India · Foundation journey since 2013 · Projects may be considered in any Indian state, subject to project-specific feasibility, approvals and applicable law.</p>
           </div>
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm md:p-8">
             <p className="text-xs font-black uppercase tracking-[.2em] text-[#ffb347]">Our partnership commitment</p>
@@ -74,9 +82,23 @@ export default function CSRPartnershipPage() {
     </section>
 
     <section className="px-5 py-16 md:px-8 md:py-20">
-      <SectionTitle eyebrow="Where we can collaborate" title="CSR focus areas" text="Potential themes for project development. Final activities will be selected only after local need assessment, Schedule VII alignment, feasibility, permissions and the company’s CSR policy are reviewed."/>
+      <SectionTitle eyebrow="Our registered charitable objects in action" title="Broad objectives & areas of intervention" text="Our objects include relief of the poor, education, medical relief, yoga, preservation of the environment (including watersheds, forests and wildlife), and advancement of other objects of general public utility. The areas below illustrate the breadth of possible work; they are not a restrictive or exhaustive list. Every activity remains subject to our governing documents, applicable law, project feasibility and required approvals."/>
       <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {focusAreas.map(({icon:Icon,title,detail})=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><Icon size={30} className="text-[#2d6a4f]"/><h3 className="mt-4 text-lg font-extrabold text-[#002344]">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{detail}</p></article>)}
+      </div>
+    </section>
+
+    <section className="bg-[#EAF2EE] px-5 py-12 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p className="text-xs font-black uppercase tracking-[.2em] text-[#2d6a4f]">Pan-India project scope</p>
+          <h2 className="mt-2 font-serif text-3xl font-bold text-[#002344]">One mission. Projects across India.</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700">Swastik Srijan Foundation Samiti is not limited to Rewa or Madhya Pradesh. We can explore and develop project proposals in any Indian state or Union Territory where a suitable need, institutional/CSR alignment, resources, local coordination and required permissions are in place. The project location and scale will be agreed with the partner before implementation.</p>
+        </div>
+        <div className="rounded-2xl border border-[#2d6a4f]/20 bg-white px-6 py-5 text-center">
+          <p className="text-3xl font-black text-[#002344]">भारत</p>
+          <p className="mt-1 text-sm font-bold text-[#2d6a4f]">All-India project consideration</p>
+        </div>
       </div>
     </section>
 
