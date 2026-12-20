@@ -14,7 +14,6 @@ import AuthModal from "../components/AuthModal";
 import OptimizedImage from "../components/OptimizedImage";
 import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
-import pageHeader from "../assets/page-header.jpg";
 import logoImg from "../assets/new-logo.webp";
 import mediaPhoto1 from "../assets/footer-gallery-1.jpg";
 import mediaPhoto2 from "../assets/footer-gallery-2.jpg";
@@ -235,7 +234,7 @@ export default function Home() {
         
         {/* Visual Backdrops */}
         <div className="absolute inset-0 -z-20">
-          <OptimizedImage priority src={pageHeader} alt="Swastik Srijan Foundation community work" className="h-full w-full object-cover object-center" />
+          <OptimizedImage priority src={mediaPhoto1} alt="Swastik Srijan Foundation team and rural women during a community field activity" className="h-full w-full object-cover object-center" />
         </div>
         
         {/* Multi-layered Architectural Gradients */}
