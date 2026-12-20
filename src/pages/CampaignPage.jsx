@@ -283,6 +283,17 @@ export default function Campaign() {
                 <p className="text-sm text-[#52616D] leading-relaxed">
                   समाचार-कतरन से विद्यालय का नाम और कंप्यूटर-प्रिंटर सहयोग पुष्ट होता है। कतरन में प्रकाशन की सटीक तारीख स्पष्ट नहीं है, इसलिए यहाँ कोई निश्चित वर्ष नहीं दिया गया है। 98% या 95% परीक्षा-परिणाम का दावा इस कतरन से प्रमाणित नहीं होता, इसलिए उसे उपलब्धि के रूप में प्रकाशित नहीं किया जा रहा।
                 </p>
+                <figure className="mt-6 overflow-hidden rounded-2xl border border-[#DCE5EC] bg-[#F4F7FA]">
+                  <img
+                    src="/images/real/news_media_1.jpg"
+                    alt="शासकीय हाईस्कूल दादर को कंप्यूटर एवं प्रिंटर सहयोग से संबंधित पुरानी समाचार-कतरन"
+                    loading="lazy"
+                    className="w-full max-h-[520px] object-contain bg-white"
+                  />
+                  <figcaption className="px-4 py-3 text-xs leading-relaxed text-[#52616D]">
+                    अभिलेख में उपलब्ध समाचार-कतरन — शासकीय हाईस्कूल दादर को कंप्यूटर एवं प्रिंटर सहयोग।
+                  </figcaption>
+                </figure>
               </div>
               <div className="rounded-2xl bg-[#F4F7FA] border border-[#E1E9EF] p-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#176447] mb-3">Historical record</p>
