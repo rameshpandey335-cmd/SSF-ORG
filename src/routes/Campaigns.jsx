@@ -1,19 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import CampaignsPage from "../pages/CampaignsPage";
-import WorkEvidenceBanner from "../components/WorkEvidenceBanner";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-function CampaignsWithEvidence() {
-  return (
-    <div className="ssf-campaigns-safe">
-      <style>{`
-        .ssf-campaigns-safe div:has(> span.text-zinc-600.font-semibold.text-sm) { display: none !important; }
-      `}</style>
-      <WorkEvidenceBanner page="campaigns" />
-      <CampaignsPage />
-    </div>
-  );
-}
-
+// Keep the old URL working, but maintain one canonical Campaign page.
 export const Route = createFileRoute("/Campaigns")({
-  component: CampaignsWithEvidence,
+  beforeLoad: () => {
+    throw redirect({ to: "/Campaign" });
+  },
 });
