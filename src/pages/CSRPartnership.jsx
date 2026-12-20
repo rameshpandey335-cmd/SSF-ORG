@@ -29,7 +29,7 @@ export default function CSRPartnership() {
         {
             icon: <FaFileContract />,
             title: "Tax Exemption",
-            description: "The final 80G approval application was submitted in July 2026 and is pending confirmation. The earlier provisional approval covered AY 2024–25 through AY 2026–27. Confirm current eligibility before claiming any deduction; tax treatment depends on the approval in force and applicable law."
+            description: "A provisional 80G approval is on record and the final application remains under process. No tax benefit should be promised or assumed. Any deduction depends on a valid approval covering the contribution date and all applicable legal conditions; donors should confirm current eligibility before claiming."
         },
         {
             icon: <FaGlobeAsia />,
@@ -39,7 +39,7 @@ export default function CSRPartnership() {
         {
             icon: <FaHandshake />,
             title: "End-to-End Compliance",
-            description: "The Foundation maintains CSR-1 and 12AB registration records. Each proposed project and partnership remains subject to applicable law, due diligence and written agreement."
+            description: "CSR-1 registration is on record; however, CSR-1 alone does not establish eligibility to act as a CSR implementing agency. Companies must verify all applicable CSR Rules and statutory conditions, including required experience and approvals, before considering any funding arrangement."
         }
     ];
 
@@ -51,8 +51,8 @@ export default function CSRPartnership() {
         { label: "Registration Date", value: "30/12/2013" },
         { label: "Registered Office", value: CONTACT_INFO.address.fullRegistered },
         { label: "CSR-1 Registration", value: "Registered (document available for due diligence)" },
-        { label: "12AB Status", value: "Registered (as per current records)" },
-        { label: "80G Status", value: "Application submitted; final approval pending" },
+        { label: "12AB Status", value: "Provisional approval on record; final registration application under process" },
+        { label: "80G Status", value: "Provisional approval on record; final approval application under process. Confirm current validity before any tax claim." },
     ];
 
     return (
@@ -72,7 +72,7 @@ export default function CSRPartnership() {
                     <div className="text-center mb-20">
                         <h2 className="text-4xl font-serif font-bold text-[#12345A] mb-4">Why Partner with SSF?</h2>
                         <p className="text-xl text-zinc-600 max-w-2xl mx-auto">
-                            We offer a transparent, compliant, and impactful pathway for your CSR initiatives, ensuring maximum value for society and your brand.
+                            We welcome institutional introductions and exploratory partnership discussions. Any CSR proposal, funding or implementation arrangement will proceed only after eligibility, statutory approvals, project readiness and due diligence are verified.
                         </p>
                     </div>
 
@@ -129,8 +129,8 @@ export default function CSRPartnership() {
                                     <FaCheckCircle />
                                 </div>
                                 <div>
-                                    <h4 className="text-xl font-bold mb-1">CSR-1 Compliant</h4>
-                                    <p className="text-zinc-400 text-sm">CSR-1 registration is on record. The company and Foundation should complete applicable eligibility checks and due diligence for each proposed project before execution.</p>
+                                    <h4 className="text-xl font-bold mb-1">CSR-1 Registration on Record</h4>
+                                    <p className="text-zinc-400 text-sm">CSR-1 is on record but does not by itself establish eligibility to receive or implement CSR funds. Each company must verify all applicable statutory criteria, approvals, experience requirements and due diligence before considering a project.</p>
                                 </div>
                             </div>
                         </div>
