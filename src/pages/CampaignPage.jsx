@@ -621,13 +621,9 @@ export default function Campaign() {
       <section className="bg-[#12345A] text-white py-16 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-[#F7C66B] font-bold tracking-widest uppercase text-sm mb-3">Long-term vision · Exploratory</p>
-          <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-5">A future-ready learning campus</h2>
+          <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-5">A future-ready integrated residential school and learning campus</h2>
           <p className="text-[#EAF0F6] leading-relaxed max-w-4xl mx-auto">
-            The broader vision discussed for a future learning campus and an integrated school model remains a separate,
-            long-term concept. It may be explored in the future across learning spaces, library and digital learning,
-            science and computer facilities, sports, skills and community development. This is not an approved construction
-            project or a current fundraising appeal. Land, permissions, detailed project report, capital and operating
-            budgets, and a sustainable operating model must first be established.
+            The broader vision discussed for a full modern residential school (Integrated Residential School) and learning campus remains a separate, long-term exploratory concept. It may include learning spaces, residential facilities, a library, digital learning, science and computer facilities, sports, skills and community development. This is not an approved construction project or a current fundraising appeal. Land, permissions, a detailed project report, capital and operating budgets, child-safeguarding systems, staffing and a sustainable operating model must first be established.
           </p>
         </div>
       </section>
