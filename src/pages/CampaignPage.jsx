@@ -245,29 +245,66 @@ export default function Campaign() {
         </div>
       </section>
 
-      {/* Previous education support — founder-reported, evidence pending */}
-      <section id="previous-education-support" className="py-16 px-6 bg-white">
-        <div className="max-w-6xl mx-auto rounded-3xl border border-[#DCE5EC] bg-[#F8FAFC] p-7 md:p-10">
-          <div className="grid lg:grid-cols-[1fr_0.8fr] gap-8 items-center">
-            <div>
-              <p className="text-[#176447] font-bold tracking-widest uppercase text-xs mb-3">An earlier contribution · Education</p>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#12345A] mb-4">Digital learning support for a government school</h2>
-              <p className="text-[#40515E] leading-relaxed mb-4">
-                संस्था के संस्थापक द्वारा साझा की गई जानकारी के अनुसार, लगभग 2020–21 के दौरान Swastik Srijan Foundation ने एक शासकीय विद्यालय को कंप्यूटर और प्रिंटर उपलब्ध कराने में सहयोग किया था। उस समय विद्यालय के परीक्षा परिणाम लगभग 98% और 95% बताए गए थे।
+      {/* Founder's early community accountability work and earlier education contribution */}
+      <section id="community-accountability-history" className="py-16 px-6 bg-white">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="max-w-4xl mx-auto text-center">
+            <p className="text-[#176447] font-bold tracking-widest uppercase text-xs mb-3">Our roots · Dadar, Rewa · From 2013</p>
+            <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#12345A] mb-4">जागरूकता से जवाबदेही तक — समुदाय के साथ बदलाव की पहल</h2>
+            <p className="text-[#40515E] leading-relaxed">
+              Swastik Srijan Foundation की सामाजिक पहल की जड़ें दादर, रीवा में स्थानीय समस्याओं को देखकर और लोगों से सीधे संवाद करने के अनुभवों में हैं। संस्था के संस्थापक द्वारा साझा स्मृतियों के अनुसार, 2013 से उन्होंने शिक्षा और सार्वजनिक सेवाओं में समयपालन, जिम्मेदारी तथा नागरिकों के प्रति जवाबदेही के विषय पर बच्चों, अभिभावकों और संबंधित कर्मचारियों से बातचीत शुरू की।
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            <article className="rounded-3xl border border-[#DCE5EC] bg-[#F8FAFC] p-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#176447] mb-3">01 · शिक्षा के प्रति जागरूकता</p>
+              <h3 className="text-xl font-bold text-[#12345A] mb-3">बच्चों की पढ़ाई और विद्यालय में नियमितता</h3>
+              <p className="text-sm text-[#40515E] leading-relaxed">
+                संस्थापक के अनुसार, उस समय कुछ दिनों में शिक्षक देर से विद्यालय पहुँचते थे। कभी बच्चे घर लौट जाते थे और कभी दोपहर तक विद्यालय के आसपास समय बिताते रहते थे। उन्होंने बच्चों को अपनी पढ़ाई के प्रति सजग रहने के लिए प्रेरित किया और शिक्षकों से सम्मानपूर्वक आग्रह किया कि वे समय पर आएँ और बच्चों की पढ़ाई को प्राथमिकता दें। इस मुद्दे पर कभी-कभी तीखी बातचीत और असहमति भी हुई; संस्थापक के परिवार तक शिकायतें पहुँचीं। उनका कहना था कि उद्देश्य विरोध करना नहीं, बल्कि बच्चों के भविष्य और विद्यालय की जिम्मेदारी की बात करना था।
               </p>
-              <p className="text-sm text-[#52616D] leading-relaxed">
-                यह संस्था के पूर्व शिक्षा-सहयोग का प्रारंभिक विवरण है। विद्यालय का नाम, सटीक वर्ष, कक्षा/परीक्षा और परिणामों के दस्तावेज़ अभी सत्यापित किए जाने हैं। इसलिए इन परिणामों को उपकरण उपलब्ध कराने का प्रत्यक्ष प्रभाव या प्रमाणित उपलब्धि नहीं बताया जा रहा है।
+              <p className="text-sm text-[#52616D] leading-relaxed mt-3">
+                संस्थापक की स्मृति के अनुसार, 2013 से शुरू हुई बातचीत और जागरूकता के बाद 2014, 2015 और लगभग 2016 तक स्थिति में धीरे-धीरे सुधार दिखाई दिया। यह उनका व्यक्तिगत अनुभव है; इसे किसी आधिकारिक निरीक्षण या सरकारी आँकड़े के रूप में प्रस्तुत नहीं किया जा रहा।
               </p>
-            </div>
-            <div className="rounded-2xl bg-white border border-[#E1E9EF] p-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#176447] mb-3">What we are documenting</p>
-              <ul className="space-y-3 text-sm text-[#40515E]">
-                <li className="flex gap-2"><span className="font-bold text-[#176447]">01</span> विद्यालय का नाम और स्थान</li>
-                <li className="flex gap-2"><span className="font-bold text-[#176447]">02</span> कंप्यूटर एवं प्रिंटर सहयोग का वर्ष/प्रमाण</li>
-                <li className="flex gap-2"><span className="font-bold text-[#176447]">03</span> 98% और 95% परिणाम का आधिकारिक रिकॉर्ड</li>
-                <li className="flex gap-2"><span className="font-bold text-[#176447]">04</span> उपलब्ध फोटो, पत्र या विद्यालय की पुष्टि</li>
-              </ul>
-              <p className="mt-5 text-xs text-[#64748B]">Historical account shared by the Foundation's founder; verification in progress.</p>
+            </article>
+            <article className="rounded-3xl border border-[#DCE5EC] bg-[#F8FAFC] p-7">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#176447] mb-3">02 · सार्वजनिक पशु-चिकित्सा सेवा</p>
+              <h3 className="text-xl font-bold text-[#12345A] mb-3">पशु-चिकित्सा सेवाओं में समयपालन की बात</h3>
+              <p className="text-sm text-[#40515E] leading-relaxed">
+                संस्थापक ने दादर क्षेत्र में पशुओं के उपचार से जुड़ी सरकारी पशु-चिकित्सा सेवा की उपलब्धता और समयपालन को लेकर भी चिंता व्यक्त की। उनके अनुसार, कई बार संबंधित डॉक्टर या कर्मचारी निर्धारित समय पर उपलब्ध नहीं मिलते थे, जबकि पशुपालकों को सेवा की आवश्यकता होती थी। उन्होंने बातचीत की, समय और जिम्मेदारी के विषय को उठाया तथा परिस्थितियों का रिकॉर्ड रखने के लिए कुछ तस्वीरें भी लीं। इस पर कर्मचारियों की ओर से उनके परिवार तक शिकायतें पहुँचने की बात भी उन्होंने साझा की।
+              </p>
+              <p className="text-sm text-[#52616D] leading-relaxed mt-3">
+                उनका स्पष्ट आग्रह था कि सरकारी वेतन जनता के कर और सार्वजनिक धन से आता है, इसलिए जिस सेवा के लिए जिम्मेदारी दी गई है, वह ईमानदारी और समय पर उपलब्ध होनी चाहिए। इस विवरण को संस्थापक के अनुभव के रूप में रखा गया है; किसी कर्मचारी के विरुद्ध प्रमाणित अनुशासनात्मक निष्कर्ष के रूप में नहीं।
+              </p>
+            </article>
+          </div>
+          <div className="rounded-3xl bg-[#12345A] text-white p-7 md:p-9">
+            <p className="text-[#F7C66B] text-xs font-bold uppercase tracking-widest mb-3">The principle that continues</p>
+            <h3 className="text-2xl font-serif font-bold mb-3">विरोध नहीं — जिम्मेदारी, संवाद और जनहित</h3>
+            <p className="text-white/90 leading-relaxed">
+              इन शुरुआती अनुभवों ने संस्था की कार्य-दृष्टि को आकार दिया: बच्चों के अधिकार और शिक्षा के प्रति जागरूकता, सार्वजनिक सेवाओं के प्रति नागरिक संवाद, और सरकारी संसाधनों को जनता की अमानत मानते हुए जवाबदेही की अपेक्षा। आज भी हमारा प्रयास है कि समस्याओं को सम्मानजनक संवाद, स्थानीय सहभागिता, तथ्य-जाँच और रचनात्मक सहयोग के माध्यम से संबोधित किया जाए।
+            </p>
+          </div>
+          <div className="rounded-3xl border border-[#DCE5EC] bg-white p-7 md:p-9">
+            <div className="grid lg:grid-cols-[1fr_0.8fr] gap-8 items-center">
+              <div>
+                <p className="text-[#176447] font-bold tracking-widest uppercase text-xs mb-3">An earlier contribution · Education</p>
+                <h3 className="text-2xl font-serif font-bold text-[#12345A] mb-4">शासकीय हाईस्कूल दादर को कंप्यूटर एवं प्रिंटर सहयोग</h3>
+                <p className="text-[#40515E] leading-relaxed mb-3">
+                  उपलब्ध पुराने समाचार-कतरन के अनुसार, Swastik Srijan Foundation ने जिला रीवा के शासकीय हाईस्कूल दादर को एक कंप्यूटर सेट और प्रिंटर भेंट किया था। समाचार में यह सहयोग गाँव दादर के स्वर्गीय रामप्रताप पाण्डेय और स्वर्गीय सत्यनारायण पाण्डेय की स्मृति में दिए जाने का उल्लेख करता है। समाचार में संस्था के अध्यक्ष Ramesh Pandey का भी उल्लेख है।
+                </p>
+                <p className="text-sm text-[#52616D] leading-relaxed">
+                  समाचार-कतरन से विद्यालय का नाम और कंप्यूटर-प्रिंटर सहयोग पुष्ट होता है। कतरन में प्रकाशन की सटीक तारीख स्पष्ट नहीं है, इसलिए यहाँ कोई निश्चित वर्ष नहीं दिया गया है। 98% या 95% परीक्षा-परिणाम का दावा इस कतरन से प्रमाणित नहीं होता, इसलिए उसे उपलब्धि के रूप में प्रकाशित नहीं किया जा रहा।
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[#F4F7FA] border border-[#E1E9EF] p-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#176447] mb-3">Historical record</p>
+                <ul className="space-y-3 text-sm text-[#40515E]">
+                  <li><strong className="text-[#12345A]">विद्यालय:</strong> शासकीय हाईस्कूल दादर, रीवा</li>
+                  <li><strong className="text-[#12345A]">सहयोग:</strong> एक कंप्यूटर सेट और प्रिंटर</li>
+                  <li><strong className="text-[#12345A]">समर्पण:</strong> स्व. रामप्रताप पाण्डेय एवं स्व. सत्यनारायण पाण्डेय की स्मृति में</li>
+                  <li><strong className="text-[#12345A]">स्रोत:</strong> संस्था के अभिलेख में उपलब्ध पुरानी समाचार-कतरन</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
