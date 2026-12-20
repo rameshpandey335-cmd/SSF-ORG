@@ -49,7 +49,7 @@ const pages = {
   '/JoinUs': ['Join SSF | Create Your Swastik Srijan Foundation Account', 'Create your account as a Member, Volunteer, Leadership member, Intern, Donor or Partner of Swastik Srijan Foundation and get your digital ID card and certificates.', '/images/join-ssf-share.png'],
   '/Volunteer': ['Volunteer With Us | Swastik Srijan Foundation', 'Become a volunteer and contribute your time and skills to create meaningful social change.', '/images/volunteers.png'],
   '/Internship': ['Internship Programs | Swastik Srijan Foundation', 'Gain hands-on experience while contributing to meaningful social impact work.', '/images/ssf-youth-career.png'],
-  '/NGO-in-Rewa': ['NGO in Rewa, Madhya Pradesh | Swastik Srijan Foundation', 'NGO in Rewa, Madhya Pradesh: registered society since 2013 (Reg. No. 05/22/03/11448/13). Education, health, skills, women and child development, environment.', '/images/real/community-team-group.jpg'],
+  '/NGO-in-Rewa': ['NGO in Rewa, Madhya Pradesh | Swastik Srijan Foundation', 'NGO in Rewa, Madhya Pradesh: registered society since 2013 (Reg. No. 05/22/03/11448/13). Education, health, skills, women and child development, environment.', '/images/real/foundation_banner.jpg'],
   '/NGO-in-Madhya-Pradesh': ['NGO in Madhya Pradesh | Swastik Srijan Foundation', 'NGO working across Madhya Pradesh: Rewa, Satna, Sidhi, Singrauli, Maihar and Mauganj. Registered society with CSR-1 and 12AB. How a district project starts.', '/images/real/foundation_banner.jpg'],
   '/Donate-NGO-Madhya-Pradesh': ['Donate to an NGO in Madhya Pradesh | Swastik Srijan Foundation', 'Donate to a registered NGO in Madhya Pradesh (Reg. No. 05/22/03/11448/13). 12AB, CSR-1 and Darpan in place. Receipt issued for every donation.', '/images/uploads/donate-hero.jpg'],
   '/financial-literacy/register': ['Financial Literacy Training Registration | SSF', 'Register for financial literacy training: budgeting, savings, digital payments, safe borrowing and complaint remedies for families and self-help groups.', '/images/real/community-education-meeting.jpg'],
@@ -58,7 +58,7 @@ const pages = {
   '/Donor': ['Become a Donor | Swastik Srijan Foundation', 'Support transparent giving and help strengthen education, health and community development initiatives.', '/images/real/direct-relief-women.jpg'],
   '/CSRPartnership': ['CSR Partnership | Corporate Social Responsibility', 'Partner with Swastik Srijan Foundation for meaningful CSR initiatives and sustainable community impact.', '/images/csr-hero.png'],
   '/PartnerWithUs': ['Partner With Us | Swastik Srijan Foundation', 'Explore partnership opportunities for institutions, NGOs, healthcare organizations, companies and community initiatives.', '/images/uploads/csr-unity.jpg'],
-  '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Office: Ward No. 1, Dadar Rahaj, Huzur, Rewa 486446. Mon to Sat, 10 AM to 6 PM.', '/images/real/community-team-group.jpg'],
+  '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Office: Ward No. 1, Dadar Rahaj, Huzur, Rewa 486446. Mon to Sat, 10 AM to 6 PM.', '/images/real/foundation_banner.jpg'],
   '/Blog': ['Blog & Impact Stories | Swastik Srijan Foundation', 'Read real stories about education, health, community support, volunteering and social impact across India.', '/images/hero-main.jpg'],
   '/Blog/awareness': ['Awareness / जागरूकता | SSF Knowledge & Awareness', 'Practical public-interest awareness, responsible information sharing and everyday civic learning from SSF.', '/images/real/awareness-poster-viewing.jpg'],
   '/Blog/education-and-skill': ['Education & Skill (शिक्षा और कौशल) | SSF Blog', 'Learning, English, communication, digital skills and practical career development resources.', '/images/uploads/learning-hub-1.jpg'],
@@ -263,8 +263,8 @@ const campaignShareCards = [
   { slug: 'environment', photo: '/images/tree-planting-1.jpg', hindi: 'पर्यावरण संरक्षण', english: 'Environment', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
   { slug: 'child-development', photo: '/images/real/children-gathering.jpg', hindi: 'बाल एवं सामुदायिक कल्याण', english: 'Child & Community Welfare', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
   { slug: 'direct-assistance', photo: '/images/real/direct-aid-mask.jpg', hindi: 'प्रत्यक्ष सहायता', english: 'Direct Assistance', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
-  { slug: 'public-support', photo: '/images/real/community-team-group.jpg', hindi: 'सार्वजनिक सहयोग', english: 'Public Support', kicker: 'DOMESTIC COMMUNITY SUPPORT' },
-  { slug: 'monthly-giving', photo: '/images/real/community-team-group.jpg', hindi: 'मासिक सहयोग समूह', english: 'SSF Monthly Giving Circle', kicker: 'VOLUNTARY MONTHLY SUPPORT' },
+  { slug: 'public-support', photo: '/images/real/foundation_banner.jpg', hindi: 'सार्वजनिक सहयोग', english: 'Public Support', kicker: 'DOMESTIC COMMUNITY SUPPORT' },
+  { slug: 'monthly-giving', photo: '/images/real/foundation_banner.jpg', hindi: 'मासिक सहयोग समूह', english: 'SSF Monthly Giving Circle', kicker: 'VOLUNTARY MONTHLY SUPPORT' },
   { slug: 'csr-partnership', photo: '/images/real/foundation_banner.jpg', hindi: 'संस्थागत साझेदारी संवाद', english: 'CSR & Institutional Discussion', kicker: 'INSTITUTIONAL INTRODUCTION' },
 ];
 for (const card of campaignShareCards) {
