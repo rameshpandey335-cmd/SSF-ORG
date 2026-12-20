@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Building2, FileText, ClipboardCheck, GraduationCap, HeartPulse, Users, Sprout, ShieldCheck, IndianRupee, CalendarDays, Target, BookOpenCheck, Handshake, Mail, Phone, Download, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ArrowRight, Building2, FileText, GraduationCap, HeartPulse, Users, Sprout, BookOpenCheck, Handshake, Mail, Phone, Download, CheckCircle2, AlertTriangle } from "lucide-react";
 import CSRProposalForm from "../components/CSRProposalForm";
+import orgProfilePdf from "../assets/Swastik-Srijan-Profile-2026.pdf";
 
 const focusAreas = [
   { icon: GraduationCap, title: "Education & digital learning", detail: "Foundational learning support, digital access, school-linked resources, reading and computer learning." },
@@ -31,10 +32,10 @@ const process = [
   "Progress, utilisation and outcomes are documented and reported against the agreed plan.",
 ];
 
-function SectionTitle({ eyebrow, title, text }) {
+function SectionTitle({ eyebrow, title, text, dark = false }) {
   return <div className="mx-auto mb-10 max-w-3xl text-center">
     <p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">{eyebrow}</p>
-    <h2 className="mt-3 font-serif text-3xl font-bold text-[#002344] md:text-4xl">{title}</h2>
+    <h2 className={"mt-3 font-serif text-3xl font-bold md:text-4xl " + (dark ? "text-white" : "text-[#002344]")}>{title}</h2>
     {text && <p className="mt-4 text-base leading-7 text-slate-600">{text}</p>}
   </div>;
 }
@@ -110,7 +111,7 @@ export default function CSRPartnershipPage() {
 
     <section className="bg-[#002344] px-5 py-16 text-white md:px-8 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <SectionTitle eyebrow="Project governance" title="From first discussion to final utilisation report" text="A documented process helps the company assess the proposal and track delivery. No activity or fund utilisation begins before the required approvals and written arrangements."/>
+        <SectionTitle dark eyebrow="Project governance" title="From first discussion to final utilisation report" text="A documented process helps the company assess the proposal and track delivery. No activity or fund utilisation begins before the required approvals and written arrangements."/>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((p,i)=><div key={i} className="rounded-2xl border border-white/15 bg-white/5 p-5"><span className="text-sm font-black text-[#ffb347]">STEP {i+1}</span><p className="mt-3 text-sm leading-6 text-white/85">{p}</p></div>)}
         </div>
@@ -124,7 +125,7 @@ export default function CSRPartnershipPage() {
           <h2 className="mt-3 font-serif text-3xl font-bold text-[#002344]">Documents and current status</h2>
           <p className="mt-4 text-sm leading-7 text-slate-600">The Foundation can share its organisation profile and available statutory/financial records for review. Sensitive documents will be shared securely with an authorised company representative as part of due diligence.</p>
           <div className="mt-6 space-y-3">
-            <a className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" href="/assets/Swastik-Srijan-Profile-2026.pdf" target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>Organisation profile (2026)</span><Download size={18}/></a>
+            <a className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" href={orgProfilePdf} target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>Organisation profile (2026)</span><Download size={18}/></a>
             <a className="flex items-center justify-between rounded-xl border border-slate-200 p-4 font-bold text-[#002344] hover:bg-slate-50" href="/audit-reports/fy-2025-26/SSF-Audit-Report_FY-2025-2026.pdf" target="_blank" rel="noreferrer"><span className="flex items-center gap-3"><FileText className="text-[#2d6a4f]"/>FY 2025–26 audit report</span><Download size={18}/></a>
           </div>
           <ul className="mt-6 space-y-3 text-sm leading-6 text-slate-700">
