@@ -25,7 +25,7 @@ export const CONTACT_INFO = {
     address: {
         operational: "Pune, Maharashtra, India",
         registered: "Rewa, Madhya Pradesh, India",
-        fullRegistered: "Ward No. 1, Dadar Rahaj, Huzur, District Rewa, Madhya Pradesh – 486446, India",
+        fullRegistered: "Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh – 486446, India",
     },
 
     // Socials & Direct Links
