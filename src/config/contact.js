@@ -38,7 +38,7 @@ export const CONTACT_INFO = {
         instagram: "https://www.instagram.com/swastiksrijan/",
         facebook: "https://www.facebook.com/swastiksrijanfoundationofficial",
         linkedin: "https://www.linkedin.com/company/swastiksrijan/",
-        twitter: "https://x.com/swastik_srijan",
+        twitter: "https://x.com/SSF_India2013",
         telegram: "https://t.me/swastiksrijan_official",
         youtube: "https://www.youtube.com/@SwastikSrijanOfficial",
     },
