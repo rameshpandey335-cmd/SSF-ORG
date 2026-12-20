@@ -1,7 +1,7 @@
 import { FaHandHoldingHeart, FaFileContract, FaUniversity, FaCheckCircle, FaRupeeSign, FaQrcode, FaShieldAlt, FaQuestionCircle, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import qrCode from "../assets/paytm-upi-scanner.jpg";
+import DonationCTA from "../components/DonationCTA";
 import heroInvestImage from "/images/real/scholarship_distribution.jpg";
 import { BRAND } from "../data/brandAssets";
 import { CONTACT_INFO } from "../config/contact";
@@ -93,6 +93,7 @@ export default function DonateAndSupport() {
               </div>
               <p className="font-semibold opacity-80">{tier.desc}</p>
               <p className="text-xs font-hindi mt-1 opacity-60">{tier.descHi}</p>
+              <a href={`https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view?amount=${tier.amount}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[#176447] px-4 py-3 text-sm font-extrabold text-white hover:bg-[#12345A] transition">Donate ₹{tier.amount.toLocaleString("en-IN")} <span className="ml-2">→</span></a>
             </motion.div>
           ))}
         </div>
@@ -120,43 +121,12 @@ export default function DonateAndSupport() {
                 <p className="text-zinc-200 mb-8 text-lg">
                   Continue only if the hosted checkout displays the correct beneficiary name and the payment purpose is clear. Available payment methods are shown by the provider at checkout.
                 </p>
-                <a
-                  href="https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block w-full bg-white text-[#12345A] font-black text-xl py-4 rounded-xl text-center hover:bg-zinc-200 transition-colors shadow-lg"
-                >
-                  DONATE NOW
-                </a>
-                <a
-  href="https://zohopy.in/sKbCa"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="inline-block w-full mt-4 bg-green-600 text-white font-black text-xl py-4 rounded-xl text-center hover:bg-green-700 transition-colors shadow-lg"
->
-  DONATE VIA ZOHO
-</a>
+                <DonationCTA title="Choose an amount that feels right" />
                 <p className="text-center text-xs text-zinc-300 mt-4 flex items-center justify-center gap-1">
                   <FaShieldAlt /> Third-party hosted checkout — verify beneficiary details before paying
                 </p>
               </div>
-               {/* QR Code Card */}
-              <div className="bg-white border-2 border-zinc-100 p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center gap-8">
-                <div className="w-48 h-48 bg-white p-2 border-2 border-black rounded-xl shrink-0">
-                  <img src={qrCode} alt="SSF Donation QR Code" className="w-full h-full object-contain" />
-                </div>
-                <div className="text-center md:text-left">
-                  <h4 className="text-2xl font-bold text-zinc-900 mb-2 flex items-center justify-center md:justify-start gap-2">
-                    <FaQrcode className="text-[#12345A]" /> Scan to Donate | स्कैन करें
-                  </h4>
-                  <p className="text-zinc-600 mb-4">
-                    Scan using your UPI app. Before approving, verify that the payee name shown in the app matches Swastik Srijan Foundation Samiti.
-                  </p>
-                  <div className="inline-block px-4 py-2 bg-zinc-100 rounded-lg text-sm font-mono text-zinc-500">
-                    Verify the payee name in your UPI app before approving any payment.
-                  </div>
-                </div>
-              </div>
+
 
             </div>
 
