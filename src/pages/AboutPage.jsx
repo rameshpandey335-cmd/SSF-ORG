@@ -96,22 +96,28 @@ const principles = [
 
 const journey = [
   {
-    years: "2013–2017",
-    title: "Laying the foundation",
+    years: "2013 · Early community awareness",
+    title: "Education and public-service accountability",
     description:
-      "Building the foundation, community relationships and early social initiatives.",
+      "The Founder recalls speaking up in Dadar about school punctuality, regular teaching and children's right to learn. He also began dialogue about the availability of government veterinary services. These were community-level awareness efforts, not a formal monitoring programme.",
   },
   {
-    years: "2018–2024",
-    title: "Learning through service",
+    years: "2014–approximately 2016",
+    title: "Dialogue, persistence and gradual change",
     description:
-      "Continuing social initiatives, learning activities and community-focused work.",
+      "The Founder recalls continuing conversations with teachers and public-service staff despite difficult exchanges. He observed gradual improvement over time. This account is presented as a first-person recollection, not as an official attendance or departmental record.",
+  },
+  {
+    years: "An earlier education contribution",
+    title: "Learning support at Shaskiya High School Dadar",
+    description:
+      "An archived newspaper clipping records that SSF presented one computer set with a printer to Shaskiya High School Dadar, Rewa, in memory of late Rampratap Pandey and late Satyanarayan Pandey. The clipping's publication date is not legible.",
   },
   {
     years: "2025–2026",
-    title: "Strengthening participation",
+    title: "Building wider participation",
     description:
-      "Developing digital outreach, awareness and opportunities for wider participation.",
+      "Strengthening digital outreach, community engagement and the preparation of practical, evidence-led initiatives—while keeping local needs, permissions, transparency and measurable outcomes at the centre.",
   },
 ];
 
@@ -399,12 +405,13 @@ export default function AboutPage() {
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">Our Journey</p>
             <h2 className="mt-3 text-3xl font-black tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">A journey of service since 2013</h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#64727D] sm:text-lg">
-              From our establishment in December 2013 to continued community work
-              and digital outreach, SSF has evolved through learning, participation
-              and service.
+              From early community-level efforts to encourage education and accountability,
+              to practical learning support and wider participation, our journey has
+              been shaped by dialogue, responsibility and service. The early accounts
+              below include the Founder’s recollections and an archived newspaper record.
             </p>
           </div>
-          <div className="relative mt-12 grid gap-5 md:grid-cols-3">
+          <div className="relative mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-[#E6530E]/30 via-[#F7A814] to-[#176447]/30 md:block" aria-hidden="true" />
             {journey.map((item, index) => (
               <motion.div
