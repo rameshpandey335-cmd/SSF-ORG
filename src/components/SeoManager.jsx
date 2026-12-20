@@ -72,7 +72,7 @@ const SeoManager = () => {
 
     const pathname = location.pathname;
     const isPrivate = [
-      '/admin', '/Admin', '/UserPortal', '/MemberDashboard', '/ims',
+      '/admin', '/Admin', '/AdminPortal', '/AdminFundingOutreach', '/UserPortal', '/MemberDashboard', '/ims',
       '/MembershipHardcopy', '/VolunteerHardcopy', '/reset-password', '/verify',
     ].some((prefix) => pathname.toLowerCase().startsWith(prefix.toLowerCase()));
     const meta = seoData[pathname] || { title: 'Swastik Srijan Foundation | Social Impact Organization', description: 'Swastik Srijan Foundation - Working for education, health, livelihood, and community development across India.', keywords: 'NGO, social work, community development, India' };
