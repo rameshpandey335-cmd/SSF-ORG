@@ -1,7 +1,8 @@
 # SSF Dadar Education Pilot — Field Readiness Kit
 
 **Project:** Education for Every Child — Learning Without Barriers  
-**Lead area:** Gram Dadar, Post Rahat, District Rewa, Madhya Pradesh 486446  
+**Lead area:** Dadar Gram Panchayat, Dadar village, Post Rahat BO, Rewa district, Madhya Pradesh 486446  
+**Administrative identification to use:** Dadar village (Census/LGD village code 467133), Huzur tehsil, Rewa development block, Dadar Gram Panchayat (LGD GP code 147244). Dadar GP listing identifies two villages: Dadar and Pathargadhi. Postal delivery is through Rahat BO / PIN 486446; postal office geography must not be confused with tehsil or Gram Panchayat boundaries.  
 **Organisation:** Swastik Srijan Foundation Samiti (public name: Swastik Srijan Foundation)  
 **Status:** Local assessment and permission preparation only. No school has yet been confirmed as a partner; no beneficiary count, project budget, or fundraising target is approved.
 
@@ -11,16 +12,19 @@ Begin with a small, evidence-led education pilot in Dadar and nearby habitations
 
 The pilot is one project within SSF's wider social-development mission. It does not narrow the Foundation's other areas of work.
 
-## 2. Initial school visit shortlist — verify locally
+## 2. School records found for the correct Dadar village — verify before visits
 
-Public directories identify these possible institutions in the Dadar–Rahat area. Listings can be outdated or inconsistent; the SSF team must confirm each school's current name, management, UDISE code, operational status, head teacher and address with the school and Block/District Education Office before treating it as a project site.
+A village-level directory page for **Dadar village, Huzur tehsil, Rewa district, PIN 486446** lists these Department of Education institutions as operational. These are the strongest preliminary leads found for this Dadar—not the similarly named Dadar entries in other tehsils/districts:
 
-1. Shaskiya Purv Madhyamik Vidyalaya Dadar, Post Rahat.
-2. Shaskiya High School Dadar.
-3. Government Higher Secondary School Rahat.
-4. Additional primary schools/tolas in Dadar may be considered after the local school register is checked.
+1. **GOV HS DADAR** — listed as upper-primary/secondary level, co-educational, Department of Education.
+2. **PS AWAS YOJANA DADAR** — listed as primary, co-educational, Department of Education.
+3. **PS DADAR PANDEY TOLA** — listed as primary, co-educational, Department of Education.
 
-A public directory lists multiple school entries in Dadar, including some marked closed. Do not assume all listed schools are operating. Do not publish school partnership claims until written permission is received.
+The same page also lists **MS DADAR, DADAR, HANUMANA**. Because its locality field says Hanumana, do not assume it belongs to this Dadar Gram Panchayat; exclude it from the first-site list unless the Block Education Office confirms it.
+
+A separate public map listing identifies **Shaskiya Purv Madhyamik Vidyalaya Dadar** and **Shaskiya High School Dadar**, but these names may overlap with the directory's school records or be map aliases. Do not count them as additional campuses until their UDISE+ codes and physical locations are checked.
+
+**Verification required:** Visit Dadar Gram Panchayat / contact the Rewa Block Education Office and use UDISE+ “Know Your School” to confirm the exact official school name, UDISE code, management, classes, operational status, head teacher and address. Do not claim a school partnership or publish enrolment figures from third-party directories.
 
 ## 3. First field visit sequence
 
@@ -58,7 +62,7 @@ Use voluntary parent/guardian discussions. Explain the purpose, how information 
 **To,**  
 The Head Teacher / Principal  
 [Name of Government School]  
-Dadar / Rahat, District Rewa, Madhya Pradesh
+Dadar village, Dadar Gram Panchayat, Huzur tehsil, Rewa district, Madhya Pradesh
 
 **Subject: Request for permission to conduct a preliminary education-needs assessment**
 
