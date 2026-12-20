@@ -279,7 +279,10 @@ export default function Campaign() {
                 <div className="p-6 flex-grow">
                   <h3 className="text-lg font-bold text-[#12345A] mb-3">{area.title}</h3>
                   <p className="text-sm text-[#52616D] leading-relaxed">{area.description}</p>
-                <CampaignShare title={area.title} description={area.description} slug={area.shareSlug} />
+                  <Link to="/DonateAndSupport" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#176447] hover:text-[#12345A]">
+                    Explore domestic support <FaArrowRight />
+                  </Link>
+                  <CampaignShare title={area.title} description={area.description} slug={area.shareSlug} />
                 </div>
               </motion.article>
             ))}
