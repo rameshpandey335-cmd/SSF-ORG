@@ -213,8 +213,14 @@ function buildHtml(route, [title, description, image, redirectTarget]) {
     html = html.replace(/<link rel="image_src"[^>]*>\s*/i, "");
   }
   html = html.replace(/<meta property="og:site_name"[^>]*>/i, '<meta property="og:site_name" content="Swastik Srijan Foundation Samiti" />');
-  if (redirectTarget) html = html.replace('</head>', `<meta http-equiv="refresh" content="0;url=${redirectTarget}" /></head>`);
-  else html = html.replace('</head>', `${structuredData(route, title, description, absoluteImage)}</head>`);
+  if (redirectTarget) {
+    html = html.replace('</head>', `<meta http-equiv="refresh" content="0;url=${redirectTarget}" /></head>`);
+    // These URLs exist to provide social previews, then send people to the
+    // canonical campaign anchor. Do not boot the SPA on this redirect-only URL.
+    html = html.replace(/<script[^>]*type="module"[^>]*><\\/script>\\s*/gi, '');
+  } else {
+    html = html.replace('</head>', `${structuredData(route, title, description, absoluteImage)}</head>`);
+  }
 
   return html;
 }
