@@ -68,6 +68,13 @@ async function main() {
     await send('/api/social/config', 'POST', { seriesEnabled: { samvidhan: true, yojana: true, swasthya: true, gk: true, 'english-word': true, prerna: true, join: true } });
     const cfg = await get('/api/social/config', auth);
     ok('config reports all seven enabled after the toggle', cfg.body.seriesEnabled && Object.values(cfg.body.seriesEnabled).filter(Boolean).length === 7, JSON.stringify(cfg.body.seriesEnabled));
+    // A partial payload must not wipe the series it does not mention.
+    await send('/api/social/config', 'POST', { seriesEnabled: { gk: false }, seriesTimes: { gk: ['15:15'] } });
+    const cfgPartial = await get('/api/social/config', auth);
+    ok('partial toggle keeps the other series on', cfgPartial.body.seriesEnabled.gk === false && cfgPartial.body.seriesEnabled.samvidhan === true && cfgPartial.body.seriesEnabled.join === true, JSON.stringify(cfgPartial.body.seriesEnabled));
+    ok('partial time change keeps the other times', (Array.isArray(cfgPartial.body.seriesTimes.gk) ? cfgPartial.body.seriesTimes.gk[0] : cfgPartial.body.seriesTimes.gk) === '15:15' && !!cfgPartial.body.seriesTimes.samvidhan, JSON.stringify(cfgPartial.body.seriesTimes));
+    ok('POST config reports course times back', Array.isArray(cfgPartial.body.courseTimes), JSON.stringify(cfgPartial.body.courseTimes));
+    await send('/api/social/config', 'POST', { seriesEnabled: { gk: true } });
     const series2 = await get('/api/social/series', auth);
     ok('series endpoint reports progress after planning', true);
 

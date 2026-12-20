@@ -276,12 +276,13 @@ router.post('/social/config', requireAuth, wrap(async (req, r) => {
         clean[k] = String(v);
       }
     }
-    await setConfig('seriesTimes', clean);
+    await setConfig('seriesTimes', { ...(await seriesTimes()), ...clean });
   }
   if (senabled && typeof senabled === 'object') {
     const clean = {};
     for (const [k, v] of Object.entries(senabled)) clean[k] = v !== false && v !== 0;
-    await setConfig('seriesEnabled', clean);
+    // Merge, so a payload naming one series cannot silently disable the rest.
+    await setConfig('seriesEnabled', { ...(await seriesEnabled()), ...clean });
   }
   if (typeof membersTime === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(membersTime)) await setConfig('membersTime', membersTime);
   if (typeof membersEnabled === 'boolean') await setConfig('members_enabled', membersEnabled);
@@ -289,7 +290,7 @@ router.post('/social/config', requireAuth, wrap(async (req, r) => {
     try { new Intl.DateTimeFormat('en-GB', { timeZone: String(tz) }).format(new Date()); } catch { return r.status(400).json({ ok: false, message: 'Invalid IANA timezone.' }); }
     await setConfig('timezone', String(tz));
   }
-  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, timezone: await getConfig('timezone', DEFAULT_TZ), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false });
+  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, timezone: await getConfig('timezone', DEFAULT_TZ), courseTimes: await getConfig('courseTimes', COURSE_TIMES), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false });
 }));
 
 // Daily awareness series: what each stream is, how far it has run, and its time.
