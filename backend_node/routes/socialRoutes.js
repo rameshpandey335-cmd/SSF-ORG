@@ -155,6 +155,10 @@ async function dashboard() {
   for (const p of all.slice(0, 14)) if (p.topicKey) topicCounts[p.topicKey] = (topicCounts[p.topicKey] || 0) + 1;
   const repeats = Object.entries(topicCounts).filter(([, n]) => n > 1).map(([k, n]) => ({ topicKey: k, count: n }));
 
+  const courseTimesCfg = await getConfig('courseTimes', COURSE_TIMES);
+  const courseSlots = Array.isArray(courseTimesCfg) ? courseTimesCfg.length : 0;
+  const membersOn = (await getConfig('members_enabled', true)) !== false;
+
   const failedPosts = all.filter((p) => p.status === 'failed' || p.status === 'partial').slice(0, 10).map((row) => {
     const p = postView(row);
     return { ...p, failures: (p.results || []).filter((x) => !x.ok) };
@@ -164,7 +168,7 @@ async function dashboard() {
     times, autoApprove, postSeq: seq, timezone: tz,
     today, todayLocalTime: local.hhmm, nextScheduledAt: nextAt, dailyTime,
     channels: startupChannels,
-    scheduledPerDay: (dailyAwareness === false ? 0 : 1) + (COURSE_TIMES || []).length + seriesSlotsPerDay(seriesOn),
+    scheduledPerDay: (dailyAwareness === false ? 0 : 1) + courseSlots + seriesSlotsPerDay(seriesOn) + (membersOn ? 1 : 0),
     dailyAwareness: dailyAwareness !== false,
     stats: { total: all.length, published, partial, draft, failed },
     heartbeat,
@@ -246,10 +250,12 @@ router.get('/social/config', requireAuth, wrap(async (_req, r) => r.json({
   courseTimes: await getConfig('courseTimes', COURSE_TIMES),
   seriesTimes: await seriesTimes(),
   seriesEnabled: await seriesEnabled(),
+  membersTime: await getConfig('membersTime', '10:00'),
+  membersEnabled: (await getConfig('members_enabled', true)) !== false,
 })));
 
 router.post('/social/config', requireAuth, wrap(async (req, r) => {
-  const { dailyTime, times, autoApprove, timezone: tz, dailyAwareness, courseTimes, seriesTimes: stimes, seriesEnabled: senabled } = req.body || {};
+  const { dailyTime, times, autoApprove, timezone: tz, dailyAwareness, courseTimes, seriesTimes: stimes, seriesEnabled: senabled, membersTime, membersEnabled } = req.body || {};
   if (dailyTime) await setConfig('dailyTime', String(dailyTime));
   if (times) await setConfig('times', times);
   if (typeof autoApprove === 'boolean') await setConfig('auto_approve', autoApprove);
@@ -277,11 +283,13 @@ router.post('/social/config', requireAuth, wrap(async (req, r) => {
     for (const [k, v] of Object.entries(senabled)) clean[k] = v !== false && v !== 0;
     await setConfig('seriesEnabled', clean);
   }
+  if (typeof membersTime === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(membersTime)) await setConfig('membersTime', membersTime);
+  if (typeof membersEnabled === 'boolean') await setConfig('members_enabled', membersEnabled);
   if (tz) {
     try { new Intl.DateTimeFormat('en-GB', { timeZone: String(tz) }).format(new Date()); } catch { return r.status(400).json({ ok: false, message: 'Invalid IANA timezone.' }); }
     await setConfig('timezone', String(tz));
   }
-  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, timezone: await getConfig('timezone', DEFAULT_TZ), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled() });
+  r.json({ ok: true, dailyTime: (await getConfig('dailyTime', null)) || '08:00', autoApprove: await getConfig('auto_approve'), dailyAwareness: (await getConfig('daily_awareness', true)) !== false, timezone: await getConfig('timezone', DEFAULT_TZ), seriesTimes: await seriesTimes(), seriesEnabled: await seriesEnabled(), membersTime: await getConfig('membersTime', '10:00'), membersEnabled: (await getConfig('members_enabled', true)) !== false });
 }));
 
 // Daily awareness series: what each stream is, how far it has run, and its time.

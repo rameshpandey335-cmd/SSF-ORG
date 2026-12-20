@@ -5,6 +5,7 @@
 //   node backend_node/tests/social.test.js
 process.env.NODE_ENV = 'test';
 
+const fs = require('fs');
 const path = require('path');
 const { newDb } = require('pg-mem');
 
@@ -359,6 +360,40 @@ async function main() {
   ok('disabled series is skipped', !sp3.some((p) => p.data.seriesKey === 'gk'), `keys=${sp3.map((p) => p.data.seriesKey)}`);
   ok('other series still run', sp3.length === 7, `got=${sp3.length}`);
   await publisher.setConfig('seriesEnabled', {});
+
+  console.log('\nDaily membership post:');
+  {
+    const { planMembersPost, ANGLES, IMAGES } = require('../services/social/members');
+    await SocialPost.destroy({ where: { kind: 'members' } });
+    const mday = new Date(2026, 10, 2);
+    const m1 = await planMembersPost(mday);
+    ok('creates exactly one membership post a day', m1.length === 1, `got=${m1.length}`);
+    const mp = m1[0];
+    ok('kind and slot are members', mp.kind === 'members' && mp.slot === 'members');
+    ok('both languages carry the real Members link', mp.bodyEn.includes('https://swastiksrijan.org/Members') && mp.bodyHi.includes('https://swastiksrijan.org/Members'));
+    ok('membership contribution figures come from the site', (() => {
+      const all = ANGLES.map((a) => [...a.pointsEn, ...a.pointsHi].join(' ')).join(' ');
+      return /₹1,200/.test(all) && /₹8,000/.test(all) && /₹10,000/.test(all);
+    })());
+    ok('post is a draft waiting for its slot', mp.status === 'draft');
+    ok('hashtags appear once, not duplicated', mp.bodyHi.split('#SwastikSrijan').length - 1 === 1, `count=${mp.bodyHi.split('#SwastikSrijan').length - 1}`);
+    {
+      const missing = Object.values(IMAGES).filter((f) => !fs.existsSync(path.join(__dirname, '../../public/images/real', f)));
+      ok('every angle poster exists in the repo', missing.length === 0, missing.join(', '));
+      ok('the post carries its own poster', /\/images\/real\/[a-z0-9_-]+\.jpg$/.test(mp.imageUrl), mp.imageUrl);
+    }
+    const again = await planMembersPost(mday);
+    ok('a repeated tick creates no second post', again.length === 0, `got=${again.length}`);
+    const m2 = await planMembersPost(new Date(2026, 10, 3));
+    ok('the next day rotates to a different angle', m2.length === 1 && m2[0].topicKey !== mp.topicKey, `${mp.topicKey} vs ${m2[0] && m2[0].topicKey}`);
+    await publisher.setConfig('membersTime', '10:00');
+    ok('slot time defaults to 10:00 IST (04:30 UTC)', mp.scheduledFor.toISOString().endsWith('04:30:00.000Z'), mp.scheduledFor.toISOString());
+    await publisher.setConfig('membersTime', 'nonsense');
+    const m3 = await planMembersPost(new Date(2026, 10, 4));
+    ok('a broken membersTime falls back to 10:00', m3.length === 1 && m3[0].scheduledFor.toISOString().endsWith('04:30:00.000Z'), m3[0] && m3[0].scheduledFor.toISOString());
+    await publisher.setConfig('membersTime', '10:00');
+    await SocialPost.destroy({ where: { kind: 'members' } });
+  }
 
   console.log(`\nRESULT: ${pass} passed, ${fail} failed`);
   await sequelize.close();

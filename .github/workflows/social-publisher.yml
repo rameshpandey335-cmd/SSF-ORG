@@ -19,9 +19,9 @@ name: SSF Social Awareness Publisher
 #   compute-hours/month in about a week and surfaced as "Server Error" on every
 #   login/signup/form. Runs now wake the backend only inside a short window
 #   around each post slot, so Neon auto-suspends for the rest of the day.
-#   Keep SLOTS_IST in step with the admin "times" / "seriesTimes" / "courseTimes"
-#   config (defaults: 07:00, 07:30, 09:00, 11:00, 14:00, 18:00, 19:00, 20:00,
-#   21:00 IST).
+#   Keep SLOTS_IST in step with the IMS config: dailyTime (08:00), membersTime
+#   (10:00), courseTimes (18:00) and seriesTimes (19:00, Prerna 20:00) — four
+#   posts a day.
 #
 # The backend is idempotent (one post per day; a draft flips to published once),
 # so extra pings are harmless and can never duplicate a post.
@@ -56,9 +56,9 @@ jobs:
           FORCE: ${{ github.event.inputs.force }}
           # Post slots (IST) and how long before/after each one to keep Render
           # awake so the post actually goes out. Defaults cover the daily
-          # awareness post (08:00), the four awareness series, the course
-          # chapters and the twice-daily Join stream.
-          SLOTS_IST: '07:00 07:30 08:00 09:00 11:00 12:30 14:00 18:00 19:00 20:00 21:00'
+          # awareness post (08:00), the members post (10:00), the weekday
+          # campaign (12:30), the course chapter (18:00) and the series (19:00).
+          SLOTS_IST: '08:00 10:00 12:30 18:00 19:00 20:00'
           WAKE_BEFORE_MIN: '2'
           WAKE_AFTER_MIN: '15'
           # The daily awareness post is the one that must not slip. GitHub's

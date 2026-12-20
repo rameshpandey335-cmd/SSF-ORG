@@ -16,6 +16,7 @@ const DEFAULT_PLATFORMS = ['website', 'facebook', 'instagram', 'telegram', 'link
 const POWER_AUTOMATE = Number(process.env.SOCIAL_AUTO == null ? 1 : process.env.SOCIAL_AUTO) !== 0;
 const DEFAULT_TZ = process.env.SOCIAL_TZ || 'Asia/Kolkata';
 const { planCampaignPost } = require('./campaigns');
+const { planMembersPost } = require('./members');
 
 async function getConfig(key, fallback = null) {
   const row = await SocialConfig.findOne({ where: { key } });
@@ -447,6 +448,7 @@ async function runPendingInner({ force = false, date = new Date(), source = 'int
     await planCourseSeries(date);
     await planAwarenessSeries(date);
     await planCampaignPost(date);
+    if ((await getConfig('members_enabled', true)) !== false) await planMembersPost(date);
     const autoApprove = await getConfig('auto_approve', POWER_AUTOMATE);
     const { y, m, d } = localParts(date, tz);
     const postDate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -454,6 +456,8 @@ async function runPendingInner({ force = false, date = new Date(), source = 'int
     const time = await dailyTime();
     const cTimes = await courseTimes();
     const sTimes = await seriesTimes();
+    const rawMTime = String(await getConfig('membersTime', '10:00'));
+    const mTime = /^([01]?\d|2[0-3]):[0-5]\d$/.test(rawMTime) ? rawMTime : '10:00';
 
     // The single daily awareness post publishes as soon as it is created.
     // force = publish now regardless; autoApprove OFF = manual only.
@@ -466,6 +470,8 @@ async function runPendingInner({ force = false, date = new Date(), source = 'int
       let due;
       if (p.kind === 'campaign') {
         due = force || (autoApprove && hhmm >= '12:30');
+      } else if (p.kind === 'members') {
+        due = force || (autoApprove && hhmm >= mTime);
       } else if (p.kind === 'course') {
         const idx = Math.max(0, COURSES.findIndex((c) => c.key === p.data?.courseKey));
         const at = String(cTimes[idx] || '23:59');
