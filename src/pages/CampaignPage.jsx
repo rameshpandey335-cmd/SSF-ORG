@@ -27,7 +27,7 @@ import DonationCTA from "../components/DonationCTA";
 
 function CampaignShare({ title, description, slug }) {
   const [copied, setCopied] = useState(false);
-  const shareUrl = `https://swastiksrijan.org/Campaign/${slug}`;
+  const shareUrl = `https://swastiksrijan.org/Campaign#${slug}`;
   const shareText = `${title} — Swastik Srijan Foundation Samiti. ${description} ${shareUrl}`;
 
   const copyLink = async () => {
