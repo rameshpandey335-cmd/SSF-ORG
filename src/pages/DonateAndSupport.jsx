@@ -123,6 +123,7 @@ export default function DonateAndSupport() {
                 <a
                   href="https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block w-full bg-white text-[#12345A] font-black text-xl py-4 rounded-xl text-center hover:bg-zinc-200 transition-colors shadow-lg"
                 >
                   DONATE NOW
