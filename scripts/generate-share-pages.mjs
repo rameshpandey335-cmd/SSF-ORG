@@ -217,7 +217,7 @@ function buildHtml(route, [title, description, image, redirectTarget]) {
     html = html.replace('</head>', `<meta http-equiv="refresh" content="0;url=${redirectTarget}" /></head>`);
     // These URLs exist to provide social previews, then send people to the
     // canonical campaign anchor. Do not boot the SPA on this redirect-only URL.
-    html = html.replace(/<script[^>]*type="module"[^>]*><\\/script>\\s*/gi, '');
+    html = html.replace(/<script[^>]*type="module"[^>]*><\/script>\s*/gi, '');
   } else {
     html = html.replace('</head>', `${structuredData(route, title, description, absoluteImage)}</head>`);
   }
