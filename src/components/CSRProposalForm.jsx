@@ -8,15 +8,32 @@ const initialForm = {
   email: "",
   countryCode: "+91",
   phone: "",
-  interestArea: "General CSR",
+  interestArea: "Multiple / cross-sector",
+  geography: "Pan-India / open to suggestions",
   proposal: "",
 };
+
+const interestAreas = [
+  "Multiple / cross-sector",
+  "Poverty relief & social protection",
+  "Education, literacy & digital learning",
+  "Medical relief, public health & nutrition",
+  "Yoga, wellness & healthy living",
+  "Environment, water, forests & wildlife",
+  "Women, children & family well-being",
+  "Skills, livelihoods, entrepreneurship & employment",
+  "Rural & urban community development",
+  "Agriculture, farmers & animal welfare",
+  "Youth, sports & civic awareness",
+  "Disaster relief & humanitarian support",
+  "Research, innovation & other public utility",
+  "Other / to be discussed",
+];
 
 export default function CSRProposalForm() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
-
   const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
 
   const submit = async (event) => {
@@ -36,7 +53,7 @@ export default function CSRProposalForm() {
           fullName: form.contactPerson.trim(),
           email: form.email.trim().toLowerCase(),
           phone: `${form.countryCode} ${form.phone.trim()}`,
-          message: `Company Name: ${form.companyName.trim()}\nInterest Area: ${form.interestArea}\nProposal / Requirement: ${form.proposal.trim()}`,
+          message: `Company Name: ${form.companyName.trim()}\nCSR Interest Area: ${form.interestArea}\nPreferred Project Geography: ${form.geography.trim()}\nProposal / Requirement: ${form.proposal.trim()}`,
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -64,10 +81,15 @@ export default function CSRProposalForm() {
         </div>
       </Field>
       <Field label="CSR Interest Area">
-        <Select name="interestArea" value={form.interestArea} onChange={update}><option>General CSR</option><option>Education</option><option>Healthcare</option><option>Skill Development</option><option>Women Empowerment</option><option>Environment</option></Select>
+        <Select name="interestArea" value={form.interestArea} onChange={update}>
+          {interestAreas.map((area) => <option key={area}>{area}</option>)}
+        </Select>
+      </Field>
+      <Field label="Preferred Project Geography">
+        <Input name="geography" value={form.geography} onChange={update} placeholder="Any Indian state, Union Territory, district or Pan-India" />
       </Field>
       <Field label="Proposal / Requirement" required><Textarea name="proposal" value={form.proposal} onChange={update} rows={4} placeholder="Tell us about your CSR proposal, collaboration or requirement." /></Field>
-      <FormNote>Your proposal is reviewed by the SSF partnership team. This is an enquiry, not a confirmed partnership.</FormNote>
+      <FormNote>SSF may explore suitable projects across India, subject to registered objects, project feasibility, local permissions, available resources and applicable CSR law. This is an enquiry, not a confirmed partnership or funding approval.</FormNote>
       {status.message && <Alert tone={status.type === "success" ? "success" : "error"}>{status.message}</Alert>}
       <SubmitButton busy={submitting}>Submit Request</SubmitButton>
     </form>
