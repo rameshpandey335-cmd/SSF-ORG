@@ -68,6 +68,7 @@ const SeoManager = () => {
       '/AwarenessQuiz': { title: 'Awareness Quiz & Learning Certificate | SSF', description: 'Explore bilingual awareness quizzes on citizenship, government schemes, health, general knowledge and social values through the SSF Learning Hub.', keywords: 'SSF awareness quiz, Hindi English quiz, learning certificate, citizenship awareness' },
       '/RefundPolicy': { title: 'Refund Policy | Swastik Srijan Foundation', description: 'Read the Foundation’s refund policy and guidance for verified donation errors, duplicate transactions and refund requests.', keywords: 'Swastik Srijan Foundation refund policy, donation refund, payment error' },
       '/RefundAndCancellation': { title: 'Donation & Refund Policy | Swastik Srijan Foundation Samiti', description: 'Guidelines for voluntary donations, duplicate or incorrect payments, refund requests, verification and cancellation enquiries.', keywords: 'donation refund, cancellation policy, Swastik Srijan Foundation' },
+      '/Join': { title: 'Join Swastik Srijan Foundation | Participation and Membership', description: 'Find ways to participate in Swastik Srijan Foundation initiatives through volunteering, membership and community engagement.', keywords: 'join Swastik Srijan Foundation, participate, NGO membership, volunteer' },
       '/JoinUs': { title: 'Join Swastik Srijan Foundation | Membership & Participation', description: 'Learn how to participate in Swastik Srijan Foundation activities through volunteering, membership and responsible community engagement.', keywords: 'join Swastik Srijan Foundation, NGO membership, volunteer Rewa' },
       '/LearningHub/explore': { title: 'Explore Learning Resources | SSF Learning Hub', description: 'Explore learning resources and educational opportunities offered through the Swastik Srijan Foundation Learning Hub.', keywords: 'SSF Learning Hub, learning resources, education' },
       '/LearningHub/knowledge-world': { title: 'Knowledge World | SSF Learning Hub', description: 'Explore knowledge and awareness resources through the Swastik Srijan Foundation Learning Hub.', keywords: 'knowledge, awareness, SSF Learning Hub' },
@@ -80,7 +81,8 @@ const SeoManager = () => {
       '/admin', '/Admin', '/AdminPortal', '/AdminFundingOutreach', '/UserPortal', '/MemberDashboard', '/ims',
       '/MembershipHardcopy', '/VolunteerHardcopy', '/reset-password', '/verify',
     ].some((prefix) => pathname.toLowerCase().startsWith(prefix.toLowerCase()));
-    const meta = seoData[pathname] || { title: 'Swastik Srijan Foundation | Social Impact Organization', description: 'Swastik Srijan Foundation - Working for education, health, livelihood, and community development across India.', keywords: 'NGO, social work, community development, India' };
+    const coursePage = pathname.startsWith('/LearningHub/course/');
+    const meta = seoData[pathname] || (coursePage ? { title: 'Learning Course | SSF Learning Hub', description: 'Explore course content and learning activities through the Swastik Srijan Foundation Learning Hub.', keywords: 'SSF Learning Hub, online learning, education course' } : { title: 'Swastik Srijan Foundation | Social Impact Organization', description: 'Swastik Srijan Foundation - Working for education, health, livelihood, and community development across India.', keywords: 'NGO, social work, community development, India' });
 
     document.title = meta.title;
     const setMeta = (selector, content) => { const tag = document.querySelector(selector); if (tag) tag.setAttribute('content', content); };
