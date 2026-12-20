@@ -121,7 +121,7 @@ export default function CSRPartnership() {
                                 </div>
                                 <div>
                                     <h4 className="text-xl font-bold mb-1">80G Status & Donor Eligibility</h4>
-                                    <p className="text-zinc-400 text-sm">Final 80G approval application pending confirmation. Please verify current validity and eligibility before claiming any tax deduction.</p>
+                                    <p className="text-zinc-400 text-sm">A provisional 80G approval is on record; the final application remains under process. Confirm that a valid approval covers the donation date before claiming any deduction.</p>
                                 </div>
                             </div>
                             <div className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
@@ -153,7 +153,7 @@ export default function CSRPartnership() {
                             <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mb-2">Registration references</p>
                             <div className="flex justify-center gap-4 text-2xl text-[#12345A]">
                                 <FaFileContract title="12A Registered" />
-                                <FaHandshake title="CSR-1 Compliant" />
+                                <FaHandshake title="CSR-1 registration on record" />
                                 <FaCheckCircle title="NGO Darpan" />
                             </div>
                         </div>
