@@ -56,11 +56,11 @@ export default function DonateAndSupport() {
               Join the Movement • आंदोलन में शामिल हों
             </div>
             <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
-              Invest in <br /><span className="text-white">Hope & Dignity</span>
+              Your Support Can <br /><span className="text-white">Move Good Work Forward</span>
             </h1>
-            <h2 className="text-3xl font-hindi text-[#176447] mb-6">आशा और गरिमा में निवेश करें</h2>
+            <h2 className="text-3xl font-hindi text-[#176447] mb-6">छोटा सहयोग भी बदलाव की शुरुआत बन सकता है</h2>
             <p className="text-zinc-300 text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto">
-              Your contribution isn't just charity. It's an investment in a child's education, a woman's independence, and a village's future.
+              आपका सहयोग Swastik Srijan Foundation को स्थानीय जरूरतों की पहचान, शिक्षा और सामुदायिक विकास की जिम्मेदार पहल आगे बढ़ाने में मदद कर सकता है। ₹100 से शुरुआत करें या अपनी क्षमता के अनुसार कोई भी राशि चुनें। हर योगदान संस्था के अभिलेखों में दर्ज होगा और घोषित उद्देश्य, स्वीकृत बजट तथा लागू नियमों के अनुसार उपयोग किया जाएगा।
             </p>
             <div className="pt-6 flex justify-center">
               <img
