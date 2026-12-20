@@ -209,16 +209,16 @@ export default function Campaign() {
       <PageHero
         image="/images/classroom-mat-session.jpg"
         altTitle="Children learning together — Swastik Srijan Foundation"
-        title="Education for Every Child — Learning Without Barriers"
-        subtitle="SSF’s priority public campaign within a wider social-development mission"
-        hindiSubtitle="शिक्षा • अवसर • सम्मान • सामुदायिक विकास"
+        title="दादर से शुरुआत — हर बच्चे के लिए सीखने का अवसर"
+        subtitle="Education for Every Child | A community-first initiative by Swastik Srijan Foundation"
+        hindiSubtitle="आपका सहयोग • बच्चों की शिक्षा • समुदाय का भविष्य"
         height="min-h-[72vh] md:min-h-[78vh]"
         overlayOpacity="bg-[#071B32]/45"
         objectPosition="center 38%"
         contentClassName="max-w-6xl space-y-7"
       >
         <p className="max-w-3xl mx-auto text-sm md:text-lg leading-relaxed text-white/90">
-          Education is SSF’s current public-campaign priority. The Foundation’s wider social-development vision also includes health, women’s empowerment, skills, environment, rural development and community welfare.
+          एक बेहतर भविष्य की शुरुआत स्थानीय जरूरतों को समझने और मिलकर समाधान बनाने से होती है। Swastik Srijan Foundation दादर, रीवा से शिक्षा-सहायता की पहल तैयार कर रही है। आपका स्वैच्छिक सहयोग संस्था को सत्यापित जरूरतों, वास्तविक बजट और अनुमति के आधार पर जिम्मेदार काम आगे बढ़ाने में मदद कर सकता है। संस्था की व्यापक सोच में स्वास्थ्य, महिला सशक्तिकरण, कौशल, पर्यावरण, ग्रामीण विकास और सामुदायिक कल्याण भी शामिल हैं।
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
           <a href="#education-pilot" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F7A814] px-7 py-3.5 font-extrabold text-[#12345A] shadow-lg hover:bg-[#ffd078] transition">
