@@ -181,11 +181,12 @@ function structuredData(route, title, description, absoluteImage) {
 
 function buildHtml(route, [title, description, image, redirectTarget]) {
   const url = `${site}${route === '/' ? '/' : route}`;
+  const canonicalUrl = redirectTarget ? `${site}${redirectTarget.split("#")[0]}` : url;
   const absoluteImage = image ? (image.startsWith("http") ? image : `${site}${image}`) : null;
   let html = source;
 
   html = html.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
-  html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${url}" />`);
+  html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
   html = html.replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(description)}" />`);
   if (NOINDEX_ROUTES.has(route)) {
     html = html.replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex,nofollow,noarchive" />');
