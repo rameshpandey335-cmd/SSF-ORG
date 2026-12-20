@@ -16,11 +16,11 @@ export default function DonateAndSupport() {
   const faqs = [
     {
       question: "Is my donation tax-exempt?",
-      answer: "The Foundation's final 80G approval application was submitted in July 2026 and is pending confirmation. The earlier provisional approval covered AY 2024–25 through AY 2026–27; please confirm current eligibility with the Foundation before claiming any deduction. Any tax benefit depends on the approval in force, the donation date and applicable law."
+      answer: "Provisional 12A/80G approvals are on record, while the final applications remain under process. Do not assume a tax deduction is available. Any claim depends on a valid approval covering the donation date and the applicable legal conditions; please confirm with the Foundation before claiming a deduction."
     },
     {
       question: "Is it safe to donate online?",
-      answer: "Absolutely. We use Razorpay, a PCI-DSS compliant payment gateway that uses 128-bit encryption to ensure your transaction is completely secure."
+      answer: "Online payments are handled through the linked third-party checkout. Before confirming, check that the checkout is genuine, the beneficiary name matches Swastik Srijan Foundation Samiti, and the amount and purpose are correct. No online payment method can be described as risk-free."
     },
     {
       question: "Can I donate from outside India?",
@@ -76,7 +76,7 @@ export default function DonateAndSupport() {
       {/* ================= ILLUSTRATIVE SUPPORT OPTIONS ================= */}
       <section className="py-12 px-4 -mt-16 relative z-20">
         <p className="mx-auto mb-5 max-w-4xl rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-center text-sm leading-relaxed text-amber-950">
-          Illustrative contribution levels only. These are not guaranteed unit costs, beneficiary counts or confirmed programme outputs. Actual use depends on approved plans, quotations, available resources and any donor restrictions.
+          Illustrative general-support amounts only. They are not project costs, per-student costs, beneficiary promises or confirmed programme outputs. The Education for Every Child pilot does not yet have an open project-specific public fundraising target; that appeal will begin only after permissions, assessment, item-wise budget and payment/receipt arrangements are verified. Actual use depends on documented purposes, available resources and any donor restrictions.
         </p>
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {impactTiers.map((tier, i) => (
@@ -118,7 +118,7 @@ export default function DonateAndSupport() {
                   <FaHandHoldingHeart /> Donate Online | ऑनलाइन दान करें
                 </h3>
                 <p className="text-zinc-200 mb-8 text-lg">
-                  Secure, instant, and hassle-free. Supports Credit Cards, Debit Cards, Netbanking, and UPI.
+                  Continue only if the hosted checkout displays the correct beneficiary name and the payment purpose is clear. Available payment methods are shown by the provider at checkout.
                 </p>
                 <a
                   href="https://pages.razorpay.com/pl_NCiTn7wnBOJFYG/view"
@@ -136,7 +136,7 @@ export default function DonateAndSupport() {
   DONATE VIA ZOHO
 </a>
                 <p className="text-center text-xs text-zinc-300 mt-4 flex items-center justify-center gap-1">
-                  <FaShieldAlt /> 256-bit Secure SSL Payment
+                  <FaShieldAlt /> Third-party hosted checkout — verify beneficiary details before paying
                 </p>
               </div>
                {/* QR Code Card */}
@@ -149,10 +149,10 @@ export default function DonateAndSupport() {
                     <FaQrcode className="text-[#12345A]" /> Scan to Donate | स्कैन करें
                   </h4>
                   <p className="text-zinc-600 mb-4">
-                    Use any UPI app (Google Pay, PhonePe, Paytm, BHIM) to scan and donate instantly.
+                    Scan using your UPI app. Before approving, verify that the payee name shown in the app matches Swastik Srijan Foundation Samiti.
                   </p>
                   <div className="inline-block px-4 py-2 bg-zinc-100 rounded-lg text-sm font-mono text-zinc-500">
-                    swastikstijanfoundation@ptyes
+                    Verify the payee name in your UPI app before approving any payment.
                   </div>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function DonateAndSupport() {
 
                 <div className="space-y-6 relative z-10">
                   <p className="text-zinc-400">
-                    Prefer direct bank transfer? Use the details below for NEFT, IMPS or RTGS.
+                    Before transferring, contact the Foundation to confirm the current account details and verify that the beneficiary name matches Swastik Srijan Foundation Samiti.
                   </p>
 
                   <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/10 space-y-4">
@@ -301,9 +301,9 @@ export default function DonateAndSupport() {
       <section className="py-12 bg-black text-center text-zinc-400 text-sm px-4">
         <div className="max-w-4xl mx-auto flex flex-wrap justify-center gap-6 opacity-60">
           <span className="flex items-center gap-2"><FaCheckCircle /> Registered NGO</span>
-          <span className="flex items-center gap-2"><FaCheckCircle /> 12AB Registered</span>
+          <span className="flex items-center gap-2"><FaCheckCircle /> Final 12AB status: under process</span>
           <span className="flex items-center gap-2"><FaCheckCircle /> 80G Status: Confirm Current Eligibility</span>
-          <span className="flex items-center gap-2"><FaCheckCircle /> CSR-1 Compliant</span>
+          <span className="flex items-center gap-2"><FaCheckCircle /> CSR-1 registration on record</span>
         </div>
       </section>
 
