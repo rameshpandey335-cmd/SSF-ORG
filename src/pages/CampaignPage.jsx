@@ -468,6 +468,16 @@ export default function Campaign() {
           <h2 className="text-3xl lg:text-5xl font-serif font-bold text-[#12345A] mb-4">Three separate ways to engage</h2>
           <p className="text-[#52616D]">Public donations, monthly support and institutional partnerships are handled separately, with project-wise accounting.</p>
         </div>
+        <div className="mb-10 rounded-3xl border border-[#D9E5EC] bg-[#F5F8FB] p-7 md:p-9">
+          <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#176447] mb-2">Long-term national vision</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#12345A]">Bharat Vikas Model</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-[#52616D]">Explore SSF’s proposed integrated vision connecting education, skills, science, agriculture, health, environment, research and community development. It is a long-term concept under development—not a currently operational or funded campus.</p>
+            </div>
+            <Link to="/BharatVikasModel" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#12345A] px-6 py-3 font-extrabold text-white hover:bg-[#176447] transition">Explore Bharat Vikas Model <FaArrowRight className="ml-2" /></Link>
+          </div>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <article id="public-support" className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
             <FaHandsHelping className="text-3xl text-[#B87500] mb-5" />
