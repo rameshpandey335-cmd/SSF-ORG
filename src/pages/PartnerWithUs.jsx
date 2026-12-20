@@ -64,8 +64,8 @@ export default function PartnerWithUs() {
 
                         <div className="grid sm:grid-cols-2 gap-6">
                             {[
-                                { title: "80G Application Submitted", desc: "Approval is awaited; tax benefits must not be claimed until approval is granted." },
-                                { title: "CSR-1 Registered", desc: "Registration is in place; project eligibility and approvals remain subject to applicable rules." },
+                                { title: "Provisional 80G on Record", desc: "Final approval remains under process. Donors must verify the approval and validity applicable on the contribution date; no deduction is promised." },
+                                { title: "CSR-1 Record on File", desc: "CSR-1 alone does not establish implementing-agency eligibility. Current 12AB/80G and all Rule 4 conditions must be verified before any CSR implementation or fund transfer." },
                                 { title: "Project-wise Reporting", desc: "Financial and progress updates for supported projects, as agreed." },
                                 { title: "Volunteer Drives", desc: "Explore employee volunteering and community engagement." }
                             ].map((item, i) => (
