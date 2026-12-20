@@ -120,5 +120,22 @@ Until these gates are met, website status should remain **“Local assessment an
 - Items requiring verification:
 - Recommendation: proceed / revise / do not proceed.
 
+
+## 11. Earlier education contribution reported by the Founder — verification pending
+
+The Founder has shared a preliminary recollection that, around 2020–21 (exact year not yet confirmed), Swastik Srijan Foundation provided a computer and printer to a government school. The Founder recalls that the school's results around that period were approximately 98% and 95%.
+
+This is a founder-reported historical account, not yet independently verified. The school has not yet been identified in the record, and the examination/class, exact academic year, result denominator and supporting documents are not yet available. Do not state that the computer/printer caused or produced those results. Do not describe the percentages as independently verified outcomes.
+
+**Evidence to collect, if available:**
+- School's exact official name, village and UDISE+ code.
+- Approximate or exact date of equipment handover.
+- Handover/receipt letter, school register entry, invoice, photographs or contemporaneous correspondence.
+- Confirmation from the then/current head teacher or school management.
+- Official result record identifying academic year, class/examination, number of candidates and pass percentage for the reported 98% and 95%.
+- Clarification whether both percentages relate to different classes, examinations, years or other measures.
+
+**Use in public communications:** It may be described as an earlier contribution shared by the Founder, with verification pending and the result figures clearly attributed as reported. Do not imply a causal link between the equipment and examination results. Once documents or school confirmation are obtained, update the record with exact details and evidence. Do not assume this was a school in Dadar; its location remains to be confirmed.
+
 ---
 **Internal planning document.** This is not a claim that any school has partnered with SSF, that permissions have been granted, or that any beneficiary or budget has been finalised.
