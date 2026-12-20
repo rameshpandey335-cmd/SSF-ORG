@@ -184,6 +184,7 @@ export default function CSRPartnershipPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/FundingPartnerships" className="font-bold text-[#2d6a4f] underline underline-offset-4">All funding & partnership routes</Link>
             <Link to="/PartnerOutreach" className="font-bold text-[#2d6a4f] underline underline-offset-4">Outreach desk</Link>
+            <Link to="/BharatVikasModel" className="font-bold text-[#2d6a4f] underline underline-offset-4">Explore the Bharat Vikas Model</Link>
           </div>
         </div>
         <div className="rounded-3xl bg-white p-5 shadow-sm md:p-8">
