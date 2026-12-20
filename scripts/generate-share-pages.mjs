@@ -73,18 +73,32 @@ const pages = {
   '/Blog/learning-and-responsibility': ['Learning & Responsibility (सीख) | SSF Blog', 'Continuous learning, discipline, teamwork, leadership and responsibility in everyday life.', '/images/learningHub.png'],
   '/Blog/public-awareness': ['Public Awareness / जन-जागरूकता | SSF Knowledge & Awareness', 'Responsible public-interest information, safety messages, campaigns and community participation.', '/images/real/community-education-meeting.jpg'],
   '/Media': ['Media Gallery | Swastik Srijan Foundation', 'Photos and videos from our programs, events and community impact work.', '/images/gallery.png'],
-  '/Campaigns': ['SSF Campaigns | Real Activities & Ways to Support', 'Explore SSF campaigns in education, skills, women and child development, health, environment, rural development and social justice.', '/images/real/community-education-meeting.jpg'],
-  // Dedicated crawlable pages give every campaign its own social preview.
-  '/Campaigns/education': ['शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'किसी बच्चे और युवा की सीखने की यात्रा में सहयोग करें।', '/images/real/classroom-floor-seating.jpg', '/Campaigns#education'],
-  '/Campaigns/skills': ['कौशल एवं आजीविका विकास | Swastik Srijan Foundation Samiti', 'कौशल, अवसर और आत्मनिर्भरता की शुरुआत में साथ दें।', '/images/real/women_empowerment_tailoring.jpg', '/Campaigns#skills'],
-  '/Campaigns/women-child': ['महिला एवं बाल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं और बच्चों के बेहतर भविष्य के लिए सहयोग करें।', '/images/real/women_community_meeting.jpg', '/Campaigns#women-child'],
-  '/Campaigns/health': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'स्वस्थ और जागरूक समुदाय बनाने में भागीदार बनें।', '/images/real/nutrition_program.jpg', '/Campaigns#health'],
-  '/Campaigns/environment': ['पर्यावरण संरक्षण | Swastik Srijan Foundation Samiti', 'प्रकृति और आने वाली पीढ़ियों के लिए योगदान दें।', '/images/tree-planting-1.jpg', '/Campaigns#environment'],
-  '/Campaigns/agriculture': ['कृषि एवं ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'गांवों में अवसर और आजीविका बढ़ाने के प्रयासों से जुड़ें।', 'https://images.unsplash.com/photo-1707811180272-53a54a905d14?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1600', '/Campaigns#agriculture'],
-  '/Campaigns/social-justice': ['सामाजिक न्याय एवं जागरूकता | Swastik Srijan Foundation Samiti', 'जागरूक, समान और संवेदनशील समाज के निर्माण में सहयोग करें।', 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=85&w=1600', '/Campaigns#social-justice'],
-  '/Campaigns/disability-rehabilitation': ['दिव्यांग, वृद्धजन एवं पुनर्वास | Swastik Srijan Foundation Samiti', 'सम्मान, समावेशन और सहारा देने वाली पहल का साथ दें।', '/images/real/disability-rehabilitation.svg', '/Campaigns#disability-rehabilitation'],
-  '/Campaigns/animal-protection': ['पशु-पक्षी संरक्षण | Swastik Srijan Foundation Samiti', 'बेजुबान जीवों की सुरक्षा और देखभाल में सहयोग करें।', '/images/cow-rescue-mission.jpg', '/Campaigns#animal-protection'],
-  '/Campaigns/religious-cultural': ['धार्मिक एवं सांस्कृतिक | Swastik Srijan Foundation Samiti', 'संस्कृति, शिक्षा और सद्भाव को आगे बढ़ाने में साथ दें।', '/images/cultural-event-children.jpg', '/Campaigns#religious-cultural'],
+  '/Campaign': ['Campaign for Social Impact 2027 | Swastik Srijan Foundation Samiti', 'Explore SSF social-impact priorities, the proposed Rewa education pilot, responsible domestic support, monthly giving and institutional engagement.', '/images/share/campaign-hub.jpg'],
+  '/Campaigns': ['Campaign for Social Impact 2027 | Swastik Srijan Foundation Samiti', 'Explore SSF social-impact priorities, the proposed Rewa education pilot, responsible domestic support, monthly giving and institutional engagement.', '/images/share/campaign-hub.jpg'],
+  // Every campaign card has a dedicated URL with its own Open Graph image and preview.
+  '/Campaign/education': ['शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'बच्चों और युवाओं की सीखने की यात्रा में जिम्मेदार सहयोग करें। यह प्रस्तावित कार्यक्षेत्र स्थानीय जरूरत, अनुमति और वास्तविक बजट के आधार पर आगे बढ़ेगा।', '/images/share/campaign-education.jpg', '/Campaign#education'],
+  '/Campaign/digital-learning': ['डिजिटल एवं अनुभवात्मक शिक्षा | Swastik Srijan Foundation Samiti', 'डिजिटल संसाधनों और अनुभवात्मक सीखने तक पहुंच बढ़ाने की प्रस्तावित पहल।', '/images/share/campaign-digital-learning.jpg', '/Campaign#digital-learning'],
+  '/Campaign/health': ['स्वास्थ्य जागरूकता | Swastik Srijan Foundation Samiti', 'समुदायों में स्वास्थ्य जागरूकता और जिम्मेदार स्थानीय सहयोग की पहल।', '/images/share/campaign-health.jpg', '/Campaign#health'],
+  '/Campaign/women-empowerment': ['महिला सशक्तिकरण एवं कौशल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं के लिए कौशल, सीखने और आजीविका के अवसर विकसित करने की प्रस्तावित पहल।', '/images/share/campaign-women-empowerment.jpg', '/Campaign#women-empowerment'],
+  '/Campaign/rural-development': ['ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'स्थानीय जरूरतों और समुदाय की भागीदारी पर आधारित ग्रामीण विकास की पहल।', '/images/share/campaign-rural-development.jpg', '/Campaign#rural-development'],
+  '/Campaign/environment': ['पर्यावरण संरक्षण | Swastik Srijan Foundation Samiti', 'स्वच्छ और हरित समुदायों के लिए पर्यावरण जागरूकता और स्थानीय भागीदारी।', '/images/share/campaign-environment.jpg', '/Campaign#environment'],
+  '/Campaign/child-development': ['बाल एवं सामुदायिक कल्याण | Swastik Srijan Foundation Samiti', 'बच्चों और समुदायों के कल्याण के लिए जरूरत-आधारित और सुरक्षित पहल।', '/images/share/campaign-child-development.jpg', '/Campaign#child-development'],
+  '/Campaign/direct-assistance': ['प्रत्यक्ष सहायता | Swastik Srijan Foundation Samiti', 'सत्यापित जरूरतों के आधार पर सम्मानजनक और जिम्मेदार प्रत्यक्ष सहायता।', '/images/share/campaign-direct-assistance.jpg', '/Campaign#direct-assistance'],
+  '/Campaign/education-pilot': ['Education for Every Child — Learning Without Barriers | SSF', 'प्रस्तावित रीवा शिक्षा पायलट: स्थानीय आकलन, अनुमति, वास्तविक बजट और कार्यान्वयन क्षमता के अधीन।', '/images/share/campaign-education.jpg', '/Campaign#education'],
+  '/Campaign/public-support': ['Public Support | Swastik Srijan Foundation Samiti', 'भारत में SSF के प्रस्तावित सामाजिक विकास कार्यों के लिए घरेलू सार्वजनिक सहयोग की जानकारी।', '/images/share/campaign-public-support.jpg', '/DonateAndSupport'],
+  '/Campaign/monthly-giving': ['SSF Monthly Giving Circle | Swastik Srijan Foundation Samiti', 'SSF के प्रस्तावित मासिक सहयोग समूह से जुड़ने की जानकारी। स्वैच्छिक सहयोग, स्पष्ट सहमति और रसीदों के साथ।', '/images/share/campaign-monthly-giving.jpg', '/Campaign#monthly-giving'],
+  '/Campaign/csr-partnership': ['CSR एवं संस्थागत संवाद | Swastik Srijan Foundation Samiti', 'संस्थागत परिचय और प्रारंभिक साझेदारी चर्चा। CSR funding eligibility और कानूनी आवश्यकताओं का सत्यापन आवश्यक है।', '/images/share/campaign-csr-partnership.jpg', '/Campaign#csr-partnership'],
+  // Keep previously shared campaign URLs working; route them to the current canonical cards.
+  '/Campaigns/education': ['शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'बच्चों और युवाओं की सीखने की यात्रा में जिम्मेदार सहयोग करें।', '/images/share/campaign-education.jpg', '/Campaign/education'],
+  '/Campaigns/skills': ['कौशल एवं आजीविका विकास | Swastik Srijan Foundation Samiti', 'कौशल, अवसर और आत्मनिर्भरता की शुरुआत में साथ दें।', '/images/share/campaign-women-empowerment.jpg', '/Campaign/women-empowerment'],
+  '/Campaigns/women-child': ['महिला एवं बाल विकास | Swastik Srijan Foundation Samiti', 'महिलाओं और बच्चों के बेहतर भविष्य के लिए सहयोग करें।', '/images/share/campaign-child-development.jpg', '/Campaign/child-development'],
+  '/Campaigns/health': ['स्वास्थ्य एवं कल्याण | Swastik Srijan Foundation Samiti', 'स्वस्थ और जागरूक समुदाय बनाने में भागीदार बनें।', '/images/share/campaign-health.jpg', '/Campaign/health'],
+  '/Campaigns/environment': ['पर्यावरण संरक्षण | Swastik Srijan Foundation Samiti', 'प्रकृति और आने वाली पीढ़ियों के लिए योगदान दें।', '/images/share/campaign-environment.jpg', '/Campaign/environment'],
+  '/Campaigns/agriculture': ['कृषि एवं ग्रामीण विकास | Swastik Srijan Foundation Samiti', 'गांवों में अवसर और आजीविका बढ़ाने के प्रयासों से जुड़ें।', '/images/share/campaign-rural-development.jpg', '/Campaign/rural-development'],
+  '/Campaigns/social-justice': ['सामाजिक जागरूकता | Swastik Srijan Foundation Samiti', 'जागरूक और संवेदनशील समाज के निर्माण के लिए SSF के कार्यक्षेत्र देखें।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
+  '/Campaigns/disability-rehabilitation': ['समावेशन एवं सामुदायिक कल्याण | Swastik Srijan Foundation Samiti', 'समावेशी और संवेदनशील सामुदायिक कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
+  '/Campaigns/animal-protection': ['समुदाय एवं पर्यावरण | Swastik Srijan Foundation Samiti', 'SSF के वर्तमान घोषित सामाजिक विकास कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
+  '/Campaigns/religious-cultural': ['समुदाय एवं सामाजिक विकास | Swastik Srijan Foundation Samiti', 'SSF के वर्तमान घोषित सामाजिक विकास कार्यक्षेत्रों की जानकारी।', '/images/share/campaign-hub.jpg', '/Campaign#work-areas'],
   '/BharatVikasModel': ['Bharat Vikas Model | Swastik Srijan Foundation', 'A long-term vision for integrated education, skills, agriculture, research, health, technology and sustainable development, beginning with a Rewa-first approach.', 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2200&q=85'],
   '/UpcomingProjects': ['Upcoming Projects | Swastik Srijan Foundation', 'Discover planned initiatives across education, health, livelihoods and community development.', '/images/real/dreams-taking-flight.png'],
   '/LearningHub': ['Free Learning Resources and Courses | SSF Learning Hub', 'Free courses, lessons and resources from Swastik Srijan Foundation on education, digital skills, financial literacy and career guidance.', '/images/learningHub.png'],
@@ -238,6 +252,33 @@ for (const route of appRoutes) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), source);
 }
 
+// Build a real-photo social preview image for the Campaign hub and every shareable card.
+const campaignShareCards = [
+  { slug: 'hub', photo: '/images/classroom-mat-session.jpg', hindi: 'सामाजिक प्रभाव अभियान 2027', english: 'Campaign for Social Impact 2027', kicker: 'EDUCATION · OPPORTUNITY · DIGNITY' },
+  { slug: 'education', photo: '/images/rural-education.jpg', hindi: 'हर बच्चे के लिए शिक्षा', english: 'Education for Every Child', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'digital-learning', photo: '/images/rural-education.jpg', hindi: 'डिजिटल एवं अनुभवात्मक शिक्षा', english: 'Digital Experiential Learning', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'health', photo: '/images/health-program-masks.jpg', hindi: 'स्वास्थ्य जागरूकता', english: 'Health Awareness', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'women-empowerment', photo: '/images/real/women_empowerment_tailoring.jpg', hindi: 'महिला सशक्तिकरण', english: 'Women Empowerment & Skills', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'rural-development', photo: '/images/real/cloth-distribution.jpg', hindi: 'ग्रामीण विकास', english: 'Rural Development', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'environment', photo: '/images/tree-planting-1.jpg', hindi: 'पर्यावरण संरक्षण', english: 'Environment', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'child-development', photo: '/images/real/children-gathering.jpg', hindi: 'बाल एवं सामुदायिक कल्याण', english: 'Child & Community Welfare', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'direct-assistance', photo: '/images/real/direct-aid-mask.jpg', hindi: 'प्रत्यक्ष सहायता', english: 'Direct Assistance', kicker: 'SSF SOCIAL IMPACT CAMPAIGN' },
+  { slug: 'public-support', photo: '/images/real/community-team-group.jpg', hindi: 'सार्वजनिक सहयोग', english: 'Public Support', kicker: 'DOMESTIC COMMUNITY SUPPORT' },
+  { slug: 'monthly-giving', photo: '/images/real/community-team-group.jpg', hindi: 'मासिक सहयोग समूह', english: 'SSF Monthly Giving Circle', kicker: 'VOLUNTARY MONTHLY SUPPORT' },
+  { slug: 'csr-partnership', photo: '/images/real/foundation_banner.jpg', hindi: 'संस्थागत साझेदारी संवाद', english: 'CSR & Institutional Discussion', kicker: 'INSTITUTIONAL INTRODUCTION' },
+];
+for (const card of campaignShareCards) {
+  await buildShareCard({
+    photo: path.join(distDir, card.photo.slice(1)),
+    hindi: card.hindi,
+    english: card.english,
+    kicker: card.kicker,
+    brand: 'Swastik Srijan Foundation',
+    brandHindi: 'स्वास्तिक सृजन फाउंडेशन समिति',
+    out: path.join(distDir, `images/share/campaign-${card.slug}.jpg`),
+  });
+}
+
 // Every join role gets its own share card: a real photograph of the Foundation
 // with the role name in Hindi and English and the Foundation name over it, so a
 // shared link previews a photo AND shows which role the link is for. The page
@@ -287,7 +328,7 @@ fs.writeFileSync(indexPath, buildHtml('/', pages['/']));
 // without being listed. Redirect-only entries are left out: Google should index
 // the destination, not the hop.
 const today = new Date().toISOString().slice(0, 10);
-const hubRoutes = ['/About', '/OurInitiatives', '/Campaigns', '/Donate', '/GetInvolved', '/Contact', '/Blog', '/Members'];
+const hubRoutes = ['/About', '/OurInitiatives', '/Campaign', '/Campaigns', '/Donate', '/GetInvolved', '/Contact', '/Blog', '/Members'];
 const sitemapEntries = Object.entries(pages)
   .filter(([route, data]) => !data[3] && !NOINDEX_ROUTES.has(route))
   .map(([route, data]) => {
