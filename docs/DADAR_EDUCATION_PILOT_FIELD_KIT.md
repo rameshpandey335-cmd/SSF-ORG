@@ -121,21 +121,34 @@ Until these gates are met, website status should remain **“Local assessment an
 - Recommendation: proceed / revise / do not proceed.
 
 
-## 11. Earlier education contribution reported by the Founder — verification pending
+## 11. Founder-reported early community accountability work — 2013 to approximately 2016
 
-The Founder has shared a preliminary recollection that, around 2020–21 (exact year not yet confirmed), Swastik Srijan Foundation provided a computer and printer to a government school. The Founder recalls that the school's results around that period were approximately 98% and 95%.
+The Founder recalls that, beginning in 2013, he raised concerns in Dadar about irregular school opening/teaching routines and the effect on children's learning. He recalls that on some days teachers arrived late, children sometimes returned home or spent time around the school before teaching began. He says he spoke with children to encourage them to value their education and spoke with teachers to request punctual attendance and regular teaching. Some conversations were difficult, and he recalls that a few teachers complained to his father that he was opposing them. His stated position was that this was not personal opposition; it was a request to fulfil the responsibility of teaching children.
 
-This is a founder-reported historical account, not yet independently verified. The school has not yet been identified in the record, and the examination/class, exact academic year, result denominator and supporting documents are not yet available. Do not state that the computer/printer caused or produced those results. Do not describe the percentages as independently verified outcomes.
+The Founder recalls that the situation gradually improved over 2014, 2015 and into approximately 2016. This is a first-person recollection, not an independently audited attendance record or an official finding about any teacher. Public communications must preserve that distinction and must not name or accuse individual staff members.
 
-**Evidence to collect, if available:**
-- School's exact official name, village and UDISE+ code.
-- Approximate or exact date of equipment handover.
-- Handover/receipt letter, school register entry, invoice, photographs or contemporaneous correspondence.
-- Confirmation from the then/current head teacher or school management.
-- Official result record identifying academic year, class/examination, number of candidates and pass percentage for the reported 98% and 95%.
-- Clarification whether both percentages relate to different classes, examinations, years or other measures.
+The Founder also recalls raising concerns about the availability and punctuality of government veterinary services for livestock in the Dadar area. He says doctors/staff were sometimes not available when expected, and that he spoke with them, took photographs to document interactions/conditions, and received complaints from some staff through his family. His stated point was that public employees are paid from public funds and should provide the service for which they are responsible. This is also a founder-reported recollection; it is not proof of misconduct by any named employee or a formal departmental finding.
 
-**Use in public communications:** It may be described as an earlier contribution shared by the Founder, with verification pending and the result figures clearly attributed as reported. Do not imply a causal link between the equipment and examination results. Once documents or school confirmation are obtained, update the record with exact details and evidence. Do not assume this was a school in Dadar; its location remains to be confirmed.
+**Public communication guidance:**
+- Present these accounts as the Founder's recollections and early community-awareness efforts.
+- Use neutral language: punctuality, access to public services, children's learning, dialogue and accountability.
+- Do not publish names, identifiable photos, allegations of corruption, disciplinary claims or unverified details.
+- If original dated photographs, correspondence or witnesses become available, review them before publishing and obtain consent where people are identifiable.
+- Do not state that the Foundation formally operated a government monitoring programme; describe it as individual/community-level awareness and dialogue unless organisational records establish otherwise.
+
+## 12. Earlier education contribution — school and newspaper clipping identified
+
+An archived newspaper clipping in the Foundation's older website records that Swastik Srijan Foundation presented one computer set with a printer to **Shaskiya High School Dadar (शासकीय हाईस्कूल दादर), Rewa district, Madhya Pradesh**. The clipping says the contribution was made in memory of late Rampratap Pandey and late Satyanarayan Pandey of village Dadar, and mentions Foundation president Ramesh Pandey.
+
+The publication date is not legible in the available clipping. Do not assign an exact year based only on the earlier recollection of approximately 2020–21. The clipping does not substantiate the previously recalled 98% or 95% examination-result figures; do not publish those figures as verified outcomes or attribute them to the computer/printer contribution.
+
+**Evidence to retain / seek if available:**
+- Preserve the original clipping image and its source location in the legacy website/repository.
+- Seek the school's receipt/register entry, handover note, dated photographs or confirmation from school management.
+- Confirm the school's current official name and UDISE+ code before any present-day partnership or field activity.
+- Keep the date marked “not established from the clipping” until a dated source is located.
+
+**Use in public communications:** The school name and computer/printer contribution may be described as recorded in the archived newspaper clipping. The exact publication date remains unknown. Do not claim a causal relationship between the equipment and examination results.
 
 ---
-**Internal planning document.** This is not a claim that any school has partnered with SSF, that permissions have been granted, or that any beneficiary or budget has been finalised.
+**Internal planning document.** This is not a claim that any school has partnered with SSF for the proposed pilot, that permissions have been granted, or that any beneficiary or budget has been finalised.
