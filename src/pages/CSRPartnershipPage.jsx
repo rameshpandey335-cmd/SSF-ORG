@@ -34,9 +34,9 @@ const process = [
 
 function SectionTitle({ eyebrow, title, text, dark = false }) {
   return <div className="mx-auto mb-10 max-w-3xl text-center">
-    <p className="text-xs font-black uppercase tracking-[.22em] text-[#2d6a4f]">{eyebrow}</p>
+    <p className={"text-xs font-black uppercase tracking-[.22em] " + (dark ? "text-[#ffb347]" : "text-[#2d6a4f]")}>{eyebrow}</p>
     <h2 className={"mt-3 font-serif text-3xl font-bold md:text-4xl " + (dark ? "text-white" : "text-[#002344]")}>{title}</h2>
-    {text && <p className="mt-4 text-base leading-7 text-slate-600">{text}</p>}
+    {text && <p className={"mt-4 text-base leading-7 " + (dark ? "text-white/75" : "text-slate-600")}>{text}</p>}
   </div>;
 }
 
