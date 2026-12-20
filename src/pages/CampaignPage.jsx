@@ -143,17 +143,34 @@ export default function Campaign() {
   return (
     <section className="bg-white font-inria min-h-screen">
       <PageHero
-        image="/images/children-unity-park.jpg"
-        title="Fundraising & Social Impact 2027"
-        subtitle="One organisation. Multiple social solutions. Transparent support."
-        hindiSubtitle="एक संस्था। अनेक सामाजिक समाधान। पारदर्शी सहयोग।"
-      />
+        image="/images/classroom-mat-session.jpg"
+        altTitle="Children learning together — Swastik Srijan Foundation"
+        title="Campaign for Social Impact 2027"
+        subtitle="Education • Opportunity • Dignity • Community Development"
+        hindiSubtitle="शिक्षा • अवसर • सम्मान • सामुदायिक विकास"
+        height="min-h-[72vh] md:min-h-[78vh]"
+        overlayOpacity="bg-[#071B32]/45"
+        objectPosition="center 38%"
+        contentClassName="max-w-6xl space-y-7"
+      >
+        <p className="max-w-3xl mx-auto text-sm md:text-lg leading-relaxed text-white/90">
+          From a child's learning journey to stronger and more resilient communities — explore SSF's proposed social-impact priorities and responsible ways to stand with the work.
+        </p>
+        <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+          <Link to="/DonateAndSupport" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F7A814] px-7 py-3.5 font-extrabold text-[#12345A] shadow-lg hover:bg-[#ffd078] transition">
+            Explore Support Options <FaArrowRight />
+          </Link>
+          <Link to="/Contact" className="inline-flex items-center justify-center rounded-full border border-white/75 bg-white/10 px-7 py-3.5 font-bold text-white backdrop-blur-sm hover:bg-white/20 transition">
+            Talk to SSF
+          </Link>
+        </div>
+      </PageHero>
 
       <section className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Our approach</p>
           <h2 className="text-3xl lg:text-5xl font-serif font-bold text-[#12345A] mb-5">
-            Need → Practical project → Responsible support → Field work → Results → Trust
+            From community needs to measurable, responsible action
           </h2>
           <p className="text-[#40515E] leading-relaxed">
             Established in 2013, Swastik Srijan Foundation Samiti works with a broad social-development vision across India.
