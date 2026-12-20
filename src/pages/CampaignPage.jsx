@@ -376,6 +376,34 @@ export default function Campaign() {
         </div>
       </section>
 
+      {/* Public-facing project readiness and progress tracker */}
+      <section className="py-16 px-6">
+        <div className="max-w-6xl mx-auto rounded-3xl border border-[#DCE5EC] bg-white shadow-sm overflow-hidden">
+          <div className="bg-[#12345A] text-white px-7 py-7 md:px-10">
+            <p className="text-[#F7C66B] text-xs font-bold tracking-[0.18em] uppercase mb-2">Project status · Public update</p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold">A transparent starting point</h2>
+            <p className="text-sm text-white/80 mt-2 max-w-3xl">We will publish financial and beneficiary progress only when it is supported by verified records. No fundraising target or impact number is being guessed.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#E1E9EF]">
+            {[
+              ["Education pilot", "Proposed · Rewa, Madhya Pradesh"],
+              ["Permissions & location", "To be confirmed before implementation"],
+              ["Item-wise budget", "Being prepared from actual costs and quotations"],
+              ["Funding / impact figures", "Not published until verified"],
+            ].map(([label, value]) => (
+              <div key={label} className="bg-[#F8FAFC] p-6">
+                <p className="text-xs font-bold uppercase tracking-wide text-[#176447] mb-2">{label}</p>
+                <p className="text-sm font-semibold text-[#12345A] leading-relaxed">{value}</p>
+              </div>
+            ))}
+          </div>
+          <div className="px-7 py-6 md:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p className="text-sm text-[#52616D] max-w-2xl">The first project-specific target will be published after local assessment, permissions, confirmed delivery capacity and a documented budget are complete.</p>
+            <Link to="/DonateAndSupport" className="shrink-0 inline-flex items-center justify-center rounded-full bg-[#F7A814] px-6 py-3 font-extrabold text-[#12345A] hover:bg-[#ffd078] transition">Explore domestic support <FaArrowRight className="ml-2" /></Link>
+          </div>
+        </div>
+      </section>
+
       {/* Three routes */}
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="max-w-3xl mx-auto text-center mb-12">
@@ -493,6 +521,11 @@ export default function Campaign() {
                 <h3 className="font-bold text-[#12345A] mt-2">{record}</h3>
               </div>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/RegistrationDetails" className="rounded-full border border-[#DCE5EC] px-5 py-2.5 text-sm font-bold text-[#12345A] hover:bg-[#F4F7FA]">Registration & Compliance</Link>
+            <Link to="/DevelopmentImpact" className="rounded-full border border-[#DCE5EC] px-5 py-2.5 text-sm font-bold text-[#12345A] hover:bg-[#F4F7FA]">Impact & Transparency</Link>
+            <Link to="/DonationRefundPolicy" className="rounded-full border border-[#DCE5EC] px-5 py-2.5 text-sm font-bold text-[#12345A] hover:bg-[#F4F7FA]">Donation & Refund Policy</Link>
           </div>
           <div className="grid md:grid-cols-2 gap-8 mt-10">
             <div className="border border-[#E1E9EF] rounded-2xl p-6">
@@ -619,6 +652,9 @@ export default function Campaign() {
               payment arrangements are verified.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Link to="/DonateAndSupport" className="inline-flex justify-center items-center gap-2 rounded-xl bg-[#F7A814] text-[#12345A] font-bold px-7 py-4">
+                Explore Domestic Support <FaArrowRight />
+              </Link>
               <Link to="/Contact" className="inline-flex justify-center items-center gap-2 rounded-xl bg-[#176447] text-white font-bold px-7 py-4">
                 Contact SSF <FaArrowRight />
               </Link>
