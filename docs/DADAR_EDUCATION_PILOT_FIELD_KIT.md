@@ -1,0 +1,120 @@
+# SSF Dadar Education Pilot — Field Readiness Kit
+
+**Project:** Education for Every Child — Learning Without Barriers  
+**Lead area:** Gram Dadar, Post Rahat, District Rewa, Madhya Pradesh 486446  
+**Organisation:** Swastik Srijan Foundation Samiti (public name: Swastik Srijan Foundation)  
+**Status:** Local assessment and permission preparation only. No school has yet been confirmed as a partner; no beneficiary count, project budget, or fundraising target is approved.
+
+## 1. Purpose
+
+Begin with a small, evidence-led education pilot in Dadar and nearby habitations. The first task is to understand barriers to learning and existing public services—not to assume what families need or duplicate services already provided by government schools.
+
+The pilot is one project within SSF's wider social-development mission. It does not narrow the Foundation's other areas of work.
+
+## 2. Initial school visit shortlist — verify locally
+
+Public directories identify these possible institutions in the Dadar–Rahat area. Listings can be outdated or inconsistent; the SSF team must confirm each school's current name, management, UDISE code, operational status, head teacher and address with the school and Block/District Education Office before treating it as a project site.
+
+1. Shaskiya Purv Madhyamik Vidyalaya Dadar, Post Rahat.
+2. Shaskiya High School Dadar.
+3. Government Higher Secondary School Rahat.
+4. Additional primary schools/tolas in Dadar may be considered after the local school register is checked.
+
+A public directory lists multiple school entries in Dadar, including some marked closed. Do not assume all listed schools are operating. Do not publish school partnership claims until written permission is received.
+
+## 3. First field visit sequence
+
+1. Meet the Gram Panchayat representative and introduce SSF and the proposed assessment.
+2. Request an appointment with the head teacher of each operational government school.
+3. Explain that SSF seeks permission to conduct a short, non-disruptive needs assessment; no photographs, student interviews, classes or activities will take place without the relevant permissions and consent.
+4. Ask the school to nominate a teacher as a point of contact, if it is willing.
+5. Meet parents/community representatives in the selected habitations at a convenient time.
+6. Record needs in aggregate wherever possible. Do not collect Aadhaar numbers, bank details, caste details, medical histories or unnecessary personal data.
+7. Prepare a short anonymised baseline note and share findings with the school/community for validation.
+
+## 4. School assessment checklist
+
+For each school, record the date, school name, UDISE code (after verification), classes served, enrolment by class (aggregate only), attendance pattern (aggregate), teacher-reported learning gaps, available library/books, stationery needs, electricity, internet/device access, drinking water, toilets, accessibility, safe learning space, existing government schemes/services, and the school's priority needs.
+
+Do not treat infrastructure gaps as verified until observed or confirmed by the school. Do not promise equipment, staffing, cash assistance or services during the assessment.
+
+## 5. Community/household assessment
+
+With community consent, identify learning barriers in the nearby habitations: distance to school, irregular attendance, learning support at home, access to books/stationery, digital access, disability-related barriers, seasonal work or migration affecting attendance, and safety/transport concerns.
+
+Use voluntary parent/guardian discussions. Explain the purpose, how information will be used, and that participation is voluntary and does not guarantee benefits. Avoid labels such as “lower class”; use “families facing economic or access barriers” in all public material.
+
+## 6. Child safeguarding and privacy
+
+- Obtain written school permission and parent/guardian consent before any child-specific activity or identifiable image.
+- Child participation must be voluntary, age-appropriate and supervised.
+- Never publish a child's full name, address, phone number, school ID, identifiable case story or image without informed guardian consent and child assent where appropriate.
+- Do not conduct one-to-one closed-room interactions with children.
+- Follow school safeguarding rules and applicable child-protection requirements.
+- Keep assessment records access-controlled; retain only information necessary for the project.
+
+## 7. Permission request — draft
+
+**To,**  
+The Head Teacher / Principal  
+[Name of Government School]  
+Dadar / Rahat, District Rewa, Madhya Pradesh
+
+**Subject: Request for permission to conduct a preliminary education-needs assessment**
+
+Respected Sir/Madam,
+
+Swastik Srijan Foundation Samiti (public name: Swastik Srijan Foundation), a society working in the field of social development, proposes to understand education-related needs of children and families in Gram Dadar and nearby habitations under the proposed initiative “Education for Every Child — Learning Without Barriers”.
+
+We request your permission for a preliminary meeting with the school head/teacher and, if considered appropriate by the school, a short assessment of learning-support needs. The assessment may cover aggregate enrolment and attendance patterns, learning resources, access barriers and priorities identified by the school. The Foundation will not interrupt classroom teaching or conduct any student activity, collect identifiable child information, photograph students, or make public statements about the school without prior permission and applicable consent.
+
+The purpose at this stage is only to understand needs and prepare a feasible proposal. No funding, materials or services are being promised. Any future activity will be undertaken only after the required written approvals, safeguarding arrangements, agreed scope and a documented budget are in place.
+
+We would be grateful for a convenient date and time for an introductory meeting. We are also willing to share the assessment format in advance.
+
+Yours faithfully,  
+**Authorised Signatory**  
+Swastik Srijan Foundation Samiti  
+Website: https://swastiksrijan.org  
+Email: info@swastiksrijan.org  
+Phone: [Insert verified official contact number]  
+Date: [DD/MM/YYYY]
+
+## 8. Budget rules
+
+Do not publish a target yet. Build the budget only after the assessment. For each line item, capture quantity, unit, at least one or preferably two local quotations, taxes/transport, rationale, and approval. Separate one-time materials from recurring costs. Check whether the need is already covered by a government scheme or school allocation. Keep administrative/monitoring costs transparent and reasonable.
+
+Potential cost heads to validate (not commitments): assessment travel/printing, age-appropriate learning materials, books/stationery, remedial learning sessions (only if approved and properly staffed), accessibility support, digital learning only where justified, monitoring and reporting. VR equipment is not a default requirement.
+
+## 9. Go/no-go gates before public project fundraising
+
+- [ ] School/site identity and operational status verified.
+- [ ] Written school permission obtained where school premises/students are involved.
+- [ ] Gram Panchayat/community consultation completed where appropriate.
+- [ ] Parent/guardian consent and child-safeguarding process ready.
+- [ ] Baseline and need statement validated.
+- [ ] Item-wise budget supported by quotations.
+- [ ] Delivery team, timeline and monitoring plan confirmed.
+- [ ] Domestic payment route, institutional beneficiary name, receipts and refund/complaint process tested.
+- [ ] Public campaign wording, target and reporting commitments approved internally.
+
+Until these gates are met, website status should remain **“Local assessment and permissions in preparation — Dadar, Post Rahat, Rewa”** and no project-specific donation target should be displayed.
+
+## 10. First field report template
+
+- Visit date and team members:
+- School/hamlet visited:
+- People met (roles only; avoid unnecessary personal data):
+- Permission status:
+- School operational status / UDISE verified:
+- Main learning barriers reported:
+- Existing support/schemes:
+- Needs observed and evidence:
+- Community priorities:
+- Safeguarding/privacy actions:
+- Follow-up owner and date:
+- Items requiring verification:
+- Recommendation: proceed / revise / do not proceed.
+
+---
+**Internal planning document.** This is not a claim that any school has partnered with SSF, that permissions have been granted, or that any beneficiary or budget has been finalised.
