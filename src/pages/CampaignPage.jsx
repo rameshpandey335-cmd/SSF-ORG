@@ -182,7 +182,7 @@ export default function Campaign() {
       </section>
 
       {/* Areas of work */}
-      <section className="bg-[#F4F7FA] py-16 px-6">
+      <section id="work-areas" className="bg-[#F4F7FA] py-16 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Our work areas</p>
