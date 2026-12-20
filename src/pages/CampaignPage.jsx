@@ -299,7 +299,7 @@ export default function Campaign() {
               Education for Every Child — Learning Without Barriers
             </h2>
             <p className="text-[#40515E] leading-relaxed mb-5">
-              The proposed programme combines foundational education support with digital and experiential learning. The starting point is a limited pilot in Rewa, Madhya Pradesh, subject to local assessment, written school or community permission and confirmed delivery capacity. No project-specific public fundraising amount is being requested at this preparation stage. The public appeal will open only after the need, beneficiaries, item-wise budget, permissions and payment/receipt process are verified.
+              The proposed programme combines foundational education support with digital and experiential learning. The first local assessment area is Gram Dadar, Post Rahat, District Rewa, Madhya Pradesh, where SSF will first verify operational government schools and consult nearby communities. School participation, written permissions, learner needs and delivery capacity are not yet confirmed. No project-specific public fundraising amount is being requested at this preparation stage; an appeal will open only after the need, beneficiaries, item-wise budget, permissions and payment/receipt process are verified.
             </p>
             <div className="flex flex-wrap gap-3 mb-6">
               <span className="rounded-full bg-[#F4F7FA] border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
@@ -312,7 +312,7 @@ export default function Campaign() {
                 Proposed location: Rewa, Madhya Pradesh
               </span>
             </div>
-            <CampaignShare title="Education for Every Child — Learning Without Barriers" description="Proposed three-month education and digital learning pilot in Rewa, subject to local assessment, permission, a verified budget and delivery capacity." slug="education-pilot" />
+            <CampaignShare title="Education for Every Child — Learning Without Barriers" description="Proposed education and digital learning pilot beginning with local assessment in Gram Dadar, Post Rahat, Rewa; school permissions, needs, budget and delivery capacity remain to be verified." slug="education-pilot" />
             <p className="text-sm text-[#52616D] leading-relaxed">
               These are planning parameters, not confirmed enrolment or an active funded project. The final age group,
               learner count and location will be set after local assessment and permission.
@@ -387,8 +387,8 @@ export default function Campaign() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#E1E9EF]">
             {[
-              ["Education pilot", "Proposed · Rewa, Madhya Pradesh"],
-              ["Permissions & location", "To be confirmed before implementation"],
+              ["Education pilot", "Proposed · Gram Dadar, Post Rahat, Rewa"],
+              ["School verification & permissions", "Pending local visits and written approval"],
               ["Item-wise budget", "Being prepared from actual costs and quotations"],
               ["Funding / impact figures", "Not published until verified"],
             ].map(([label, value]) => (
@@ -417,7 +417,7 @@ export default function Campaign() {
             <FaHandsHelping className="text-3xl text-[#B87500] mb-5" />
             <h3 className="text-xl font-bold text-[#12345A] mb-3">Public Fundraising</h3>
             <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-6">
-              Domestic support from individuals, families, friends, previous contacts and the wider community may be discussed through verified institutional channels. At present, this is general organisational-support information, not a project-specific appeal for the Rewa education pilot. The pilot’s public fundraising request will be published only after written permission, local assessment, an item-wise budget and payment/receipt checks are complete.
+              Domestic support from individuals, families, friends, previous contacts and the wider community may be discussed through verified institutional channels. At present, this is general organisational-support information, not a project-specific appeal for the Dadar education pilot. The pilot’s public fundraising request will be published only after written permission, local assessment, an item-wise budget and payment/receipt checks are complete.
             </p>
             <Link to="/DonateAndSupport" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               View support information <FaArrowRight />
