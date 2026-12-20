@@ -22,6 +22,7 @@ import {
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import PageHero from "../components/PageHero";
+import DonationCTA from "../components/DonationCTA";
 
 
 function CampaignShare({ title, description, slug }) {
@@ -279,6 +280,7 @@ export default function Campaign() {
                 <div className="p-6 flex-grow">
                   <h3 className="text-lg font-bold text-[#12345A] mb-3">{area.title}</h3>
                   <p className="text-sm text-[#52616D] leading-relaxed">{area.description}</p>
+                  <DonationCTA compact title="Support this cause" />
                   <Link to="/Contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#176447] hover:text-[#12345A]">
                     Discuss this work area <FaArrowRight />
                   </Link>
@@ -312,6 +314,7 @@ export default function Campaign() {
                 Proposed location: Rewa, Madhya Pradesh
               </span>
             </div>
+            <DonationCTA title="Support the Dadar-first education initiative" />
             <CampaignShare title="Education for Every Child — Learning Without Barriers" description="Proposed education and digital learning pilot beginning with local assessment in Gram Dadar, Post Rahat, Rewa; school permissions, needs, budget and delivery capacity remain to be verified." slug="education-pilot" />
             <p className="text-sm text-[#52616D] leading-relaxed">
               These are planning parameters, not confirmed enrolment or an active funded project. The final age group,
@@ -422,6 +425,7 @@ export default function Campaign() {
             <Link to="/DonateAndSupport" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               View support information <FaArrowRight />
             </Link>
+            <DonationCTA compact title="Make a voluntary contribution" />
             <CampaignShare title="Public Fundraising — Domestic Support" description="Learn about SSF and verified ways to support its proposed social-impact work in India. Contributions are subject to verified project details and payment arrangements." slug="public-support" />
           </article>
           <article id="monthly-giving" className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
@@ -446,6 +450,7 @@ export default function Campaign() {
             <Link to="/Contact" className="inline-flex items-center gap-2 text-[#176447] font-bold">
               Discuss monthly support <FaArrowRight />
             </Link>
+            <DonationCTA compact title="Give a one-time contribution" />
             <CampaignShare title="SSF Monthly Giving Circle" description="An optional proposed monthly giving community. Contributions are voluntary and subject to clear consent, receipts and transparent updates." slug="monthly-giving" />
           </article>
           <article id="csr-partnership" className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
