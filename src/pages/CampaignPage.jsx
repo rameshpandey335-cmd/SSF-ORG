@@ -10,6 +10,10 @@ import {
   FaChartLine,
   FaFileAlt,
   FaArrowRight,
+  FaLaptop,
+  FaGraduationCap,
+  FaClipboardCheck,
+  FaHeart,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
 import PageHero from "../components/PageHero";
@@ -18,30 +22,48 @@ export default function Campaign() {
   const focusAreas = [
     {
       id: "education",
-      title: "Education & Learning | शिक्षा",
+      title: "Education for Every Child | शिक्षा",
       icon: <FaBook />,
       image: "/images/rural-education.jpg",
       description:
-        "Supporting access to learning, educational awareness and opportunities for children and young people. Specific activities and locations are taken up according to available resources and verified needs.",
+        "Supporting access to learning, educational awareness and opportunities for children and young people. Activities will be planned around verified local needs, available resources and implementation capacity.",
       accent: "text-[#F7A814]",
     },
     {
+      id: "digital-learning",
+      title: "Digital Experiential Learning | डिजिटल शिक्षा",
+      icon: <FaLaptop />,
+      image: "/images/rural-education.jpg",
+      description:
+        "Exploring appropriate digital and experiential learning, including demonstrations or shared-use technology where feasible. Buying VR equipment is not a prerequisite for the first pilot.",
+      accent: "text-[#12345A]",
+    },
+    {
       id: "health",
-      title: "Health & Awareness | स्वास्थ्य",
+      title: "Health Awareness | स्वास्थ्य जागरूकता",
       icon: <FaStethoscope />,
       image: "/images/health-program-masks.jpg",
       description:
-        "Community-level health awareness and information activities that encourage informed choices, prevention and access to appropriate support.",
+        "Community health information, awareness activities and health camps developed with suitable local support and responsible technical partners.",
       accent: "text-[#176447]",
     },
     {
-      id: "community",
-      title: "Social Welfare | समाज कल्याण",
-      icon: <FaUsers />,
+      id: "women-empowerment",
+      title: "Women Empowerment & Skill Development | महिला सशक्तिकरण",
+      icon: <FaGraduationCap />,
+      image: "/images/real/children-gathering.jpg",
+      description:
+        "A proposed area for practical skill development, learning opportunities and community participation for women. Activities, training partners and budgets will be defined before launch.",
+      accent: "text-[#176447]",
+    },
+    {
+      id: "rural-development",
+      title: "Rural Development | ग्रामीण विकास",
+      icon: <FaHandsHelping />,
       image: "/images/real/cloth-distribution.jpg",
       description:
-        "Community support and direct assistance initiatives, including relief and essential-item support, based on identified needs and available resources.",
-      accent: "text-[#176447]",
+        "Community-led initiatives based on local priorities, field assessment and available resources, with a focus on dignity, participation and access to opportunities.",
+      accent: "text-[#12345A]",
     },
     {
       id: "environment",
@@ -49,25 +71,25 @@ export default function Campaign() {
       icon: <FaSeedling />,
       image: "/images/tree-planting-1.jpg",
       description:
-        "Promoting environmental awareness, responsible community participation and local efforts that contribute to a cleaner and greener future.",
+        "Promoting environmental awareness and responsible local participation in practical efforts for cleaner and greener communities.",
       accent: "text-[#176447]",
     },
     {
-      id: "community-development",
-      title: "Community Development | सामुदायिक विकास",
-      icon: <FaHandsHelping />,
+      id: "child-development",
+      title: "Child & Community Welfare | बाल एवं सामुदायिक कल्याण",
+      icon: <FaUsers />,
       image: "/images/real/children-gathering.jpg",
       description:
-        "Working with communities to understand local priorities and encourage participation, awareness, dignity and access to opportunities.",
-      accent: "text-[#12345A]",
+        "Need-based community support and child-focused initiatives planned with appropriate safeguards, local coordination and verifiable records.",
+      accent: "text-[#F7A814]",
     },
     {
       id: "direct-assistance",
       title: "Direct Assistance | प्रत्यक्ष सहायता",
-      icon: <FaUsers />,
+      icon: <FaHeart />,
       image: "/images/real/direct-aid-mask.jpg",
       description:
-        "Responding to identified needs through responsible, need-based assistance. The nature and scale of support depend on resources and field assessment.",
+        "Responding to identified needs through responsible assistance. The nature and scale of support depend on field assessment and available resources.",
       accent: "text-[#F7A814]",
     },
   ];
@@ -82,243 +104,284 @@ export default function Campaign() {
     "Item-wise project budget",
     "Measurable outputs and outcomes",
     "Monitoring and evaluation approach",
-    "Financial reporting and utilisation certificate/report format",
+    "Financial reporting and utilisation report format",
+  ];
+
+  const records = [
+    "Project Register",
+    "Donation Register",
+    "Expense Receipt Register",
+    "Beneficiary Register",
+    "Impact & Utilisation Report",
+  ];
+
+  const monthlyOptions = [
+    { amount: "₹100", annual: "₹1,200" },
+    { amount: "₹250", annual: "₹3,000" },
+    { amount: "₹500", annual: "₹6,000" },
+    { amount: "₹1,000", annual: "₹12,000" },
+  ];
+
+  const outreach = [
+    ["Week 1 — Introduction", "Who we are, the issue being addressed and why the initiative matters."],
+    ["Week 2 — The real need", "Verified information about the community, learners and available resources, with consent-based stories."],
+    ["Week 3 — Support request", "Share the approved budget, contribution options and verified payment process."],
+    ["Week 4 — Accountability", "Provide an accurate update on support received and expenditure, protecting personal information."],
+    ["Week 5 — Follow-up", "Thank supporters personally, reach out to relevant networks and share progress."],
+  ];
+
+  const readiness = [
+    "Verify the organisation's legal and financial documents, including current 12AB and 80G status.",
+    "Select a suitable school or community location for the Rewa education pilot and obtain permission.",
+    "Confirm actual beneficiaries and the delivery capacity of the field team.",
+    "Prepare an item-wise budget supported by quotations or documented cost estimates.",
+    "Verify institutional bank/UPI payment, receipt and donor-record arrangements.",
+    "Prepare the campaign brief, outreach material and reporting process.",
+    "Set up the five core project, donation, expense, beneficiary and utilisation records.",
   ];
 
   return (
     <section className="bg-white font-inria min-h-screen">
       <PageHero
         image="/images/children-unity-park.jpg"
-        title="Campaigns & Community Initiatives"
-        subtitle="Working with communities through education, awareness, social welfare and sustainable development."
-        hindiSubtitle="शिक्षा, जागरूकता, समाज कल्याण और सतत विकास के माध्यम से समुदायों के साथ कार्य।"
+        title="Fundraising & Social Impact 2027"
+        subtitle="One organisation. Multiple social solutions. Transparent support."
+        hindiSubtitle="एक संस्था। अनेक सामाजिक समाधान। पारदर्शी सहयोग।"
       />
 
-      {/* Focus areas */}
-      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">
-            Our areas of work
-          </p>
+      <section className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Our approach</p>
           <h2 className="text-3xl lg:text-5xl font-serif font-bold text-[#12345A] mb-5">
-            Community-led work, grounded in real needs
+            Need → Practical project → Responsible support → Field work → Results → Trust
           </h2>
           <p className="text-[#40515E] leading-relaxed">
-            Swastik Srijan Foundation Samiti works across interconnected areas
-            of social development. Activities are planned according to local
-            needs, available resources and the organisation's implementation
-            capacity. We do not publish unverified beneficiary or impact
-            figures.
+            Established in 2013, Swastik Srijan Foundation Samiti works with a broad social-development vision across India.
+            Our approach is to begin with a manageable, evidence-based activity, understand its real cost and capacity,
+            maintain proper records and expand only on the strength of documented experience. The organisation has so far
+            relied on its own resources; no unverified funding, beneficiary or impact figures are presented here.
           </p>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {focusAreas.map((area, idx) => (
-            <motion.article
-              key={area.id}
-              id={area.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.07 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-3xl overflow-hidden shadow-[0_15px_45px_-18px_rgba(18,52,90,0.22)] border border-[#EAF0F6] flex flex-col"
-            >
-              <div className="h-56 overflow-hidden relative">
-                <img
-                  src={area.image}
-                  alt={area.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#12345A]/65 to-transparent" />
-                <div className="absolute bottom-5 left-5 p-4 bg-white/95 rounded-2xl shadow-lg">
-                  <span className={`text-2xl ${area.accent}`}>{area.icon}</span>
-                </div>
-              </div>
-              <div className="p-8 flex flex-col flex-grow">
-                <h3 className="text-xl font-serif font-bold text-[#12345A] mb-4">
-                  {area.title}
-                </h3>
-                <p className="text-[#40515E] text-sm leading-relaxed">
-                  {area.description}
-                </p>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-
-      {/* Proposed education pilot */}
-      <section className="bg-[#F4F7FA] py-20 px-6">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
-          <div>
-            <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">
-              Proposed initiative · Planning stage
-            </p>
-            <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#12345A] mb-5">
-              Education for Every Child — Learning Without Barriers
+      {/* Areas of work */}
+      <section className="bg-[#F4F7FA] py-16 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Our work areas</p>
+            <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#12345A] mb-4">
+              Connected areas of social development
             </h2>
-            <p className="text-[#40515E] leading-relaxed mb-5">
-              A proposed education pilot in Rewa, Madhya Pradesh, focused on
-              reducing learning barriers for children through learning
-              materials, teaching support, suitable digital learning resources
-              and learning assessment.
-            </p>
-            <div className="flex flex-wrap gap-3 mb-6">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
-                <FaCalendarAlt /> Proposed duration: 3 months
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
-                <FaUsers /> Proposed pilot: 25–50 students
-              </span>
-            </div>
-            <p className="text-sm text-[#52616D] leading-relaxed">
-              This is a proposal, not a claim of an active or funded project.
-              The detailed budget, implementation arrangements and
-              contribution/payment mechanism must be verified before the pilot
-              is launched or project-specific contributions are invited.
+            <p className="text-[#40515E] leading-relaxed">
+              These are the Foundation's work areas and programme-development priorities. Each activity will be taken up
+              according to verified need, permissions, available resources, partnerships and implementation capacity.
+              Listing an area does not mean that a funded project is currently active there.
             </p>
           </div>
-          <div className="bg-white rounded-3xl p-8 lg:p-10 shadow-sm border border-[#E1E9EF]">
-            <h3 className="text-xl font-bold text-[#12345A] mb-6">
-              Proposed pilot components
-            </h3>
-            <ul className="space-y-4 text-[#40515E] text-sm">
-              {[
-                "Learning materials and essential educational resources",
-                "Teaching and learning support",
-                "Appropriate digital learning resources",
-                "Student learning review and assessment",
-                "Project coordination and implementation monitoring",
-              ].map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="text-[#176447] mt-0.5">✓</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {focusAreas.map((area, idx) => (
+              <motion.article
+                key={area.id}
+                id={area.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.05 }}
+                viewport={{ once: true }}
+                className="bg-white rounded-3xl overflow-hidden border border-[#E1E9EF] shadow-sm flex flex-col"
+              >
+                <div className="h-44 overflow-hidden relative">
+                  <img src={area.image} alt={area.title} loading="lazy" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12345A]/55 to-transparent" />
+                  <div className="absolute bottom-4 left-4 rounded-xl bg-white p-3 shadow">
+                    <span className={`text-xl ${area.accent}`}>{area.icon}</span>
+                  </div>
+                </div>
+                <div className="p-6 flex-grow">
+                  <h3 className="text-lg font-bold text-[#12345A] mb-3">{area.title}</h3>
+                  <p className="text-sm text-[#52616D] leading-relaxed">{area.description}</p>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Three distinct engagement routes */}
-      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
-        <div className="max-w-3xl mx-auto text-center mb-14">
-          <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">
-            Work with us
+      {/* Priority education pilot */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+          <div>
+            <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">First priority · Proposed pilot</p>
+            <h2 className="text-3xl lg:text-4xl font-serif font-bold text-[#12345A] mb-5">
+              Education for Every Child — Learning Without Barriers
+            </h2>
+            <p className="text-[#40515E] leading-relaxed mb-5">
+              The first proposed programme combines foundational education support with digital and experiential learning.
+              The starting point is a limited pilot in Rewa, Madhya Pradesh, subject to identifying a suitable school or
+              community, securing permission and confirming the actual delivery capacity.
+            </p>
+            <div className="flex flex-wrap gap-3 mb-6">
+              <span className="rounded-full bg-[#F4F7FA] border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
+                Proposed duration: 3 months
+              </span>
+              <span className="rounded-full bg-[#F4F7FA] border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
+                Proposed initial group: 25–50 students
+              </span>
+              <span className="rounded-full bg-[#F4F7FA] border border-[#DCE5EC] px-4 py-2 text-sm text-[#12345A]">
+                Proposed location: Rewa, Madhya Pradesh
+              </span>
+            </div>
+            <p className="text-sm text-[#52616D] leading-relaxed">
+              These are planning parameters, not confirmed enrolment or an active funded project. The final age group,
+              learner count and location will be set after local assessment and permission.
+            </p>
+          </div>
+          <div className="bg-[#F4F7FA] rounded-3xl p-8 lg:p-10">
+            <h3 className="text-xl font-bold text-[#12345A] mb-5">Pilot activities under consideration</h3>
+            <ul className="space-y-4 text-sm text-[#40515E]">
+              {[
+                "Identify learners' actual needs in reading, mathematics and foundational subjects.",
+                "Provide regular teaching and learning support.",
+                "Arrange books, notebooks and essential learning materials.",
+                "Use suitable digital resources or shared technology where available.",
+                "Explore a digital/VR demonstration through access or a technology partner, if feasible.",
+                "Record starting and end-line learning progress and gather feedback from families and the school.",
+                "Prepare monthly progress updates and a final project report.",
+              ].map((item) => (
+                <li key={item} className="flex gap-3"><span className="text-[#176447] font-bold">✓</span><span>{item}</span></li>
+              ))}
+            </ul>
+            <p className="text-xs text-[#52616D] mt-6 border-t border-[#DCE5EC] pt-5">
+              VR equipment purchase is not a mandatory first-stage cost. Feasibility will first be explored through existing
+              resources, shared access or a technical partnership.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Budget principles */}
+      <section className="bg-[#F4F7FA] py-16 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-9">
+            <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Budget discipline</p>
+            <h2 className="text-3xl font-serif font-bold text-[#12345A] mb-4">A real budget before a fundraising target</h2>
+            <p className="text-[#52616D] leading-relaxed">
+              No arbitrary project target or cost-per-beneficiary figure will be published. Every budget line must have a
+              quotation, documented rate or other reasonable cost basis.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              ["Learning materials", "Books, notebooks and teaching resources"],
+              ["Teachers / trainers", "Actual and documented honorarium"],
+              ["Digital learning", "Equipment access or rental, internet and content"],
+              ["Travel", "Field visits and local transport"],
+              ["Assessment", "Baseline and end-line learning checks"],
+              ["Documentation", "Reports, photography and records"],
+              ["Administration", "Reasonable and permitted project-related costs"],
+            ].map(([heading, detail]) => (
+              <div key={heading} className="bg-white rounded-2xl p-5 border border-[#E1E9EF]">
+                <h3 className="font-bold text-[#12345A] mb-2">{heading}</h3>
+                <p className="text-sm text-[#52616D]">{detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-[#12345A] font-bold mt-8">
+            Total project budget = Direct project costs + Appropriate project administration costs
           </p>
-          <h2 className="text-3xl lg:text-5xl font-serif font-bold text-[#12345A] mb-5">
-            Three ways to engage with SSF
-          </h2>
-          <p className="text-[#40515E] leading-relaxed">
-            Public support, recurring giving and institutional partnership are
-            separate engagement routes. Each is handled with its own
-            communication and documentation.
+          <p className="text-center text-sm text-[#52616D] mt-2">
+            Cost per learner = Total approved project budget ÷ Actual confirmed learner count
           </p>
         </div>
+      </section>
 
+      {/* Three routes */}
+      <section className="max-w-7xl mx-auto px-6 py-20">
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Engagement routes</p>
+          <h2 className="text-3xl lg:text-5xl font-serif font-bold text-[#12345A] mb-4">Three separate ways to engage</h2>
+          <p className="text-[#52616D]">Public donations, monthly support and institutional partnerships are handled separately, with project-wise accounting.</p>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
           <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF4DF] text-[#B87500] flex items-center justify-center text-xl mb-6">
-              <FaHandsHelping />
-            </div>
-            <h3 className="text-xl font-bold text-[#12345A] mb-3">
-              Public Support
-            </h3>
-            <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-7">
-              Individuals who wish to support the Foundation's social work can
-              view the available public-support information and contact the
-              team for details.
+            <FaHandsHelping className="text-3xl text-[#B87500] mb-5" />
+            <h3 className="text-xl font-bold text-[#12345A] mb-3">Public Fundraising</h3>
+            <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-6">
+              Domestic support from individuals, families, friends, previous contacts and the wider community. Public
+              contributions must be linked to a clearly described purpose and a verified institutional payment and receipt process.
             </p>
-            <Link
-              to="/DonateAndSupport"
-              className="inline-flex items-center gap-2 text-[#176447] font-bold hover:gap-3 transition-all"
-            >
-              View Support Information <FaArrowRight />
+            <Link to="/DonateAndSupport" className="inline-flex items-center gap-2 text-[#176447] font-bold">
+              View support information <FaArrowRight />
             </Link>
           </article>
-
           <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
-            <div className="w-12 h-12 rounded-2xl bg-[#EAF0F6] text-[#12345A] flex items-center justify-center text-xl mb-6">
-              <FaCalendarAlt />
-            </div>
-            <h3 className="text-xl font-bold text-[#12345A] mb-3">
-              Monthly Giving Circle
-            </h3>
-            <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-7">
-              People interested in sustained, monthly support can contact SSF
-              to discuss the proposed giving arrangement, available
-              contribution process and applicable details.
+            <FaCalendarAlt className="text-3xl text-[#12345A] mb-5" />
+            <h3 className="text-xl font-bold text-[#12345A] mb-3">SSF Monthly Giving Circle</h3>
+            <p className="text-sm text-[#52616D] leading-relaxed mb-5">
+              A proposed community of people who choose to support the Foundation regularly according to their means.
+              The amounts below are optional examples, not a promise of impact or a guaranteed service.
             </p>
-            <Link
-              to="/Contact"
-              className="inline-flex items-center gap-2 text-[#176447] font-bold hover:gap-3 transition-all"
-            >
-              Discuss Monthly Support <FaArrowRight />
+            <div className="space-y-2 mb-6 flex-grow">
+              {monthlyOptions.map((option) => (
+                <div key={option.amount} className="flex justify-between text-sm border-b border-[#EAF0F6] pb-2">
+                  <span className="font-bold text-[#12345A]">{option.amount} / month</span>
+                  <span className="text-[#52616D]">{option.annual} / 12 months</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-[#52616D] mb-5">
+              The programme requires clear monthly consent, receipts, an easy stop option, quarterly activity updates and
+              an annual contribution statement. Recurring payment tools will be used only after their costs and terms are checked.
+            </p>
+            <Link to="/Contact" className="inline-flex items-center gap-2 text-[#176447] font-bold">
+              Discuss monthly support <FaArrowRight />
             </Link>
           </article>
-
           <article className="rounded-3xl border border-[#E1E9EF] p-8 flex flex-col">
-            <div className="w-12 h-12 rounded-2xl bg-[#E7F2EC] text-[#176447] flex items-center justify-center text-xl mb-6">
-              <FaBuilding />
-            </div>
-            <h3 className="text-xl font-bold text-[#12345A] mb-3">
-              CSR & Institutional Partnerships
-            </h3>
-            <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-7">
-              Companies, institutions and other organisations may contact us
-              for an introduction and an initial partnership discussion.
-              Project proposals and funding requests are subject to applicable
-              legal and eligibility checks.
+            <FaBuilding className="text-3xl text-[#176447] mb-5" />
+            <h3 className="text-xl font-bold text-[#12345A] mb-3">CSR & Institutional Partnerships</h3>
+            <p className="text-sm text-[#52616D] leading-relaxed flex-grow mb-6">
+              Companies, foundations, educational institutions and other organisations may contact SSF for an institutional
+              introduction and initial partnership discussion. Any CSR proposal or funding request is subject to legal
+              eligibility, due diligence and project readiness.
             </p>
-            <Link
-              to="/Contact"
-              className="inline-flex items-center gap-2 text-[#176447] font-bold hover:gap-3 transition-all"
-            >
-              Start an Institutional Discussion <FaArrowRight />
+            <Link to="/Contact" className="inline-flex items-center gap-2 text-[#176447] font-bold">
+              Start an institutional discussion <FaArrowRight />
             </Link>
           </article>
         </div>
-      </div>
+        <p className="text-xs text-[#52616D] text-center mt-7">
+          Public contributions and institutional/CSR funds will be recorded separately and used only for their stated,
+          approved project purposes. Personal bank accounts will not be used to receive donations.
+        </p>
+      </section>
 
-      {/* CSR documentation approach */}
+      {/* CSR dossier */}
       <section className="bg-[#12345A] text-white py-20 px-6">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-12">
           <div>
-            <p className="text-[#F7C66B] font-bold tracking-widest uppercase text-sm mb-3">
-              Institutional engagement
-            </p>
-            <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-5">
-              A structured and transparent proposal process
-            </h2>
+            <p className="text-[#F7C66B] font-bold tracking-widest uppercase text-sm mb-3">Institutional engagement</p>
+            <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-5">A structured project proposal process</h2>
             <p className="text-[#EAF0F6] leading-relaxed mb-6">
-              For institutional discussions, SSF aims to present a
-              project-specific dossier so that the organisation, proposed
-              activities, costs and expected results can be reviewed clearly.
+              CSR proposals are not general donation appeals. A company should be able to review the organisation,
+              project need, implementation plan, budget, outcomes and reporting arrangements.
             </p>
             <p className="text-sm text-[#D6E0E9] leading-relaxed">
-              CSR implementing-agency eligibility is subject to the applicable
-              law and the company's due diligence. CSR-1 registration alone
-              does not establish eligibility. Relevant registrations and
-              approvals, experience in similar activities and other applicable
-              conditions must be checked before making any CSR funding
-              proposal. Until then, our communication is limited to
-              institutional introduction and partnership discussion.
+              CSR-1 registration alone does not establish implementing-agency eligibility. Applicable requirements,
+              including the actual final status and validity of 12A and 80G approvals, relevant experience in similar
+              activities and other legal conditions, must be verified. Until eligibility is established, SSF's company
+              outreach is limited to institutional introduction and partnership discussion; it will not claim eligibility
+              or seek CSR funding as an eligible implementing agency.
             </p>
           </div>
           <div className="bg-white text-[#12345A] rounded-3xl p-8 lg:p-10">
             <div className="flex items-center gap-3 mb-6">
               <FaFileAlt className="text-[#176447] text-2xl" />
-              <h3 className="text-xl font-bold">
-                Proposed project dossier
-              </h3>
+              <h3 className="text-xl font-bold">Project proposal dossier</h3>
             </div>
             <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm text-[#40515E]">
               {proposalItems.map((item, index) => (
                 <li key={item} className="flex gap-3">
-                  <span className="font-bold text-[#176447] tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <span className="font-bold text-[#176447] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -327,19 +390,158 @@ export default function Campaign() {
         </div>
       </section>
 
-      {/* Accountability */}
-      <section className="py-16 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <FaChartLine className="text-3xl text-[#176447] mx-auto mb-4" />
-          <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#12345A] mb-4">
-            Responsible planning. Clear reporting.
-          </h2>
-          <p className="text-[#52616D] leading-relaxed max-w-3xl mx-auto">
-            Project activities, budgets and results should be communicated
-            against verifiable records. Where a project is proposed, it will be
-            identified as proposed; where implementation is completed, updates
-            should be supported by activity and financial records.
+      {/* Accountability and records */}
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <FaClipboardCheck className="text-3xl text-[#176447] mx-auto mb-4" />
+            <h2 className="text-3xl font-serif font-bold text-[#12345A] mb-4">Transparency is part of every campaign</h2>
+            <p className="text-[#52616D] leading-relaxed">
+              The Foundation's responsibility is not only to receive support, but to document its receipt, authorised use,
+              beneficiaries and results. Updates should be supported by records and protect the privacy and dignity of people served.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {records.map((record, index) => (
+              <div key={record} className="rounded-2xl bg-[#F4F7FA] border border-[#E1E9EF] p-5 text-center">
+                <span className="text-[#176447] font-bold text-sm">0{index + 1}</span>
+                <h3 className="font-bold text-[#12345A] mt-2">{record}</h3>
+              </div>
+            ))}
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 mt-10">
+            <div className="border border-[#E1E9EF] rounded-2xl p-6">
+              <h3 className="font-bold text-[#12345A] mb-3">Documents to keep verified</h3>
+              <p className="text-sm text-[#52616D] leading-relaxed">
+                Society registration certificate, PAN, institutional bank details, NGO Darpan information, CSR-1 certificate,
+                12AB order and validity, final 80G order and validity, audit reports, annual activity reports, governing-body
+                details, project budgets and bank/payment records.
+              </p>
+            </div>
+            <div className="border border-[#E1E9EF] rounded-2xl p-6">
+              <h3 className="font-bold text-[#12345A] mb-3">Responsible legal and financial practice</h3>
+              <p className="text-sm text-[#52616D] leading-relaxed">
+                No tax-deduction claim will be made without verifying the applicable approval and its validity. Foreign
+                contributions are not being solicited or accepted; they will not be accepted without the required FCRA
+                registration or project-specific prior permission, as applicable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Outreach calendar */}
+      <section className="bg-[#F4F7FA] py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <h2 className="text-3xl font-serif font-bold text-[#12345A] mb-4">A thoughtful five-week outreach cycle</h2>
+            <p className="text-[#52616D]">Personal communication and real updates matter more than repeating the same donation appeal every day.</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {outreach.map(([heading, detail]) => (
+              <div key={heading} className="bg-white rounded-2xl p-5 border border-[#E1E9EF]">
+                <h3 className="font-bold text-[#12345A] mb-3">{heading}</h3>
+                <p className="text-sm text-[#52616D] leading-relaxed">{detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 bg-white rounded-2xl p-6 border border-[#E1E9EF]">
+            <h3 className="font-bold text-[#12345A] mb-3">Communication channels</h3>
+            <p className="text-sm text-[#52616D] leading-relaxed">
+              WhatsApp for personal appeals and updates; Facebook for campaign stories and verified activities; Instagram
+              for short videos and field stories; LinkedIn for institutional introductions; email for structured proposals
+              and follow-ups; the website as the permanent information centre; and direct contact through existing networks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 90-day plan and measurement */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <div className="text-center mb-10">
+          <p className="text-[#176447] font-bold tracking-widest uppercase text-sm mb-3">Implementation roadmap</p>
+          <h2 className="text-3xl font-serif font-bold text-[#12345A]">The first 90 days: prepare, test, learn and report</h2>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          {[
+            ["Days 1–15 · Readiness", "Verify documents; identify the Rewa pilot location; obtain school/community permission; confirm learners; prepare the real budget."],
+            ["Days 16–30 · Infrastructure", "Prepare the permanent campaign information, verified payment and receipt process, campaign brief, social content and donor records."],
+            ["Days 31–45 · First outreach", "Contact existing networks personally, send structured emails, use WhatsApp updates and introduce SSF to relevant institutions on LinkedIn."],
+            ["Days 46–75 · Activity and updates", "Engage supporters, share genuine updates, implement only within an approved budget and record beneficiary progress."],
+            ["Days 76–90 · Review", "Prepare income and expenditure details, learning progress, donor report, gap analysis and a decision on the next phase."],
+          ].map(([heading, detail]) => (
+            <div key={heading} className="rounded-2xl border border-[#E1E9EF] p-6">
+              <h3 className="font-bold text-[#12345A] mb-2">{heading}</h3>
+              <p className="text-sm text-[#52616D] leading-relaxed">{detail}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 rounded-3xl bg-[#F4F7FA] p-8">
+          <h3 className="text-xl font-bold text-[#12345A] mb-5">How progress will be measured</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-[#52616D]">
+            {[
+              ["Donor reach", "People actually reached"],
+              ["Donor conversion", "People who contributed"],
+              ["First-time and repeat donors", "New and returning supporters"],
+              ["Fund utilisation", "Funds used for approved purposes"],
+              ["Beneficiary outcomes", "Learner progress and other project results"],
+              ["Reporting", "Reports completed on time"],
+            ].map(([heading, detail]) => (
+              <div key={heading}><strong className="block text-[#12345A] mb-1">{heading}</strong>{detail}</div>
+            ))}
+          </div>
+          <p className="text-xs text-[#52616D] mt-6">
+            Fundraising totals alone will not define success. No donation amount, number of donors or project outcome is guaranteed.
           </p>
+        </div>
+      </section>
+
+      {/* Long-term vision kept separate */}
+      <section className="bg-[#12345A] text-white py-16 px-6">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-[#F7C66B] font-bold tracking-widest uppercase text-sm mb-3">Long-term vision · Exploratory</p>
+          <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-5">A future-ready learning campus</h2>
+          <p className="text-[#EAF0F6] leading-relaxed max-w-4xl mx-auto">
+            The broader vision discussed for a future learning campus and an integrated school model remains a separate,
+            long-term concept. It may be explored in the future across learning spaces, library and digital learning,
+            science and computer facilities, sports, skills and community development. This is not an approved construction
+            project or a current fundraising appeal. Land, permissions, detailed project report, capital and operating
+            budgets, and a sustainable operating model must first be established.
+          </p>
+        </div>
+      </section>
+
+      {/* Readiness and final CTA */}
+      <section className="py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-9">
+            <h2 className="text-3xl font-serif font-bold text-[#12345A] mb-4">SSF Fundraising Readiness Checklist</h2>
+            <p className="text-[#52616D]">These steps guide preparation before a project-specific campaign is activated.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            {readiness.map((item, index) => (
+              <div key={item} className="flex gap-3 rounded-xl bg-[#F4F7FA] p-4">
+                <span className="font-bold text-[#176447]">{index + 1}.</span>
+                <p className="text-sm text-[#40515E]">{item}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <h2 className="text-2xl lg:text-3xl font-serif font-bold text-[#12345A] mb-4">Be part of responsible social change</h2>
+            <p className="text-[#52616D] max-w-2xl mx-auto mb-7">
+              To learn about the Foundation, discuss monthly support, volunteer or begin an institutional conversation,
+              please contact the team. Project-specific contributions will be invited only when the project, budget and
+              payment arrangements are verified.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Link to="/Contact" className="inline-flex justify-center items-center gap-2 rounded-xl bg-[#176447] text-white font-bold px-7 py-4">
+                Contact SSF <FaArrowRight />
+              </Link>
+              <Link to="/Volunteer" className="inline-flex justify-center items-center gap-2 rounded-xl border border-[#12345A] text-[#12345A] font-bold px-7 py-4">
+                Volunteer with us <FaArrowRight />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </section>
