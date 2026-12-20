@@ -91,7 +91,7 @@ export default function Campaign() {
       shareSlug: "digital-learning",
       title: "Digital Experiential Learning | डिजिटल शिक्षा",
       icon: <FaLaptop />,
-      image: "/images/rural-education.jpg",
+      image: "/images/real/computer-donation-clean-v2.png",
       description:
         "Exploring appropriate digital and experiential learning, including demonstrations or shared-use technology where feasible. Buying VR equipment is not a prerequisite for the first pilot.",
       accent: "text-[#12345A]",
