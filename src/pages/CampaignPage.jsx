@@ -245,6 +245,34 @@ export default function Campaign() {
         </div>
       </section>
 
+      {/* Previous education support — founder-reported, evidence pending */}
+      <section id="previous-education-support" className="py-16 px-6 bg-white">
+        <div className="max-w-6xl mx-auto rounded-3xl border border-[#DCE5EC] bg-[#F8FAFC] p-7 md:p-10">
+          <div className="grid lg:grid-cols-[1fr_0.8fr] gap-8 items-center">
+            <div>
+              <p className="text-[#176447] font-bold tracking-widest uppercase text-xs mb-3">An earlier contribution · Education</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#12345A] mb-4">Digital learning support for a government school</h2>
+              <p className="text-[#40515E] leading-relaxed mb-4">
+                संस्था के संस्थापक द्वारा साझा की गई जानकारी के अनुसार, लगभग 2020–21 के दौरान Swastik Srijan Foundation ने एक शासकीय विद्यालय को कंप्यूटर और प्रिंटर उपलब्ध कराने में सहयोग किया था। उस समय विद्यालय के परीक्षा परिणाम लगभग 98% और 95% बताए गए थे।
+              </p>
+              <p className="text-sm text-[#52616D] leading-relaxed">
+                यह संस्था के पूर्व शिक्षा-सहयोग का प्रारंभिक विवरण है। विद्यालय का नाम, सटीक वर्ष, कक्षा/परीक्षा और परिणामों के दस्तावेज़ अभी सत्यापित किए जाने हैं। इसलिए इन परिणामों को उपकरण उपलब्ध कराने का प्रत्यक्ष प्रभाव या प्रमाणित उपलब्धि नहीं बताया जा रहा है।
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white border border-[#E1E9EF] p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#176447] mb-3">What we are documenting</p>
+              <ul className="space-y-3 text-sm text-[#40515E]">
+                <li className="flex gap-2"><span className="font-bold text-[#176447]">01</span> विद्यालय का नाम और स्थान</li>
+                <li className="flex gap-2"><span className="font-bold text-[#176447]">02</span> कंप्यूटर एवं प्रिंटर सहयोग का वर्ष/प्रमाण</li>
+                <li className="flex gap-2"><span className="font-bold text-[#176447]">03</span> 98% और 95% परिणाम का आधिकारिक रिकॉर्ड</li>
+                <li className="flex gap-2"><span className="font-bold text-[#176447]">04</span> उपलब्ध फोटो, पत्र या विद्यालय की पुष्टि</li>
+              </ul>
+              <p className="mt-5 text-xs text-[#64748B]">Historical account shared by the Foundation's founder; verification in progress.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Areas of work */}
       <section id="work-areas" className="bg-[#F4F7FA] py-16 px-6">
         <div className="max-w-7xl mx-auto">
