@@ -6,6 +6,7 @@ import ScrollToHash from "../components/ScrollToHash";
 import ScrollToTopButton from "../components/ScrollToTopButton";
 import SeoManager from "../components/SeoManager";
 import AppManifest from "../components/AppManifest";
+import AppInstallPrompt from "../components/AppInstallPrompt";
 import SSFSupportChatPro from "../components/SSFSupportChatPro";
 import { LanguageProvider } from "../context/LanguageContext";
 import OptimizedImage from "../components/OptimizedImage";
@@ -66,6 +67,7 @@ function RootChrome() {
       <div className="ssf-root-shell min-h-screen w-full flex flex-col font-inria">
         <SeoManager />
         <AppManifest />
+        <AppInstallPrompt />
         {!isConsole && <Header />}
         {!isConsole && <ScrollToHash />}
         {!isConsole && <ScrollToTopButton />}
