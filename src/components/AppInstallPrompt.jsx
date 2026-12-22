@@ -35,8 +35,6 @@ export default function AppInstallPrompt() {
     window.addEventListener("appinstalled", onInstalled);
     syncPrompt();
 
-    // Show the install option even on browsers (such as iOS Safari) that do not
-    // expose beforeinstallprompt; the help panel explains the manual steps.
     const timer = window.setTimeout(() => setVisible(true), 1800);
     return () => {
       window.removeEventListener("ssf-install-available", syncPrompt);
@@ -69,7 +67,7 @@ export default function AppInstallPrompt() {
 
   return (
     <aside
-      className="fixed bottom-24 right-3 z-[120] w-[min( calc(100vw - 24px), 360px)] rounded-2xl border border-[#dce4ec] bg-white p-4 text-[#26343D] shadow-2xl sm:bottom-6 sm:right-6"
+      className="fixed bottom-24 right-3 z-[120] w-[min(360px,calc(100vw-24px))] rounded-2xl border border-[#dce4ec] bg-white p-4 text-[#26343D] shadow-2xl sm:bottom-6 sm:right-6"
       aria-label={office ? "Install SSF Office app" : "Install SSF app"}
     >
       <div className="flex items-start gap-3">
