@@ -22,7 +22,7 @@ const pages = {
   // A share-only path: previews cache by URL and some crawlers drop query
   // strings, so this gives a link that renders the home card and then
   // forwards the visitor to the real home page.
-  '/Share': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Swastik Srijan Foundation is a pan-India social development organization working since 2013 on education, health, women empowerment and rural development.', homeImage, '/'],
+  '/Share': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Empowering Lives Across India — Swastik Srijan Foundation, a pan-India social development organization working since 2013 across education, health and skills.', homeImage, '/'],
   '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
   '/Stories': ['Voices of Transformation | SSF Stories', 'Accounts from students, women, farmers and volunteers who work with Swastik Srijan Foundation in Rewa and across Madhya Pradesh.', '/images/real/community-education-meeting.jpg'],
   '/SocialEnterprises': ['Social Enterprises & Livelihoods | SSF', 'Long-term sustainability through social enterprise: livelihood models, skill-based work and community-owned activity supported by SSF.', '/images/real/women_empowerment_tailoring.jpg'],
@@ -40,7 +40,7 @@ const pages = {
   '/LearningCertificateVerify': ['Certificate Verification | SSF Learning Hub', 'Verify a certificate issued by the SSF Learning Hub using the certificate ID.', '/images/learningHub.png'],
   '/MembershipHardcopy': ['Membership Application Form (Print) | SSF', 'Printable membership application form of Swastik Srijan Foundation Samiti, as per rules 5 to 9.', '/images/real/foundation_banner.jpg'],
   '/VolunteerHardcopy': ['Volunteer Registration Form (Print) | SSF', 'Printable volunteer registration form of Swastik Srijan Foundation Samiti.', '/images/real/foundation_banner.jpg'],
-  '/': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Swastik Srijan Foundation is a pan-India social development organization working since 2013 on education, health, women empowerment and rural development.', homeImage],
+  '/': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Empowering Lives Across India — Swastik Srijan Foundation, a pan-India social development organization working since 2013 across education, health and skills.', homeImage],
   '/About': ['About Swastik Srijan Foundation | Our Mission & Vision', 'Learn about Swastik Srijan Foundation Samiti and its work in education, health and community empowerment across India since 2013.', '/images/uploads/footer-gallery-1.jpg?v=20260913'],
   '/Mission': ['Mission & Vision | Swastik Srijan Foundation', 'Discover our mission to empower communities through education, health, livelihood development and sustainable social change.', '/images/uploads/mission_vision.jpeg'],
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],
