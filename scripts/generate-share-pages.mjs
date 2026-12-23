@@ -16,7 +16,7 @@ const site = 'https://swastiksrijan.org';
 const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy']);
 // Social previews cache by URL, and some crawlers drop query strings, so the
 // artwork lives under a dated filename. New artwork means a new file name.
-const homeImage = '/images/og-hero-2026-12.jpg';
+const homeImage = '/images/og-card-2026-12.jpg';
 
 const pages = {
   '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
@@ -36,7 +36,7 @@ const pages = {
   '/LearningCertificateVerify': ['Certificate Verification | SSF Learning Hub', 'Verify a certificate issued by the SSF Learning Hub using the certificate ID.', '/images/learningHub.png'],
   '/MembershipHardcopy': ['Membership Application Form (Print) | SSF', 'Printable membership application form of Swastik Srijan Foundation Samiti, as per rules 5 to 9.', '/images/real/foundation_banner.jpg'],
   '/VolunteerHardcopy': ['Volunteer Registration Form (Print) | SSF', 'Printable volunteer registration form of Swastik Srijan Foundation Samiti.', '/images/real/foundation_banner.jpg'],
-  '/': ['Swastik Srijan Foundation | NGO in Rewa, Madhya Pradesh', 'Registered society in Rewa, Madhya Pradesh since 2013: education, health, women empowerment, skills and rural development across India. NGO Darpan and CSR-1 records are on file; tax approvals and CSR eligibility are subject to current verification.', homeImage],
+  '/': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Swastik Srijan Foundation is a pan-India social development organization working since 2013 on education, health, women empowerment and rural development.', homeImage],
   '/About': ['About Swastik Srijan Foundation | Our Mission & Vision', 'Learn about Swastik Srijan Foundation Samiti and its work in education, health and community empowerment across India since 2013.', '/images/uploads/footer-gallery-1.jpg?v=20260913'],
   '/Mission': ['Mission & Vision | Swastik Srijan Foundation', 'Discover our mission to empower communities through education, health, livelihood development and sustainable social change.', '/images/uploads/mission_vision.jpeg'],
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],

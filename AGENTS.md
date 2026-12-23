@@ -21,8 +21,8 @@
   - `InstitutionIntro` (`id="institution"`) — identity, registration, promise, metrics, focus areas.
   - `JoinPaths` (`id="get-involved"`) — member/volunteer/donor/partner + digital ID & certificate steps.
   - `ProgressAudit` (`id="audit-progress"`) — 13 audited years chart + direct Drive report links.
-- Hero background is a collage of four real field photos (`src/assets/hero-collage.jpg`: education_girls, girls-study-group-mat, girls-group-learning-close, children-learning-pledge) laid over the previous hero photo (`footer-gallery-1.jpg`) held faintly full-bleed behind everything. Anchored right with `object-right` and a light left-to-right scrim. The share card `/images/hero-main.jpg` is a 1200×630 render of the same layout with the foundation name and tagline, so social previews match the hero. The old AI hero image is unused.
-- Social previews cache by URL. When the hero artwork changes, bump `SHARE_IMAGE_VERSION` in `scripts/generate-share-pages.mjs` (it feeds `og:image`/`twitter:image`); otherwise WhatsApp and Facebook keep serving the previous image. The generator also emits `og:image:width`/`height` read from the built file.
+- Hero background is a collage of four real field photos (`src/assets/hero-collage.jpg`: education_girls, girls-study-group-mat, girls-group-learning-close, children-learning-pledge) laid over the previous hero photo (`footer-gallery-1.jpg`) held faintly full-bleed behind everything. Anchored right with `object-right` and a light left-to-right scrim. The homepage share card `/images/og-card-2026-12.jpg` is a 1200×630 render of the same layout with the logo, name, tagline and homepage title wording, so social previews match the hero. The old AI hero image is unused.
+- Social previews cache by URL, and some crawlers drop query strings. The homepage card therefore lives under a dated filename (`homeImage` in `scripts/generate-share-pages.mjs`): new artwork means a new file name. The generator also emits `og:image:width`/`height` read from the built file.
 - Annual report data source: `src/pages/Transparency.jsx` (`annualReports`).
 
 ## Contact config
