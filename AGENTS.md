@@ -21,7 +21,7 @@
   - `InstitutionIntro` (`id="institution"`) — identity, registration, promise, metrics, focus areas.
   - `JoinPaths` (`id="get-involved"`) — member/volunteer/donor/partner + digital ID & certificate steps.
   - `ProgressAudit` (`id="audit-progress"`) — 13 audited years chart + direct Drive report links.
-- Hero uses a real field photo (`/images/real/education_girls.jpg`); the old AI image is unused.
+- Hero background is a collage of real field photos (`src/assets/hero-collage.jpg`: education_girls, girls-study-group-mat, children-learning-pledge), anchored right with `object-right` and a lighter left-to-right scrim. The share card `/images/hero-main.jpg` is a 1200×630 render of the same collage, so social previews match the hero. The old AI hero image is unused.
 - Annual report data source: `src/pages/Transparency.jsx` (`annualReports`).
 
 ## Contact config

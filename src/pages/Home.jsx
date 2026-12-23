@@ -18,6 +18,7 @@ import logoImg from "../assets/new-logo.webp";
 import mediaPhoto1 from "../assets/footer-gallery-1.jpg";
 import mediaPhoto2 from "../assets/footer-gallery-2.jpg";
 import mediaPhoto3 from "../assets/footer-gallery-3.jpg";
+import heroCollage from "../assets/hero-collage.jpg";
 
 const values = [
   { 
@@ -232,34 +233,26 @@ export default function Home() {
       {/* ================= HERO SECTION ================= */}
       <section className="ssf-hero-offset relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#12345A] pb-20 text-white sm:min-h-[720px] sm:pb-20 md:min-h-[780px] md:pb-28">
         
-        {/* Visual Backdrops */}
+        {/* Visual backdrop: collage of real field photographs */}
         <div className="absolute inset-0 -z-20">
-          <OptimizedImage priority src={mediaPhoto1} alt="Swastik Srijan Foundation team and rural women during a community field activity" className="h-full w-full object-cover object-center" />
+          <img
+            src={heroCollage}
+            alt="Swastik Srijan Foundation field photographs: school girls with books, study groups, material distribution and community programmes"
+            className="h-full w-full object-cover object-center md:object-right"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
         
         {/* Multi-layered Architectural Gradients */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#051424]/98 via-[#09223D]/92 to-[#0E355D]/75" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_25%,rgba(245,158,11,0.14),transparent_48%),linear-gradient(0deg,#07192C_0%,transparent_60%)]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#04121F]/96 via-[#06192C]/82 to-[#0B2E4E]/45 md:from-[#04121F]/93 md:via-[#06192C]/60 md:to-[#0B2E4E]/15" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_25%,rgba(245,158,11,0.10),transparent_48%),linear-gradient(0deg,#07192C_0%,transparent_60%)]" />
+        <div className="absolute inset-0 -z-10 bg-[#04121F]/75 md:hidden" />
         
         {/* Soft Ambient Vector Circles */}
         <div className="pointer-events-none absolute -right-48 -top-36 -z-10 h-[500px] w-[500px] rounded-full border border-amber-400/20 shadow-[0_0_90px_rgba(245,158,11,0.06)] md:h-[720px] md:w-[720px]" />
         <div className="pointer-events-none absolute -right-20 -bottom-24 -z-10 h-72 w-72 rounded-full border border-white/5" />
-
-        {/* Field photos filling the empty left side of the hero photo */}
-        <img
-          aria-hidden="true"
-          src="/images/real/women_community_meeting.jpg"
-          alt=""
-          loading="lazy"
-          className="pointer-events-none absolute left-2 top-[26%] hidden h-64 w-64 rounded-full object-cover opacity-90 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.9)] ring-4 ring-white/20 min-[1850px]:block"
-        />
-        <img
-          aria-hidden="true"
-          src="/images/real/tree_planting_2.jpg"
-          alt=""
-          loading="lazy"
-          className="pointer-events-none absolute bottom-6 left-24 hidden h-44 w-44 rounded-full object-cover opacity-85 shadow-[0_25px_60px_-20px_rgba(0,0,0,0.9)] ring-4 ring-white/15 min-[1850px]:block"
-        />
 
         <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.25fr)_26rem] lg:gap-8">
           
@@ -389,31 +382,8 @@ export default function Home() {
             initial={{ opacity: 0, x: 20 }} 
             animate={{ opacity: 1, x: 0 }} 
             transition={{ duration: 0.65, delay: 0.2 }} 
-            className="relative hidden min-h-[520px] flex-col items-end justify-between lg:flex lg:self-stretch"
+            className="relative hidden min-h-[520px] flex-col items-end justify-end lg:flex lg:self-stretch"
           >
-            {/* Recent media — big photo in the middle, two shots overlapping left and right */}
-            <div className="relative w-full min-w-0">
-              <img
-                src={mediaPhoto1}
-                alt="SSF team distributing study material to school girls"
-                loading="lazy"
-                className="mr-auto aspect-[16/11] w-[78%] rounded-2xl object-cover shadow-[0_22px_50px_-22px_rgba(0,0,0,0.95)] ring-1 ring-white/25"
-              />
-              <img
-                src={mediaPhoto2}
-                alt="Village community centre supported by SSF"
-                loading="lazy"
-                className="absolute left-0 top-1/2 h-36 w-36 -translate-y-1/2 -rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
-              />
-              <img
-                src={mediaPhoto3}
-                alt="Children taking part in an SSF community programme"
-                loading="lazy"
-                className="absolute right-2 top-1/2 h-36 w-36 -translate-y-1/2 rotate-6 rounded-xl object-cover shadow-[0_18px_38px_-16px_rgba(0,0,0,0.95)] ring-[3px] ring-[#0e2a45]"
-              />
-            </div>
-
-
             {/* Badge + mission card stay together at the bottom */}
             <div className="flex w-full flex-col items-end gap-3">
             <div className="mt-0 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
