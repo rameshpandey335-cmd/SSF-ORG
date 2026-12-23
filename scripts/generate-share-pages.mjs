@@ -182,6 +182,34 @@ function structuredData(route, title, description, absoluteImage) {
   return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/<\//g, '<\\/')}\n</script>\n`;
 }
 
+function jpegSize(buf) {
+  let offset = 2;
+  while (offset + 9 < buf.length) {
+    if (buf[offset] !== 0xff) { offset += 1; continue; }
+    const marker = buf[offset + 1];
+    const length = buf.readUInt16BE(offset + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { height: buf.readUInt16BE(offset + 5), width: buf.readUInt16BE(offset + 7) };
+    }
+    offset += 2 + length;
+  }
+  return null;
+}
+
+// Share previews render faster and more reliably when the card announces its
+// dimensions instead of the crawler having to download the image first.
+function imageSize(imagePath) {
+  const file = path.join(distDir, imagePath.split('?')[0].replace(/^\//, ''));
+  try {
+    const buf = fs.readFileSync(file).subarray(0, 65536);
+    if (buf.readUInt32BE(0) === 0x89504e47) return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    if (buf[0] === 0xff && buf[1] === 0xd8) return jpegSize(buf);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function buildHtml(route, [title, description, image, redirectTarget]) {
   const url = `${site}${route === '/' ? '/' : route}`;
   const canonicalUrl = redirectTarget ? `${site}${redirectTarget.split("#")[0]}` : url;
@@ -204,9 +232,15 @@ function buildHtml(route, [title, description, image, redirectTarget]) {
     html = html.replace(/<meta name="twitter:card"[^>]*>/i, '<meta name="twitter:card" content="summary_large_image" />');
     html = html.replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${absoluteImage}" />`);
     const imageType = /\.svg(?:$|\?)/i.test(image) ? "image/svg+xml" : (/\.png(?:$|\?)/i.test(image) ? "image/png" : "image/jpeg");
+    const size = imageType === "image/svg+xml" ? null : imageSize(image);
+    const sizeTags = size
+      ? `
+    <meta property="og:image:width" content="${size.width}" />
+    <meta property="og:image:height" content="${size.height}" />`
+      : "";
     html = html.replace(`<meta property="og:image" content="${absoluteImage}" />`, `<meta property="og:image" content="${absoluteImage}" />
     <meta property="og:image:secure_url" content="${absoluteImage}" />
-    <meta property="og:image:type" content="${imageType}" />
+    <meta property="og:image:type" content="${imageType}" />${sizeTags}
     <meta property="og:image:alt" content="${escapeHtml(title)}" />`);
   } else {
     // Do not inherit the website-wide logo/photo on campaign share cards.
