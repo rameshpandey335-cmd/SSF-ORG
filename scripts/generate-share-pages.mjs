@@ -14,10 +14,9 @@ if (!fs.existsSync(indexPath)) {
 
 const site = 'https://swastiksrijan.org';
 const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy']);
-// Bump the version when the artwork changes: WhatsApp, Facebook and Telegram cache
-// preview images by URL, so a new version string is what makes them refetch.
-const SHARE_IMAGE_VERSION = '2026-12-23d';
-const homeImage = `/images/hero-main.jpg?v=${SHARE_IMAGE_VERSION}`;
+// Social previews cache by URL, and some crawlers drop query strings, so the
+// artwork lives under a dated filename. New artwork means a new file name.
+const homeImage = '/images/og-hero-2026-12.jpg';
 
 const pages = {
   '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
