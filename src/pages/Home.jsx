@@ -246,7 +246,7 @@ export default function Home() {
         </div>
         
         {/* Multi-layered Architectural Gradients */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#04121F]/90 via-[#06192C]/74 to-[#0B2E4E]/35 md:from-[#04121F]/86 md:via-[#06192C]/52 md:to-[#0B2E4E]/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#04121F]/96 via-[#06192C]/82 to-[#0B2E4E]/45 md:from-[#04121F]/93 md:via-[#06192C]/60 md:to-[#0B2E4E]/15" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_25%,rgba(245,158,11,0.10),transparent_48%),linear-gradient(0deg,#07192C_0%,transparent_60%)]" />
         <div className="absolute inset-0 -z-10 bg-[#04121F]/75 md:hidden" />
         
