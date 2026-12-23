@@ -16,7 +16,7 @@ const site = 'https://swastiksrijan.org';
 const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy']);
 // Bump the version when the artwork changes: WhatsApp, Facebook and Telegram cache
 // preview images by URL, so a new version string is what makes them refetch.
-const SHARE_IMAGE_VERSION = '2026-12-23c';
+const SHARE_IMAGE_VERSION = '2026-12-23d';
 const homeImage = `/images/hero-main.jpg?v=${SHARE_IMAGE_VERSION}`;
 
 const pages = {
