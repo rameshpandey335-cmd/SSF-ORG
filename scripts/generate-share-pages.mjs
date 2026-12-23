@@ -14,7 +14,10 @@ if (!fs.existsSync(indexPath)) {
 
 const site = 'https://swastiksrijan.org';
 const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy']);
-const homeImage = '/images/hero-main.jpg';
+// Bump the version when the artwork changes: WhatsApp, Facebook and Telegram cache
+// preview images by URL, so a new version string is what makes them refetch.
+const SHARE_IMAGE_VERSION = '2026-12-23';
+const homeImage = `/images/hero-main.jpg?v=${SHARE_IMAGE_VERSION}`;
 
 const pages = {
   '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
@@ -34,7 +37,7 @@ const pages = {
   '/LearningCertificateVerify': ['Certificate Verification | SSF Learning Hub', 'Verify a certificate issued by the SSF Learning Hub using the certificate ID.', '/images/learningHub.png'],
   '/MembershipHardcopy': ['Membership Application Form (Print) | SSF', 'Printable membership application form of Swastik Srijan Foundation Samiti, as per rules 5 to 9.', '/images/real/foundation_banner.jpg'],
   '/VolunteerHardcopy': ['Volunteer Registration Form (Print) | SSF', 'Printable volunteer registration form of Swastik Srijan Foundation Samiti.', '/images/real/foundation_banner.jpg'],
-  '/': ['Swastik Srijan Foundation | NGO in Rewa, Madhya Pradesh', 'Registered society in Rewa, Madhya Pradesh since 2013: education, health, women empowerment, skills and rural development across India. NGO Darpan and CSR-1 records are on file; tax approvals and CSR eligibility are subject to current verification.', '/images/hero-main.jpg'],
+  '/': ['Swastik Srijan Foundation | NGO in Rewa, Madhya Pradesh', 'Registered society in Rewa, Madhya Pradesh since 2013: education, health, women empowerment, skills and rural development across India. NGO Darpan and CSR-1 records are on file; tax approvals and CSR eligibility are subject to current verification.', homeImage],
   '/About': ['About Swastik Srijan Foundation | Our Mission & Vision', 'Learn about Swastik Srijan Foundation Samiti and its work in education, health and community empowerment across India since 2013.', '/images/uploads/footer-gallery-1.jpg?v=20260913'],
   '/Mission': ['Mission & Vision | Swastik Srijan Foundation', 'Discover our mission to empower communities through education, health, livelihood development and sustainable social change.', '/images/uploads/mission_vision.jpeg'],
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],
@@ -59,7 +62,7 @@ const pages = {
   '/CSRPartnership': ['CSR Partnership | Corporate Social Responsibility', 'Partner with Swastik Srijan Foundation for meaningful CSR initiatives and sustainable community impact.', '/images/csr-hero.png'],
   '/PartnerWithUs': ['Partner With Us | Swastik Srijan Foundation', 'Explore partnership opportunities for institutions, NGOs, healthcare organizations, companies and community initiatives.', '/images/uploads/csr-unity.jpg'],
   '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh 486446, India.', '/images/real/foundation_banner.jpg'],
-  '/Blog': ['Blog & Impact Stories | Swastik Srijan Foundation', 'Read real stories about education, health, community support, volunteering and social impact across India.', '/images/hero-main.jpg'],
+  '/Blog': ['Blog & Impact Stories | Swastik Srijan Foundation', 'Read real stories about education, health, community support, volunteering and social impact across India.', homeImage],
   '/Blog/awareness': ['Awareness / जागरूकता | SSF Knowledge & Awareness', 'Practical public-interest awareness, responsible information sharing and everyday civic learning from SSF.', '/images/real/awareness-poster-viewing.jpg'],
   '/Blog/education-and-skill': ['Education & Skill (शिक्षा और कौशल) | SSF Blog', 'Learning, English, communication, digital skills and practical career development resources.', '/images/uploads/learning-hub-1.jpg'],
   '/Blog/safety': ['Safety / सुरक्षा | SSF Knowledge & Awareness', 'Practical safety awareness covering everyday risks, emergency preparedness and family safety.', '/images/protection-ecosystem.png'],
