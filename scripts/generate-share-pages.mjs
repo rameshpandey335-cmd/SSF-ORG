@@ -13,16 +13,12 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const site = 'https://swastiksrijan.org';
-const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy', '/Share']);
+const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy']);
 // Social previews cache by URL, and some crawlers drop query strings, so the
 // artwork lives under a dated filename. New artwork means a new file name.
 const homeImage = '/images/og-home-hero-2026-12.jpg';
 
 const pages = {
-  // A share-only path: previews cache by URL and some crawlers drop query
-  // strings, so this gives a link that renders the home card and then
-  // forwards the visitor to the real home page.
-  '/Share': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Empowering Lives Across India — Swastik Srijan Foundation, a pan-India social development organization working since 2013 across education, health and skills.', homeImage, '/'],
   '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
   '/Stories': ['Voices of Transformation | SSF Stories', 'Accounts from students, women, farmers and volunteers who work with Swastik Srijan Foundation in Rewa and across Madhya Pradesh.', '/images/real/community-education-meeting.jpg'],
   '/SocialEnterprises': ['Social Enterprises & Livelihoods | SSF', 'Long-term sustainability through social enterprise: livelihood models, skill-based work and community-owned activity supported by SSF.', '/images/real/women_empowerment_tailoring.jpg'],
