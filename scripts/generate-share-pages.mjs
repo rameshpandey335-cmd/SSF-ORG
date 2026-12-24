@@ -13,7 +13,7 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const site = 'https://swastiksrijan.org';
-const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy']);
+const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy', '/Share/Team']);
 // Social previews cache by URL, and some crawlers drop query strings, so the
 // artwork lives under a dated filename. New artwork means a new file name.
 const homeImage = '/images/og-home-hero-2026-12.jpg';
@@ -42,6 +42,10 @@ const pages = {
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],
   '/Objectives': ['Objectives | Swastik Srijan Foundation', 'Explore the objectives and areas of work of Swastik Srijan Foundation across education, health, livelihoods, women empowerment, environment and social welfare.', '/images/uploads/objective-hero-v2.png'],
   '/Team': ['Our Team & Leadership | Swastik Srijan Foundation', 'Meet the leadership and team behind Swastik Srijan Foundation and our commitment to accountable social development.', '/images/og-team-2026-12.jpg'],
+  // Share-only twin of /Team. Platforms cache a preview per URL for days, so a
+  // link that has already been scraped keeps its old card; this fresh URL
+  // renders the same card and forwards the visitor to the real page.
+  '/Share/Team': ['Our Team & Leadership | Swastik Srijan Foundation', 'Meet the leadership and team behind Swastik Srijan Foundation and our commitment to accountable social development.', '/images/og-team-2026-12.jpg', '/Team'],
   '/Journey': ['Our Journey Since 2013 | Swastik Srijan Foundation', 'Explore the journey, milestones and social initiatives of Swastik Srijan Foundation since its establishment in 2013.', '/images/real/journey-seeds.jpg'],
   '/Humanity&Truth': ['Humanity & Truth | Swastik Srijan Foundation', 'Read the values and public-interest philosophy that guide Swastik Srijan Foundation in service, integrity and community development.', '/images/real/mural_humanity_first.jpg'],
   '/Impact': ['Impact Stories & Results | Swastik Srijan Foundation', 'See the impact created through education, health initiatives, livelihoods, women empowerment and rural community development.', '/images/real/community-education-meeting.jpg?v=20260913'],
@@ -255,6 +259,8 @@ function buildHtml(route, [title, description, image, redirectTarget]) {
     // These URLs exist to provide social previews, then send people to the
     // canonical campaign anchor. Do not boot the SPA on this redirect-only URL.
     html = html.replace(/<script[^>]*type="module"[^>]*><\/script>\s*/gi, '');
+    // Never leave a blank page behind if the refresh is blocked.
+    html = html.replace('</body>', `<div style="padding:40px;text-align:center;font-family:system-ui,sans-serif">Open <a href="${site}${redirectTarget}">${site}${redirectTarget}</a></div></body>`);
   } else {
     html = html.replace('</head>', `${structuredData(route, title, description, absoluteImage)}</head>`);
   }
