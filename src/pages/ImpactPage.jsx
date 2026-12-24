@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import impactHeroPhoto from "../assets/impact-hero-2026-12.jpg";
 import { FaGraduationCap, FaHeartbeat, FaBriefcase, FaSeedling, FaFutbol, FaChild, FaPaw, FaUsers, FaArrowRight, FaQuoteLeft, FaUniversity } from "react-icons/fa";
 import { useState } from "react";
 import ImpactStories from "../components/ImpactStories";
@@ -122,30 +123,13 @@ export default function ImpactPage() {
         <div className="w-full bg-white font-sans text-[#12345A] overflow-hidden">
             {/* ================= HERO ================= */}
             <section className="ssf-hero-offset relative isolate min-h-[620px] overflow-hidden bg-[#12345A] text-white sm:min-h-[680px] lg:min-h-[740px]">
-                <div className="absolute inset-0 p-2 sm:p-3 lg:p-4">
-                    <div className="grid h-full grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-5">
-                        <div className="relative col-span-2 row-span-2 min-h-[600px] overflow-hidden rounded-xl sm:col-span-2 lg:col-span-2">
-                            <img src="/images/real/girls-study-group-mat.jpg" alt="Girls learning together in a study group" className="h-full w-full object-cover object-center" />
-                        </div>
-                        <div className="relative hidden overflow-hidden rounded-xl sm:block">
-                            <img src="/images/real/awareness-poster-viewing.jpg" alt="Community members viewing an awareness poster" className="h-full w-full object-cover object-center" />
-                        </div>
-                        <div className="relative hidden overflow-hidden rounded-xl sm:block">
-                            <img src="/images/real/children-mat-session.jpg" alt="Children participating in a learning session" className="h-full w-full object-cover object-center" />
-                        </div>
-                        <div className="relative hidden overflow-hidden rounded-xl lg:block">
-                            <img src="/images/real/women_empowerment_tailoring.jpg" alt="Skills development and empowerment" className="h-full w-full object-cover object-center" />
-                        </div>
-                        <div className="relative hidden overflow-hidden rounded-xl lg:block">
-                            <img src="/images/real/tree_plantation.jpg" alt="Environmental awareness and community action" className="h-full w-full object-cover object-center" />
-                        </div>
-                        <div className="relative hidden overflow-hidden rounded-xl sm:block">
-                            <img src="/images/real/education_girls.jpg" alt="Education and learning opportunities" className="h-full w-full object-cover object-center" />
-                        </div>
-                        <div className="relative hidden overflow-hidden rounded-xl sm:block">
-                            <img src="/images/real/children-playing-park.jpg" alt="Youth development and recreation" className="h-full w-full object-cover object-center" />
-                        </div>
-                    </div>
+                <div className="absolute inset-0" aria-hidden="true">
+                    <img
+                        src={impactHeroPhoto}
+                        alt=""
+                        className="h-full w-full object-cover object-[52%_center]"
+                        fetchPriority="high"
+                    />
                 </div>
                 <div className="absolute inset-0 bg-[#071D34]/60" />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#071D34]/35 via-[#071D34]/50 to-[#071D34]/95" />
