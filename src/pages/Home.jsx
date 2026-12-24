@@ -16,6 +16,7 @@ import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
 import logoImg from "../assets/new-logo.webp";
 import heroPhoto from "../assets/hero-srijan-2026-12.jpg";
+import eventPhoto from "../assets/ssf-learning-hub-2026-12.jpg";
 
 const values = [
   { 
@@ -395,7 +396,17 @@ export default function Home() {
       {/* 3 CARDS IN A SINGLE UNIFIED INSTITUTIONAL FRAME (पुरानी डुप्लीकेट हटा दी गई) */}
       {/* ========================================================================= */}
       <section className="relative z-20 -mt-12 mb-10 sm:mb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden rounded-[2.25rem] border border-amber-300/35 bg-gradient-to-br from-[#06182B] via-[#0B3B3A] to-[#081B30] p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-18px_rgba(7,25,44,0.58)] text-white backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-amber-300/80 before:to-transparent">
+        <div className="relative overflow-hidden rounded-[2.25rem] border border-amber-300/35 bg-[#06182B] p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-18px_rgba(7,25,44,0.58)] text-white backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-amber-300/80 before:to-transparent">
+
+          {/* Field photograph behind the institutional frame, darkened so the copy stays legible */}
+          <img
+            src={eventPhoto}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[58%_28%] opacity-95"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#04121F]/88 via-[#06231F]/90 to-[#07192C]/97" />
           
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-orange-500/5 via-yellow-400/5 to-transparent" />
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 divide-y lg:divide-y-0 lg:divide-x divide-white/10 items-stretch">
