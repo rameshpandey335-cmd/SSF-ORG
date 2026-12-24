@@ -14,9 +14,7 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
-import footerImg1 from "../assets/footer-gallery-1.jpg";
-import footerImg2 from "../assets/footer-gallery-2.jpg";
-import footerImg3 from "../assets/footer-gallery-3.jpg";
+import aboutHeroPhoto from "../assets/about-hero-2026-12.jpg";
 
 const organizationFacts = [
   {
@@ -131,22 +129,14 @@ export default function AboutPage() {
     <main className="min-h-screen overflow-hidden bg-white font-sans text-[#26343D]">
       {/* Hero */}
       <section className="ssf-hero-offset relative isolate min-h-[620px] overflow-hidden bg-[#071D34] text-white sm:min-h-[660px] lg:min-h-[740px]">
-        <div className="absolute inset-0 grid grid-cols-3 gap-1 p-1 sm:gap-2 sm:p-2 lg:gap-3 lg:p-3" aria-hidden="true">
-          {[footerImg1, footerImg2, footerImg3].map((img, index) => (
-            <div
-              key={index}
-              className={`relative overflow-hidden rounded-lg sm:rounded-2xl lg:rounded-[2rem] ${
-                index === 1 ? "translate-y-4 sm:translate-y-6" : ""
-              }`}
-            >
-              <img
-                src={img}
-                alt=""
-                className="h-full w-full scale-[1.015] object-cover object-center [filter:brightness(1.12)_contrast(1.10)_saturate(1.10)] transition-transform duration-700"
-                loading={index === 0 ? "eager" : "lazy"}
-              />
-            </div>
-          ))}
+        <div className="absolute inset-0" aria-hidden="true">
+          <img
+            src={aboutHeroPhoto}
+            alt=""
+            className="h-full w-full object-cover object-[62%_center] [filter:brightness(1.06)_contrast(1.05)_saturate(1.05)]"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
         {/* Keep the original photographs visible; use a restrained neutral overlay only for text contrast. */}
         <div className="pointer-events-none absolute inset-0 bg-[#F4F7F8]/[0.035]" aria-hidden="true" />
