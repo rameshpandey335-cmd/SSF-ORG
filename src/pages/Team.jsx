@@ -290,10 +290,10 @@ function SectionHeading({ eyebrow, title, subtitle }) {
 export default function Team() {
   return (
     <main className="min-h-screen bg-white font-sans">
-      <section className="relative isolate overflow-hidden bg-[#002344] px-5 pb-24 pt-36 text-white md:pb-28 md:pt-40">
+      <section className="ssf-hero-offset relative isolate overflow-hidden bg-[#002344] px-5 pb-24 text-white md:pb-28">
         <div className="absolute inset-0 -z-10" style={{ backgroundImage: GRAIN }} aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-px" style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} aria-hidden="true" />
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-4xl pt-10 text-center md:pt-14">
           <p className="flex items-center justify-center gap-4 text-[11px] font-black uppercase tracking-[.3em]" style={{ color: GOLD }}>
             <span className="hidden h-px w-10 sm:block" style={{ backgroundColor: GOLD }} aria-hidden="true" />
             Swastik Srijan Foundation
@@ -305,6 +305,31 @@ export default function Team() {
           <p className="font-hindi mt-1 text-base font-semibold text-[#E6EDF3]">हमारी टीम – नेतृत्व, सुशासन एवं सामूहिक उत्तरदायित्व</p>
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-6 text-[#E6EDF3]">The strength of our foundation lies in collective leadership, responsible governance and dedicated teamwork.</p>
           <p className="font-hindi mx-auto mt-1 max-w-2xl text-sm leading-6 text-[#E6EDF3]">हमारी संस्था की शक्ति सामूहिक नेतृत्व, जिम्मेदार प्रशासन और समर्पित टीमवर्क में निहित है।</p>
+
+          <figure className="mx-auto mt-12 max-w-5xl">
+            <div
+              className="rounded-2xl p-[2px] shadow-[0_36px_70px_-26px_rgba(0,0,0,.85)]"
+              style={{ background: `linear-gradient(135deg, ${GOLD}, rgba(214,181,109,.25) 45%, ${GREEN})` }}
+            >
+              <img
+                src="/Teams_Images/team-hero-collage.jpg"
+                alt="Swastik Srijan Foundation members, office bearers and volunteers at community programmes"
+                width="1920"
+                height="800"
+                loading="eager"
+                decoding="async"
+                className="h-auto w-full rounded-[14px] bg-[#002344] object-cover"
+              />
+            </div>
+            <figcaption className="mt-4 flex flex-col items-center gap-1.5 text-center">
+              <span className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#CBD8E2]">
+                <span className="h-px w-6" style={{ backgroundColor: GOLD }} aria-hidden="true" />
+                Together in Service
+                <span className="h-px w-6" style={{ backgroundColor: GOLD }} aria-hidden="true" />
+              </span>
+              <span className="font-hindi text-sm font-semibold text-[#E6EDF3]">एक साथ, एक संकल्प</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
