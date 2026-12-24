@@ -233,12 +233,14 @@ export default function Home() {
       {/* ================= HERO SECTION ================= */}
       <section className="ssf-hero-offset relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#12345A] pb-20 text-white sm:min-h-[720px] sm:pb-20 md:min-h-[780px] md:pb-28">
         
-        {/* Visual backdrop: children in an SSF learning session */}
-        <div className="absolute inset-0 -z-20">
+        {/* Visual backdrop: children in an SSF learning session. On phones the
+            banner sits as a band that fades into the hero, so the copy stays on
+            top of the photograph instead of over one heavily cropped face. */}
+        <div className="absolute inset-x-0 top-0 -z-20 h-[660px] md:inset-0 md:h-full">
           <img
             src={heroPhoto}
             alt="Children sitting with books and a teacher in a Swastik Srijan Foundation learning session"
-            className="hidden h-full w-full object-cover object-center md:block"
+            className="h-full w-full object-cover object-center [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] md:[mask-image:none]"
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -256,18 +258,6 @@ export default function Home() {
 
         <div className="container mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1.25fr)_26rem] lg:gap-8">
 
-          {/* Small screens: the artwork reads better as a card than as a backdrop
-              cropped down to a single face. */}
-          <div className="md:hidden">
-            <img
-              src={heroPhoto}
-              alt="Children with books and their teacher in a Swastik Srijan Foundation learning session"
-              className="h-auto w-full rounded-2xl shadow-2xl ring-1 ring-white/20"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
           
           <Motion.div 
             initial={{ opacity: 0, y: 22 }} 

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as InstitutionalDnaRouteImport } from './routes/institutional-dna'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as VolunteerHardcopyRouteImport } from './routes/VolunteerHardcopy'
 import { Route as VolunteerRouteImport } from './routes/Volunteer'
@@ -160,6 +161,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const InstitutionalDnaRoute = InstitutionalDnaRouteImport.update({
   id: '/institutional-dna',
   path: '/institutional-dna',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -937,6 +943,7 @@ export interface FileRoutesByFullPath {
   '/Volunteer': typeof VolunteerRoute
   '/VolunteerHardcopy': typeof VolunteerHardcopyRoute
   '/admin': typeof AdminRoute
+  '/home': typeof HomeRoute
   '/institutional-dna': typeof InstitutionalDnaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
@@ -1080,6 +1087,7 @@ export interface FileRoutesByTo {
   '/Volunteer': typeof VolunteerRoute
   '/VolunteerHardcopy': typeof VolunteerHardcopyRoute
   '/admin': typeof AdminRoute
+  '/home': typeof HomeRoute
   '/institutional-dna': typeof InstitutionalDnaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
@@ -1225,6 +1233,7 @@ export interface FileRoutesById {
   '/Volunteer': typeof VolunteerRoute
   '/VolunteerHardcopy': typeof VolunteerHardcopyRoute
   '/admin': typeof AdminRoute
+  '/home': typeof HomeRoute
   '/institutional-dna': typeof InstitutionalDnaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/Blog/$topic': typeof BlogTopicRoute
@@ -1371,6 +1380,7 @@ export interface FileRouteTypes {
     | '/Volunteer'
     | '/VolunteerHardcopy'
     | '/admin'
+    | '/home'
     | '/institutional-dna'
     | '/reset-password'
     | '/Blog/$topic'
@@ -1514,6 +1524,7 @@ export interface FileRouteTypes {
     | '/Volunteer'
     | '/VolunteerHardcopy'
     | '/admin'
+    | '/home'
     | '/institutional-dna'
     | '/reset-password'
     | '/Blog/$topic'
@@ -1658,6 +1669,7 @@ export interface FileRouteTypes {
     | '/Volunteer'
     | '/VolunteerHardcopy'
     | '/admin'
+    | '/home'
     | '/institutional-dna'
     | '/reset-password'
     | '/Blog/$topic'
@@ -1803,6 +1815,7 @@ export interface RootRouteChildren {
   VolunteerRoute: typeof VolunteerRoute
   VolunteerHardcopyRoute: typeof VolunteerHardcopyRoute
   AdminRoute: typeof AdminRoute
+  HomeRoute: typeof HomeRoute
   InstitutionalDnaRoute: typeof InstitutionalDnaRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   FinancialLiteracyRegisterRoute: typeof FinancialLiteracyRegisterRoute
@@ -1890,6 +1903,13 @@ declare module '@tanstack/react-router' {
       path: '/institutional-dna'
       fullPath: '/institutional-dna'
       preLoaderRoute: typeof InstitutionalDnaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -2971,6 +2991,7 @@ const rootRouteChildren: RootRouteChildren = {
   VolunteerRoute: VolunteerRoute,
   VolunteerHardcopyRoute: VolunteerHardcopyRoute,
   AdminRoute: AdminRoute,
+  HomeRoute: HomeRoute,
   InstitutionalDnaRoute: InstitutionalDnaRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   FinancialLiteracyRegisterRoute: FinancialLiteracyRegisterRoute,
