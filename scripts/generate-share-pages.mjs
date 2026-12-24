@@ -42,6 +42,9 @@ const pages = {
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],
   '/Objectives': ['Objectives | Swastik Srijan Foundation', 'Explore the objectives and areas of work of Swastik Srijan Foundation across education, health, livelihoods, women empowerment, environment and social welfare.', '/images/uploads/objective-hero-v2.png'],
   '/Team': ['Our Team & Leadership | Swastik Srijan Foundation', 'Meet the leadership and team behind Swastik Srijan Foundation and our commitment to accountable social development.', '/images/og-team-2026-12.jpg'],
+  // Readable alias of /Team for sharing. /Team stays canonical, so search
+  // engines keep indexing one page while a fresh URL can still preview the card.
+  '/Our-Team': ['Our Team & Leadership | Swastik Srijan Foundation', 'Meet the leadership and team behind Swastik Srijan Foundation and our commitment to accountable social development.', '/images/og-team-2026-12.jpg', null, { canonical: '/Team' }],
   // Share-only twin of /Team. Platforms cache a preview per URL for days, so a
   // link that has already been scraped keeps its old card; this fresh URL
   // renders the same card and forwards the visitor to the real page.
@@ -213,9 +216,11 @@ function imageSize(imagePath) {
   return null;
 }
 
-function buildHtml(route, [title, description, image, redirectTarget]) {
+function buildHtml(route, [title, description, image, redirectTarget, options]) {
   const url = `${site}${route === '/' ? '/' : route}`;
-  const canonicalUrl = redirectTarget ? `${site}${redirectTarget.split("#")[0]}` : url;
+  const canonicalUrl = options?.canonical
+    ? `${site}${options.canonical}`
+    : (redirectTarget ? `${site}${redirectTarget.split("#")[0]}` : url);
   const absoluteImage = image ? (image.startsWith("http") ? image : `${site}${image}`) : null;
   let html = source;
 
@@ -379,7 +384,7 @@ fs.writeFileSync(indexPath, buildHtml('/', pages['/']));
 const today = new Date().toISOString().slice(0, 10);
 const hubRoutes = ['/About', '/OurInitiatives', '/Campaign', '/Campaigns', '/Donate', '/GetInvolved', '/Contact', '/Blog', '/Members'];
 const sitemapEntries = Object.entries(pages)
-  .filter(([route, data]) => !data[3] && !NOINDEX_ROUTES.has(route))
+  .filter(([route, data]) => !data[3] && !(data[4] && data[4].canonical) && !NOINDEX_ROUTES.has(route))
   .map(([route, data]) => {
     const loc = escapeXml(`${site}${route}`);
     const priority = route === '/' ? '1.0' : hubRoutes.includes(route) ? '0.9' : '0.7';

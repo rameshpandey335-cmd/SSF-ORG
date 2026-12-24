@@ -34,6 +34,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/PrivacyPolicy'
 import { Route as PartnerWithUsRouteImport } from './routes/PartnerWithUs'
 import { Route as PartnerOutreachRouteImport } from './routes/PartnerOutreach'
 import { Route as OurInitiativesRouteImport } from './routes/OurInitiatives'
+import { Route as OurTeamRouteImport } from './routes/Our-Team'
 import { Route as OrganizationRouteImport } from './routes/Organization'
 import { Route as ObjectivesRouteImport } from './routes/Objectives'
 import { Route as NGOInRewaRouteImport } from './routes/NGO-in-Rewa'
@@ -274,6 +275,11 @@ const PartnerOutreachRoute = PartnerOutreachRouteImport.update({
 const OurInitiativesRoute = OurInitiativesRouteImport.update({
   id: '/OurInitiatives',
   path: '/OurInitiatives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurTeamRoute = OurTeamRouteImport.update({
+  id: '/Our-Team',
+  path: '/Our-Team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrganizationRoute = OrganizationRouteImport.update({
@@ -907,6 +913,7 @@ export interface FileRoutesByFullPath {
   '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
+  '/Our-Team': typeof OurTeamRoute
   '/OurInitiatives': typeof OurInitiativesRoute
   '/PartnerOutreach': typeof PartnerOutreachRoute
   '/PartnerWithUs': typeof PartnerWithUsRoute
@@ -1049,6 +1056,7 @@ export interface FileRoutesByTo {
   '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
+  '/Our-Team': typeof OurTeamRoute
   '/OurInitiatives': typeof OurInitiativesRoute
   '/PartnerOutreach': typeof PartnerOutreachRoute
   '/PartnerWithUs': typeof PartnerWithUsRoute
@@ -1193,6 +1201,7 @@ export interface FileRoutesById {
   '/NGO-in-Rewa': typeof NGOInRewaRoute
   '/Objectives': typeof ObjectivesRoute
   '/Organization': typeof OrganizationRoute
+  '/Our-Team': typeof OurTeamRoute
   '/OurInitiatives': typeof OurInitiativesRoute
   '/PartnerOutreach': typeof PartnerOutreachRoute
   '/PartnerWithUs': typeof PartnerWithUsRoute
@@ -1338,6 +1347,7 @@ export interface FileRouteTypes {
     | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
+    | '/Our-Team'
     | '/OurInitiatives'
     | '/PartnerOutreach'
     | '/PartnerWithUs'
@@ -1480,6 +1490,7 @@ export interface FileRouteTypes {
     | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
+    | '/Our-Team'
     | '/OurInitiatives'
     | '/PartnerOutreach'
     | '/PartnerWithUs'
@@ -1623,6 +1634,7 @@ export interface FileRouteTypes {
     | '/NGO-in-Rewa'
     | '/Objectives'
     | '/Organization'
+    | '/Our-Team'
     | '/OurInitiatives'
     | '/PartnerOutreach'
     | '/PartnerWithUs'
@@ -1767,6 +1779,7 @@ export interface RootRouteChildren {
   NGOInRewaRoute: typeof NGOInRewaRoute
   ObjectivesRoute: typeof ObjectivesRoute
   OrganizationRoute: typeof OrganizationRoute
+  OurTeamRoute: typeof OurTeamRoute
   OurInitiativesRoute: typeof OurInitiativesRoute
   PartnerOutreachRoute: typeof PartnerOutreachRoute
   PartnerWithUsRoute: typeof PartnerWithUsRoute
@@ -2038,6 +2051,13 @@ declare module '@tanstack/react-router' {
       path: '/OurInitiatives'
       fullPath: '/OurInitiatives'
       preLoaderRoute: typeof OurInitiativesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Our-Team': {
+      id: '/Our-Team'
+      path: '/Our-Team'
+      fullPath: '/Our-Team'
+      preLoaderRoute: typeof OurTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Organization': {
@@ -2927,6 +2947,7 @@ const rootRouteChildren: RootRouteChildren = {
   NGOInRewaRoute: NGOInRewaRoute,
   ObjectivesRoute: ObjectivesRoute,
   OrganizationRoute: OrganizationRoute,
+  OurTeamRoute: OurTeamRoute,
   OurInitiativesRoute: OurInitiativesRoute,
   PartnerOutreachRoute: PartnerOutreachRoute,
   PartnerWithUsRoute: PartnerWithUsRoute,
