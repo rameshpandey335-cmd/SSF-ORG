@@ -16,7 +16,7 @@ const site = 'https://swastiksrijan.org';
 const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy', '/Share/Team']);
 // Social previews cache by URL, and some crawlers drop query strings, so the
 // artwork lives under a dated filename. New artwork means a new file name.
-const homeImage = '/images/og-home-hero-2026-12.jpg';
+const homeImage = '/images/og-home-2026-12b.jpg';
 
 const pages = {
   '/Organization': ['Our Organisation | Swastik Srijan Foundation', 'How Swastik Srijan Foundation Samiti is organised and the approach behind its education, health, livelihood and community work in Rewa.', '/images/real/foundation_banner.jpg'],
