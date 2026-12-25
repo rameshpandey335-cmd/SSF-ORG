@@ -18,8 +18,7 @@ import OptimizedImage from "../components/OptimizedImage";
 const FOUNDER_NAME = "Mr. Ramesh Pandey";
 const FOUNDER_ROLE = "Founder & President";
 const ORGANISATION = "Swastik Srijan Foundation Samiti (SSF)";
-const PORTRAIT = "/Teams_Images/ramesh_pandey_home.jpg?v=1";
-const PORTRAIT_SQUARE = "/Teams_Images/ramesh_pandey_square.jpg?v=1";
+const PORTRAIT = "/Teams_Images/founder-ramesh-pandey.jpg?v=1";
 
 const facts = [
   { label: "Role", value: FOUNDER_ROLE, icon: FaUserTie },
@@ -354,7 +353,7 @@ export default function FounderPage() {
             <aside className="space-y-5">
               <div className="overflow-hidden rounded-2xl border border-[#E7EBEF] bg-white">
                 <OptimizedImage
-                  src={PORTRAIT_SQUARE}
+                  src={PORTRAIT}
                   alt={`Portrait of ${FOUNDER_NAME}, ${FOUNDER_ROLE}, ${ORGANISATION}`}
                   className="aspect-square w-full object-cover"
                 />

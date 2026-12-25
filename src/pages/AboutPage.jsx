@@ -348,7 +348,7 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#12345A] via-[#0D2B49] to-[#176447]" aria-hidden="true" />
               <div className="relative w-full max-w-[230px] overflow-hidden rounded-[1.5rem] border border-white/20 bg-white/10 p-2 shadow-2xl">
                 <OptimizedImage
-                  src="/Teams_Images/ramesh_pandey_square.jpg?v=1"
+                  src="/Teams_Images/founder-ramesh-pandey.jpg?v=1"
                   alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation Samiti (SSF)"
                   className="block aspect-square w-full rounded-[1rem] object-cover"
                 />
@@ -394,7 +394,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-8 overflow-hidden rounded-[1.75rem] border border-[#E7EBEF] bg-white p-5 shadow-[0_24px_70px_-50px_rgba(9,37,65,0.5)] sm:p-8 lg:grid-cols-[240px_1fr] lg:gap-10">
             <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-2xl border border-[#E7EBEF] bg-[#E9ECE8] lg:mx-0">
               <OptimizedImage
-                src="/Teams_Images/ramesh_pandey_square.jpg?v=1"
+                src="/Teams_Images/founder-ramesh-pandey.jpg?v=1"
                 alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation Samiti (SSF)"
                 className="aspect-square w-full object-cover"
               />

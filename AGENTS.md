@@ -345,10 +345,12 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   message section (`#founder-message`) plus a compact teaser (`#founder-profile`)
   that links to /Founder. Sticky columns do not work inside the app shell
   (`main` has `overflow-hidden`), so long pages use chip nav, not a sticky rail.
-- One photograph of the founder is used everywhere: `ramesh_pandey_home.jpg`
-  (portrait, 4:5-ish) and its square derivative
-  `ramesh_pandey_square.jpg` (same photo, 1:1 crop) for cards, avatars and grids.
-  Do not reintroduce `ramesh_pandey.jpg` / `ramesh_pandey_avatar.jpg`.
+- One photograph of the founder is used everywhere:
+  `/Teams_Images/founder-ramesh-pandey.jpg` (1200x1200, the formal studio
+  portrait). It is square, so hero frames crop the sides and cards/avatars use it
+  as-is; no per-context crops are needed. `ramesh_pandey.jpg`,
+  `ramesh_pandey_home.jpg`, `ramesh_pandey_square.jpg` and
+  `ramesh_pandey_avatar.jpg` are legacy — do not reintroduce them.
 - Naming is uniform in founder content: role `Founder & President`, organisation
   `Swastik Srijan Foundation Samiti (SSF)`, and the labels `Leadership` /
   `A message from our Founder` + `संस्थापक का संदेश` wherever founder content
