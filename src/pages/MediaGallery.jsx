@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { FaEye, FaTimes, FaFilter, FaCamera } from "react-icons/fa";
+import { FaEye, FaTimes, FaFilter, FaCamera, FaPlay, FaYoutube } from "react-icons/fa";
 import galleryManifest from "../data/galleryManifest.json";
 
 // Photos added by the team live in public/Gallery_Images/ and are compiled by
@@ -569,7 +569,25 @@ const EXCLUDED_SRCS = new Set([
   "/images/real/leadership.jpg",
 ]);
 
-const ALL_GALLERY = [...GALLERY_UPLOADS, ...ALL_IMAGES]
+// Filmed activities. A video is shown as a tile at the start of the grid and
+// plays inside the lightbox, so training videos are findable from the gallery
+// itself (the "Video Highlights" section further down keeps the full players).
+const VIDEO_GALLERY = [
+  {
+    id: "video_agro_mushroom_training",
+    src: "/images/real/agro-mushroom-training-video.jpg",
+    category: "Agro Training",
+    year: "2026",
+    alt: "Trainer explaining mushroom cultivation to village women, from the SSF Agro Mushroom Training video",
+    aspect: "horizontal",
+    video: "https://www.youtube.com/embed/cd6hy4qH8XU",
+    videoUrl: "https://youtu.be/cd6hy4qH8XU",
+    title: "Agro Mushroom Training — Swastik Srijan Foundation",
+    desc: "जैविक खेती एवं मशरूम उत्पादन से स्वरोजगार की ओर एक प्रशिक्षण।"
+  },
+];
+
+const ALL_GALLERY = [...VIDEO_GALLERY, ...GALLERY_UPLOADS, ...ALL_IMAGES]
   .filter((img) => !DUPLICATE_SRCS.has(img.src) && !EXCLUDED_SRCS.has(img.src));
 
 const YOUTUBE_VIDEOS = [
@@ -822,14 +840,22 @@ export default function MediaGallery() {
                     <span className="bg-[#12345A] text-white text-xs font-bold px-2 py-1 rounded mb-2 inline-block">
                       {img.category}
                     </span>
-                    <h3 className="text-white font-bold text-lg">{img.category} Drive</h3>
-                    <p className="text-zinc-300 text-sm mt-1">{img.year}</p>
+                    <h3 className="text-white font-bold text-lg">{img.title || `${img.category} Drive`}</h3>
+                    <p className="text-zinc-300 text-sm mt-1">{img.video ? "Video" : img.year}</p>
                   </div>
                 </div>
 
-                <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                  <FaEye />
-                </div>
+                {img.video ? (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-[#12345A] shadow-xl transition-transform duration-300 group-hover:scale-110">
+                      <FaPlay className="ml-1 text-xl" />
+                    </span>
+                  </div>
+                ) : (
+                  <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                    <FaEye />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -927,26 +953,38 @@ export default function MediaGallery() {
             className="relative max-w-7xl w-full max-h-[90vh] flex flex-col md:flex-row bg-zinc-900 rounded-lg overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Image Container */}
+            {/* Image / Video Container */}
             <div className="flex-1 bg-black flex items-center justify-center p-4 md:p-8">
-              <img
-                src={selectedImg.src}
-                alt={selectedImg.alt}
-                className="max-w-full max-h-[70vh] md:max-h-[85vh] object-contain shadow-2xl"
-              />
+              {selectedImg.video ? (
+                <div className="w-full max-w-4xl aspect-video">
+                  <iframe
+                    src={selectedImg.video}
+                    title={selectedImg.title || "SSF activity video"}
+                    className="h-full w-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              ) : (
+                <img
+                  src={selectedImg.src}
+                  alt={selectedImg.alt}
+                  className="max-w-full max-h-[70vh] md:max-h-[85vh] object-contain shadow-2xl"
+                />
+              )}
             </div>
 
             {/* Sidebar Details (Visible on Desktop, stacked on Mobile) */}
             <div className="w-full md:w-80 bg-zinc-900 p-8 border-l border-zinc-800 flex flex-col justify-between">
               <div>
-                <span className="text-[#12345A] font-bold tracking-wider text-sm uppercase mb-2 block">
+                <span className="text-emerald-300 font-bold tracking-wider text-sm uppercase mb-2 block">
                   {selectedImg.year}
                 </span>
                 <h3 className="text-2xl font-white font-bold text-white mb-4">
-                  {selectedImg.category} Activity
+                  {selectedImg.title || `${selectedImg.category} Activity`}
                 </h3>
                 <p className="text-zinc-400 leading-relaxed mb-6">
-                  {selectedImg.alt}. Every picture tells a story of change, hope, and progress.
+                  {selectedImg.desc || `${selectedImg.alt}. Every picture tells a story of change, hope, and progress.`}
                 </p>
                 <div className="space-y-3">
                   <div className="flex items-center gap-3 text-zinc-300 text-sm border-b border-zinc-800 pb-2">
@@ -961,7 +999,17 @@ export default function MediaGallery() {
                 </div>
               </div>
 
-              <div className="pt-8">
+              <div className="space-y-3 pt-8">
+                {selectedImg.videoUrl && (
+                  <a
+                    href={selectedImg.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 bg-[#FF0000] py-3 font-bold text-white rounded hover:brightness-110 transition-all"
+                  >
+                    <FaYoutube className="text-lg" /> Watch on YouTube
+                  </a>
+                )}
                 <button
                   className="w-full bg-white text-black font-bold py-3 rounded hover:bg-[#12345A] hover:text-white transition-colors"
                   onClick={() => setSelectedImg(null)}

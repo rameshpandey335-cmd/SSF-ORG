@@ -6,6 +6,7 @@ const STALE_BUILD = /Failed to fetch dynamically imported module|Importing a mod
 export default function RouteErrorFallback({ error, reset }) {
   const message = String(error?.message || error || '');
   const staleBuild = STALE_BUILD.test(message);
+  const showDebug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
 
   useEffect(() => { if (staleBuild) recover(message); }, [staleBuild, message]);
 
@@ -39,6 +40,11 @@ export default function RouteErrorFallback({ error, reset }) {
             </button>
           )}
         </div>
+        {showDebug && message && (
+          <pre className="mt-4 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-slate-100 p-3 text-left text-[11px] leading-5 text-slate-700">
+            {message}
+          </pre>
+        )}
       </div>
     </div>
   );

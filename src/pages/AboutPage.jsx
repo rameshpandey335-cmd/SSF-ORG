@@ -14,7 +14,7 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
-import aboutHeroPhoto from "../assets/about-hero-2026-12.jpg";
+import aboutHeroPhoto from "../assets/community-collage-2026-12.jpg";
 
 const organizationFacts = [
   {

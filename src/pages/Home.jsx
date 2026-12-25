@@ -6,7 +6,7 @@ import {
   FaHandshake, FaHeart, FaLeaf, FaUsers, FaLaptop,
   FaGraduationCap, FaShieldAlt, FaNewspaper, FaChartLine, FaSeedling,
   FaBullseye, FaHandsHelping, FaCompass, FaCheckCircle, FaAward,
-  FaIdCard, FaCertificate, FaUserCircle, FaSignInAlt, FaShareAlt, FaQuoteLeft
+  FaIdCard, FaCertificate, FaUserCircle, FaSignInAlt, FaShareAlt, FaQuoteLeft, FaPlay
 } from "react-icons/fa";
 import ImpactTimeline from "../components/ImpactTimeline";
 import EliteDonationCard from "../components/EliteDonationCard";
@@ -16,7 +16,7 @@ import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
 import logoImg from "../assets/new-logo.webp";
 import heroPhoto from "../assets/hero-srijan-2026-12.jpg";
-import eventPhoto from "../assets/ssf-learning-hub-2026-12.jpg";
+import eventPhoto from "../assets/impact-hero-2026-12.jpg";
 
 const values = [
   { 
@@ -118,47 +118,61 @@ const proofItems = [
 ];
 
 const activityCards = [
-  { 
-    image: "/images/real/children-learning-pledge.jpg", 
-    alt: "Children raising their hands with books at a learning session", 
-    label: "Education", 
-    title: "Learning with the Community", 
-    text: "A selected photograph from a past community learning activity; future sessions depend on resources and local planning.",
-    badge: "Past Activity"
-  },
-  { 
-    image: "/images/real/women_empowerment_tailoring.jpg", 
-    alt: "Women taking part in a skills and livelihood activity", 
-    label: "Women & Skills", 
-    title: "Skills, Confidence & Participation", 
-    text: "A selected photograph from a past skills-related community activity; future training depends on funding and implementation planning.",
-    badge: "Past Activity"
-  },
-  { 
-    image: "/images/real/tree_plantation.jpg", 
-    alt: "Tree plantation activity", 
-    label: "Environment", 
-    title: "Awareness Through Direct Action", 
-    text: "A selected photograph from a past environment-related activity; future drives depend on local coordination and available resources.",
-    badge: "Past Activity"
-  },
-
   {
-    image: "/images/real/sonauri-livelihood-training.jpg",
-    alt: "Livelihood training session with rural families in Sonauri, Rewa",
-    label: "कौशल एवं स्वरोजगार",
-    title: "मशरूम एवं गोबर आधारित स्वरोजगार प्रशिक्षण",
-    text: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती और गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण एवं मार्गदर्शन दिया गया।",
+    image: "/images/real/children-learning-pledge.jpg",
+    alt: "Children raising their hands with books at a learning session",
+    label: "Education",
+    title: "Learning with the Community",
+    hi: "समुदाय के साथ सीखना",
+    text: "A selected photograph from a past community learning activity; future sessions depend on resources and local planning.",
+    badge: "Past Activity",
+    location: "Rewa, MP",
+    link: "/Media"
+  },
+  {
+    image: "/images/real/skills-participation-collage-2026-12.jpg",
+    alt: "Women at a community meeting, a tailoring session and a mushroom training session",
+    label: "Women & Skills",
+    title: "Skills, Confidence & Participation",
+    hi: "कौशल, आत्मविश्वास एवं सहभागिता",
+    text: "A selected photograph from a past skills-related community activity; future training depends on funding and implementation planning.",
+    badge: "Past Activity",
+    location: "Rewa, MP",
+    link: "/Media"
+  },
+  {
+    image: "/images/real/tree_plantation.jpg",
+    alt: "Tree plantation activity",
+    label: "Environment",
+    title: "Awareness Through Direct Action",
+    hi: "प्रत्यक्ष कार्य से जागरूकता",
+    text: "A selected photograph from a past environment-related activity; future drives depend on local coordination and available resources.",
+    badge: "Past Activity",
+    location: "Rewa, MP",
+    link: "/Media"
+  },
+  {
+    image: "/images/real/sonauri-training-2026-12.jpg",
+    alt: "Mushroom and vermicompost livelihood training with rural families in Sonauri, Rewa",
+    label: "Skills & Livelihood",
+    title: "Mushroom & Vermicompost Livelihood Training",
+    hi: "मशरूम एवं गोबर आधारित स्वरोजगार प्रशिक्षण",
+    text: "In Sonauri village, Rewa, rural families were trained and guided in mushroom cultivation and cow-dung-based vermicompost livelihood practices.",
     badge: "Recent Initiative",
+    location: "Sonauri, Rewa",
+    video: "https://youtu.be/cd6hy4qH8XU",
     link: "/Blog"
   },
   {
-    image: "/images/real/ssf-nursery-plantation.jpg",
-    alt: "SSF Nursery drive that planted more than 50 saplings",
-    label: "पर्यावरण",
-    title: "SSF Nursery – 50+ पौधों की पहल",
-    text: "प्रस्तावित नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। स्थापना की दिशा में कार्य प्रगति पर है।",
+    image: "/images/real/ssf-nursery-rahat-2026-12.jpg",
+    alt: "Mango and other fruit saplings being planted at the Rahat nursery site, Rewa",
+    label: "Environment",
+    title: "Rahat & Sonauri Nursery Initiative",
+    hi: "रहट एवं सोनौरी नर्सरी पहल",
+    text: "In December 2026 (8–13 Dec), more than 50 mango and other fruit saplings were planted in Rahat, Rewa district. Nursery work has begun at two locations — Rahat and Sonauri — and sapling preparation is in progress.",
     badge: "Work in Progress",
+    location: "Rahat & Sonauri, Rewa",
+    date: "Dec 2026",
     link: "/OurInitiatives#environment"
   },
 ];
@@ -169,15 +183,24 @@ const pressItems = [
   { image: "/images/real/online-food-support-clipping.jpg", alt: "Newspaper clipping about an online food support initiative", label: "Community Relief", source: "Print Archives" },
 ];
 
+// Field photographs for the auto-scrolling strip: 4:5 crops served from
+// /images/glimpses so fifteen cards stay light. Labels sit on a small chip.
 const communityPhotoStrip = [
-  { src: "/images/real/children-playing-circle.jpg", alt: "Children learning and playing together", label: "Learning" },
-  { src: "/images/real/women_community_meeting.jpg", alt: "Women at a community meeting", label: "Participation" },
-  { src: "/images/real/health-center-visit.jpg", alt: "Community health visit", label: "Health Literacy" },
-  { src: "/images/real/tree_planting_2.jpg", alt: "Tree planting activity", label: "Environment" },
-  { src: "/images/real/stationery-distribution.jpg", alt: "Educational stationery distribution", label: "Education" },
-  { src: "/images/real/ssf_event_members.jpg", alt: "Swastik Srijan Foundation members at an event", label: "Our Network" },
-  { src: "/images/real/computer-donation-clean-v2.png", alt: "Documented computer donation initiative", label: "Digital Access" },
-  { src: "/images/real/community-education-meeting.jpg", alt: "Community education meeting", label: "Ground Action" },
+  { src: "/images/glimpses/learning-children.jpg", title: "Children learning and playing together", alt: "Children gathered together during a community learning activity", label: "Learning" },
+  { src: "/images/glimpses/outdoor-class.jpg", title: "Outdoor class with village children", alt: "Children sitting on mats during an outdoor class taken by a teacher", label: "Education" },
+  { src: "/images/glimpses/children-raising-hands.jpg", title: "Children raising their hands", alt: "Children raising their hands enthusiastically at a community session", label: "Participation" },
+  { src: "/images/glimpses/women-meeting.jpg", title: "Women at a community meeting", alt: "Women sitting together on a carpet during a village meeting", label: "Women's Group" },
+  { src: "/images/glimpses/women-group-discussion.jpg", title: "Village women's group discussion", alt: "Women sitting in a group during a village awareness discussion", label: "Community Meeting" },
+  { src: "/images/glimpses/health-centre-visit.jpg", title: "Community health centre visit", alt: "SSF worker outside a government health centre during a community visit", label: "Health Literacy" },
+  { src: "/images/glimpses/community-hall-session.jpg", title: "Learning session in the community hall", alt: "Teacher guiding children during a session in a community hall", label: "Classroom" },
+  { src: "/images/glimpses/tree-plantation.jpg", title: "Tree planting activity", alt: "Sapling being planted during an SSF environment activity", label: "Environment" },
+  { src: "/images/glimpses/village-ground-play.jpg", title: "Children at play on the village ground", alt: "Children holding hands and playing on a village ground", label: "Ground Action" },
+  { src: "/images/glimpses/stationery-distribution.jpg", title: "Educational stationery distribution", alt: "Children receiving educational stationery from SSF volunteers", label: "Stationery Support" },
+  { src: "/images/glimpses/learning-hub-books.jpg", title: "Books and certificates at the Learning Hub", alt: "Children holding books and certificates in front of the SSF Learning Hub banner", label: "Learning Hub" },
+  { src: "/images/glimpses/felicitation.jpg", title: "Felicitation at a community event", alt: "Guest being felicitated with a garland during an SSF community event", label: "Recognition" },
+  { src: "/images/glimpses/education-meeting.jpg", title: "Community education meeting", alt: "Families sitting together at a village education meeting", label: "Community" },
+  { src: "/images/glimpses/village-children.jpg", title: "Children from a village community", alt: "Group of village children standing together", label: "Children & Youth" },
+  { src: "/images/glimpses/members-event.jpg", title: "SSF members at a community event", alt: "Swastik Srijan Foundation members at a community event", label: "Our Network" },
 ];
 
 
@@ -195,8 +218,8 @@ function HomeSymbolicPhotoBand({ items }) {
             />
           </div>
           <figcaption className="flex items-center justify-between gap-2 px-3.5 py-3">
-            <span className="text-sm font-semibold text-[#12345A]">{item.label}</span>
-            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">प्रतीकात्मक चित्र</span>
+            <span className="text-[15px] font-semibold text-[#12345A]">{item.label}</span>
+            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-500">प्रतीकात्मक चित्र</span>
           </figcaption>
         </figure>
       ))}
@@ -229,7 +252,7 @@ export default function Home() {
     <main className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-[#26343D] antialiased selection:bg-[#F59E0B]/30">
       
       {/* ================= HERO SECTION ================= */}
-      <section className="ssf-hero-offset relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#12345A] pb-20 text-white sm:min-h-[720px] sm:pb-20 md:min-h-[780px] md:pb-28">
+      <section className="ssf-hero-offset relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#12345A] pb-20 text-white sm:min-h-[720px] sm:pb-20 md:min-h-[780px] md:pb-[10rem]">
         
         {/* Visual backdrop: children in an SSF learning session. On phones the
             banner sits as a band that fades into the hero, so the copy stays on
@@ -265,13 +288,13 @@ export default function Home() {
           >
             {/* Trust Micro-Tag */}
             <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-2.5">
-              <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-amber-400/35 bg-white/[0.07] px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-amber-300 shadow-xl backdrop-blur-md sm:gap-2.5 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.18em]">
-                <FaSeedling className="shrink-0 text-amber-400 text-xs sm:text-sm" />
+              <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-amber-400/35 bg-white/[0.07] px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-300 shadow-xl backdrop-blur-md sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px] sm:tracking-[0.18em]">
+                <FaSeedling className="shrink-0 text-amber-400 text-[13px] sm:text-[15px]" />
                 <span>Registered Society · Dedicated Since 2013</span>
               </div>
 
               {/* Mobile/tablet only — desktop pe ye badge right column me hai */}
-              <span className="mt-2 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md sm:px-4 sm:text-xs lg:hidden">
+              <span className="mt-2 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-3.5 py-2 text-[12px] font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md sm:px-4 sm:text-[13px] lg:hidden">
                 <FaShieldAlt className="shrink-0 text-amber-400" /> Statutory Transparency
               </span>
             </div>
@@ -296,7 +319,7 @@ export default function Home() {
               Advancing inclusive grassroots development across Rewa, Madhya Pradesh & India through quality education, rural skill incubation, preventive health, and statutory integrity.
             </p>
 
-            <p className="mt-3 max-w-2xl font-hindi text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 max-w-2xl font-hindi text-[15px] leading-relaxed text-slate-300 sm:text-base">
               शिक्षा, कौशल, स्वास्थ्य-जागरूकता, पर्यावरण संरक्षण और नैतिक साझेदारी के माध्यम से समावेशी सामुदायिक विकास की दिशा में सतत प्रयास।
             </p>
 
@@ -306,21 +329,21 @@ export default function Home() {
                 href={CONTACT_INFO.social.razorpay} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="ssf-nav-donate inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-extrabold shadow-xl shadow-amber-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+                className="ssf-nav-donate inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-[15px] font-extrabold shadow-xl shadow-amber-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
               >
                 <FaHeart className="text-red-500 text-base" /> Support the Mission
               </a>
 
               <Link 
                 to="/About" 
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#176447] to-[#176447] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-emerald-900/45 hover:brightness-110"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#176447] to-[#176447] px-7 py-3.5 text-[15px] font-bold text-white shadow-lg shadow-emerald-900/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-emerald-900/45 hover:brightness-110"
               >
-                Discover SSF <FaArrowRight className="text-xs" />
+                Discover SSF <FaArrowRight className="text-[13px]" />
               </Link>
 
               <Link 
                 to="/FundingPartnerships" 
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-amber-400/60 bg-amber-400/10 px-6 py-3.5 text-sm font-bold text-amber-300 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-400/20 hover:text-white"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-amber-400/60 bg-amber-400/10 px-6 py-3.5 text-[15px] font-bold text-amber-300 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-400/20 hover:text-white"
               >
                 CSR & Institutional Partnerships <FaHandshake className="text-base" />
               </Link>
@@ -328,7 +351,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => { setAuthMode("signup"); setLoginOpen(true); }}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-amber-300/80 bg-[#FAF9F5] px-6 py-3.5 text-sm font-extrabold text-[#12345A] shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-amber-300/80 bg-[#FAF9F5] px-6 py-3.5 text-[15px] font-extrabold text-[#12345A] shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
               >
                 <FaUsers /> Join SSF
               </button>
@@ -336,17 +359,17 @@ export default function Home() {
 
             {/* Official Compliance Badges Bar */}
             <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-200 sm:text-sm">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-semibold text-slate-200 sm:text-[15px]">
                 <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                  <FaCheckCircle className="text-xs" /> 12AB Registered
+                  <FaCheckCircle className="text-[13px]" /> 12AB Registered
                 </span>
                 <span className="text-slate-500" aria-hidden="true">|</span>
                 <span className="inline-flex items-center gap-1.5 text-amber-300">
-                  <FaCheckCircle className="text-xs" /> 80G Final Application Pending
+                  <FaCheckCircle className="text-[13px]" /> 80G Final Application Pending
                 </span>
                 <span className="text-slate-500" aria-hidden="true">|</span>
                 <span className="inline-flex items-center gap-1.5 text-sky-400">
-                  <FaCheckCircle className="text-xs" /> CSR-1 Registered
+                  <FaCheckCircle className="text-[13px]" /> CSR-1 Registered
                 </span>
                 <span className="text-slate-500" aria-hidden="true">|</span>
                 <span className="text-slate-200">
@@ -365,14 +388,14 @@ export default function Home() {
             className="relative hidden min-h-[520px] flex-col items-end justify-end lg:flex lg:self-stretch"
           >
             {/* Badge + mission card stay together at the bottom */}
-            <div className="flex w-full flex-col items-end gap-3">
-            <div className="mt-0 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
+            <div className="flex w-full flex-col items-end gap-3 lg:translate-y-[1in] lg:translate-x-[min(1.25in,max(40px,calc(50vw_-_600px)))]">
+            <div className="mt-0 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/[0.08] px-4 py-2 text-[13px] font-bold uppercase tracking-wider text-amber-300 shadow-xl backdrop-blur-md">
               <FaShieldAlt className="text-amber-400" /> Statutory Transparency
             </div>
 
             {/* Mission and trust card */}
             <div className="relative w-full max-w-[17rem] self-end overflow-hidden rounded-2xl border border-amber-300/30 bg-gradient-to-br from-[#102F4D]/95 via-[#0B2340]/95 to-[#07192C]/95 p-5 shadow-[0_18px_45px_-18px_rgba(0,0,0,0.75)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-amber-300/80 before:to-transparent">
-              <span className="inline-flex items-center rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.16em] text-amber-200">
+              <span className="inline-flex items-center rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.16em] text-amber-200">
                 Foundational Mission
               </span>
               <p className="mt-3 font-serif text-2xl font-bold leading-tight text-white">
@@ -381,7 +404,7 @@ export default function Home() {
               <p className="mt-1.5 font-serif text-2xl italic leading-tight text-amber-300">
                 Progress through people.
               </p>
-              <p className="mt-3 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-slate-300">
+              <p className="mt-3 border-t border-white/10 pt-3 text-[13px] leading-relaxed text-slate-300">
                 Community-focused work, responsible use of resources and clear records for every funded activity.
               </p>
             </div>
@@ -395,8 +418,8 @@ export default function Home() {
       {/* ========================================================================= */}
       {/* 3 CARDS IN A SINGLE UNIFIED INSTITUTIONAL FRAME (पुरानी डुप्लीकेट हटा दी गई) */}
       {/* ========================================================================= */}
-      <section className="relative z-20 -mt-12 mb-10 sm:mb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden rounded-[2.25rem] border border-amber-300/35 bg-[#06182B] p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-18px_rgba(7,25,44,0.58)] text-white backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-amber-300/80 before:to-transparent">
+      <section className="relative z-20 -mt-12 mb-0">
+        <div className="relative overflow-hidden border-t border-amber-300/25 bg-[#06182B] py-10 text-white before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-px before:bg-gradient-to-r before:from-transparent before:via-amber-300/80 before:to-transparent sm:py-12 lg:py-14">
 
           {/* Field photograph behind the institutional frame, darkened so the copy stays legible */}
           <img
@@ -404,92 +427,92 @@ export default function Home() {
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[58%_28%] opacity-95"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50 blur-[3px] saturate-50 scale-105"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#04121F]/88 via-[#06231F]/90 to-[#07192C]/97" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#04121F]/86 via-[#06231F]/90 to-[#07192C]/96" />
           
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-orange-500/5 via-yellow-400/5 to-transparent" />
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 divide-y lg:divide-y-0 lg:divide-x divide-white/10 items-stretch">
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-6 divide-y divide-white/10 px-5 sm:px-8 lg:grid-cols-3 lg:gap-8 lg:divide-x lg:divide-y-0 lg:px-10 items-stretch">
             
             {/* FRAME PILLAR 1: संस्थागत पहचान व अधिदेश */}
             <div className="flex flex-col justify-between pt-2 lg:pt-0 lg:pr-8">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
-                  <FaShieldAlt className="text-amber-400 text-xs" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-widest text-amber-300">
+                  <FaShieldAlt className="text-amber-400 text-[13px]" />
                   <span>Registered Society • Est. Dec 2013</span>
                 </div>
                 
                 <h2 className="mt-5 font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
                   Swastik Srijan Foundation
                 </h2>
-                <p className="mt-2 text-sm font-semibold text-amber-300/95 tracking-wide">
+                <p className="mt-2 text-[15px] font-semibold text-amber-300/95 tracking-wide">
                   Empowering Lives. Building a Better Bharat.
                 </p>
 
-                <p className="mt-4 text-xs font-hindi text-slate-300 leading-relaxed bg-white/[0.04] p-3 rounded-xl border border-white/5">
+                <p className="mt-4 text-[13px] font-hindi text-slate-200 leading-relaxed bg-white/[0.04] p-3 rounded-xl border border-white/5">
                   पंजीकृत संस्था • संपूर्ण भारत में कार्यक्षेत्र <br />
                   <span className="font-bold text-amber-200">सेवा • समर्पण • समग्र विकास</span>
                 </p>
 
-                <p className="mt-4 text-xs text-slate-300 leading-relaxed">
+                <p className="mt-4 text-[13px] text-slate-200 leading-relaxed">
                   Operating with constitutional compliance under MP Society Registration Act. Ground interventions dedicated to inclusive community progress since December 2013.
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[12px] text-slate-300">
                 <span className="font-mono font-semibold">Reg: 05/22/03/11448/13</span>
                 <span className="text-emerald-400 font-bold">● Active Status</span>
               </div>
             </div>
 
             {/* FRAME PILLAR 2: डिजिटल कनेक्ट व नागरिक प्रोफाइल */}
-            <div className="flex flex-col justify-between pt-8 lg:pt-0 lg:px-8">
+            <div className="flex flex-col justify-between pt-6 lg:pt-0 lg:px-8">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-sky-300">
-                  <FaLaptop className="text-xs" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-sky-500/15 border border-sky-400/30 px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-widest text-sky-300">
+                  <FaLaptop className="text-[13px]" />
                   <span>Your Digital Connection • नया</span>
                 </div>
 
                 <h3 className="mt-2 font-serif text-xl sm:text-2xl font-bold text-white">
                   Join SSF
                 </h3>
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                <p className="mt-1 text-[13px] text-slate-200 leading-relaxed">
                   Create your verified account and be a part of our mission.
                 </p>
 
                 <div className="mt-3 grid grid-cols-2 gap-2">
-                  <Link to="/Signup" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-2 text-xs font-black text-[#12345A] shadow-md hover:brightness-110 transition-all">
+                  <Link to="/Signup" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-2 text-[13px] font-black text-[#12345A] shadow-md hover:brightness-110 transition-all">
                     Join SSF
                   </Link>
-                  <button type="button" onClick={() => { setAuthMode("login"); setLoginOpen(true); }} className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/15 transition-all">
+                  <button type="button" onClick={() => { setAuthMode("login"); setLoginOpen(true); }} className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-3 py-2 text-[13px] font-bold text-white hover:bg-white/15 transition-all">
                     <FaSignInAlt className="mr-1.5" /> Login
                   </button>
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-2">
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Member & Volunteer</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">Join our social mission</span></div>
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Donor & Collaborator</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">Support meaningful change</span></div>
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Internship & Digital Volunteer</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">Contribute your skills</span></div>
-                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-3 py-2 text-xs text-white"><span className="block font-bold text-[#F8FAFC]">Digital ID Card & Certificate</span><span className="mt-1 block text-[10px] text-[#CBD5E1]">For eligible participants</span></div>
+                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-2.5 py-1.5 text-[13px] text-white"><span className="block font-bold text-[#F8FAFC]">Member & Volunteer</span><span className="mt-1 block text-[11px] text-[#CBD5E1]">Join our social mission</span></div>
+                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-2.5 py-1.5 text-[13px] text-white"><span className="block font-bold text-[#F8FAFC]">Donor & Collaborator</span><span className="mt-1 block text-[11px] text-[#CBD5E1]">Support meaningful change</span></div>
+                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-2.5 py-1.5 text-[13px] text-white"><span className="block font-bold text-[#F8FAFC]">Internship & Digital Volunteer</span><span className="mt-1 block text-[11px] text-[#CBD5E1]">Contribute your skills</span></div>
+                  <div className="rounded-lg border border-sky-200/30 bg-white/[0.06] px-2.5 py-1.5 text-[13px] text-white"><span className="block font-bold text-[#F8FAFC]">Digital ID Card & Certificate</span><span className="mt-1 block text-[11px] text-[#CBD5E1]">For eligible participants</span></div>
                 </div>
 
-                <Link to="/Signup" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#F7A814] bg-[#12345A] px-4 py-2.5 text-xs font-black text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg">
-                  Create Account <FaArrowRight className="text-[10px]" />
+                <Link to="/Signup" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#F7A814] bg-[#12345A] px-4 py-2 text-[13px] font-black text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg">
+                  Create Account <FaArrowRight className="text-[11px]" />
                 </Link>
 
                 <div className="mt-3 flex items-center justify-center gap-2">
-                  <a href="https://wa.me/919718346691?text=New%20Signup%0AName%3A%20%0AEmail%3A%20%0APhone%3A%20" target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500/20 transition-all">WhatsApp</a>
+                  <a href="https://wa.me/919718346691?text=New%20Signup%0AName%3A%20%0AEmail%3A%20%0APhone%3A%20" target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-500/10 px-3 py-2 text-[13px] font-bold text-white hover:bg-emerald-500/20 transition-all">WhatsApp</a>
                   <span className="h-6 w-px bg-white/25" />
-                  <a href="mailto:info@swastiksrijan.org?subject=New%20signup%20alert&body=New%20login%2Fsignup%20activity%20on%20website." className="inline-flex flex-1 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/10 px-3 py-2 text-xs font-bold text-white hover:bg-sky-500/20 transition-all">Email</a>
+                  <a href="mailto:info@swastiksrijan.org?subject=New%20signup%20alert&body=New%20login%2Fsignup%20activity%20on%20website." className="inline-flex flex-1 items-center justify-center rounded-full border border-sky-400/60 bg-sky-500/10 px-3 py-2 text-[13px] font-bold text-white hover:bg-sky-500/20 transition-all">Email</a>
                 </div>
               </div>
             </div>
 
             {/* FRAME PILLAR 3: हमारा संकल्प / GUIDING PROMISE */}
-            <div className="flex flex-col justify-between pt-8 lg:pt-0 lg:pl-8">
+            <div className="flex flex-col justify-between pt-6 lg:pt-0 lg:pl-8">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">
-                  <FaAward className="text-xs" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-widest text-emerald-300">
+                  <FaAward className="text-[13px]" />
                   <span>Our Guiding Promise • हमारा संकल्प</span>
                 </div>
 
@@ -501,11 +524,11 @@ export default function Home() {
                   </blockquote>
                 </div>
 
-                <p className="mt-4 text-xs text-slate-200 leading-relaxed">
+                <p className="mt-4 text-[13px] text-slate-200 leading-relaxed">
                   We strive to create lasting, meaningful social value through responsible action, community participation and institutional cooperation.
                 </p>
 
-                <div className="mt-4 p-3.5 rounded-2xl bg-amber-400/10 border border-amber-400/20 font-hindi text-xs leading-relaxed text-amber-100">
+                <div className="mt-4 p-3.5 rounded-2xl bg-amber-400/10 border border-amber-400/20 font-hindi text-[13px] leading-relaxed text-amber-100">
                   <strong className="block text-amber-300 mb-1">हमारा संकल्प:</strong>
                   ईमानदारी से सेवा, संवेदनशीलता के साथ कार्य और समाज के लिए स्थायी सकारात्मक परिवर्तन सुनिश्चित करना।
                 </div>
@@ -514,20 +537,20 @@ export default function Home() {
               <div className="mt-6 pt-4 border-t border-white/10">
                 <Link
                   to="/About"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-[13px] font-bold text-amber-300 hover:text-white transition-colors"
                 >
-                  संस्था के सिद्धांत एवं कार्यप्रणाली जानें <FaArrowRight className="text-[10px]" />
+                  संस्था के सिद्धांत एवं कार्यप्रणाली जानें <FaArrowRight className="text-[11px]" />
                 </Link>
               </div>
             </div>
 
           </div>
 
-          <div className="mt-8 border-t border-white/10 pt-6 sm:mt-9 sm:pt-7">
+          <div className="relative z-10 mx-auto mt-6 max-w-7xl border-t border-white/10 px-5 pt-5 sm:mt-7 sm:px-8 sm:pt-6 lg:px-10">
             <h3 className="text-center font-serif text-xl font-bold tracking-tight text-white sm:text-2xl">
               Building a Stronger, Kinder and More Inclusive Society
             </h3>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
               {[
                 [FaUsers, "Children & Youth"],
                 [FaGraduationCap, "Education"],
@@ -535,11 +558,11 @@ export default function Home() {
                 [FaLeaf, "Sustainability"],
                 [FaHandsHelping, "Community Development"],
               ].map(([Icon, label]) => (
-                <div key={label} className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-4 text-center transition-all duration-300 hover:border-amber-300/40 hover:bg-white/[0.08]">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-300/25 bg-amber-300/10 text-lg text-amber-300">
+                <div key={label} className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-3 text-center transition-all duration-300 hover:border-amber-300/40 hover:bg-white/[0.08]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber-300/25 bg-amber-300/10 text-base text-amber-300">
                     <Icon />
                   </span>
-                  <span className="text-xs font-semibold leading-snug text-slate-100 sm:text-sm">{label}</span>
+                  <span className="text-[13px] font-semibold leading-snug text-slate-100 sm:text-[15px]">{label}</span>
                 </div>
               ))}
             </div>
@@ -548,7 +571,7 @@ export default function Home() {
       </section>
 
       {/* ================= KEY STATUTORY METRICS STRIP ================= */}
-      <section className="relative isolate overflow-hidden border-y border-[#4A7899]/60 bg-[radial-gradient(ellipse_at_12%_0%,rgba(245,158,11,0.2),transparent_34%),radial-gradient(ellipse_at_88%_100%,rgba(45,212,191,0.17),transparent_36%),linear-gradient(115deg,#081A2E_0%,#123A60_52%,#174D68_100%)] py-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] md:py-12">
+      <section className="relative isolate overflow-hidden border-y border-[#4A7899]/60 bg-[radial-gradient(ellipse_at_12%_0%,rgba(245,158,11,0.2),transparent_34%),radial-gradient(ellipse_at_88%_100%,rgba(45,212,191,0.17),transparent_36%),linear-gradient(115deg,#081A2E_0%,#123A60_52%,#174D68_100%)] pb-10 pt-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] md:pb-12 md:pt-7">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.12] bg-[radial-gradient(ellipse_at_18%_20%,rgba(245,190,75,0.55),transparent_35%),radial-gradient(ellipse_at_82%_78%,rgba(125,190,220,0.5),transparent_38%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-no-repeat bg-center bg-contain opacity-[0.06]" style={{ backgroundImage: `url(${logoImg})` }} />
         <div className="container mx-auto grid max-w-7xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
@@ -566,8 +589,8 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-serif text-2xl font-bold text-white">{value}</p>
-                  <p className="mt-1 text-sm font-semibold text-slate-100">{label}</p>
-                  <p className="mt-1 text-xs text-slate-300">{sub}</p>
+                  <p className="mt-1 text-[15px] font-semibold text-slate-100">{label}</p>
+                  <p className="mt-1 text-[13px] text-slate-300">{sub}</p>
                 </div>
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-300/20 bg-white/10 text-amber-300 transition-colors duration-300 group-hover:bg-amber-400 group-hover:text-[#12345A]">
                   <Icon className="text-xl" />
@@ -579,12 +602,12 @@ export default function Home() {
       </section>
 
       {/* ================= DOCUMENTED ON-GROUND ACTIVITIES ================= */}
-      <section className="px-5 py-20 md:px-8 md:py-28">
+      <section className="px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-10">
         <div className="container mx-auto max-w-7xl">
           
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-6 md:mb-10 md:flex-row md:items-end">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#12345A]/5 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#12345A]">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#12345A]/5 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#12345A]">
                 Work & Community · कार्य और समुदाय
               </div>
               <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
@@ -593,19 +616,24 @@ export default function Home() {
               <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                 Explore documented grassroots programs and community initiatives. We believe institutional trust is earned through verifiable field action, not unsupported claims.
               </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="inline-flex items-center gap-1.5"><FaCheckCircle className="text-[#176447]" /> Documented field activities</span>
+                <span>Rewa, Madhya Pradesh</span>
+                <span>Since 2013</span>
+              </div>
             </div>
             
             <div className="flex flex-wrap gap-3">
-              <Link to="/Media" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#12345A] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md">
+              <Link to="/Media" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-[15px] font-bold text-[#12345A] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md">
                 <FaNewspaper className="text-amber-500" /> Media & Gallery
               </Link>
-              <Link to="/Impact" className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-5 py-3 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-[#176447]">
+              <Link to="/Impact" className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-5 py-3 text-[15px] font-bold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-[#176447]">
                 <FaChartLine className="text-amber-400" /> Work & Impact
               </Link>
             </div>
           </div>
 
-          <div className="grid gap-7 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {activityCards.map((item) => (
               <article 
                 key={item.title} 
@@ -619,10 +647,10 @@ export default function Home() {
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                  <span className="absolute left-4 top-4 rounded-full bg-[#12345A]/90 px-3.5 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-md">
+                  <span className="absolute left-4 top-4 rounded-full bg-[#12345A]/90 px-3.5 py-1 text-[13px] font-bold tracking-wide text-white backdrop-blur-md">
                     {item.label}
                   </span>
-                  <span className="absolute right-4 top-4 rounded-full bg-amber-400 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#12345A]">
+                  <span className={`absolute right-4 top-4 rounded-full px-3 py-0.5 text-[12px] font-extrabold uppercase tracking-wider ${item.badge === "Recent Initiative" ? "bg-amber-400 text-[#12345A]" : item.badge === "Work in Progress" ? "bg-sky-500 text-white" : "bg-slate-700/90 text-white"}`}>
                     {item.badge}
                   </span>
                 </div>
@@ -632,66 +660,113 @@ export default function Home() {
                     <h3 className="font-serif text-2xl font-bold text-[#12345A] group-hover:text-[#176447] transition-colors">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-1 font-hindi text-[13px] font-semibold text-[#176447]">{item.hi}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
                       {item.text}
                     </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px] font-bold uppercase tracking-wider text-slate-500">
+                      <span>{item.location}</span>
+                      <span className="h-1 w-1 rounded-full bg-slate-300" />
+                      <span className="text-[#176447]">{item.date || "Documented"}</span>
+                    </div>
                   </div>
                   
-                  <div className="mt-6 pt-5 border-t border-slate-100">
-                    <Link to={item.link || "/Media"} className="inline-flex items-center gap-2 text-sm font-bold text-[#12345A] group-hover:text-[#176447]">
-                      View documented activities <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-slate-100 pt-5">
+                    <Link to={item.link || "/Media"} className="inline-flex items-center gap-2 text-[15px] font-bold text-[#12345A] group-hover:text-[#176447]">
+                      View documented activities <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                     </Link>
+                    {item.video && (
+                      <a
+                        href={item.video}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#176447]/10 px-3.5 py-1.5 text-[14px] font-bold text-[#176447] transition-colors hover:bg-[#176447] hover:text-white"
+                      >
+                        <FaPlay className="text-[11px]" /> Watch training video
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
             ))}
+            <Link to="/Media" className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#12345A]/15 bg-[#12345A] p-8 text-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              <img src="/images/real/documented-activities-2026-12.jpg" alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60 transition duration-700 group-hover:scale-105" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#12345A]/88 via-[#12345A]/72 to-[#176447]/82" />
+              <div className="relative z-10 flex flex-1 flex-col justify-center gap-6">
+                <div>
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-xl text-amber-300"><FaNewspaper /></span>
+                  <h3 className="mt-6 font-serif text-2xl font-bold leading-snug">View all documented activities</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/80">Explore the full media archive of field photos, reports and community stories.</p>
+                </div>
+                <span className="inline-flex items-center gap-2 text-[15px] font-bold text-amber-300">Open Media &amp; Gallery <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" /></span>
+              </div>
+            </Link>
           </div>
 
         </div>
       </section>
 
       {/* ================= COMMUNITY PHOTO STRIP ================= */}
-      <section className="border-y border-slate-200/80 bg-gradient-to-br from-[#EEF4F8] via-[#F8FAFC] to-[#EAF1F7] px-5 py-20 md:px-8 md:py-24">
-        <div className="container mx-auto max-w-7xl">
-          
-          <div className="mb-12 text-center">
-            <span className="rounded-full bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
-              Glimpses of SSF · संस्था की झलकियाँ
-            </span>
-            <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
-              Real moments. Shared purpose.
-            </h2>
-            <p className="mt-3 text-base text-slate-600 sm:text-lg">
-              शिक्षा, सहभागिता, स्वास्थ्य-जागरूकता और जमीनी सेवा से जुड़ी संस्था की वास्तविक छवियाँ।
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 lg:grid-cols-8">
-            {communityPhotoStrip.map((item) => (
-              <Link 
-                to="/Media" 
-                key={item.src} 
-                className="group flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1.5"
-              >
-                <div className="relative block h-24 w-24 overflow-hidden rounded-full border-4 border-slate-100 bg-slate-50 p-1 shadow-md transition-all duration-300 group-hover:border-amber-400 group-hover:shadow-xl sm:h-28 sm:w-28 md:h-32 md:w-32">
-                  <img src={item.src} alt={item.alt} loading="lazy" className="h-full w-full rounded-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <span className="mt-3.5 text-xs font-bold text-[#12345A] group-hover:text-[#176447]">
-                  {item.label}
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link 
-              to="/Media" 
-              className="inline-flex items-center gap-2 rounded-full border border-[#176447]/35 bg-white px-7 py-3.5 text-sm font-bold text-[#176447] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#EAF0F6] hover:shadow-md"
+      <section className="overflow-hidden border-y border-slate-200/80 bg-gradient-to-br from-[#EEF4F8] via-[#F8FAFC] to-[#EAF1F7] pb-12 pt-10 md:pb-16 md:pt-12">
+        <div className="container mx-auto max-w-7xl px-5 md:px-8">
+          <div className="mb-7 flex flex-col items-start gap-5 md:mb-9 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="rounded-full bg-amber-500/10 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.2em] text-amber-700">
+                Glimpses of SSF · संस्था की झलकियाँ
+              </span>
+              <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
+                Real moments. Shared purpose.
+              </h2>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+                शिक्षा, सहभागिता, स्वास्थ्य-जागरूकता और जमीनी सेवा से जुड़ी संस्था की वास्तविक छवियाँ।
+              </p>
+            </div>
+            <Link
+              to="/Media"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#176447]/35 bg-white px-6 py-3 text-[15px] font-bold text-[#176447] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#EAF0F6] hover:shadow-md"
             >
-              सभी तस्वीरें और समाचार देखें <FaArrowRight className="text-xs" />
+              सभी तस्वीरें और समाचार देखें <FaArrowRight className="text-[13px]" />
             </Link>
           </div>
+        </div>
 
+        <div className="relative">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#F4F8FB] via-[#F4F8FB]/70 to-transparent sm:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#F1F6FA] via-[#F1F6FA]/70 to-transparent sm:w-24" />
+          <div className="ssf-no-scrollbar overflow-x-auto">
+            <div className="ssf-marquee flex w-max py-2">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex" aria-hidden={copy === 1 ? "true" : undefined}>
+                  {communityPhotoStrip.map((item) => (
+                    <Link
+                      to="/Media"
+                      key={`${copy}-${item.src}`}
+                      tabIndex={copy === 1 ? -1 : undefined}
+                      className="group mr-4 block w-[188px] shrink-0 sm:mr-5 sm:w-[214px] md:w-[238px]"
+                    >
+                      <div className="relative overflow-hidden rounded-[22px] border border-white shadow-[0_16px_38px_-26px_rgba(18,52,90,0.6)] ring-1 ring-slate-900/5 transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_26px_52px_-26px_rgba(18,52,90,0.65)]">
+                        <img
+                          src={item.src}
+                          alt={item.alt}
+                          loading="lazy"
+                          className="h-[232px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06] sm:h-[262px] md:h-[292px]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2740]/90 via-[#0B2740]/15 to-transparent" />
+                        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#12345A] backdrop-blur">
+                          {item.label}
+                        </span>
+                        <div className="absolute inset-x-0 bottom-0 p-4">
+                          <p className="font-serif text-[15px] font-bold leading-snug text-white md:text-base">
+                            {item.title}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -700,7 +775,7 @@ export default function Home() {
         <div className="container mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           
           <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-800">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-emerald-800">
               Impact & Accountability • प्रभाव एवं जवाबदेही
             </div>
             <h2 className="font-serif text-3xl font-bold tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
@@ -711,8 +786,8 @@ export default function Home() {
               Institutional confidence solidifies when activities, field stories, annual audits, and project outcomes are published responsibly. Explore SSF’s documented path since 2013.
             </p>
             <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#12345A]">Ethical Commitment</p>
-              <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+              <p className="text-[13px] font-bold uppercase tracking-wider text-[#12345A]">Ethical Commitment</p>
+              <p className="mt-1 text-[15px] text-slate-600 leading-relaxed">
                 Only verified field execution data and documented milestones are presented as organizational indicators.
               </p>
             </div>
@@ -737,11 +812,11 @@ export default function Home() {
                   <h3 className="mt-5 text-xl font-bold text-[#12345A] group-hover:text-[#176447] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#176447] mt-0.5">{item.hi}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                  <p className="text-[13px] font-semibold text-[#176447] mt-0.5">{item.hi}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{item.text}</p>
                 </div>
-                <div className="mt-6 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#12345A] group-hover:text-[#176447] pt-4 border-t border-slate-100">
-                  Explore Details <FaArrowRight className="text-[10px] transition-transform group-hover:translate-x-1" />
+                <div className="mt-6 flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wider text-[#12345A] group-hover:text-[#176447] pt-4 border-t border-slate-100">
+                  Explore Details <FaArrowRight className="text-[11px] transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
             ))}
@@ -758,7 +833,7 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
                 <FaNewspaper className="text-[#B88728]" />
                 In the News · समाचारों में
               </span>
@@ -772,9 +847,9 @@ export default function Home() {
             </div>
             <Link
               to="/Media"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#12345A] bg-[#12345A] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#12345A]/15 transition duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#176447] hover:shadow-xl"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#12345A] bg-[#12345A] px-6 py-3.5 text-[15px] font-bold text-white shadow-lg shadow-[#12345A]/15 transition duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#176447] hover:shadow-xl"
             >
-              Explore Media Archive <FaArrowRight className="text-xs" />
+              Explore Media Archive <FaArrowRight className="text-[13px]" />
             </Link>
           </div>
 
@@ -793,13 +868,13 @@ export default function Home() {
                     loading="lazy"
                     className="relative z-10 h-full w-full object-contain drop-shadow-[0_8px_12px_rgba(18,52,90,0.13)] transition duration-700 ease-out group-hover:scale-[1.035]"
                   />
-                  <span className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#12345A] shadow-sm backdrop-blur">
+                  <span className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#12345A] shadow-sm backdrop-blur">
                     <FaNewspaper className="text-[#B88728]" /> Archive {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-3 px-4 py-4 sm:px-5">
                   <div className="min-w-0">
-                    <span className="inline-block rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#176447]">
+                    <span className="inline-block rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#176447]">
                       {item.source}
                     </span>
                     <p className="mt-2 font-serif text-base font-bold text-[#12345A] transition-colors group-hover:text-[#176447]">
@@ -807,13 +882,13 @@ export default function Home() {
                     </p>
                   </div>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DDE4E9] bg-[#F5F7F8] text-[#12345A] transition-all duration-300 group-hover:border-[#176447] group-hover:bg-[#176447] group-hover:text-white">
-                    <FaArrowRight className="text-xs transition-transform group-hover:translate-x-0.5" />
+                    <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
             ))}
           </div>
-          <p className="mt-6 text-xs leading-relaxed text-slate-500">
+          <p className="mt-6 text-[13px] leading-relaxed text-slate-500">
             Media items are presented as a record of coverage. Select a card to explore the archive.
           </p>
         </div>
@@ -829,7 +904,7 @@ export default function Home() {
           
           <div className="mb-14">
             <div className="max-w-3xl">
-              <span className="rounded-full bg-[#176447]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#176447]">
+              <span className="rounded-full bg-[#176447]/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#176447]">
                 Our Focus Areas · हमारे कार्यक्षेत्र
               </span>
               <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
@@ -861,16 +936,16 @@ export default function Home() {
                     <span className="block font-serif text-lg font-bold text-[#12345A] group-hover:text-[#176447] transition-colors">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 block text-xs font-semibold text-amber-600">
+                    <span className="mt-0.5 block text-[13px] font-semibold text-amber-600">
                       {item.hi}
                     </span>
-                    <span className="mt-2 block text-xs leading-relaxed text-slate-600">
+                    <span className="mt-2 block text-[13px] leading-relaxed text-slate-600">
                       {item.text}
                     </span>
                   </div>
                   
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#12345A] group-hover:text-[#176447]">
-                    Explore Pillar <FaArrowRight className="text-[10px] transition-transform group-hover:translate-x-1" />
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-[#12345A] group-hover:text-[#176447]">
+                    Explore Pillar <FaArrowRight className="text-[11px] transition-transform group-hover:translate-x-1" />
                   </span>
                 </span>
               </Link>
@@ -880,9 +955,9 @@ export default function Home() {
           <div className="mt-10 text-center">
             <Link 
               to="/Objectives" 
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#12345A] border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md"
             >
-              View all registered statutory objectives <FaArrowRight className="text-xs" />
+              View all registered statutory objectives <FaArrowRight className="text-[13px]" />
             </Link>
           </div>
 
@@ -895,15 +970,15 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
-              <span className="inline-flex rounded-full bg-[#176447]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#176447]">Self-reliance · आत्मनिर्भरता</span>
+              <span className="inline-flex rounded-full bg-[#176447]/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#176447]">Self-reliance · आत्मनिर्भरता</span>
               <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">Social Enterprises & Livelihoods</h2>
               <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">SSF के प्रस्तावित व्यवसाय, उत्पादन इकाइयाँ, सेवाएँ, सप्लाई और रोजगार-सृजन के अवसर—एक ही जगह। पहले एक व्यवहार्य कारोबार, फिर चरणबद्ध विस्तार।</p>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">यह सभी विकल्पों की योजना-सूची है; इन्हें वर्तमान में संचालित व्यवसाय नहीं बताया जा रहा। प्रत्येक कार्य बाजार, लागत, अनुमति और वित्तीय व्यवहार्यता जाँचने के बाद ही शुरू होगा।</p>
+              <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-600">यह सभी विकल्पों की योजना-सूची है; इन्हें वर्तमान में संचालित व्यवसाय नहीं बताया जा रहा। प्रत्येक कार्य बाजार, लागत, अनुमति और वित्तीय व्यवहार्यता जाँचने के बाद ही शुरू होगा।</p>
               <HomeSymbolicPhotoBand items={[
                 { src: "https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=900&q=80", alt: "Fresh produce from agriculture", label: "कृषि एवं खाद्य उत्पादन" },
                 { src: "https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=900&q=80", alt: "Food products arranged for retail and distribution", label: "प्रसंस्करण एवं विपणन" },
               ]} />
-              <Link to="/SocialEnterprises" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-7 py-3.5 text-sm font-extrabold text-[#17212b] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffad4d]">सभी व्यवसाय और अवसर देखें <FaArrowRight /></Link>
+              <Link to="/SocialEnterprises" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-7 py-3.5 text-[15px] font-extrabold text-[#17212b] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffad4d]">सभी व्यवसाय और अवसर देखें <FaArrowRight /></Link>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {[
@@ -915,7 +990,7 @@ export default function Home() {
                 ["निर्माण एवं मरम्मत","/SocialEnterprises#manufacturing-repair"],
                 ["हरित अर्थव्यवस्था","/SocialEnterprises#green-economy"],
                 ["चरणबद्ध योजना","/SocialEnterprises#roadmap"]
-              ].map(([label,path])=><Link key={path} to={path} className="group rounded-2xl border border-[#D7E3DC] bg-white p-4 text-sm font-bold leading-6 text-[#12345A] shadow-sm transition hover:-translate-y-1 hover:border-[#176447] hover:shadow-md">{label}<span className="ml-2 inline-block text-[#176447] transition group-hover:translate-x-1">→</span></Link>)}
+              ].map(([label,path])=><Link key={path} to={path} className="group rounded-2xl border border-[#D7E3DC] bg-white p-4 text-[15px] font-bold leading-6 text-[#12345A] shadow-sm transition hover:-translate-y-1 hover:border-[#176447] hover:shadow-md">{label}<span className="ml-2 inline-block text-[#176447] transition group-hover:translate-x-1">→</span></Link>)}
             </div>
           </div>
         </div>
@@ -929,7 +1004,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -left-24 bottom-10 -z-10 h-72 w-72 rounded-full bg-[#176447]/[0.035] blur-3xl" />
         <div className="container relative mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D9C99F] bg-white/85 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D9C99F] bg-white/85 px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
               <FaCompass className="text-[#B88728]" />
               Purpose & Direction • उद्देश्य एवं दिशा
             </span>
@@ -954,8 +1029,8 @@ export default function Home() {
                   <FaBullseye />
                 </span>
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#176447]">Our Mission</p>
-                  <p className="mt-1 font-hindi text-sm font-semibold text-slate-500">हमारा मिशन</p>
+                  <p className="text-[13px] font-extrabold uppercase tracking-[0.17em] text-[#176447]">Our Mission</p>
+                  <p className="mt-1 font-hindi text-[15px] font-semibold text-slate-500">हमारा मिशन</p>
                 </div>
               </div>
               <h3 className="relative mt-7 font-serif text-2xl font-bold leading-snug text-[#12345A] sm:text-[1.7rem]">
@@ -965,8 +1040,8 @@ export default function Home() {
                 शिक्षा, कौशल, स्वास्थ्य, जागरूकता और सामुदायिक सहभागिता के माध्यम से समावेशी विकास में सक्रिय और पारदर्शी योगदान देना।
               </p>
               <div className="relative mt-auto pt-8">
-                <Link to="/Mission" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D9E4DE] bg-[#F4F8F5] px-5 py-3 text-sm font-bold text-[#176447] transition-all duration-300 hover:border-[#176447] hover:bg-[#176447] hover:text-white">
-                  Explore our full mission <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                <Link to="/Mission" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#D9E4DE] bg-[#F4F8F5] px-5 py-3 text-[15px] font-bold text-[#176447] transition-all duration-300 hover:border-[#176447] hover:bg-[#176447] hover:text-white">
+                  Explore our full mission <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </article>
@@ -981,8 +1056,8 @@ export default function Home() {
                   <FaCompass />
                 </span>
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.17em] text-amber-300">Our Vision</p>
-                  <p className="mt-1 font-hindi text-sm font-semibold text-slate-300">हमारा विज़न</p>
+                  <p className="text-[13px] font-extrabold uppercase tracking-[0.17em] text-amber-300">Our Vision</p>
+                  <p className="mt-1 font-hindi text-[15px] font-semibold text-slate-300">हमारा विज़न</p>
                 </div>
               </div>
               <h3 className="relative mt-7 font-serif text-2xl font-bold leading-snug text-white sm:text-[1.7rem]">
@@ -992,8 +1067,8 @@ export default function Home() {
                 एक न्यायपूर्ण, शिक्षित, समावेशी और सतत भारत, जहाँ प्रत्येक व्यक्ति को गरिमा और समानता के साथ आगे बढ़ने का समान अवसर मिले।
               </p>
               <div className="relative mt-auto pt-8">
-                <Link to="/Vision" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-amber-300/30 bg-white/[0.07] px-5 py-3 text-sm font-bold text-amber-200 transition-all duration-300 hover:border-amber-300 hover:bg-amber-300 hover:text-[#12345A]">
-                  Explore our institutional vision <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                <Link to="/Vision" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-amber-300/30 bg-white/[0.07] px-5 py-3 text-[15px] font-bold text-amber-200 transition-all duration-300 hover:border-amber-300 hover:bg-amber-300 hover:text-[#12345A]">
+                  Explore our institutional vision <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </article>
@@ -1003,10 +1078,10 @@ export default function Home() {
           <div className="mt-16">
             <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#176447]">The Principles We Stand By</span>
+                <span className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#176447]">The Principles We Stand By</span>
                 <h3 className="mt-2 font-serif text-2xl font-bold text-[#12345A] sm:text-3xl">Our Core Values <span className="font-hindi text-lg font-semibold text-slate-500">· हमारे मूल मूल्य</span></h3>
               </div>
-              <p className="max-w-xl text-sm leading-relaxed text-slate-500">The standards that shape how we serve, collaborate, and remain accountable.</p>
+              <p className="max-w-xl text-[15px] leading-relaxed text-slate-500">The standards that shape how we serve, collaborate, and remain accountable.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {values.map((value, index) => (
@@ -1019,13 +1094,13 @@ export default function Home() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0F6] font-serif text-lg font-bold text-[#12345A] transition-colors group-hover:bg-[#12345A] group-hover:text-amber-300">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="rounded-full border border-[#E7DAB8] bg-[#FBF7EC] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.1em] text-[#8B6825]">
+                    <span className="rounded-full border border-[#E7DAB8] bg-[#FBF7EC] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#8B6825]">
                       {value.tag}
                     </span>
                   </div>
                   <h4 className="mt-5 font-serif text-xl font-bold text-[#12345A] transition-colors group-hover:text-[#176447]">{value.title}</h4>
-                  <p className="mt-1 font-hindi text-xs font-semibold text-slate-500">{value.hi}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{value.text}</p>
+                  <p className="mt-1 font-hindi text-[13px] font-semibold text-slate-500">{value.hi}</p>
+                  <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">{value.text}</p>
                 </article>
               ))}
             </div>
@@ -1040,7 +1115,7 @@ export default function Home() {
         <div className="container relative mx-auto max-w-7xl">
           
           <div className="mb-12 max-w-3xl">
-            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
+            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-300">
               Work Together · साथ मिलकर
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
@@ -1065,11 +1140,11 @@ export default function Home() {
                 <FaHandshake />
               </div>
               <h3 className="mt-5 text-2xl font-bold">CSR & Corporate Partners</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
                 Explore structured corporate social responsibility grants, compliance dossiers (CSR-1, 12AB, 80G), and verifiable field projects.
               </p>
-              <div className="mt-6 flex items-center gap-2 font-bold text-sm text-amber-300 group-hover:text-white">
-                Explore Partnerships <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+              <div className="mt-6 flex items-center gap-2 font-bold text-[15px] text-amber-300 group-hover:text-white">
+                Explore Partnerships <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
 
@@ -1081,11 +1156,11 @@ export default function Home() {
                 <FaBuilding />
               </div>
               <h3 className="mt-5 text-2xl font-bold">Projects & Proposals</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
                 Review planned community programs and co-design tailored initiatives with verifiable deliverables and transparent budgets.
               </p>
-              <div className="mt-6 flex items-center gap-2 font-bold text-sm text-amber-300 group-hover:text-white">
-                Explore Initiatives <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+              <div className="mt-6 flex items-center gap-2 font-bold text-[15px] text-amber-300 group-hover:text-white">
+                Explore Initiatives <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
 
@@ -1097,17 +1172,17 @@ export default function Home() {
                 <FaUsers />
               </div>
               <h3 className="mt-5 text-2xl font-bold">Volunteers & Community</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
                 Lend your time, specialized skills, medical expertise, or ground volunteerism to strengthen community programs in rural regions.
               </p>
-              <div className="mt-6 flex items-center gap-2 font-bold text-sm text-amber-300 group-hover:text-white">
-                Find Your Role <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+              <div className="mt-6 flex items-center gap-2 font-bold text-[15px] text-amber-300 group-hover:text-white">
+                Find Your Role <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
 
           </div>
 
-          <p className="mt-8 text-xs leading-relaxed text-slate-400 max-w-3xl">
+          <p className="mt-8 text-[13px] leading-relaxed text-slate-400 max-w-3xl">
             * Statutory Note: Listing a proposed program does not imply it is fully funded or active. Formal institutional commitments are initiated solely after bilateral agreements, scope finalization, and statutory due diligence.
           </p>
 
@@ -1119,7 +1194,7 @@ export default function Home() {
         <div className="container mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] items-center">
           
           <div className="space-y-5">
-            <span className="rounded-full bg-slate-100 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#12345A]">
+            <span className="rounded-full bg-slate-100 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#12345A]">
               Trust & Transparency · पारदर्शिता
             </span>
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#12345A] sm:text-4xl md:text-5xl">
@@ -1131,9 +1206,9 @@ export default function Home() {
             <div>
               <Link 
                 to="/Transparency" 
-                className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
               >
-                Open Transparency Centre <FaArrowRight className="text-xs" />
+                Open Transparency Centre <FaArrowRight className="text-[13px]" />
               </Link>
             </div>
           </div>
@@ -1148,16 +1223,16 @@ export default function Home() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-xl text-[#12345A] group-hover:bg-[#12345A] group-hover:text-amber-400 transition-colors">
                     {item.icon}
                   </span>
-                  <p className="mt-4 text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full inline-block">
+                  <p className="mt-4 text-[11px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full inline-block">
                     {item.meta}
                   </p>
                   <h3 className="mt-3 font-serif text-lg font-bold text-[#12345A]">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{item.text}</p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-slate-600">{item.text}</p>
                 </div>
                 
                 <div className="mt-6 pt-4 border-t border-slate-100">
-                  <Link to="/Transparency" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#176447] group-hover:text-[#12345A]">
-                    View Records <FaArrowRight className="text-[10px]" />
+                  <Link to="/Transparency" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#176447] group-hover:text-[#12345A]">
+                    View Records <FaArrowRight className="text-[11px]" />
                   </Link>
                 </div>
               </div>
@@ -1178,8 +1253,8 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-center gap-3 md:mb-14">
             <span className="h-px w-10 bg-[#176447]" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#176447]">Leadership & Institutional Purpose</span>
-            <span className="rounded-full border border-[#D9DFD9] bg-white/70 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#52616A]">EST. DECEMBER 2013</span>
+            <span className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#176447]">Leadership & Institutional Purpose</span>
+            <span className="rounded-full border border-[#D9DFD9] bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#52616A]">EST. DECEMBER 2013</span>
           </div>
 
           <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
@@ -1196,8 +1271,8 @@ export default function Home() {
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07192C]/75 via-[#07192C]/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/75">Institutional Leadership</p>
-                      <p className="mt-1 text-sm font-semibold text-white sm:text-base">Swastik Srijan Foundation</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">Institutional Leadership</p>
+                      <p className="mt-1 text-[15px] font-semibold text-white sm:text-base">Swastik Srijan Foundation</p>
                     </div>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white/15 text-[#F7D88A] backdrop-blur-md">
                       <FaSeedling className="text-lg" />
@@ -1207,20 +1282,20 @@ export default function Home() {
               </div>
               <div className="relative mx-auto mt-5 flex w-fit items-center gap-3 rounded-full border border-[#E0E4DF] bg-white/90 px-5 py-2.5 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-[#176447]" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#12345A]">Founder & President</span>
+                <span className="text-[12px] font-bold uppercase tracking-[0.15em] text-[#12345A]">Founder & President</span>
               </div>
             </div>
 
             <div className="relative pt-2 lg:py-5">
               <div className="flex items-center gap-2 text-[#176447]">
                 <FaQuoteLeft className="text-lg opacity-80" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em]">A Message from Our Founder</span>
+                <span className="text-[12px] font-bold uppercase tracking-[0.22em]">A Message from Our Founder</span>
               </div>
 
               <h2 className="mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#12345A] sm:text-5xl md:text-6xl">
                 Mr. Ramesh <span className="text-[#176447]">Pandey</span>
               </h2>
-              <p className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold text-[#52616A] sm:text-base">
+              <p className="mt-4 flex flex-wrap items-center gap-3 text-[15px] font-semibold text-[#52616A] sm:text-base">
                 <span className="h-px w-8 bg-[#D5B66A]" />
                 Founder & President, Swastik Srijan Foundation
               </p>
@@ -1236,12 +1311,12 @@ export default function Home() {
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Link
                   to="/About"
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#12345A] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-12px_rgba(18,52,90,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_28px_-12px_rgba(18,52,90,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
                 >
                   Explore Foundation Profile
-                  <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+                  <FaArrowRight className="text-[13px] transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
-                <span className="text-xs font-medium tracking-wide text-[#748087]">Service · Dignity · Accountability</span>
+                <span className="text-[13px] font-medium tracking-wide text-[#748087]">Service · Dignity · Accountability</span>
               </div>
             </div>
           </div>
@@ -1253,7 +1328,7 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl">
           
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
+            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-300">
               Get Involved · जुड़िए
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl md:text-5xl">
@@ -1281,13 +1356,13 @@ export default function Home() {
                     {item.icon}
                   </span>
                   <h3 className="mt-6 text-xl font-bold tracking-tight text-white">{item.title}</h3>
-                  <p className="text-xs font-semibold text-amber-300 mt-1">{item.hi}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-300">{item.text}</p>
+                  <p className="text-[13px] font-semibold text-amber-300 mt-1">{item.hi}</p>
+                  <p className="mt-4 text-[15px] leading-relaxed text-slate-300">{item.text}</p>
                 </div>
                 
-                <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-black uppercase tracking-wider text-amber-300 group-hover:text-white">
+                <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[13px] font-black uppercase tracking-wider text-amber-300 group-hover:text-white">
                   <span>JOIN / EXPLORE</span>
-                  <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                  <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
             ))}
@@ -1300,13 +1375,13 @@ export default function Home() {
       <section className="bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="container mx-auto max-w-7xl">
           <div className="mb-10 text-center">
-            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-800">
+            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-800">
               Support SSF • सहयोग करें
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">
               Help Meaningful Grassroots Work Move Forward
             </h2>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-[15px] text-slate-500">
               Bank & UPI support • Purpose-based, documented use of funds
             </p>
           </div>
@@ -1319,7 +1394,7 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl">
           
           <div className="mb-14 text-center">
-            <span className="rounded-full bg-slate-100 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#12345A]">
+            <span className="rounded-full bg-slate-100 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#12345A]">
               Institutional Journey • संस्थागत यात्रा
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
@@ -1335,9 +1410,9 @@ export default function Home() {
           <div className="mt-12 text-center">
             <Link 
               to="/Journey" 
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-slate-50 hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-slate-50 hover:shadow-md"
             >
-              View Detailed Service Journey <FaArrowRight className="text-xs" />
+              View Detailed Service Journey <FaArrowRight className="text-[13px]" />
             </Link>
           </div>
 
@@ -1349,7 +1424,7 @@ export default function Home() {
         <div className="container mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-amber-50/30 p-8 shadow-xl md:flex-row md:items-center md:justify-between md:p-14">
           
           <div className="max-w-2xl">
-            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-800">
+            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-800">
               Take the Next Step · अगला कदम
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">
@@ -1363,21 +1438,21 @@ export default function Home() {
           <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
             <Link 
               to="/JoinUs" 
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#12345A] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
             >
               <FaUsers /> Join SSF
             </Link>
 
             <Link 
               to="/PartnerWithUs" 
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-amber-500/80 bg-white px-7 py-3.5 text-sm font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-50 hover:border-amber-600"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-amber-500/80 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-50 hover:border-amber-600"
             >
               <FaHandshake className="text-amber-600" /> Partner With Us
             </Link>
 
             <Link 
               to="/Donate" 
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-50 hover:border-slate-400"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-50 hover:border-slate-400"
             >
               <FaHeart className="text-red-500" /> Support SSF
             </Link>

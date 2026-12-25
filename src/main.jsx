@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './utils/browserPolyfills.js'
 import './utils/canonicalHost.js'
 import './utils/sessionStorageBridge.js'
 import './utils/chunkReloadGuard.js'
