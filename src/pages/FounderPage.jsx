@@ -344,10 +344,15 @@ export default function FounderPage() {
                 <Chapter key={chapter.id} chapter={chapter} />
               ))}
 
-              <blockquote className="rounded-2xl border border-[#E7EBEF] border-l-[3px] border-l-[#D5B66A] bg-white px-6 py-6 font-serif text-xl leading-relaxed text-[#12345A] sm:text-[1.4rem]">
-                “The true value of life lies not merely in what we achieve for ourselves, but also in the
-                goodness we contribute to the lives of others.”
-              </blockquote>
+              <div className="rounded-2xl border border-[#E7EBEF] border-l-[3px] border-l-[#D5B66A] bg-white px-6 py-6">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8A96A0]">
+                  Guiding belief · मार्गदर्शक विचार
+                </p>
+                <p className="mt-3 font-serif text-xl leading-relaxed text-[#12345A] sm:text-[1.4rem]">
+                  The true value of life lies not merely in what we achieve for ourselves, but also in the
+                  goodness we contribute to the lives of others.
+                </p>
+              </div>
             </article>
 
             <aside className="space-y-5">

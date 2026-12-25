@@ -1672,7 +1672,7 @@ export default function Home() {
               A Continuing Journey of Service Since 2013
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Explore the documented history, statutory milestones, and community achievements of Swastik Srijan Foundation.
+              Selected milestones from the Foundation’s documented history — the full year-by-year record is on the About page.
             </p>
             <ul className="mt-5 flex flex-wrap justify-center gap-2">
               {["2013 — 2026+", "Education", "Health & Well-being", "Rural Empowerment", "Environment", "Technology"].map((tag) => (
@@ -1685,12 +1685,19 @@ export default function Home() {
 
           <ImpactTimeline showHeader={false} showCta={false} variant="grid" />
 
-          <div className="mt-8 text-center">
-            <Link 
-              to="/Journey" 
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-slate-50 hover:shadow-md"
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/Journey"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-slate-50 hover:shadow-md"
             >
               View Detailed Service Journey <FaArrowRight className="text-[13px]" />
+            </Link>
+            <Link
+              to="/About"
+              hash="institutional-record"
+              className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-md"
+            >
+              Full year-by-year record <FaArrowRight className="text-[13px]" />
             </Link>
           </div>
 

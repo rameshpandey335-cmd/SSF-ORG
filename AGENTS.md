@@ -337,7 +337,17 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   inside a portal modal (Esc/backdrop close, body scroll lock, focus trap) and
   every card keeps a plain `youtu.be` fallback link. These are personal
   reflections, not Foundation programmes — keep the disclaimer note.
-- The founder biography is its own page: `src/pages/FounderPage.jsx` at
+- /About is structured as an institutional record with numbered sections
+  (`01` About SSF, `02` Leadership/founder message, `03` Journey phases,
+  `04` Team, `05` Mission & values, `06` Governance) plus an "On this page" chip
+  nav and the shared year-by-year `ImpactTimeline` (`id="institutional-record"`).
+  Section ids are used as anchors, so keep them when editing: `about-ssf`,
+  `founder-message`, `founder-profile` (legacy alias), `journey-phases`,
+  `about-team`, `about-values`, `about-governance`.
+- Founder content uses one message: the signature quote "Service becomes truly
+  transformative…" opens the message on both Home and /About, and /About carries
+  the expanded paragraphs. Do not add a second competing founder quote.
+- Founder biography is its own page: `src/pages/FounderPage.jsx` at
   `/Founder` (hero with `ssf-hero-offset`, quick-fact strip, chip nav
   `nav[aria-label="Founder profile sections"]`, chapters `journey`, `outlook`,
   `mission`, `philosophy`, `institutional-leadership`, `vision`,

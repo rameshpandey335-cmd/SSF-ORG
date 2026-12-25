@@ -12,6 +12,7 @@ import {
   FaLeaf,
   FaRegCompass,
   FaQuoteLeft,
+  FaChevronDown,
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
 import aboutHeroPhoto from "../assets/community-collage-2026-12.jpg";
@@ -119,10 +120,60 @@ const journey = [
   },
 ];
 
+const fieldPhotos = [
+  {
+    src: "/images/real/children-learning-pledge.jpg",
+    alt: "Children taking part in a learning pledge session organised by SSF",
+    title: "शिक्षा एवं कौशल विकास",
+    caption: "Education and learning support",
+  },
+  {
+    src: "/images/real/nutrition_program.jpg",
+    alt: "Children receiving a nutrition meal under the Swastik Poshan Sankalp programme",
+    title: "स्वास्थ्य एवं पोषण सहयोग",
+    caption: "Health and nutrition support",
+  },
+  {
+    src: "/images/real/women_empowerment_tailoring.jpg",
+    alt: "Women in a tailoring and skill-development session supported by SSF",
+    title: "महिला सशक्तिकरण एवं आजीविका",
+    caption: "Women's skills and livelihoods",
+  },
+];
+
+const sectionNav = [
+  { id: "about-ssf", label: "About SSF" },
+  { id: "founder-message", label: "Leadership" },
+  { id: "journey-phases", label: "Journey" },
+  { id: "about-team", label: "Team" },
+  { id: "about-values", label: "Mission & values" },
+  { id: "about-governance", label: "Governance" },
+  { id: "institutional-record", label: "Year-by-year record" },
+];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
   visible: { opacity: 1, y: 0 },
 };
+
+function SectionHead({ index, eyebrow, title, titleAccent, hindi, lede, align = "left" }) {
+  const centered = align === "center";
+  return (
+    <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      <div className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
+        {index ? <span className="font-serif text-[13px] font-bold text-[#D5B66A]">{index}</span> : null}
+        <span className="h-px w-8 bg-[#D5B66A]" aria-hidden="true" />
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#D94C13]">{eyebrow}</p>
+      </div>
+      <h2 className="mt-4 font-serif text-[1.9rem] font-bold leading-[1.12] tracking-[-0.01em] text-[#12345A] sm:text-4xl lg:text-[2.85rem]">
+        {title}
+        {titleAccent ? <span className="text-[#176447]">{titleAccent}</span> : null}
+      </h2>
+      {hindi ? <p className="font-hindi mt-2 text-[15px] font-semibold text-[#8A96A0]">{hindi}</p> : null}
+      {lede ? <p className={`mt-5 text-[15.5px] leading-8 text-[#53616C] ${centered ? "mx-auto" : ""}`}>{lede}</p> : null}
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -159,11 +210,14 @@ export default function AboutPage() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFC56D]/60" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#FFE3A0] to-[#F7A814] shadow-[0_0_12px_rgba(247,168,20,0.8)]" />
                 </span>
-                <span className="text-center text-white">Swastik Srijan Foundation Samiti</span>
+                <span className="text-center uppercase tracking-[0.1em] text-white">Swastik Srijan Foundation Samiti (SSF)</span>
                 <span className="hidden h-4 w-px bg-gradient-to-b from-transparent via-[#FFD88A]/80 to-transparent sm:block" />
                 <span className="whitespace-nowrap font-black text-[#FFD88A]">स्थापना 2013</span>
               </div>
-              <h1 className="mt-7 text-[2.6rem] font-black leading-[1.02] tracking-[-0.045em] text-white [text-shadow:0_3px_28px_rgba(0,0,0,0.48)] sm:text-6xl md:text-7xl lg:text-[4.35rem] xl:text-[5rem]">
+              <p className="mt-7 text-[11px] font-extrabold uppercase tracking-[0.22em] text-white/70">
+                About us · हमारे बारे में
+              </p>
+              <h1 className="mt-3 text-[2.6rem] font-black leading-[1.02] tracking-[-0.045em] text-white [text-shadow:0_3px_28px_rgba(0,0,0,0.48)] sm:text-6xl md:text-7xl lg:text-[4.35rem] xl:text-[5rem]">
                 A purpose rooted in{" "}
                 <span className="text-[#FFC56D]">humanity.</span>
                 <span className="mt-3 block text-white/95">A future shaped together.</span>
@@ -228,8 +282,24 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* In-page navigation */}
+      <div className="px-4 pt-8 sm:px-6 lg:px-8">
+        <nav aria-label="About page sections" className="mx-auto flex max-w-7xl flex-wrap items-center gap-2">
+          <span className="mr-1 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-[#8A96A0]">On this page</span>
+          {sectionNav.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="rounded-full border border-[#E1E6EA] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#53616C] transition hover:border-[#176447] hover:text-[#176447] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
       {/* Introduction */}
-      <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
+      <section id="about-ssf" className="scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-20">
           <motion.div
             initial="hidden"
@@ -238,20 +308,22 @@ export default function AboutPage() {
             variants={fadeUp}
             transition={{ duration: 0.55 }}
           >
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">About SSF</p>
-            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">
-              People first.{" "}
-              <span className="text-[#176447]">Purpose always.</span>
-            </h2>
-            <div className="mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-[#E6530E] via-[#F7A814] to-[#176447]" />
-            <p className="mt-6 text-lg leading-8 text-[#53616C]">
-              Swastik Srijan Foundation Samiti (also known as Swastik Srijan Foundation) is a registered non-profit organization
-              established in December 2013, with its roots in Rewa, Madhya Pradesh,
-              India, and a pan-India field of operation. Guided by the principles
-              of humanity, integrity, social responsibility and inclusive
-              development, the Foundation strives to contribute to a more
-              equitable, aware, empowered and sustainable society.
-            </p>
+            <SectionHead
+              index="01"
+              eyebrow="About SSF · संस्था परिचय"
+              title="People first. "
+              titleAccent="Purpose always."
+              lede="A registered society established in December 2013, rooted in Rewa and working with a pan-India outlook."
+            />
+            <div className="mt-7 space-y-5 text-[15.5px] leading-8 text-[#53616C]">
+              <p>
+                Swastik Srijan Foundation Samiti (also known as Swastik Srijan Foundation) is a registered non-profit organization
+                established in December 2013, with its roots in Rewa, Madhya Pradesh,
+                India, and a pan-India field of operation. Guided by the principles
+                of humanity, integrity, social responsibility and inclusive
+                development, the Foundation strives to contribute to a more
+                equitable, aware, empowered and sustainable society.
+              </p>
             <p className="mt-5 text-base leading-8 text-[#53616C]">
               The Foundation works towards community development through
               initiatives focused on education, health and well-being, skill
@@ -276,6 +348,7 @@ export default function AboutPage() {
               स्वास्थ्य एवं अन्य क्षेत्रों के पेशेवरों, शैक्षणिक संस्थानों, सामाजिक
               संगठनों और उत्तरदायी कॉर्पोरेट भागीदारों के साथ सार्थक सहयोग विकसित हो।
             </p>
+            </div>
           </motion.div>
 
           <div className="space-y-6">
@@ -337,11 +410,15 @@ export default function AboutPage() {
       {/* Founder message */}
       <section id="founder-message" className="relative scroll-mt-28 overflow-hidden border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[50px] border-[#176447]/[0.04]" aria-hidden="true" />
+        <span id="founder-profile" className="block scroll-mt-28" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl">
-          <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">Leadership</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">A message from our Founder</h2>
-            <p className="mt-3 text-base text-[#64727D]">संस्थापक का संदेश</p>
+          <div className="mb-9">
+            <SectionHead
+              index="02"
+              eyebrow="Leadership · नेतृत्व"
+              title="A message from our Founder"
+              hindi="संस्थापक का संदेश"
+            />
           </div>
           <div className="grid overflow-hidden rounded-[2rem] border border-[#E5E8E5] bg-white shadow-[0_25px_80px_-45px_rgba(9,37,65,0.35)] lg:grid-cols-[340px_1fr]">
             <div className="relative flex flex-col items-center justify-center bg-[#0D2B49] px-7 py-10 text-center text-white sm:px-10">
@@ -361,11 +438,15 @@ export default function AboutPage() {
             <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
               <FaQuoteLeft className="text-3xl text-[#F7A814]" aria-hidden="true" />
               <blockquote className="mt-5 space-y-5 text-base leading-8 text-[#53616C] sm:text-lg">
+                <p className="font-serif text-[1.2rem] leading-9 text-[#12345A] sm:text-[1.3rem]">
+                  “Service becomes truly transformative when it reaches the community with
+                  dignity, ethical cooperation, and lasting hope.”
+                </p>
                 <p>
-                  “Social development becomes meaningful when people come together
+                  Social development becomes meaningful when people come together
                   with a spirit of cooperation, learning and responsibility.
                   Swastik Srijan Foundation Samiti (SSF) was established with the belief that
-                  every person deserves dignity, opportunity and a chance to contribute.”
+                  every person deserves dignity, opportunity and a chance to contribute.
                 </p>
                 <p>
                   Our journey is guided by education, skill development, awareness,
@@ -379,7 +460,37 @@ export default function AboutPage() {
                   सम्मान और समान अवसर हमारे लिए महत्वपूर्ण हैं।
                 </p>
               </blockquote>
-              <div className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-[#F4F8F5] px-4 py-3 text-xs font-bold leading-5 text-[#176447] sm:max-w-max">
+              <div className="mt-6 rounded-2xl border border-[#EDF1F3] bg-[#FBFAF6] p-4">
+                <p className="text-[13.5px] leading-7 text-[#5B6873]">
+                  Mr. Ramesh Pandey, Founder &amp; President of Swastik Srijan Foundation Samiti (SSF), comes from
+                  an agricultural family in Dadar village, Rewa district. His biography, leadership philosophy and
+                  personal belief are documented in full on a dedicated page.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {["Born · Dadar, Rewa", "Founded SSF · December 2013", "Service · Dignity · Integrity"].map((chip) => (
+                    <span key={chip} className="rounded-full border border-[#E1E6EA] bg-white px-3 py-1 text-[11px] font-semibold text-[#53616C]">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <Link
+                    to="/Founder"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#12345A] px-5 py-2.5 text-[13px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#176447]"
+                  >
+                    Read the full founder profile
+                    <FaArrowRight className="text-[10px]" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/"
+                    hash="voice-of-thought"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#12345A]/20 bg-white px-5 py-2.5 text-[13px] font-bold text-[#12345A] transition hover:-translate-y-0.5 hover:border-[#176447] hover:text-[#176447]"
+                  >
+                    Watch his reflections
+                  </Link>
+                </div>
+              </div>
+              <div className="mt-4 inline-flex items-center gap-3 rounded-2xl bg-[#F4F8F5] px-4 py-3 text-xs font-bold leading-5 text-[#176447] sm:max-w-max">
                 <FaShieldAlt className="shrink-0 text-xl" aria-hidden="true" />
                 <span>Registered Society<br />पंजीकृत संस्था · Regn. No. 05/22/03/11448/13</span>
               </div>
@@ -388,68 +499,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founder profile teaser — full biography lives on /Founder */}
-      <section id="founder-profile" className="scroll-mt-28 bg-[#FBFAF6] px-5 py-16 sm:px-8 md:py-20">
+      {/* Journey phases */}
+      <section id="journey-phases" className="scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-8 overflow-hidden rounded-[1.75rem] border border-[#E7EBEF] bg-white p-5 shadow-[0_24px_70px_-50px_rgba(9,37,65,0.5)] sm:p-8 lg:grid-cols-[240px_1fr] lg:gap-10">
-            <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-2xl border border-[#E7EBEF] bg-[#E9ECE8] lg:mx-0">
-              <OptimizedImage
-                src="/Teams_Images/founder-ramesh-pandey.jpg?v=1"
-                alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation Samiti (SSF)"
-                className="aspect-square w-full object-cover"
-              />
-            </div>
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13]">Founder Profile · संस्थापक परिचय</p>
-              <h2 className="mt-3 font-serif text-2xl font-bold leading-snug text-[#12345A] sm:text-3xl">
-                A journey rooted in values and social responsibility
-              </h2>
-              <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#53616C] sm:text-base">
-                Mr. Ramesh Pandey, Founder &amp; President of Swastik Srijan Foundation Samiti (SSF), comes from
-                an agricultural family in Dadar village, Rewa district. His biography, leadership philosophy and
-                personal belief are documented in full on a dedicated page.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {["Born · Dadar, Rewa", "Founded SSF · December 2013", "Service · Dignity · Integrity"].map((chip) => (
-                  <span key={chip} className="rounded-full border border-[#E1E6EA] bg-[#FBFAF6] px-3 py-1 text-[11.5px] font-semibold text-[#53616C]">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to="/Founder"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#12345A] px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#176447]"
-                >
-                  Read the full founder profile
-                  <FaArrowRight className="text-[11px]" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/"
-                  hash="voice-of-thought"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#12345A]/20 bg-white px-5 py-2.5 text-[13.5px] font-bold text-[#12345A] transition hover:-translate-y-0.5 hover:border-[#176447] hover:text-[#176447]"
-                >
-                  Watch his reflections
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Journey */}
-      <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">Our Journey</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">A journey of service since 2013</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#64727D] sm:text-lg">
-              From early community-level efforts to encourage education and accountability,
-              to practical learning support and wider participation, our journey has
-              been shaped by dialogue, responsibility and service. The early accounts
-              below include the Founder’s recollections and an archived newspaper record.
-            </p>
-          </div>
+          <SectionHead
+            index="03"
+            eyebrow="Institutional journey · संस्थागत यात्रा"
+            title="Four phases, one continuing effort"
+            lede="From early community-level efforts to encourage education and accountability, to practical learning support and wider participation, our journey has been shaped by dialogue, responsibility and service. The early accounts below include the Founder’s recollections and an archived newspaper record."
+            align="center"
+          />
           <div className="relative mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-[#E6530E]/30 via-[#F7A814] to-[#176447]/30 md:block" aria-hidden="true" />
             {journey.map((item, index) => (
@@ -471,10 +530,16 @@ export default function AboutPage() {
               </motion.div>
             ))}
           </div>
-          <div className="mt-9 text-center">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#institutional-record"
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#12345A]/20 bg-white px-6 py-3 text-[13.5px] font-extrabold text-[#12345A] transition hover:-translate-y-0.5 hover:border-[#176447] hover:text-[#176447]"
+            >
+              Read the year-by-year record <FaChevronDown className="text-[11px]" aria-hidden="true" />
+            </a>
             <Link
               to="/Impact"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#12345A] px-7 py-3 text-sm font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#176447] focus:outline-none focus:ring-4 focus:ring-[#12345A]/20"
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#12345A] px-6 py-3 text-[13.5px] font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#176447] focus:outline-none focus:ring-4 focus:ring-[#12345A]/20"
             >
               Explore our impact <FaArrowRight aria-hidden="true" />
             </Link>
@@ -483,7 +548,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
+      <section id="about-team" className="scroll-mt-28 border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <motion.div
             initial="hidden"
@@ -493,14 +558,15 @@ export default function AboutPage() {
             transition={{ duration: 0.55 }}
             className="space-y-6"
           >
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">People make the difference</p>
-            <h2 className="text-3xl font-black leading-tight tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">
-              Progress is a shared effort.
-            </h2>
+            <SectionHead
+              index="04"
+              eyebrow="People make the difference"
+              title="Progress is a shared effort."
+            />
             <p className="text-lg leading-8 text-[#53616C]">
               Behind every program and impact story is a dedicated group of
               volunteers and team members. Together, they work to translate the
-              vision of Swastik Srijan Foundation into meaningful community action.
+              vision of Swastik Srijan Foundation Samiti (SSF) into meaningful community action.
             </p>
             <p className="leading-8 text-[#53616C]">
               प्रत्येक कार्यक्रम और प्रयास के पीछे स्वयंसेवकों और टीम के सदस्यों
@@ -542,15 +608,15 @@ export default function AboutPage() {
       </section>
 
       {/* Mission, approach and values */}
-      <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
+      <section id="about-values" className="scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">What guides us</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">Mission, approach & values</h2>
-            <p className="mt-5 text-base leading-7 text-[#64727D] sm:text-lg">
-              The commitments that help shape how we work with people and communities.
-            </p>
-          </div>
+          <SectionHead
+            index="05"
+            eyebrow="What guides us · मार्गदर्शन"
+            title="Mission, approach & values"
+            lede="The commitments that help shape how we work with people and communities."
+            align="center"
+          />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {principles.map(({ icon: Icon, number, title, description }, index) => (
               <motion.article
@@ -573,45 +639,30 @@ export default function AboutPage() {
             ))}
           </div>
 
-          {/* Small symbolic visual pair; all existing About content and photographs remain unchanged. */}
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <figure className="overflow-hidden rounded-2xl border border-[#E7EBEF] bg-white shadow-sm">
-              <img
-                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80"
-                alt="Students learning together in a classroom"
-                loading="lazy"
-                className="aspect-[16/9] w-full object-cover"
-              />
-              <figcaption className="px-4 py-3 text-sm font-semibold text-[#12345A]">
-                शिक्षा एवं कौशल विकास <span className="ml-2 text-xs font-medium text-[#64727D]">· प्रतीकात्मक चित्र</span>
-              </figcaption>
-            </figure>
-            <figure className="overflow-hidden rounded-2xl border border-[#E7EBEF] bg-white shadow-sm">
-              <img
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80"
-                alt="Healthcare professional supporting community health"
-                loading="lazy"
-                className="aspect-[16/9] w-full object-cover"
-              />
-              <figcaption className="px-4 py-3 text-sm font-semibold text-[#12345A]">
-                स्वास्थ्य एवं सामुदायिक सहयोग <span className="ml-2 text-xs font-medium text-[#64727D]">· प्रतीकात्मक चित्र</span>
-              </figcaption>
-            </figure>
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {fieldPhotos.map((photo) => (
+              <figure key={photo.src} className="overflow-hidden rounded-2xl border border-[#E7EBEF] bg-white shadow-sm">
+                <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <figcaption className="px-4 py-3">
+                  <p className="text-[13px] font-bold leading-snug text-[#12345A]">{photo.title}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-[#8A96A0]">{photo.caption} · SSF field photograph</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Trust and governance */}
-      <section className="border-t border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
+      <section id="about-governance" className="scroll-mt-28 border-t border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13] sm:text-sm">Transparency & governance</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-[#12345A] sm:text-4xl lg:text-5xl">Trust is built through action.</h2>
-            <p className="mt-5 text-base leading-8 text-[#64727D] sm:text-lg">
-              We aim to maintain clear records, responsible governance and ethical
-              practices in our work.
-            </p>
-          </div>
+          <SectionHead
+            index="06"
+            eyebrow="Transparency & governance · पारदर्शिता"
+            title="Trust is built through action."
+            lede="We aim to maintain clear records, responsible governance and ethical practices in our work."
+            align="center"
+          />
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="space-y-4">
               <figure className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
@@ -643,7 +694,7 @@ export default function AboutPage() {
               </div>
               <h3 className="mt-5 text-2xl font-black text-[#12345A] sm:text-3xl">A commitment to ethics</h3>
               <p className="mt-4 leading-8 text-[#53616C]">
-                Swastik Srijan Foundation is committed to integrity, responsible
+                Swastik Srijan Foundation Samiti (SSF) is committed to integrity, responsible
                 governance and ethical practices. Its pledge with the Central
                 Vigilance Commission (CVC), and the सत्यनिष्ठा संकल्प (Integrity
                 Pledge) of the Government of Madhya Pradesh signed on 2 March 2021,
@@ -701,7 +752,7 @@ export default function AboutPage() {
           <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.22em] text-[#FFC56D] sm:text-sm">Get involved</p>
           <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">Positive change begins when we come together.</h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
-            Join, volunteer or partner with Swastik Srijan Foundation and contribute
+            Join, volunteer or partner with Swastik Srijan Foundation Samiti (SSF) and contribute
             to meaningful community development.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

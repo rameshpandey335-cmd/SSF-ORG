@@ -39,18 +39,21 @@ export default function ImpactTimeline({ showHeader = true, showCta = true, vari
   const isGrid = variant === "grid";
   const [showAllMilestones, setShowAllMilestones] = useState(false);
   return (
-    <section className={showHeader
-      ? "relative isolate overflow-hidden border-y border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24"
-      : "relative isolate overflow-hidden"}>
+    <section
+      id={showHeader ? "institutional-record" : undefined}
+      className={showHeader
+        ? "relative isolate scroll-mt-28 overflow-hidden border-y border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24"
+        : "relative isolate overflow-hidden"}
+    >
       <div aria-hidden="true" className="pointer-events-none absolute -left-36 top-20 h-80 w-80 rounded-full bg-emerald-100/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-36 bottom-10 h-80 w-80 rounded-full bg-sky-100/70 blur-3xl" />
       <div className="container relative z-10 mx-auto max-w-6xl px-4">
         {showHeader && (
         <header className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-emerald-800">2013 — 2026+ · Our journey</span>
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-emerald-800">2013 — 2026+ · Year-by-year record</span>
           <h2 className="mt-5 font-serif text-3xl font-bold leading-tight text-[#12345A] md:text-5xl">Our Growth Over the Years</h2>
           <p className="font-hindi mt-2 text-xl font-semibold text-[#176447] md:text-2xl">वर्षों की हमारी प्रगति</p>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">A journey shaped by community participation, learning, care and a continuing commitment to inclusive development.</p>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">The year-by-year record of the Foundation’s work, shaped by community participation, learning, care and a continuing commitment to inclusive development.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {["Education", "Health & Well-being", "Rural Empowerment", "Environment", "Technology"].map((tag) => (
               <span key={tag} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">{tag}</span>
