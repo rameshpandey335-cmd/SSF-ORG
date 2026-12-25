@@ -290,7 +290,7 @@ export default function AboutPage() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="rounded-full border border-[#E1E6EA] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#53616C] transition hover:border-[#176447] hover:text-[#176447] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
+              className="rounded-full border border-[#DCE3E8] bg-[#F7F9FA] px-3.5 py-1.5 text-[12px] font-semibold text-[#53616C] transition hover:border-[#176447] hover:bg-white hover:text-[#176447] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
             >
               {item.label}
             </a>
@@ -299,7 +299,7 @@ export default function AboutPage() {
       </div>
 
       {/* Introduction */}
-      <section id="about-ssf" className="scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+      <section id="about-ssf" className="scroll-mt-28 px-5 pb-20 pt-12 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-20">
           <motion.div
             initial="hidden"
