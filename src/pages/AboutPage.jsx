@@ -559,61 +559,81 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section id="about-team" className="scroll-mt-28 border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <section
+        id="about-team"
+        className="scroll-mt-28 relative isolate overflow-hidden bg-[#071D34] px-5 py-16 text-white sm:px-8 sm:py-20 lg:flex lg:min-h-[600px] lg:items-center lg:px-12 lg:py-24"
+      >
+        <div className="absolute inset-0 hidden lg:block" aria-hidden="true">
+          <img
+            src="/images/ssf-team-collage-2026-12.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center [filter:saturate(0.94)_contrast(1.02)]"
+            loading="lazy"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, rgba(6,22,40,0.96) 0%, rgba(6,24,43,0.92) 40%, rgba(6,24,43,0.78) 60%, rgba(6,24,43,0.5) 78%, rgba(6,24,43,0.32) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(7,29,52,0.6) 0%, rgba(7,29,52,0) 16%, rgba(7,29,52,0) 84%, rgba(7,29,52,0.6) 100%)",
+            }}
+          />
+        </div>
+        <div className="relative mx-auto w-full max-w-7xl">
+          <div className="mb-8 overflow-hidden rounded-[1.75rem] border border-white/25 shadow-[0_25px_60px_-30px_rgba(0,0,0,0.75)] lg:hidden">
+            <img
+              src="/images/ssf-team-collage-2026-12.jpg"
+              alt="SSF team members and field activities"
+              className="aspect-[12/5] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
           <Motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             variants={fadeUp}
             transition={{ duration: 0.55 }}
-            className="space-y-6"
+            className="max-w-2xl"
           >
-            <SectionHead
-              index="04"
-              eyebrow="People make the difference"
-              title="Progress is a shared effort."
-            />
-            <p className="text-lg leading-8 text-[#53616C]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center rounded-full border border-[#E9C77E]/45 bg-white/10 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#FFE1B0] backdrop-blur-sm">
+                Together
+              </span>
+              <span className="text-xs font-semibold text-white/80">For the common good</span>
+            </div>
+            <div className="mt-6 flex items-center gap-3">
+              <span className="font-serif text-[13px] font-bold text-[#E9C77E]">04</span>
+              <span className="h-px w-8 bg-[#E9C77E]" aria-hidden="true" />
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FFC56D]">
+                People make the difference
+              </p>
+            </div>
+            <h2 className="mt-4 font-serif text-[1.9rem] font-bold leading-[1.12] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-[2.85rem]">
+              Progress is a shared effort.
+            </h2>
+            <p className="mt-5 text-[15.5px] leading-8 text-white/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)]">
               Behind every program and impact story is a dedicated group of
               volunteers and team members. Together, they work to translate the
               vision of Swastik Srijan Foundation Samiti (SSF) into meaningful community action.
             </p>
-            <p className="leading-8 text-[#53616C]">
+            <p lang="hi" className="mt-3 text-[15px] font-medium leading-8 text-white/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.35)]">
               प्रत्येक कार्यक्रम और प्रयास के पीछे स्वयंसेवकों और टीम के सदस्यों
               का योगदान होता है। सभी मिलकर संस्था के उद्देश्य को सार्थक कार्य में
               बदलने का प्रयास करते हैं।
             </p>
             <Link
               to="/Team"
-              className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#12345A] px-6 py-3 text-sm font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#176447] focus:outline-none focus:ring-4 focus:ring-[#12345A]/20"
+              className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-gradient-to-r from-[#FFC247] to-[#F7A814] px-6 py-3 text-sm font-extrabold text-[#092541] shadow-[0_18px_40px_-18px_rgba(247,168,20,0.65)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-[#FFC247]/40"
             >
               Meet the full team <FaArrowRight aria-hidden="true" />
             </Link>
-          </Motion.div>
-          <Motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65 }}
-            className="relative"
-          >
-            <div className="absolute -bottom-4 -right-4 h-2/3 w-2/3 rounded-[2rem] bg-[#F7A814]/25" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-[0_25px_70px_-35px_rgba(9,37,65,0.45)]">
-              <OptimizedImage
-                src="/images/ssf-team-2026-12b.jpg"
-                alt="SSF team and core members"
-                className="block aspect-[4/3] w-full object-cover"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(23,100,71,0.28)_0%,rgba(23,100,71,0.20)_48%,rgba(18,52,90,0.22)_52%,rgba(18,52,90,0.30)_100%)]"
-                aria-hidden="true"
-              />
-            </div>
-            <div className="absolute -left-3 top-8 rounded-2xl border border-white/70 bg-white/95 px-4 py-3 shadow-lg backdrop-blur sm:-left-5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#176447]">Together</p>
-              <p className="mt-1 text-sm font-bold text-[#12345A]">For the common good</p>
-            </div>
           </Motion.div>
         </div>
       </section>
