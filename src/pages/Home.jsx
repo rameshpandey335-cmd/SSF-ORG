@@ -14,7 +14,6 @@ import EliteDonationCard from "../components/EliteDonationCard";
 import AuthModal from "../components/AuthModal";
 import OptimizedImage from "../components/OptimizedImage";
 import { CONTACT_INFO } from "../config/contact";
-import { BRAND } from "../data/brandAssets";
 import { annualReports, publicDocuments } from "../data/transparencyRecords";
 import logoImg from "../assets/new-logo.webp";
 import heroPhoto from "../assets/hero-srijan-2026-12.jpg";
@@ -1096,70 +1095,72 @@ export default function Home() {
 
 {/* ================= FOCUS AREAS / WORK PILLARS ================= */}
       <section className="relative isolate overflow-hidden bg-[#FAF9F5] px-5 py-20 md:px-8 md:py-28 border-t border-slate-200/90">
-        {/* Smaller, subtle focus-wheel watermark, layered behind the section content. */}
-        <div aria-hidden="true" className="pointer-events-none absolute right-[-3rem] top-12 z-0 flex h-[22rem] w-[22rem] items-center justify-center opacity-[0.08] md:right-6 md:top-8 md:h-[29rem] md:w-[29rem]">
-          <img src={BRAND.focusWheel} alt="" loading="lazy" className="h-full w-full object-contain" />
-        </div>
         <div className="container mx-auto max-w-7xl relative z-10">
           
-          <div className="mb-14">
-            <div className="max-w-3xl">
-              <span className="rounded-full bg-[#176447]/10 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#176447]">
-                <span>Our Focus Areas</span>
-                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">हमारे कार्यक्षेत्र</span>
-              </span>
-              <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
-                Where we focus our efforts
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#26343D] sm:text-lg">
-                These core pillars reflect the Foundation’s statutory objectives. Programs are custom-tailored to local community requirements and aligned with UN Sustainable Development Goals.
-              </p>
-              <HomeSymbolicPhotoBand items={[
-                { src: "/images/stock/healthcare-professional.webp", alt: "Healthcare professional supporting preventive health", label: "स्वास्थ्य एवं जागरूकता" },
-                { src: "/images/stock/agriculture-fields.webp", alt: "Green agricultural fields and food production", label: "कृषि एवं आजीविका" },
-              ]} />
-            </div>
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 rounded-full bg-[#176447]/10 px-3.5 py-1 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-[#176447] sm:text-[13px] sm:tracking-widest">
+              <span>Our Focus Areas</span>
+              <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">हमारे कार्यक्षेत्र</span>
+            </span>
+            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight text-[#12345A] sm:text-4xl md:text-5xl">
+              Where we focus our efforts
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#26343D] sm:text-lg">
+              These core pillars reflect the Foundation&rsquo;s statutory objectives. Programmes are tailored to local community requirements and aligned with the UN Sustainable Development Goals.
+            </p>
+            <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-[#176447] via-[#D5A43B] to-[#12345A]" />
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-[#12345A]/10 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#12345A]/80">
+                <FaBullseye className="text-[#176447]" /> {focusAreas.length} focus pillars
+              </li>
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-[#12345A]/10 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#12345A]/80">
+                <FaSeedling className="text-[#176447]" /> UN SDG aligned
+              </li>
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-[#12345A]/10 bg-white/70 px-3 py-1.5 text-[12px] font-semibold text-[#12345A]/80">
+                <FaAward className="text-[#176447]" /> Serving since December 2013
+              </li>
+            </ul>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {focusAreas.map((item) => (
-              <Link 
-                to={item.path} 
-                key={item.title} 
-                className="group flex gap-4 rounded-3xl border border-slate-200 bg-white/95 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400 hover:shadow-xl"
+              <Link
+                to={item.path}
+                key={item.title}
+                className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400 hover:shadow-xl"
               >
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border-2 border-amber-400 bg-slate-50 shadow-sm sm:h-14 sm:w-14">
-                  <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+                <span
+                  aria-hidden="true"
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#176447]/[0.08] text-xl text-[#176447] ring-1 ring-inset ring-[#176447]/10 transition-colors duration-300 group-hover:bg-[#12345A] group-hover:text-white"
+                >
+                  {item.icon}
                 </span>
-                
-                <span className="min-w-0 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="block font-serif text-lg font-bold text-[#12345A] group-hover:text-[#176447] transition-colors">
-                      {item.title}
-                    </span>
-                    <span className="mt-0.5 block text-[13px] font-semibold text-amber-600">
-                      {item.hi}
-                    </span>
-                    <span className="mt-2 block text-[13px] leading-relaxed text-slate-600">
-                      {item.text}
-                    </span>
-                  </div>
-                  
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-[#12345A] group-hover:text-[#176447]">
-                    Explore Pillar <FaArrowRight className="text-[11px] transition-transform group-hover:translate-x-1" />
-                  </span>
+                <span className="mt-4 block font-serif text-lg font-bold leading-snug text-[#12345A] transition-colors group-hover:text-[#176447]">
+                  {item.title}
+                </span>
+                <span className="mt-1 block font-hindi text-[13px] font-semibold text-amber-600">
+                  {item.hi}
+                </span>
+                <span className="mt-2.5 block text-[13px] leading-relaxed text-slate-600">
+                  {item.text}
+                </span>
+                <span className="mt-auto flex items-center gap-1.5 pt-5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#12345A] transition-colors group-hover:text-[#176447]">
+                  Explore Pillar <FaArrowRight className="text-[11px] transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}
           </div>
 
-          <div className="mt-10 text-center">
-            <Link 
-              to="/Objectives" 
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md"
+          <div className="mt-12 flex flex-col items-center gap-3">
+            <Link
+              to="/Objectives"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg"
             >
               View all registered statutory objectives <FaArrowRight className="text-[13px]" />
             </Link>
+            <p className="max-w-xl text-center text-[12px] leading-relaxed text-slate-500">
+              Every pillar maps to the Foundation&rsquo;s objectives registered under the MP Societies Act, 1973.
+            </p>
           </div>
 
         </div>
