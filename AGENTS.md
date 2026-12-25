@@ -313,3 +313,14 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
 - Statuses are plain strings, so the page owns their labels (`STATUS` map in
   `ImsProposals.jsx`); the generic register at `/ims/r/proposals` shows the raw
   value. Add a new status in both places.
+
+## Homepage section rhythm (Home.jsx)
+- Every content section below the hero uses one rhythm: `px-5 py-14 md:px-8 md:py-20`.
+  Photo/metric strips use `pt-8 pb-12 md:pt-10 md:pb-16`. Do not reintroduce
+  `py-20 md:py-28`; stacked inner spacing plus section padding is what made the
+  page ~3,000px too long.
+- Section headers are either centered `max-w-3xl` blocks or a two-column header
+  (text left, real photos right). Group side lists in a bordered panel so both
+  columns share a visual bottom edge.
+- `ImpactTimeline` takes `showHeader`/`showCta`; Home passes `false, false`
+  because it renders its own timeline header.
