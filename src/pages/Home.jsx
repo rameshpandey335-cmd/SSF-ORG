@@ -245,9 +245,9 @@ const communityPhotoStrip = [
 ];
 
 
-function HomeSymbolicPhotoBand({ items }) {
+function HomeSymbolicPhotoBand({ items, className = "" }) {
   return (
-    <div className="my-9 grid grid-cols-2 gap-3 sm:gap-5">
+    <div className={`grid grid-cols-2 gap-3 sm:gap-5 ${className}`}>
       {items.map((item) => (
         <figure key={item.label} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="aspect-[4/3] overflow-hidden bg-slate-100">
@@ -258,9 +258,9 @@ function HomeSymbolicPhotoBand({ items }) {
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
-          <figcaption className="flex flex-col gap-1.5 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-3.5 sm:py-3">
-            <span className="text-[13px] font-semibold leading-snug text-[#12345A] sm:text-[15px]">{item.label}</span>
-            <span className="w-fit shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 sm:px-2.5 sm:py-1 sm:text-[11px]">प्रतीकात्मक चित्र</span>
+          <figcaption className="flex flex-col gap-1.5 px-3 py-2.5">
+            <span className="font-hindi text-[13px] font-semibold leading-snug text-[#12345A]">{item.label}</span>
+            <span className="w-fit rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">प्रतीकात्मक चित्र</span>
           </figcaption>
         </figure>
       ))}
@@ -813,7 +813,7 @@ export default function Home() {
             {/* ================= IMPACT & ACCOUNTABILITY ================= */}
       <section
         id="impact-records"
-        className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#EAF0F6] via-white to-[#FAF9F5] px-5 py-20 md:px-8 md:py-28"
+        className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#EAF0F6] via-white to-[#FAF9F5] px-5 py-14 md:px-8 md:py-20"
       >
         <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-6 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/25" />
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 top-24 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.07]" />
@@ -936,7 +936,7 @@ export default function Home() {
       </section>
 
       {/* ================= IN THE NEWS / MEDIA ================= */}
-      <section id="in-the-news" className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#F4F6F8] via-[#FAF9F5] to-[#F3EEE4] px-5 py-20 md:px-8 md:py-24">
+      <section id="in-the-news" className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#F4F6F8] via-[#FAF9F5] to-[#F3EEE4] px-5 py-14 md:px-8 md:py-20">
         {/* Quiet editorial accents behind the media archive */}
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/30" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.08]" />
@@ -1094,7 +1094,7 @@ export default function Home() {
       )}
 
 {/* ================= FOCUS AREAS / WORK PILLARS ================= */}
-      <section className="relative isolate overflow-hidden bg-[#FAF9F5] px-5 py-20 md:px-8 md:py-28 border-t border-slate-200/90">
+      <section className="relative isolate overflow-hidden border-t border-slate-200/90 bg-[#FAF9F5] px-5 py-14 md:px-8 md:py-20">
         <div className="container mx-auto max-w-7xl relative z-10">
           
           <div className="mx-auto max-w-3xl text-center">
@@ -1168,39 +1168,68 @@ export default function Home() {
 
 
       {/* ================= SOCIAL ENTERPRISES & LIVELIHOODS ================= */}
-      <section className="border-t border-slate-200 bg-[#F1F6F3] px-5 py-16 md:px-8 md:py-20">
+      <section className="border-t border-slate-200 bg-[#F1F6F3] px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div className="max-w-3xl">
+            <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-[#176447]/10 px-3.5 py-1 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-[#176447] sm:text-[13px] sm:tracking-widest">
+              <span>Self-reliance</span>
+              <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">आत्मनिर्भरता</span>
+            </span>
+            <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">Social Enterprises &amp; Livelihoods</h2>
+            <p className="mt-4 max-w-2xl font-hindi text-base leading-8 text-slate-700">
+              SSF के प्रस्तावित व्यवसाय, उत्पादन इकाइयाँ, सेवाएँ, सप्लाई और रोजगार-सृजन के अवसर—एक ही जगह। पहले एक व्यवहार्य कारोबार, फिर चरणबद्ध विस्तार।
+            </p>
+            <p className="mt-4 max-w-2xl rounded-2xl border-l-2 border-amber-400 bg-amber-50/80 px-4 py-3 font-hindi text-[13px] leading-6 text-amber-900">
+              यह सभी विकल्पों की योजना-सूची है; इन्हें वर्तमान में संचालित व्यवसाय नहीं बताया जा रहा। प्रत्येक कार्य बाजार, लागत, अनुमति और वित्तीय व्यवहार्यता जाँचने के बाद ही शुरू होगा।
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.02fr_.98fr] lg:items-start lg:gap-10">
             <div>
-              <span className="inline-flex rounded-full bg-[#176447]/10 px-3.5 py-1 flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#176447]"><span>Self-reliance</span>
-                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">आत्मनिर्भरता</span></span>
-              <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">Social Enterprises & Livelihoods</h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">SSF के प्रस्तावित व्यवसाय, उत्पादन इकाइयाँ, सेवाएँ, सप्लाई और रोजगार-सृजन के अवसर—एक ही जगह। पहले एक व्यवहार्य कारोबार, फिर चरणबद्ध विस्तार।</p>
-              <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-600">यह सभी विकल्पों की योजना-सूची है; इन्हें वर्तमान में संचालित व्यवसाय नहीं बताया जा रहा। प्रत्येक कार्य बाजार, लागत, अनुमति और वित्तीय व्यवहार्यता जाँचने के बाद ही शुरू होगा।</p>
-              <HomeSymbolicPhotoBand items={[
+              <HomeSymbolicPhotoBand className="mt-6" items={[
                 { src: "/images/stock/fresh-produce.webp", alt: "Fresh produce from agriculture", label: "कृषि एवं खाद्य उत्पादन" },
                 { src: "/images/stock/market-produce.webp", alt: "Fresh produce arranged for retail and distribution", label: "प्रसंस्करण एवं विपणन" },
               ]} />
-              <Link to="/SocialEnterprises" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-7 py-3.5 text-[15px] font-extrabold text-[#17212b] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffad4d]">सभी व्यवसाय और अवसर देखें <FaArrowRight /></Link>
+              <Link
+                to="/SocialEnterprises"
+                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg"
+              >
+                सभी व्यवसाय और अवसर देखें <FaArrowRight className="text-[13px]" />
+              </Link>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                ["कृषि एवं खाद्य प्रसंस्करण","/SocialEnterprises#agriculture"],
-                ["पेपर एवं पैकेजिंग","/SocialEnterprises#paper-packaging"],
-                ["वस्त्र एवं फुटवियर","/SocialEnterprises#garments-footwear"],
-                ["सप्लाई एवं वितरण","/SocialEnterprises#trading-supply"],
-                ["डिजिटल एवं प्रोफेशनल सेवाएँ","/SocialEnterprises#digital-services"],
-                ["निर्माण एवं मरम्मत","/SocialEnterprises#manufacturing-repair"],
-                ["हरित अर्थव्यवस्था","/SocialEnterprises#green-economy"],
-                ["चरणबद्ध योजना","/SocialEnterprises#roadmap"]
-              ].map(([label,path])=><Link key={path} to={path} className="group rounded-2xl border border-[#D7E3DC] bg-white p-4 text-[15px] font-bold leading-6 text-[#12345A] shadow-sm transition hover:-translate-y-1 hover:border-[#176447] hover:shadow-md">{label}<span className="ml-2 inline-block text-[#176447] transition group-hover:translate-x-1">→</span></Link>)}
+
+            <div className="rounded-3xl border border-[#D7E3DC] bg-white/70 p-4 sm:p-5">
+              <p className="mb-3 font-hindi text-[12px] font-bold uppercase tracking-[0.14em] text-[#176447]">
+                प्रस्तावित आठ क्षेत्र
+              </p>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {[
+                  ["कृषि एवं खाद्य प्रसंस्करण","/SocialEnterprises#agriculture"],
+                  ["पेपर एवं पैकेजिंग","/SocialEnterprises#paper-packaging"],
+                  ["वस्त्र एवं फुटवियर","/SocialEnterprises#garments-footwear"],
+                  ["सप्लाई एवं वितरण","/SocialEnterprises#trading-supply"],
+                  ["डिजिटल एवं प्रोफेशनल सेवाएँ","/SocialEnterprises#digital-services"],
+                  ["निर्माण एवं मरम्मत","/SocialEnterprises#manufacturing-repair"],
+                  ["हरित अर्थव्यवस्था","/SocialEnterprises#green-economy"],
+                  ["चरणबद्ध योजना","/SocialEnterprises#roadmap"]
+                ].map(([label,path])=>(
+                  <Link
+                    key={path}
+                    to={path}
+                    className="group flex min-h-[54px] items-center justify-between gap-2 rounded-xl border border-[#D7E3DC] bg-white px-3.5 py-2.5 font-hindi text-[14px] font-bold leading-6 text-[#12345A] shadow-sm transition hover:-translate-y-0.5 hover:border-[#176447] hover:shadow-md"
+                  >
+                    <span>{label}</span>
+                    <FaArrowRight className="shrink-0 text-[11px] text-[#176447] transition-transform group-hover:translate-x-1" />
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ================= MISSION, VISION & CORE VALUES ================= */}
-      <section className="relative isolate overflow-hidden border-t border-[#E5E9EC] bg-gradient-to-b from-[#F4F7FA] via-[#FAF9F5] to-white px-5 py-20 md:px-8 md:py-28">
+      <section className="relative isolate overflow-hidden border-t border-[#E5E9EC] bg-gradient-to-b from-[#F4F7FA] via-[#FAF9F5] to-white px-5 py-14 md:px-8 md:py-20">
         {/* Elegant, understated background geometry */}
         <div aria-hidden="true" className="pointer-events-none absolute -right-28 top-10 -z-10 h-96 w-96 rounded-full border border-[#D8C79D]/40" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-22 -z-10 h-72 w-72 rounded-full border border-[#12345A]/[0.07]" />
@@ -1313,33 +1342,42 @@ export default function Home() {
       </section>
 
       {/* ================= CSR & INSTITUTIONAL PARTNERSHIP ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#051424] via-[#09223D] to-[#0D345B] px-5 py-20 text-white md:px-8 md:py-28">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#051424] via-[#09223D] to-[#0D345B] px-5 py-14 text-white md:px-8 md:py-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.15),transparent_40%)]" />
         
         <div className="container relative mx-auto max-w-7xl">
           
-          <div className="mb-12 max-w-3xl">
-            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-300">
-              <span>Work Together</span>
+          <div className="mb-10 grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+            <div>
+              <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-amber-400/20 px-3.5 py-1 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-amber-300 sm:text-[13px] sm:tracking-widest">
+                <span>Work Together</span>
                 <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">साथ मिलकर</span>
-            </span>
-            <h2 className="mt-4 font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-              Partnership starts with a conversation.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              For corporate CSR committees, government departments, donor trusts, and institutional partners, we invite direct engagement to explore project scope, compliance verification, and practical execution.
-            </p>
+              </span>
+              <h2 className="mt-4 font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
+                Partnership starts with a conversation.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+                For corporate CSR committees, government departments, donor trusts, and institutional partners, we invite direct engagement to explore project scope, compliance verification, and practical execution.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {["CSR-1 registered", "12AB registered", "80G application pending"].map((item) => (
+                  <li key={item} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[12px] font-semibold text-slate-200">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <HomeSymbolicPhotoBand items={[
               { src: "/images/stock/team-collaboration.webp", alt: "Team members collaborating around a table", label: "साझेदारी एवं सहयोग" },
               { src: "/images/stock/planning-review.webp", alt: "Planning and reviewing project documents", label: "योजना एवं जवाबदेही" },
             ]} />
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             
             <Link 
               to="/FundingPartnerships" 
-              className="group rounded-3xl border border-white/15 bg-white/[0.06] p-8 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:bg-white/[0.1]"
+              className="group flex h-full flex-col rounded-3xl border border-white/15 bg-white/[0.06] p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:bg-white/[0.1]"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-300 text-2xl group-hover:scale-110 transition-transform">
                 <FaHandshake />
@@ -1348,7 +1386,7 @@ export default function Home() {
               <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
                 Explore structured corporate social responsibility grants, compliance dossiers (CSR-1, 12AB, 80G), and verifiable field projects.
               </p>
-              <div className="mt-6 flex items-center gap-2 font-bold text-[15px] text-amber-300 group-hover:text-white">
+              <div className="mt-auto flex items-center gap-2 pt-5 font-bold text-[15px] text-amber-300 group-hover:text-white">
                 Explore Partnerships <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
@@ -1364,7 +1402,7 @@ export default function Home() {
               <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
                 Review planned community programs and co-design tailored initiatives with verifiable deliverables and transparent budgets.
               </p>
-              <div className="mt-6 flex items-center gap-2 font-bold text-[15px] text-amber-300 group-hover:text-white">
+              <div className="mt-auto flex items-center gap-2 pt-5 font-bold text-[15px] text-amber-300 group-hover:text-white">
                 Explore Initiatives <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
@@ -1380,7 +1418,7 @@ export default function Home() {
               <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
                 Lend your time, specialized skills, medical expertise, or ground volunteerism to strengthen community programs in rural regions.
               </p>
-              <div className="mt-6 flex items-center gap-2 font-bold text-[15px] text-amber-300 group-hover:text-white">
+              <div className="mt-auto flex items-center gap-2 pt-5 font-bold text-[15px] text-amber-300 group-hover:text-white">
                 Find Your Role <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
@@ -1395,48 +1433,47 @@ export default function Home() {
       </section>
 
       {/* ================= STATUTORY TRANSPARENCY ================= */}
-      <section className="px-5 py-20 md:px-8 md:py-28 bg-white">
-        <div className="container mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] items-center">
-          
-          <div className="space-y-5">
-            <span className="rounded-full bg-slate-100 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#12345A]">
-              <span>Trust & Transparency</span>
+      <section className="bg-white px-5 py-14 md:px-8 md:py-20">
+        <div className="container mx-auto max-w-7xl">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div className="max-w-2xl">
+              <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-slate-100 px-3.5 py-1 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-[#12345A] sm:text-[13px] sm:tracking-widest">
+                <span>Trust &amp; Transparency</span>
                 <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">पारदर्शिता</span>
-            </span>
-            <h2 className="font-serif text-3xl font-bold leading-tight text-[#12345A] sm:text-4xl md:text-5xl">
-              Trust should be supported by records.
-            </h2>
-            <p className="leading-relaxed text-slate-600 text-base sm:text-lg">
-              Review institutional registrations, annual audit reports, and governance filings before deciding to partner, volunteer, or contribute.
-            </p>
-            <div>
-              <Link 
-                to="/Transparency" 
-                className="inline-flex items-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
-              >
-                Open Transparency Centre <FaArrowRight className="text-[13px]" />
-              </Link>
+              </span>
+              <h2 className="mt-4 font-serif text-3xl font-bold leading-tight text-[#12345A] sm:text-4xl md:text-5xl">
+                Trust should be supported by records.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                Review institutional registrations, annual audit reports, and governance filings before deciding to partner, volunteer, or contribute.
+              </p>
             </div>
+            <Link
+              to="/Transparency"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] md:self-auto"
+            >
+              Open Transparency Centre <FaArrowRight className="text-[13px]" />
+            </Link>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {proofItems.map((item) => (
-              <div 
-                key={item.title} 
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#176447] hover:shadow-xl"
+              <div
+                key={item.title}
+                className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#176447] hover:shadow-xl"
               >
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-xl text-[#12345A] group-hover:bg-[#12345A] group-hover:text-amber-400 transition-colors">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-xl text-[#12345A] transition-colors group-hover:bg-[#12345A] group-hover:text-amber-400">
                     {item.icon}
                   </span>
-                  <p className="mt-4 text-[11px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full inline-block">
+                  <p className="mt-4 inline-block whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700">
                     {item.meta}
                   </p>
-                  <h3 className="mt-3 font-serif text-lg font-bold text-[#12345A]">{item.title}</h3>
+                  <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-[#12345A]">{item.title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-slate-600">{item.text}</p>
                 </div>
-                
-                <div className="mt-6 pt-4 border-t border-slate-100">
+
+                <div className="mt-6 border-t border-slate-100 pt-4">
                   <Link to="/Transparency" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#176447] group-hover:text-[#12345A]">
                     View Records <FaArrowRight className="text-[11px]" />
                   </Link>
@@ -1444,12 +1481,11 @@ export default function Home() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* ================= FOUNDER'S MESSAGE — SIGNATURE LEADERSHIP ================= */}
-      <section className="relative isolate overflow-hidden border-y border-[#E2E7E8] bg-[#F8F7F2] px-5 py-20 sm:px-8 md:py-28">
+      <section className="relative isolate overflow-hidden border-y border-[#E2E7E8] bg-[#F8F7F2] px-5 py-14 sm:px-8 md:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -right-32 -top-28 h-[28rem] w-[28rem] rounded-full border border-[#12345A]/[0.07] md:h-[42rem] md:w-[42rem]" />
           <div className="absolute -right-16 -top-12 h-[21rem] w-[21rem] rounded-full border border-[#176447]/[0.07] md:h-[32rem] md:w-[32rem]" />
@@ -1530,7 +1566,7 @@ export default function Home() {
       </section>
 
       {/* ================= GET INVOLVED CARDS ================= */}
-      <section className="bg-gradient-to-br from-[#07192C] via-[#0B2542] to-[#0E355D] px-5 py-20 text-white md:px-8 md:py-28">
+      <section className="bg-gradient-to-br from-[#07192C] via-[#0B2542] to-[#0E355D] px-5 py-14 text-white md:px-8 md:py-20">
         <div className="container mx-auto max-w-7xl">
           
           <div className="mx-auto mb-14 max-w-3xl text-center">
@@ -1548,10 +1584,10 @@ export default function Home() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "MEMBER", hi: "सदस्य बनें", text: "संस्था की दीर्घकालिक सेवा यात्रा और सामाजिक संकल्प का अभिन्न हिस्सा बनें।", path: "/JoinUs?role=member", icon: <FaUsers /> },
-              { title: "VOLUNTEER", hi: "स्वयंसेवक बनें", text: "अपने समय, कौशल और सेवा-भावना से जमीनी अभियानों को मजबूती दें।", path: "/JoinUs?role=volunteer", icon: <FaHandsHelping /> },
-              { title: "SUPPORTER / DONOR", hi: "सहयोगकर्ता / दानदाता", text: "पारदर्शी सहयोग से बच्चों की शिक्षा व स्वास्थ्य को आगे बढ़ाएं। 80G कर-लाभ केवल वैध अंतिम स्वीकृति लागू होने पर ही उपलब्ध होगा।", path: "/Donate", icon: <FaHeart /> },
-              { title: "PARTNER", hi: "साझेदार बनें", text: "आपकी संस्था / कंपनी / ट्रस्ट SSF के साथ CSR व विकास योजनाओं में सहयोग कर सकती है।", path: "/PartnerWithUs", icon: <FaHandshake /> },
+              { title: "MEMBER", hi: "सदस्य बनें", cta: "Become a member", text: "संस्था की दीर्घकालिक सेवा यात्रा और सामाजिक संकल्प का अभिन्न हिस्सा बनें।", path: "/JoinUs?role=member", icon: <FaUsers /> },
+              { title: "VOLUNTEER", hi: "स्वयंसेवक बनें", cta: "Volunteer with us", text: "अपने समय, कौशल और सेवा-भावना से जमीनी अभियानों को मजबूती दें।", path: "/JoinUs?role=volunteer", icon: <FaHandsHelping /> },
+              { title: "SUPPORTER / DONOR", hi: "सहयोगकर्ता / दानदाता", cta: "Support a programme", text: "पारदर्शी सहयोग से बच्चों की शिक्षा व स्वास्थ्य को आगे बढ़ाएं। 80G कर-लाभ केवल वैध अंतिम स्वीकृति लागू होने पर ही उपलब्ध होगा।", path: "/Donate", icon: <FaHeart /> },
+              { title: "PARTNER", hi: "साझेदार बनें", cta: "Partner with SSF", text: "आपकी संस्था / कंपनी / ट्रस्ट SSF के साथ CSR व विकास योजनाओं में सहयोग कर सकती है।", path: "/PartnerWithUs", icon: <FaHandshake /> },
             ].map((item) => (
               <Link 
                 key={item.title} 
@@ -1568,7 +1604,7 @@ export default function Home() {
                 </div>
                 
                 <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[13px] font-black uppercase tracking-wider text-amber-300 group-hover:text-white md:mt-8">
-                  <span>JOIN / EXPLORE</span>
+                  <span>{item.cta}</span>
                   <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                 </div>
               </Link>
@@ -1579,42 +1615,37 @@ export default function Home() {
       </section>
 
       {/* ================= DONATION CARD SECTION ================= */}
-      <section className="bg-white px-5 py-16 md:px-8 md:py-20">
+      <section className="border-t border-slate-200 bg-white px-5 py-11 md:px-8 md:py-14">
         <div className="container mx-auto max-w-7xl">
-          <div className="mb-10 text-center">
-            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-800">
-              <span>Support SSF</span>
-                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">सहयोग करें</span>
-            </span>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">
-              Help Meaningful Grassroots Work Move Forward
-            </h2>
-            <p className="mt-2 text-[15px] text-slate-500">
-              Bank & UPI support • Purpose-based, documented use of funds
-            </p>
-          </div>
           <EliteDonationCard />
         </div>
       </section>
 
       {/* ================= SERVICE TIMELINE ================= */}
-      <section className="bg-gradient-to-b from-slate-50 to-white px-5 py-20 md:px-8 md:py-28 border-t border-slate-200">
+      <section className="border-t border-slate-200 bg-gradient-to-b from-slate-50 to-white px-5 py-14 md:px-8 md:py-20">
         <div className="container mx-auto max-w-7xl">
           
-          <div className="mb-14 text-center">
-            <span className="rounded-full bg-slate-100 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#12345A]">
+          <div className="mx-auto mb-8 max-w-3xl text-center">
+            <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-slate-100 px-3.5 py-1 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-[#12345A] sm:text-[13px] sm:tracking-widest">
               <span>Institutional Journey</span>
-                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">संस्थागत यात्रा</span>
+              <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">संस्थागत यात्रा</span>
             </span>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
+            <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
               A Continuing Journey of Service Since 2013
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
               Explore the documented history, statutory milestones, and community achievements of Swastik Srijan Foundation.
             </p>
+            <ul className="mt-5 flex flex-wrap justify-center gap-2">
+              {["2013 — 2026+", "Education", "Health & Well-being", "Rural Empowerment", "Environment", "Technology"].map((tag) => (
+                <li key={tag} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">
+                  {tag}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ImpactTimeline />
+          <ImpactTimeline showHeader={false} showCta={false} />
 
           <div className="mt-12 text-center">
             <Link 
@@ -1629,7 +1660,7 @@ export default function Home() {
       </section>
 
       {/* ================= FINAL CALL TO ACTION ================= */}
-      <section className="bg-white px-5 py-16 md:px-8 md:py-24">
+      <section className="bg-white px-5 py-11 md:px-8 md:py-14">
         <div className="container mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-amber-50/30 p-8 shadow-xl md:flex-row md:items-center md:justify-between md:p-14">
           
           <div className="max-w-2xl">
@@ -1645,24 +1676,24 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+          <div className="flex w-full flex-col gap-3 md:w-60 md:shrink-0">
             <Link 
               to="/JoinUs" 
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447]"
             >
               <FaUsers /> Join SSF
             </Link>
 
             <Link 
               to="/PartnerWithUs" 
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-amber-500/80 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-50 hover:border-amber-600"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-amber-500/80 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber-50 hover:border-amber-600"
             >
               <FaHandshake className="text-amber-600" /> Partner With Us
             </Link>
 
             <Link 
               to="/Donate" 
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-50 hover:border-slate-400"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-50 hover:border-slate-400"
             >
               <FaHeart className="text-red-500" /> Support SSF
             </Link>

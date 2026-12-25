@@ -1,4 +1,5 @@
 import React from "react";
+import { FaHeart, FaBolt, FaLock, FaFileAlt, FaHandshake } from "react-icons/fa";
 
 export default function EliteDonationCard() {
   const handleDonate = (method) => {
@@ -18,16 +19,16 @@ export default function EliteDonationCard() {
   };
 
   return (
-    <div className="w-full px-4 py-10">
-      <div className="mx-auto max-w-5xl rounded-[2rem] bg-gradient-to-br from-[#12345A] via-[#12345A] to-[#12345A] border border-white/10 p-7 md:p-10 shadow-2xl">
+    <div className="w-full">
+      <div className="mx-auto max-w-5xl rounded-[2rem] bg-gradient-to-br from-[#12345A] via-[#12345A] to-[#12345A] border border-white/10 p-6 md:p-9 shadow-2xl">
         <div className="text-center space-y-6">
           <div>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#176447]/15 text-[#176447] text-[10px] font-black uppercase tracking-[0.2em]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#176447] animate-pulse"></span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-emerald-200 ring-1 ring-inset ring-emerald-300/25">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300"></span>
               Make a Difference
             </span>
             <h2 className="mt-4 text-3xl md:text-4xl font-serif font-bold text-white">
-              Support Our <span className="text-[#176447]">Mission</span>
+              Support Our <span className="text-[#E5B84B]">Mission</span>
             </h2>
             <p className="mt-3 text-zinc-300 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
               Your contribution can help create lasting change in education, health, women empowerment and community development.
@@ -80,13 +81,13 @@ export default function EliteDonationCard() {
             </a>
           </div>
 
-          <div className="pt-2 text-zinc-400 text-[11px] flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <div>🔒 <span className="text-zinc-300">Secure Online Payment</span></div>
-            <div>📄 <span className="text-zinc-300">Donation Receipt</span></div>
-            <div>🤝 <span className="text-zinc-300">Transparent Giving</span></div>
-          </div>
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-2 text-[11px] text-slate-300">
+            <li className="inline-flex items-center gap-1.5"><FaLock className="text-emerald-300" aria-hidden="true" /> Secure online payment</li>
+            <li className="inline-flex items-center gap-1.5"><FaFileAlt className="text-emerald-300" aria-hidden="true" /> Donation receipt</li>
+            <li className="inline-flex items-center gap-1.5"><FaHandshake className="text-emerald-300" aria-hidden="true" /> Transparent giving</li>
+          </ul>
 
-          <p className="text-[10px] text-zinc-500 max-w-2xl mx-auto leading-relaxed">
+          <p className="mx-auto max-w-2xl text-[11px] leading-relaxed text-slate-400">
             *The Foundation's final 80G approval application is pending confirmation. Please verify current eligibility before claiming any deduction.
           </p>
         </div>

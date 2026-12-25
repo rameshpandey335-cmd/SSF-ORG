@@ -179,7 +179,7 @@ export default function FooterSection() {
           </div>
         </section>
 
-        <section className="flex flex-col gap-5 py-7">
+        <section className="flex flex-col gap-5 pb-24 pt-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-bold text-white">© {year} Swastik Srijan Foundation Samiti</p>

@@ -34,12 +34,15 @@ const palettes = {
   cyan: "border-cyan-300 bg-cyan-50 text-cyan-700",
 };
 
-export default function ImpactTimeline() {
+export default function ImpactTimeline({ showHeader = true, showCta = true }) {
   return (
-    <section className="relative isolate overflow-hidden border-y border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24">
+    <section className={showHeader
+      ? "relative isolate overflow-hidden border-y border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24"
+      : "relative isolate overflow-hidden"}>
       <div aria-hidden="true" className="pointer-events-none absolute -left-36 top-20 h-80 w-80 rounded-full bg-emerald-100/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-36 bottom-10 h-80 w-80 rounded-full bg-sky-100/70 blur-3xl" />
       <div className="container relative z-10 mx-auto max-w-6xl px-4">
+        {showHeader && (
         <header className="mx-auto mb-14 max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-emerald-800">2013 — 2026+ · Our journey</span>
           <h2 className="mt-5 font-serif text-3xl font-bold leading-tight text-[#12345A] md:text-5xl">Our Growth Over the Years</h2>
@@ -51,10 +54,11 @@ export default function ImpactTimeline() {
             ))}
           </div>
         </header>
+        )}
 
         <div className="relative mx-auto max-w-4xl">
           <div aria-hidden="true" className="absolute bottom-6 left-[23px] top-6 w-px bg-gradient-to-b from-amber-300 via-emerald-400 to-violet-400 md:left-1/2 md:-translate-x-1/2" />
-          <div className="space-y-5 md:space-y-7">
+          <div className="space-y-4 md:space-y-4">
             {milestones.map((item, index) => {
               const Icon = item.icon;
               const right = index % 2 === 1;
@@ -85,12 +89,14 @@ export default function ImpactTimeline() {
           </div>
         </div>
 
-        <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-emerald-100 bg-white/90 p-6 text-center shadow-sm md:p-8">
+        <div className="mx-auto mt-9 max-w-3xl rounded-3xl border border-emerald-100 bg-white/90 p-5 text-center shadow-sm md:p-6">
           <p className="text-sm leading-6 text-slate-600">This timeline reflects the Foundation's growth journey and focus areas as presented in its institutional record. It does not represent audited annual outcome figures.</p>
           <p className="font-hindi mt-2 text-sm leading-6 text-slate-600">यह समयरेखा संस्था के विकास-क्रम और कार्यक्षेत्रों का परिचय है; इसे प्रत्येक वर्ष के प्रमाणित परिणामों या लाभार्थियों के आँकड़ों के रूप में न समझें।</p>
-          <Link to="/Media" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#12345A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-[#176447]">
-            Explore Our Work <FaArrowRight />
-          </Link>
+          {showCta && (
+            <Link to="/Media" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#12345A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-[#176447]">
+              Explore Our Work <FaArrowRight />
+            </Link>
+          )}
         </div>
       </div>
     </section>
