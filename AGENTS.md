@@ -381,3 +381,5 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
 - `Header.jsx` About dropdown links to `/About#founder-profile`; the profile has
   chip navigation (`nav[aria-label="Founder profile sections"]`) and a footer
   bar linking to `/#voice-of-thought` and `/#leadership`.
+
+About page journey band (`#journey-phases`) uses `/images/journey-collage-2026-12.jpg` as a full-bleed background behind a navy scrim (0.72 flat + vertical gradient); `SectionHead` takes `tone="dark"` for light-on-dark headers.

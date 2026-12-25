@@ -158,21 +158,22 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-function SectionHead({ index, eyebrow, title, titleAccent, hindi, lede, align = "left" }) {
+function SectionHead({ index, eyebrow, title, titleAccent, hindi, lede, align = "left", tone = "light" }) {
   const centered = align === "center";
+  const dark = tone === "dark";
   return (
     <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       <div className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
         {index ? <span className="font-serif text-[13px] font-bold text-[#D5B66A]">{index}</span> : null}
         <span className="h-px w-8 bg-[#D5B66A]" aria-hidden="true" />
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#176447]">{eyebrow}</p>
+        <p className={`text-[11px] font-extrabold uppercase tracking-[0.22em] ${dark ? "text-[#FFD88A]" : "text-[#176447]"}`}>{eyebrow}</p>
       </div>
-      <h2 className="mt-4 font-serif text-[1.9rem] font-bold leading-[1.12] tracking-[-0.01em] text-[#12345A] sm:text-4xl lg:text-[2.85rem]">
+      <h2 className={`mt-4 font-serif text-[1.9rem] font-bold leading-[1.12] tracking-[-0.01em] sm:text-4xl lg:text-[2.85rem] ${dark ? "text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.45)]" : "text-[#12345A]"}`}>
         {title}
-        {titleAccent ? <span className="text-[#176447]">{titleAccent}</span> : null}
+        {titleAccent ? <span className={dark ? "text-[#FFD88A]" : "text-[#176447]"}>{titleAccent}</span> : null}
       </h2>
-      {hindi ? <p className="font-hindi mt-2 text-[15px] font-semibold text-[#8A96A0]">{hindi}</p> : null}
-      {lede ? <p className={`mt-5 text-[15.5px] leading-8 text-[#53616C] ${centered ? "mx-auto" : ""}`}>{lede}</p> : null}
+      {hindi ? <p className={`font-hindi mt-2 text-[15px] font-semibold ${dark ? "text-white/70" : "text-[#8A96A0]"}`}>{hindi}</p> : null}
+      {lede ? <p className={`mt-5 text-[15.5px] leading-8 ${centered ? "mx-auto" : ""} ${dark ? "text-white/85" : "text-[#53616C]"}`}>{lede}</p> : null}
     </div>
   );
 }
@@ -514,17 +515,37 @@ export default function AboutPage() {
       </section>
 
       {/* Journey phases */}
-      <section id="journey-phases" className="scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <section
+        id="journey-phases"
+        className="relative isolate scroll-mt-28 overflow-hidden bg-[#071D34] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12"
+      >
+        <div className="absolute inset-0" aria-hidden="true">
+          <img
+            src="/images/journey-collage-2026-12.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-[#061628]/[0.72]" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(6,22,40,0.95) 0%, rgba(6,22,40,0.5) 24%, rgba(6,22,40,0.5) 76%, rgba(6,22,40,0.95) 100%)",
+            }}
+          />
+        </div>
+        <div className="relative mx-auto max-w-7xl">
           <SectionHead
             index="03"
             eyebrow="Institutional journey · संस्थागत यात्रा"
             title="Four phases, one continuing effort"
+            tone="dark"
             lede="From early community-level efforts to encourage education and accountability, to practical learning support and wider participation, our journey has been shaped by dialogue, responsibility and service. The early accounts below include the Founder’s recollections and an archived newspaper record."
             align="center"
           />
           <div className="relative mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-[#176447]/25 via-[#D5B66A] to-[#176447]/25 md:block" aria-hidden="true" />
+            <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-transparent via-[#FFD88A]/70 to-transparent md:block" aria-hidden="true" />
             {journey.map((item, index) => (
               <Motion.div
                 key={item.years}
