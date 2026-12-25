@@ -2,6 +2,15 @@
 // (MyGov and partner departments). These are commitments, not statutory registrations.
 export const pledges = [
   {
+    id: "cvc-integrity",
+    src: "/images/cvc-certificate.jpg",
+    title: "Central Vigilance Commission Pledge",
+    hindi: "केन्द्रीय सतर्कता आयोग · प्रतिज्ञा प्रमाणपत्र",
+    issuer: "Central Vigilance Commission",
+    date: "Undated on certificate",
+    focus: "Integrity",
+  },
+  {
     id: "human-rights",
     src: "/images/pledges/pledge-01-human-rights-pledge.jpg",
     title: "Human Rights Pledge",

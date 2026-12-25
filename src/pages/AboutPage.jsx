@@ -734,16 +734,6 @@ export default function AboutPage() {
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="space-y-4">
               <figure className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
-                <OptimizedImage
-                  src="/images/cvc-certificate.jpg"
-                  alt="Central Vigilance Commission pledge certificate"
-                  className="block h-auto w-full rounded-2xl"
-                />
-                <figcaption className="px-2 pb-1 pt-3 text-xs font-bold text-[#12345A]">
-                  Central Vigilance Commission · Integrity pledge
-                </figcaption>
-              </figure>
-              <figure className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
                 <a href="/images/integrity-pledge-mp-2021.jpg" target="_blank" rel="noreferrer" aria-label="Open the Madhya Pradesh Integrity Pledge certificate">
                   <OptimizedImage
                     src="/images/integrity-pledge-mp-2021.jpg"
@@ -755,6 +745,26 @@ export default function AboutPage() {
                   सत्यनिष्ठा संकल्प · Integrity Pledge, Madhya Pradesh · 2 March 2021
                 </figcaption>
               </figure>
+              <a
+                href="#about-pledges"
+                className="group flex items-center gap-4 rounded-3xl border border-[#D8E5DC] bg-[#F4F8F5] p-4 transition hover:-translate-y-0.5 hover:border-[#176447]/40 hover:shadow-[0_18px_40px_-30px_rgba(9,37,65,0.5)] focus:outline-none focus:ring-4 focus:ring-[#176447]/20 sm:p-5"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-xl text-[#176447] shadow-sm">
+                  <FaShieldAlt aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-extrabold text-[#12345A]">
+                    Central Vigilance Commission · प्रतिज्ञा प्रमाणपत्र
+                  </span>
+                  <span className="mt-1 block text-xs font-semibold leading-5 text-[#64727D]">
+                    The CVC integrity pledge now sits in the public pledges gallery below.
+                  </span>
+                  <span className="mt-2 inline-flex items-center gap-2 text-xs font-extrabold text-[#176447]">
+                    Open public pledges
+                    <FaArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
             </div>
             <div>
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl text-[#176447] shadow-sm">
@@ -815,7 +825,7 @@ export default function AboutPage() {
             <SectionHead
               index="07"
               eyebrow="Public pledges · सार्वजनिक संकल्प"
-              title="Fifteen commitments taken in the Foundation’s name."
+              title="Sixteen commitments taken in the Foundation’s name."
               lede="Human rights, women’s safety, nutrition, cleanliness, environment, digital responsibility, constitutional values and disaster readiness — pledges recorded on government portals such as MyGov, NHRC, the National Commission for Women, Swachh Bharat Mission (Grameen) and the National Disaster Management Authority."
             />
             <p className="max-w-xs text-[11.5px] font-semibold leading-6 text-[#8A96A0]">
