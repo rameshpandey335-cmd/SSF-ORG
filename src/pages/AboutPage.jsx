@@ -123,20 +123,20 @@ const journey = [
 
 const fieldPhotos = [
   {
-    src: "/images/real/children-learning-pledge.jpg",
-    alt: "Children taking part in a learning pledge session organised by SSF",
+    src: "/images/what-guides-education-2026-12.jpg",
+    alt: "Girls holding school books and learning material in an SSF education support session",
     title: "शिक्षा एवं कौशल विकास",
     caption: "Education and learning support",
   },
   {
-    src: "/images/real/nutrition_program.jpg",
-    alt: "Children receiving a nutrition meal under the Swastik Poshan Sankalp programme",
+    src: "/images/what-guides-nutrition-2026-12.jpg",
+    alt: "Children receiving a cooked meal served during an SSF nutrition support activity",
     title: "स्वास्थ्य एवं पोषण सहयोग",
     caption: "Health and nutrition support",
   },
   {
-    src: "/images/real/women_empowerment_tailoring.jpg",
-    alt: "Women in a tailoring and skill-development session supported by SSF",
+    src: "/images/what-guides-livelihood-2026-12.jpg",
+    alt: "A woman working at a sewing machine during an SSF skill-development session",
     title: "महिला सशक्तिकरण एवं आजीविका",
     caption: "Women's skills and livelihoods",
   },
@@ -660,30 +660,64 @@ export default function AboutPage() {
                 viewport={{ once: true, amount: 0.2 }}
                 variants={fadeUp}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="group relative overflow-hidden rounded-3xl border border-[#E7EBEF] bg-gradient-to-br from-white via-white to-[#F8FBF9] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#D6E2E9] hover:shadow-[0_28px_65px_-35px_rgba(9,37,65,0.45)] sm:p-8"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#E7EBEF] bg-white p-7 shadow-[0_18px_48px_-34px_rgba(9,37,65,0.4)] transition duration-300 hover:-translate-y-1 hover:border-[#CFE0D8] hover:shadow-[0_30px_65px_-35px_rgba(9,37,65,0.45)] sm:p-8"
               >
-                <span className="absolute right-6 top-4 text-5xl font-black tracking-tighter text-[#12345A]/[0.05]">{number}</span>
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4F8F5] text-2xl text-[#176447] transition duration-200 group-hover:bg-[#176447] group-hover:text-white">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-5 top-2 font-serif text-[3.6rem] font-bold leading-none tracking-tight text-[#12345A]/[0.07]"
+                >
+                  {number}
+                </span>
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E7F2EC] text-2xl text-[#176447] ring-1 ring-inset ring-[#176447]/15 transition duration-200 group-hover:bg-[#176447] group-hover:text-white group-hover:ring-[#176447]">
                   <Icon aria-hidden="true" />
                 </div>
-                <h3 className="mt-6 text-xl font-extrabold text-[#12345A]">{title}</h3>
+                <h3 className="mt-6 text-xl font-extrabold tracking-tight text-[#12345A]">{title}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#64727D]">{description}</p>
-                <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-[#176447] to-[#D5B66A] transition-all duration-300 group-hover:w-20" />
+                <div className="mt-auto pt-6">
+                  <div className="h-1 w-12 rounded-full bg-gradient-to-r from-[#176447] to-[#D5B66A] transition-all duration-300 group-hover:w-20" />
+                </div>
               </Motion.article>
             ))}
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {fieldPhotos.map((photo) => (
-              <figure key={photo.src} className="overflow-hidden rounded-2xl border border-[#E7EBEF] bg-white shadow-sm">
-                <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                <figcaption className="px-4 py-3">
-                  <p className="text-[13px] font-bold leading-snug text-[#12345A]">{photo.title}</p>
-                  <p className="mt-0.5 text-[11px] font-semibold text-[#8A96A0]">{photo.caption} · SSF field photograph</p>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {fieldPhotos.map((photo, index) => (
+              <Motion.figure
+                key={photo.src}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                className="group relative overflow-hidden rounded-[1.5rem] border border-[#DCE5EB] bg-[#071D34] shadow-[0_22px_55px_-35px_rgba(9,37,65,0.6)]"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.05]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(6,22,40,0.93)_0%,rgba(6,22,40,0.6)_34%,rgba(6,22,40,0.05)_70%)]"
+                />
+                <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white backdrop-blur-sm">
+                  0{index + 1}
+                </span>
+                <figcaption className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="text-[15px] font-extrabold leading-snug text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
+                    {photo.title}
+                  </p>
+                  <p className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#FFD88A]">
+                    {photo.caption}
+                  </p>
                 </figcaption>
-              </figure>
+              </Motion.figure>
             ))}
           </div>
+          <p className="mt-5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A96A0]">
+            All photographs: SSF field records
+          </p>
         </div>
       </section>
 
