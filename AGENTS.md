@@ -322,5 +322,7 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
 - Section headers are either centered `max-w-3xl` blocks or a two-column header
   (text left, real photos right). Group side lists in a bordered panel so both
   columns share a visual bottom edge.
-- `ImpactTimeline` takes `showHeader`/`showCta`; Home passes `false, false`
-  because it renders its own timeline header.
+- `ImpactTimeline` takes `showHeader`/`showCta`/`variant` (`timeline` zigzag for
+  /Impact and /About, `grid` compact cards for the homepage). Home passes
+  `showHeader={false} showCta={false} variant="grid"`; below `xl` the grid shows
+  the first six milestones plus a show-all button.
