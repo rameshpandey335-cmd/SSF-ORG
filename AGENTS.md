@@ -347,6 +347,12 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
 - Founder content uses one message: the signature quote "Service becomes truly
   transformative…" opens the message on both Home and /About, and /About carries
   the expanded paragraphs. Do not add a second competing founder quote.
+- Public pledge certificates live in `public/images/pledges/` (15 files,
+  optimised ~50–140 KB each) with captions in `src/data/pledges.js`. They are
+  rendered by `src/components/PledgeCarousel.jsx` (auto-advance 4.2 s, pauses on
+  hover/focus, 3/2/1 cards per view, lightbox on click) inside About section
+  `07` (`id="about-pledges"`). These are voluntary MyGov/department pledges —
+  never label them as statutory registrations.
 - Founder biography is its own page: `src/pages/FounderPage.jsx` at
   `/Founder` (hero with `ssf-hero-offset`, quick-fact strip, chip nav
   `nav[aria-label="Founder profile sections"]`, chapters `journey`, `outlook`,

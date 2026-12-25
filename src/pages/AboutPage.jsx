@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import {
   FaArrowRight,
@@ -15,6 +15,7 @@ import {
   FaChevronDown,
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
+import PledgeCarousel from "../components/PledgeCarousel";
 import aboutHeroPhoto from "../assets/community-collage-2026-12.jpg";
 
 const organizationFacts = [
@@ -148,6 +149,7 @@ const sectionNav = [
   { id: "about-team", label: "Team" },
   { id: "about-values", label: "Mission & values" },
   { id: "about-governance", label: "Governance" },
+  { id: "about-pledges", label: "Pledges" },
   { id: "institutional-record", label: "Year-by-year record" },
 ];
 
@@ -197,7 +199,7 @@ export default function AboutPage() {
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#87CEEB]/10 blur-3xl" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex min-h-[620px] max-w-7xl items-center px-5 py-16 sm:min-h-[660px] sm:px-8 sm:py-20 lg:min-h-[740px] lg:px-12">
-          <motion.div
+          <Motion.div
             initial="hidden"
             animate="visible"
             variants={fadeUp}
@@ -252,7 +254,7 @@ export default function AboutPage() {
                 <span className="inline-flex items-center gap-2"><FaGlobeAsia className="text-[#FFC56D]" /> Pan-India area of work</span>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
       </section>
@@ -301,7 +303,7 @@ export default function AboutPage() {
       {/* Introduction */}
       <section id="about-ssf" className="scroll-mt-28 px-5 pb-20 pt-12 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-20">
-          <motion.div
+          <Motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
@@ -349,10 +351,10 @@ export default function AboutPage() {
               संगठनों और उत्तरदायी कॉर्पोरेट भागीदारों के साथ सार्थक सहयोग विकसित हो।
             </p>
             </div>
-          </motion.div>
+          </Motion.div>
 
           <div className="space-y-6">
-            <motion.figure
+            <Motion.figure
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -376,10 +378,10 @@ export default function AboutPage() {
                 </figcaption>
               </div>
               <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-[#12345A]/[0.08]" aria-hidden="true" />
-            </motion.figure>
+            </Motion.figure>
             <div className="grid gap-4 sm:grid-cols-2">
             {quickLinks.map((item, index) => (
-              <motion.div
+              <Motion.div
                 key={item.to}
                 initial="hidden"
                 whileInView="visible"
@@ -400,7 +402,7 @@ export default function AboutPage() {
                     <FaArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </Link>
-              </motion.div>
+              </Motion.div>
             ))}
             </div>
           </div>
@@ -512,7 +514,7 @@ export default function AboutPage() {
           <div className="relative mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-[#E6530E]/30 via-[#F7A814] to-[#176447]/30 md:block" aria-hidden="true" />
             {journey.map((item, index) => (
-              <motion.div
+              <Motion.div
                 key={item.years}
                 initial="hidden"
                 whileInView="visible"
@@ -527,7 +529,7 @@ export default function AboutPage() {
                 <p className="mt-6 text-sm font-extrabold tracking-wide text-[#D94C13]">{item.years}</p>
                 <h3 className="mt-2 text-xl font-extrabold text-[#12345A]">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#64727D]">{item.description}</p>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -550,7 +552,7 @@ export default function AboutPage() {
       {/* Team */}
       <section id="about-team" className="scroll-mt-28 border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <motion.div
+          <Motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
@@ -579,8 +581,8 @@ export default function AboutPage() {
             >
               Meet the full team <FaArrowRight aria-hidden="true" />
             </Link>
-          </motion.div>
-          <motion.div
+          </Motion.div>
+          <Motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -603,7 +605,7 @@ export default function AboutPage() {
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#176447]">Together</p>
               <p className="mt-1 text-sm font-bold text-[#12345A]">For the common good</p>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </section>
 
@@ -619,7 +621,7 @@ export default function AboutPage() {
           />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {principles.map(({ icon: Icon, number, title, description }, index) => (
-              <motion.article
+              <Motion.article
                 key={title}
                 initial="hidden"
                 whileInView="visible"
@@ -635,7 +637,7 @@ export default function AboutPage() {
                 <h3 className="mt-6 text-xl font-extrabold text-[#12345A]">{title}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#64727D]">{description}</p>
                 <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-[#E6530E] to-[#F7A814] transition-all duration-300 group-hover:w-20" />
-              </motion.article>
+              </Motion.article>
             ))}
           </div>
 
@@ -736,6 +738,32 @@ export default function AboutPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Public pledges */}
+      <section id="about-pledges" className="scroll-mt-28 border-t border-[#E7EBEF] bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead
+              index="07"
+              eyebrow="Public pledges · सार्वजनिक संकल्प"
+              title="Fifteen commitments taken in the Foundation’s name."
+              lede="Human rights, women’s safety, nutrition, cleanliness, environment, digital responsibility, constitutional values and disaster readiness — pledges recorded on government portals such as MyGov, NHRC, the National Commission for Women, Swachh Bharat Mission (Grameen) and the National Disaster Management Authority."
+            />
+            <p className="max-w-xs text-[11.5px] font-semibold leading-6 text-[#8A96A0]">
+              Auto-advancing gallery · use the arrows or open a card
+              <br />
+              <span lang="hi">प्रमाणपत्र देखने के लिए किसी कार्ड पर क्लिक करें।</span>
+            </p>
+          </div>
+          <p className="mt-3 max-w-2xl text-[12px] leading-6 text-[#8A96A0]">
+            These are voluntary public commitments. They are shown as a record of participation and are not
+            statutory registrations or audited outcome figures.
+          </p>
+          <div className="mt-8">
+            <PledgeCarousel />
           </div>
         </div>
       </section>
