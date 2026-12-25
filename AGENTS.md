@@ -383,3 +383,24 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   bar linking to `/#voice-of-thought` and `/#leadership`.
 
 About page journey band (`#journey-phases`) uses `/images/journey-collage-2026-12.jpg` as a full-bleed background behind a navy scrim (0.72 flat + vertical gradient); `SectionHead` takes `tone="dark"` for light-on-dark headers.
+
+## Images, fonts and page weight
+- Photos ship as WebP. `scripts/convert-to-webp.py` writes a `.webp` beside every
+  image path found in `src/**` and rewrites the reference; run it after adding
+  photos, then commit both files. Originals stay on disk as masters.
+- `scripts/build-gallery.mjs` (part of `npm run build`) writes
+  `public/gallery/<slug>.webp` at 1200px plus `public/gallery/thumbs/<slug>.webp`
+  at 640px. The `/Media` grid paints the thumbnail (`img.thumb` or the sibling
+  `thumbs/` folder) and only the lightbox loads the full file — keep it that way,
+  a page of 24 full-size photos is ~3.5 MB.
+- `/Media` shows field photographs only. Posters, banners, artwork cards,
+  portal screenshots and certificates are filtered by `EXCLUDED_SRCS` in
+  `pages/MediaGallery.jsx` (put new ones there rather than deleting the entry, so
+  other pages that reuse the file keep working). `DUPLICATE_SRCS` holds the
+  smaller copy of a repeated scene and must use the current `.webp` paths.
+- Fonts: Devanagari is bundled as WOFF2 (`src/assets/fonts/*.woff2`); Google
+  Fonts is limited to the weights in use (Plus Jakarta Sans, Playfair Display,
+  Noto Serif Devanagari, Merriweather). `Lora`/`Mukta` were dropped — never add
+  families without checking `src/index.css` and the preconnects in `index.html`.
+- `index.html` must keep the small `favicon-64.png` / `apple-touch-icon.png`
+  links; `/images/favicon.png` is the 512px master and is too heavy for a `<link>`.
