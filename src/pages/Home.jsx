@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion as Motion } from "framer-motion";
 import {
@@ -6,7 +6,8 @@ import {
   FaHandshake, FaHeart, FaLeaf, FaUsers, FaLaptop,
   FaGraduationCap, FaShieldAlt, FaNewspaper, FaChartLine, FaSeedling,
   FaBullseye, FaHandsHelping, FaCompass, FaCheckCircle, FaAward,
-  FaIdCard, FaCertificate, FaUserCircle, FaSignInAlt, FaShareAlt, FaQuoteLeft, FaPlay
+  FaIdCard, FaCertificate, FaUserCircle, FaSignInAlt, FaQuoteLeft, FaPlay,
+  FaTimes, FaSearchPlus, FaExternalLinkAlt
 } from "react-icons/fa";
 import ImpactTimeline from "../components/ImpactTimeline";
 import EliteDonationCard from "../components/EliteDonationCard";
@@ -14,6 +15,7 @@ import AuthModal from "../components/AuthModal";
 import OptimizedImage from "../components/OptimizedImage";
 import { CONTACT_INFO } from "../config/contact";
 import { BRAND } from "../data/brandAssets";
+import { annualReports, publicDocuments } from "../data/transparencyRecords";
 import logoImg from "../assets/new-logo.webp";
 import heroPhoto from "../assets/hero-srijan-2026-12.jpg";
 import eventPhoto from "../assets/impact-hero-2026-12.jpg";
@@ -178,10 +180,50 @@ const activityCards = [
 ];
 
 const pressItems = [
-  { image: "/images/real/newspaper-clipping.jpg", alt: "Newspaper clipping documenting an SSF-related activity", label: "Press Coverage", source: "Regional Media" },
-  { image: "/images/real/news_media_1.jpg", alt: "News coverage of a digital initiative in Rewa", label: "News & Media", source: "District News" },
-  { image: "/images/real/online-food-support-clipping.jpg", alt: "Newspaper clipping about an online food support initiative", label: "Community Relief", source: "Print Archives" },
+  {
+    image: "/images/real/newspaper-clipping.jpg",
+    alt: "Star Samachar newspaper page reporting masks and sanitiser distribution by SSF in Dadar, Rewa",
+    label: "Mask & Sanitiser Distribution",
+    hi: "मास्क एवं सैनिटाइज़र वितरण",
+    source: "Regional Media",
+    kind: "Print clipping",
+    caption: "Star Samachar report on masks, sanitiser and Covid-19 awareness work carried out in Dadar, Rewa."
+  },
+  {
+    image: "/images/real/news_media_1.jpg",
+    alt: "Newspaper report on a computer set and printer handed to a government school in Rewa",
+    label: "Computers for a Government School",
+    hi: "स्कूल को कम्प्यूटर भेंट",
+    source: "District News",
+    kind: "Print clipping",
+    caption: "Report on a computer set and printer handed to Government High School, Dadar, Rewa, for digital learning."
+  },
+  {
+    image: "/images/real/online-food-support-clipping.jpg",
+    alt: "Newspaper report on ration arranged online for a migrant worker's family in Rewa",
+    label: "Online Ration for a Migrant Family",
+    hi: "प्रवासी परिवार को ऑनलाइन राहत",
+    source: "Print Archives",
+    kind: "Print clipping",
+    caption: "Report on ration bought online and delivered to a migrant worker's family in Rewa during the Covid-19 period."
+  },
 ];
+
+const accountabilityCards = [
+  { title: "Impact & Outcomes", hi: "प्रभाव एवं परिणाम", text: "Verified impact assessments, field reports, and project indicators.", path: "/Impact", icon: <FaBullseye />, tag: "Reports & outcomes", cta: "View impact records" },
+  { title: "Stories & Activities", hi: "कहानियाँ एवं गतिविधियाँ", text: "Grassroot change narratives from children, families, and village groups.", path: "/Stories", icon: <FaHeart />, tag: "Field voices", cta: "Read field stories" },
+  { title: "Service Journey", hi: "सेवा यात्रा", text: "Institutional chronology and governance milestones since December 2013.", path: "/Journey", icon: <FaCompass />, tag: "Since 2013", cta: "Trace the timeline" },
+  { title: "Media & Updates", hi: "मीडिया एवं अपडेट", text: "Official announcements, photo galleries, and registered updates.", path: "/Media", icon: <FaLaptop />, tag: "Press & photos", cta: "Open media gallery" },
+];
+
+const ethicalCommitments = [
+  "Field execution is checked before an activity is published as a programme indicator.",
+  "Records are kept year-wise, from 2013–14 to the current financial year.",
+  "Statutory papers are shared for institutional due diligence on request."
+];
+
+const auditedAccounts = publicDocuments.find((doc) => doc.title === "Audited Accounts");
+const latestAnnualReport = annualReports[annualReports.length - 1];
 
 // Field photographs for the auto-scrolling strip: 4:5 crops served from
 // /images/glimpses so fifteen cards stay light. Labels sit on a small chip.
@@ -230,23 +272,20 @@ function HomeSymbolicPhotoBand({ items }) {
 export default function Home() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [authMode, setAuthMode] = useState("signup");
+  const [openPress, setOpenPress] = useState(null);
 
-  const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "Swastik Srijan Foundation",
-          text: "Join the mission of Swastik Srijan Foundation. Empowering communities across India.",
-          url: window.location.href,
-        });
-      } catch (err) {
-        // User dismissed
-      }
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
-    }
-  };
+  useEffect(() => {
+    if (!openPress) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpenPress(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [openPress]);
 
   return (
     <main className="w-full overflow-hidden bg-[#FAF9F5] font-sans text-[#26343D] antialiased selection:bg-[#F59E0B]/30">
@@ -770,72 +809,143 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= IMPACT & ACCOUNTABILITY ================= */}
-      <section className="bg-gradient-to-br from-[#EAF0F6] via-white to-[#FAF9F5] px-5 py-20 md:px-8 md:py-28">
-        <div className="container mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          
-          <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-emerald-800">
-              Impact & Accountability • प्रभाव एवं जवाबदेही
-            </div>
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
-              Show the work. <br />
-              <span className="text-[#176447]">Share the learning.</span>
-            </h2>
-            <p className="leading-relaxed text-slate-600 text-base sm:text-lg">
-              Institutional confidence solidifies when activities, field stories, annual audits, and project outcomes are published responsibly. Explore SSF’s documented path since 2013.
-            </p>
-            <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <p className="text-[13px] font-bold uppercase tracking-wider text-[#12345A]">Ethical Commitment</p>
-              <p className="mt-1 text-[15px] text-slate-600 leading-relaxed">
-                Only verified field execution data and documented milestones are presented as organizational indicators.
+            {/* ================= IMPACT & ACCOUNTABILITY ================= */}
+      <section
+        id="impact-records"
+        className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#EAF0F6] via-white to-[#FAF9F5] px-5 py-20 md:px-8 md:py-28"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-6 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/25" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-16 top-24 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.07]" />
+
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-14">
+
+            <div>
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
+                <FaShieldAlt className="text-[#B88728]" />
+                <span>Impact &amp; Accountability</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal text-[#176447]">प्रभाव एवं जवाबदेही</span>
+              </span>
+
+              <h2 className="mt-5 font-serif text-3xl font-bold leading-tight tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
+                Show the work. <br />
+                <span className="text-[#176447]">Share the learning.</span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                Institutional confidence solidifies when activities, field stories, annual audits, and project outcomes are published responsibly. Explore SSF’s documented path since 2013.
               </p>
+              <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#176447] via-[#D5A43B] to-[#12345A]" />
+
+              <div className="mt-7 rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-sm">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12345A]">Ethical Commitment</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Only verified field execution data and documented milestones are presented as organizational indicators.
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {ethicalCommitments.map((line) => (
+                    <li key={line} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600">
+                      <FaCheckCircle className="mt-1 shrink-0 text-xs text-[#176447]" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {accountabilityCards.map((item) => (
+                <Link
+                  key={item.title}
+                  to={item.path}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#176447] hover:shadow-xl"
+                >
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#176447] via-[#D5A43B] to-[#12345A] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#12345A]/[0.06] text-xl text-[#12345A] transition-colors duration-300 group-hover:bg-[#12345A] group-hover:text-amber-400">
+                        {item.icon}
+                      </span>
+                      <span className="rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#176447]">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-xl font-bold text-[#12345A] transition-colors group-hover:text-[#176447]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-0.5 font-hindi text-sm font-semibold text-[#176447]">{item.hi}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#12345A] transition-colors group-hover:text-[#176447]">
+                      {item.cta}
+                    </span>
+                    <FaArrowRight className="text-[10px] text-[#12345A] transition-all group-hover:translate-x-1 group-hover:text-[#176447]" />
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            {[
-              { title: "Impact & Outcomes", hi: "प्रभाव एवं परिणाम", text: "Verified impact assessments, field reports, and project indicators.", path: "/Impact", icon: <FaBullseye /> },
-              { title: "Stories & Activities", hi: "कहानियाँ एवं गतिविधियाँ", text: "Grassroot change narratives from children, families, and village groups.", path: "/Stories", icon: <FaHeart /> },
-              { title: "Service Journey", hi: "सेवा यात्रा", text: "Institutional chronology and governance milestones since December 2013.", path: "/Journey", icon: <FaCompass /> },
-              { title: "Media & Updates", hi: "मीडिया एवं अपडेट", text: "Official announcements, photo galleries, and registered updates.", path: "/Media", icon: <FaLaptop /> },
-            ].map((item) => (
-              <Link 
-                key={item.title} 
-                to={item.path} 
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#176447] hover:shadow-xl"
+          <div className="mt-12 flex flex-col gap-6 rounded-3xl border border-white/10 bg-[#0F2C4A] px-6 py-6 text-white shadow-[0_18px_45px_-25px_rgba(7,25,44,0.75)] sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="grid gap-4 sm:grid-cols-3 sm:gap-8">
+              {[
+                [String(annualReports.length).padStart(2, "0"), "Annual reports", "2013–14 onwards"],
+                [String(publicDocuments.length).padStart(2, "0"), "Public documents", "Registration to audit"],
+                ["2013", "Registered society", "MP Societies Act"],
+              ].map(([value, label, sub]) => (
+                <div key={label} className="flex items-baseline gap-3 sm:block">
+                  <p className="font-serif text-2xl font-bold text-white sm:text-3xl">{value}</p>
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-amber-300">{label}</p>
+                    <p className="mt-0.5 text-[11px] leading-snug text-slate-300">{sub}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/Transparency"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-extrabold text-[#12345A] shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300"
               >
-                <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-xl text-[#12345A] transition-colors group-hover:bg-[#12345A] group-hover:text-amber-400">
-                    {item.icon}
-                  </span>
-                  <h3 className="mt-5 text-xl font-bold text-[#12345A] group-hover:text-[#176447] transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-[13px] font-semibold text-[#176447] mt-0.5">{item.hi}</p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600">{item.text}</p>
-                </div>
-                <div className="mt-6 flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wider text-[#12345A] group-hover:text-[#176447] pt-4 border-t border-slate-100">
-                  Explore Details <FaArrowRight className="text-[11px] transition-transform group-hover:translate-x-1" />
-                </div>
+                Open transparency file <FaArrowRight className="text-[10px]" />
               </Link>
-            ))}
+              {auditedAccounts && (
+                <a
+                  href={auditedAccounts.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-amber-300/70 hover:bg-white/10"
+                >
+                  Audited accounts <FaExternalLinkAlt className="text-[10px]" />
+                </a>
+              )}
+              {latestAnnualReport && (
+                <a
+                  href={latestAnnualReport.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:border-amber-300/70 hover:bg-white/10"
+                >
+                  Report {latestAnnualReport.year} <FaExternalLinkAlt className="text-[10px]" />
+                </a>
+              )}
+            </div>
           </div>
-
         </div>
       </section>
 
       {/* ================= IN THE NEWS / MEDIA ================= */}
-      <section className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#F4F6F8] via-[#FAF9F5] to-[#F3EEE4] px-5 py-20 md:px-8 md:py-28">
+      <section id="in-the-news" className="relative isolate overflow-hidden border-t border-[#E4E8EC] bg-gradient-to-br from-[#F4F6F8] via-[#FAF9F5] to-[#F3EEE4] px-5 py-20 md:px-8 md:py-24">
         {/* Quiet editorial accents behind the media archive */}
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/30" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.08]" />
         <div className="container mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
                 <FaNewspaper className="text-[#B88728]" />
-                In the News · समाचारों में
+                <span>In the News</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal text-[#176447]">समाचारों में</span>
               </span>
               <h2 className="mt-5 font-serif text-3xl font-bold leading-tight tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
                 A documented journey, <span className="text-[#176447]">not just a promise.</span>
@@ -844,21 +954,36 @@ export default function Home() {
                 Print and regional news coverage documenting past and continuing field efforts across Rewa and surrounding areas.
               </p>
               <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-[#176447] via-[#D5A43B] to-[#12345A]" />
+              <Link
+                to="/Stories"
+                className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#176447] transition-colors hover:text-[#12345A]"
+              >
+                Read the field stories <FaArrowRight className="text-[10px]" />
+              </Link>
             </div>
-            <Link
-              to="/Media"
-              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#12345A] bg-[#12345A] px-6 py-3.5 text-[15px] font-bold text-white shadow-lg shadow-[#12345A]/15 transition duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#176447] hover:shadow-xl"
-            >
-              Explore Media Archive <FaArrowRight className="text-[13px]" />
-            </Link>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-3">
-            {pressItems.map((item, index) => (
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center md:flex-col md:items-end">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#12345A]/15 bg-white/85 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#12345A] shadow-sm">
+                <FaFileAlt className="text-[#B88728]" />
+                {String(pressItems.length).padStart(2, "0")} archived clippings
+              </span>
               <Link
                 to="/Media"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#12345A] bg-[#12345A] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#12345A]/15 transition duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#176447] hover:shadow-xl"
+              >
+                Explore photo archive <FaArrowRight className="text-xs" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pressItems.map((item, index) => (
+              <button
+                type="button"
                 key={item.image}
-                className="group relative flex flex-col overflow-hidden rounded-[1.65rem] border border-white bg-white/90 p-2 shadow-[0_14px_40px_-24px_rgba(18,52,90,0.42)] ring-1 ring-[#12345A]/[0.05] transition-all duration-500 hover:-translate-y-2 hover:border-[#D8BC79] hover:shadow-[0_24px_55px_-25px_rgba(18,52,90,0.38)]"
+                onClick={() => setOpenPress(item)}
+                aria-haspopup="dialog"
+                aria-label={`View clipping: ${item.label}`}
+                className="group relative flex flex-col overflow-hidden rounded-[1.65rem] border border-white bg-white/90 p-2 text-left shadow-[0_14px_40px_-24px_rgba(18,52,90,0.42)] ring-1 ring-[#12345A]/[0.05] transition-all duration-500 hover:-translate-y-2 hover:border-[#D8BC79] hover:shadow-[0_24px_55px_-25px_rgba(18,52,90,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
               >
                 <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-[1.2rem] border border-[#E6E0D2] bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-4 sm:h-72">
                   <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-xl border border-white/80" />
@@ -868,33 +993,106 @@ export default function Home() {
                     loading="lazy"
                     className="relative z-10 h-full w-full object-contain drop-shadow-[0_8px_12px_rgba(18,52,90,0.13)] transition duration-700 ease-out group-hover:scale-[1.035]"
                   />
-                  <span className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#12345A] shadow-sm backdrop-blur">
-                    <FaNewspaper className="text-[#B88728]" /> Archive {String(index + 1).padStart(2, "0")}
+                  <span className="absolute inset-0 z-20 flex items-center justify-center bg-[#04121F]/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#12345A] shadow-lg">
+                      <FaSearchPlus /> View clipping
+                    </span>
                   </span>
                 </div>
-                <div className="flex flex-1 items-center justify-between gap-3 px-4 py-4 sm:px-5">
-                  <div className="min-w-0">
-                    <span className="inline-block rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#176447]">
+                <div className="flex flex-1 flex-col px-4 py-4 sm:px-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B88728]/[0.12] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8A6414]">
+                      Archive {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#176447]">
                       {item.source}
                     </span>
-                    <p className="mt-2 font-serif text-base font-bold text-[#12345A] transition-colors group-hover:text-[#176447]">
-                      {item.label}
-                    </p>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DDE4E9] bg-[#F5F7F8] text-[#12345A] transition-all duration-300 group-hover:border-[#176447] group-hover:bg-[#176447] group-hover:text-white">
-                    <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-0.5" />
+                  <p className="mt-2 font-serif text-base font-bold leading-snug text-[#12345A] transition-colors group-hover:text-[#176447]">
+                    {item.label}
+                  </p>
+                  <p className="mt-0.5 font-hindi text-xs font-semibold text-[#176447]">{item.hi}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500">{item.caption}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 border-t border-slate-100 pt-3 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#12345A] transition-colors group-hover:text-[#176447]">
+                    View clipping <FaArrowRight className="text-[10px] transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-              </Link>
+              </button>
             ))}
           </div>
-          <p className="mt-6 text-[13px] leading-relaxed text-slate-500">
-            Media items are presented as a record of coverage. Select a card to explore the archive.
+
+          <p className="mt-7 flex items-start gap-2 border-t border-[#DCD3BE]/70 pt-5 text-xs leading-relaxed text-slate-500">
+            <FaShieldAlt className="mt-0.5 shrink-0 text-[#B88728]" />
+            Media items are archived as records of coverage. Open a card to read the clipping at full size.
           </p>
         </div>
       </section>
 
-      {/* ================= FOCUS AREAS / WORK PILLARS ================= */}
+      {/* ================= PRESS CLIPPING VIEWER ================= */}
+      {openPress && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#04121F]/85 p-3 backdrop-blur-sm sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="press-clipping-title"
+          onClick={() => setOpenPress(null)}
+        >
+          <div
+            className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/20 bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6">
+              <div className="min-w-0">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#176447]">
+                  {openPress.kind} · {openPress.source}
+                </span>
+                <h3 id="press-clipping-title" className="mt-1 font-serif text-xl font-bold leading-snug text-[#12345A]">
+                  {openPress.label}
+                </h3>
+                <p className="mt-0.5 font-hindi text-xs font-semibold text-[#176447]">{openPress.hi}</p>
+              </div>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setOpenPress(null)}
+                aria-label="Close clipping"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#12345A] transition-colors hover:border-[#176447] hover:bg-[#176447] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
+              >
+                <FaTimes />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-auto bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-4 sm:p-6">
+              <img
+                src={openPress.image}
+                alt={openPress.alt}
+                className="mx-auto max-h-[48vh] w-auto max-w-full rounded-xl object-contain shadow-[0_14px_40px_-18px_rgba(18,52,90,0.45)] sm:max-h-[62vh]"
+              />
+              <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-slate-600">{openPress.caption}</p>
+            </div>
+            <div className="flex flex-col gap-2.5 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <span className="text-[11px] leading-relaxed text-slate-500">Archived from SSF’s media records.</span>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={openPress.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[#12345A]/20 px-4 py-2 text-xs font-bold text-[#12345A] transition-colors hover:border-[#176447] hover:text-[#176447]"
+                >
+                  Open full image <FaExternalLinkAlt className="text-[10px]" />
+                </a>
+                <Link
+                  to="/Media"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#12345A] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#176447]"
+                >
+                  Photo archive <FaArrowRight className="text-[10px]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+{/* ================= FOCUS AREAS / WORK PILLARS ================= */}
       <section className="relative isolate overflow-hidden bg-[#FAF9F5] px-5 py-20 md:px-8 md:py-28 border-t border-slate-200/90">
         {/* Smaller, subtle focus-wheel watermark, layered behind the section content. */}
         <div aria-hidden="true" className="pointer-events-none absolute right-[-3rem] top-12 z-0 flex h-[22rem] w-[22rem] items-center justify-center opacity-[0.08] md:right-6 md:top-8 md:h-[29rem] md:w-[29rem]">
