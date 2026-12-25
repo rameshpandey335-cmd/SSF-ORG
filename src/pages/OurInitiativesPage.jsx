@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import WorkEvidenceBanner from '../components/WorkEvidenceBanner'
 import OptimizedImage from '../components/OptimizedImage'
-import pageHeader from '../assets/page-header.webp'
+import initiativesBanner from '../assets/initiatives-hero-banner.webp'
+import BannerHero from '../components/BannerHero'
 import { FaArrowRight, FaBookOpen, FaBullhorn, FaChild, FaFemale, FaHandsHelping, FaHeartbeat, FaLeaf, FaMapMarkerAlt, FaPeopleCarry, FaSeedling, FaUserFriends, FaLaptop, FaCertificate, FaGlobeAsia, FaShieldAlt } from 'react-icons/fa'
 import { BRAND } from '../data/brandAssets'
 
@@ -37,18 +38,17 @@ const focusOutcomes = [
 
 export default function OurInitiativesPage() {
   return <main className="bg-white text-[#12345A]">
-    <section className="ssf-hero-offset relative overflow-hidden bg-[#12345A] px-6 pb-24 text-white">
-      <div className="absolute inset-0 z-0">
-        <OptimizedImage src={pageHeader} alt="Swastik Srijan Foundation community work" className="h-full w-full" objectFit="cover" />
-        <div className="absolute inset-0 bg-[#12345A]/65 bg-gradient-to-b from-[#12345A]/60 via-[#12345A]/55 to-[#12345A]/85" />
-      </div>
-      <div className="relative z-10 mx-auto max-w-6xl text-center">
-        <p className="mb-4 text-sm font-extrabold uppercase tracking-[0.25em] text-[#F7A814]">Education • Health • Skills • Awareness • Community Development</p>
-        <h1 className="text-4xl font-black tracking-tight md:text-6xl">Our Initiatives & Impact</h1>
-        <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-[#EAF0F6] md:text-xl">Swastik Srijan Foundation works to create meaningful opportunities through education, health awareness, counselling, skill development, social participation and community support.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3"><Link to="/Donate" className="rounded-full bg-[#176447] px-7 py-3.5 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7A814]">Support Our Work</Link><Link to="/Volunteer" className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 font-extrabold backdrop-blur transition hover:bg-white/15">Become a Volunteer</Link><Link to="/PartnerWithUs" className="rounded-full border border-white/30 px-7 py-3.5 font-extrabold transition hover:bg-white/10">Partner With Us</Link></div>
-      </div>
-    </section>
+    <BannerHero
+      image={initiativesBanner}
+      imageAlt="Swastik Srijan Foundation banner: children studying outdoors, the foundation name and its five focus areas — education, health, environment, women and child care, rural development"
+      eyebrow="Education • Health • Skills • Awareness • Community Development"
+      title="Our Initiatives & Impact"
+      subtitle="Swastik Srijan Foundation works to create meaningful opportunities through education, health awareness, counselling, skill development, social participation and community support."
+    >
+      <Link to="/Donate" className="rounded-full bg-[#176447] px-7 py-3.5 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7A814]">Support Our Work</Link>
+      <Link to="/Volunteer" className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 font-extrabold backdrop-blur transition hover:bg-white/15">Become a Volunteer</Link>
+      <Link to="/PartnerWithUs" className="rounded-full border border-white/30 px-7 py-3.5 font-extrabold transition hover:bg-white/10">Partner With Us</Link>
+    </BannerHero>
 
     <WorkEvidenceBanner page="initiatives" />
 

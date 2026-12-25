@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { FaEye, FaTimes, FaFilter, FaCamera, FaPlay, FaYoutube } from "react-icons/fa";
+import { FaEye, FaTimes, FaFilter, FaCamera } from "react-icons/fa";
 import galleryManifest from "../data/galleryManifest.json";
 
 // Photos added by the team live in public/Gallery_Images/ and are compiled by
@@ -8,6 +8,7 @@ import galleryManifest from "../data/galleryManifest.json";
 const GALLERY_UPLOADS = (galleryManifest.items || []).map((p) => ({
   id: p.id,
   src: p.src,
+  thumb: p.thumb,
   category: p.category,
   year: p.year,
   alt: p.alt,
@@ -509,117 +510,12 @@ const EXCLUDED_SRCS = new Set([
   "/images/real/leadership.jpg",
 ]);
 
-// Filmed activities. A video is shown as a tile at the start of the grid and
-// plays inside the lightbox, so training videos are findable from the gallery
-// itself (the "Video Highlights" section further down keeps the full players).
-const VIDEO_GALLERY = [
-  {
-    id: "video_agro_mushroom_training",
-    src: "/images/real/agro-mushroom-training-video.webp",
-    category: "Agro Training",
-    year: "2026",
-    alt: "Trainer explaining mushroom cultivation to village women, from the SSF Agro Mushroom Training video",
-    aspect: "horizontal",
-    video: "https://www.youtube.com/embed/cd6hy4qH8XU",
-    videoUrl: "https://youtu.be/cd6hy4qH8XU",
-    title: "Agro Mushroom Training — Swastik Srijan Foundation",
-    desc: "जैविक खेती एवं मशरूम उत्पादन से स्वरोजगार की ओर एक प्रशिक्षण।"
-  },
-];
-
 // The grid paints a 640px thumbnail; the full photo only loads in the
 // lightbox. Thumbnails live in a `thumbs/` folder beside their source.
 const thumbFor = (src) => src.replace(/^(.*\/)([^/]+)$/, "$1thumbs/$2");
 
-const ALL_GALLERY = [...VIDEO_GALLERY, ...GALLERY_UPLOADS, ...ALL_IMAGES]
+const ALL_GALLERY = [...GALLERY_UPLOADS, ...ALL_IMAGES]
   .filter((img) => !DUPLICATE_SRCS.has(img.src) && !EXCLUDED_SRCS.has(img.src));
-
-const YOUTUBE_VIDEOS = [
-  {
-    id: "JlV7zrRi-ow",
-    title: "SSF Agro — कृषि एवं एग्रो विकास",
-    desc: "मध्य प्रदेश में संस्था की कृषि एवं एग्रो विकास गतिविधियों की झलक।",
-    category: "Agro"
-  },
-  {
-    id: "PEUat4WJAvk",
-    title: "मशरूम प्रशिक्षण — SSF Agro",
-    desc: "ग्रामीण परिवारों के लिए मशरूम उत्पादन का प्रशिक्षण सत्र।",
-    category: "Agro Training"
-  },
-  {
-    id: "cd6hy4qH8XU",
-    title: "Agro Mushroom Training — Swastik Srijan Foundation",
-    desc: "जैविक खेती एवं मशरूम उत्पादन से स्वरोजगार की ओर एक प्रशिक्षण।",
-    category: "Agro Training"
-  },
-  {
-    id: "yoBh0mb9GZE",
-    title: "Ground Impact & Community Stories",
-    desc: "A selection of community activity and programme documentation.",
-    category: "Impact"
-  },
-  {
-    id: "Zv-vUjPSbAc",
-    title: "Empowering Rural Education",
-    desc: "A video highlight related to education and learning.",
-    category: "Education"
-  },
-  {
-    id: "iah7kGfGUF8",
-    title: "National Academy Highlights",
-    desc: "Key moments from our flagship educational initiative.",
-    category: "Academy"
-  },
-  {
-    id: "uT9U_ld-fEE",
-    title: "Women's Empowerment Drive",
-    desc: "Success stories of local leaders and self-reliant women.",
-    category: "Empowerment"
-  },
-  {
-    id: "gHRx9wbIZPU",
-    title: "Health and Wellness Camps",
-    desc: "Bringing essential healthcare services to underserved communities.",
-    category: "Health"
-  },
-  {
-    id: "mPt7CTLFmPU",
-    title: "Community Awareness Programs",
-    desc: "Engaging with locals to create meaningful social change.",
-    category: "Awareness"
-  },
-  {
-    id: "IXLbvE6qL6Q",
-    title: "Growth and Development Milestones",
-    desc: "Chronicling our journey and the milestones achieved over the years.",
-    category: "Journey"
-  },
-  {
-    id: "_02EXsLLs50",
-    title: "Sustainable Living Initiatives",
-    desc: "Promoting environment-friendly practices and green living.",
-    category: "Sustainability"
-  },
-  {
-    id: "qrH-HK1ZbcA",
-    title: "Voices of Change",
-    desc: "Direct testimonials from our beneficiaries and volunteers.",
-    category: "Impact"
-  },
-  {
-    id: "vDLLP-45GJE",
-    title: "Future of Digital Learning",
-    desc: "How we are bridging the digital divide in rural India.",
-    category: "Education"
-  },
-  {
-    id: "Xl2oPiQHVQo",
-    title: "Transformative Power of Support",
-    desc: "A thank you to our partners and the difference they help us make.",
-    category: "Partnership"
-  }
-];
 
 export default function MediaGallery() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -787,21 +683,13 @@ export default function MediaGallery() {
                       {img.category}
                     </span>
                     <h3 className="text-white font-bold text-lg">{img.title || `${img.category} Drive`}</h3>
-                    <p className="text-zinc-300 text-sm mt-1">{img.video ? "Video" : img.year}</p>
+                    <p className="text-zinc-300 text-sm mt-1">{img.year}</p>
                   </div>
                 </div>
 
-                {img.video ? (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-[#12345A] shadow-xl transition-transform duration-300 group-hover:scale-110">
-                      <FaPlay className="ml-1 text-xl" />
-                    </span>
-                  </div>
-                ) : (
-                  <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                    <FaEye />
-                  </div>
-                )}
+                <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                  <FaEye />
+                </div>
               </div>
             ))}
           </div>
@@ -819,66 +707,6 @@ export default function MediaGallery() {
           </div>
         )}
 
-      </section>
-
-      {/* ================= VIDEO GALLERY ================= */}
-      <section className="max-w-[1600px] mx-auto py-12 px-4 border-t border-zinc-200">
-        <div className="text-center mb-12">
-          <div className="inline-block bg-[#176447]/20 text-[#176447] px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
-            <FaEye className="inline-block mr-2" /> Watch Our Impact
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-[#12345A]">Video <span className="text-[#176447]">Highlights</span></h2>
-          <p className="text-zinc-500 max-w-2xl mx-auto mt-4 text-lg">A collection of stories, events, and initiatives captured in motion.</p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-12">
-          {/* Facebook Video Card (Kept for variety) */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-zinc-100 hover:shadow-2xl transition-all duration-300 group">
-            <div className="relative h-64 sm:h-72 lg:h-80 bg-black">
-              <iframe
-                src="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=1089068852856795&show_text=false&t=0"
-                className="w-full h-full border-none overflow-hidden"
-                scrolling="no"
-                allowFullScreen={true}
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                title="SSF Legacy Video"
-              ></iframe>
-            </div>
-            <div className="p-6">
-              <span className="text-xs font-bold text-[#176447] uppercase tracking-wider mb-2 block">Featured Facebook</span>
-              <h3 className="text-xl font-bold text-[#12345A] mb-3 group-hover:text-[#176447] transition-colors font-serif">
-                Transformation Stories
-              </h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">
-                Witness the moments of change and the stories that define our mission on the ground.
-              </p>
-            </div>
-          </div>
-
-          {/* YouTube Video Cards */}
-          {YOUTUBE_VIDEOS.map((video, idx) => (
-            <div key={idx} className="bg-white rounded-2xl overflow-hidden shadow-lg border border-zinc-100 hover:shadow-2xl transition-all duration-300 group">
-              <div className="relative h-64 sm:h-72 lg:h-80 bg-black">
-                <iframe
-                  src={`https://www.youtube.com/embed/${video.id}`}
-                  title={video.title}
-                  className="absolute inset-0 w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                ></iframe>
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-bold text-[#176447] uppercase tracking-wider mb-2 block">{video.category}</span>
-                <h3 className="text-xl font-bold text-[#12345A] mb-3 group-hover:text-[#176447] transition-colors font-serif">
-                  {video.title}
-                </h3>
-                <p className="text-zinc-500 text-sm leading-relaxed">
-                  {video.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* ================= LIGHTBOX MODAL ================= */}
@@ -901,23 +729,11 @@ export default function MediaGallery() {
           >
             {/* Image / Video Container */}
             <div className="flex-1 bg-black flex items-center justify-center p-4 md:p-8">
-              {selectedImg.video ? (
-                <div className="w-full max-w-4xl aspect-video">
-                  <iframe
-                    src={selectedImg.video}
-                    title={selectedImg.title || "SSF activity video"}
-                    className="h-full w-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              ) : (
-                <img
-                  src={selectedImg.src}
-                  alt={selectedImg.alt}
-                  className="max-w-full max-h-[70vh] md:max-h-[85vh] object-contain shadow-2xl"
-                />
-              )}
+              <img
+                src={selectedImg.src}
+                alt={selectedImg.alt}
+                className="max-w-full max-h-[70vh] md:max-h-[85vh] object-contain shadow-2xl"
+              />
             </div>
 
             {/* Sidebar Details (Visible on Desktop, stacked on Mobile) */}
@@ -946,16 +762,6 @@ export default function MediaGallery() {
               </div>
 
               <div className="space-y-3 pt-8">
-                {selectedImg.videoUrl && (
-                  <a
-                    href={selectedImg.videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 bg-[#FF0000] py-3 font-bold text-white rounded hover:brightness-110 transition-all"
-                  >
-                    <FaYoutube className="text-lg" /> Watch on YouTube
-                  </a>
-                )}
                 <button
                   className="w-full bg-white text-black font-bold py-3 rounded hover:bg-[#12345A] hover:text-white transition-colors"
                   onClick={() => setSelectedImg(null)}

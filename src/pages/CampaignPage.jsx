@@ -21,7 +21,7 @@ import {
   FaLink,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
-import PageHero from "../components/PageHero";
+import BannerHero from "../components/BannerHero";
 import DonationCTA from "../components/DonationCTA";
 
 
@@ -206,16 +206,13 @@ export default function Campaign() {
 
   return (
     <section className="bg-white font-inria min-h-screen">
-      <PageHero
+      <BannerHero
         image="/images/real/foundation-banner.webp"
-        altTitle="Swastik Srijan Foundation — community development"
+        imageAlt="Swastik Srijan Foundation banner: rural children, the foundation name, its motto and registration badges — since 2013, 12AB, CSR-1, NITI Aayog, audited accounts"
+        eyebrow="Registered Society • Since 2013 • Rewa, Madhya Pradesh"
         title="समाज के समग्र विकास की ओर"
         subtitle="Education, health, livelihoods, environment and community well-being"
         hindiSubtitle="शिक्षा • स्वास्थ्य • आजीविका • पर्यावरण • सामुदायिक कल्याण"
-        height="min-h-[62vh] md:min-h-[68vh]"
-        overlayOpacity="bg-[#071B32]/55"
-        objectPosition="center"
-        contentClassName="max-w-6xl space-y-5"
       />
 
       <section className="max-w-7xl mx-auto px-6 py-16 lg:py-20">

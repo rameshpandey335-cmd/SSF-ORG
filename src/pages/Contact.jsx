@@ -5,7 +5,8 @@ import { Link } from "@tanstack/react-router";
 import { FaArrowRight } from "react-icons/fa";
 import { CONTACT_INFO } from "../config/contact";
 import { ENDPOINTS } from "../config/api";
-import PageHero from "../components/PageHero";
+import BannerHero from "../components/BannerHero";
+import contactBanner from "../assets/contact-hero-banner.webp";
 import { Field, Input, Textarea, SubmitButton } from "../components/forms/FormUI";
 
 export default function Contact() {
@@ -66,7 +67,14 @@ export default function Contact() {
         </div>
       )}
 
-      <PageHero image="/images/real/community-education-meeting.webp" title="Connect for Change" subtitle="Reach out to Swastik Srijan Foundation to explore collaborations and partnerships." hindiSubtitle="बदलाव के लिए हमसे जुड़ें - आपके सवाल और सुझाव हमारे लिए महत्वपूर्ण हैं।" />
+      <BannerHero
+        image={contactBanner}
+        imageAlt="Swastik Srijan Foundation banner: children learning together, with the foundation name, the line Service • Creation • Harmony, and its five focus areas"
+        eyebrow="Connect with us"
+        title="Connect for Change"
+        subtitle="Reach out to Swastik Srijan Foundation to explore collaborations and partnerships."
+        hindiSubtitle="बदलाव के लिए हमसे जुड़ें - आपके सवाल और सुझाव हमारे लिए महत्वपूर्ण हैं।"
+      />
 
       <section className="py-12 md:py-24 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-start">

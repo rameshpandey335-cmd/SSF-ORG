@@ -404,3 +404,13 @@ About page journey band (`#journey-phases`) uses `/images/journey-collage-2026-1
   families without checking `src/index.css` and the preconnects in `index.html`.
 - `index.html` must keep the small `favicon-64.png` / `apple-touch-icon.png`
   links; `/images/favicon.png` is the 512px master and is too heavy for a `<link>`.
+- `/Media` is a photo gallery only: no embedded players, no video tiles. The 15
+  YouTube/Facebook iframes that used to sit at the bottom cost a third-party
+  request each and their on-site titles did not match the videos, so the players
+  were removed. The channel videos are still linked from `pages/Home.jsx`
+  (`video` field on a story card).
+- Pages whose hero visual is a wide banner with its own logo and slogan use
+  `components/BannerHero.jsx`, not `PageHero`: the banner is rendered whole,
+  edge to edge, under the headline, because `object-cover` cropped the artwork's
+  own text. Current users: `/Contact`, `/OurInitiatives`, `/Campaign`
+  (`foundation-banner.webp`). Banner sources live in `src/assets/*-hero-banner.webp`.
