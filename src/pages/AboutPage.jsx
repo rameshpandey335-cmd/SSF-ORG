@@ -673,70 +673,61 @@ export default function AboutPage() {
             align="center"
           />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {principles.map(({ icon: Icon, number, title, description }, index) => (
-              <Motion.article
-                key={title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={fadeUp}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#E7EBEF] bg-white p-7 shadow-[0_18px_48px_-34px_rgba(9,37,65,0.4)] transition duration-300 hover:-translate-y-1 hover:border-[#CFE0D8] hover:shadow-[0_30px_65px_-35px_rgba(9,37,65,0.45)] sm:p-8"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-5 top-2 font-serif text-[3.6rem] font-bold leading-none tracking-tight text-[#12345A]/[0.07]"
+            {principles.map(({ icon: Icon, number, title, description }, index) => {
+              const photo = fieldPhotos[index] ?? fieldPhotos[0];
+              return (
+                <Motion.article
+                  key={title}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="group relative isolate flex min-h-[360px] flex-col overflow-hidden rounded-[1.75rem] border border-[#0E2E4D]/25 shadow-[0_26px_60px_-38px_rgba(9,37,65,0.6)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_34px_75px_-35px_rgba(9,37,65,0.55)] sm:min-h-[400px]"
                 >
-                  {number}
-                </span>
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E7F2EC] text-2xl text-[#176447] ring-1 ring-inset ring-[#176447]/15 transition duration-200 group-hover:bg-[#176447] group-hover:text-white group-hover:ring-[#176447]">
-                  <Icon aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 text-xl font-extrabold tracking-tight text-[#12345A]">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#64727D]">{description}</p>
-                <div className="mt-auto pt-6">
-                  <div className="h-1 w-12 rounded-full bg-gradient-to-r from-[#176447] to-[#D5B66A] transition-all duration-300 group-hover:w-20" />
-                </div>
-              </Motion.article>
-            ))}
+                  <img
+                    src={photo.src}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.06]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,22,40,0.5)_0%,rgba(6,22,40,0.8)_28%,rgba(6,22,40,0.93)_62%,rgba(6,22,40,0.97)_100%)]"
+                  />
+                  <div className="relative flex flex-1 flex-col p-7 sm:p-8">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-xl text-[#FFD88A] ring-1 ring-inset ring-white/30 backdrop-blur-sm transition duration-200 group-hover:bg-[#FFD88A] group-hover:text-[#092541] group-hover:ring-[#FFD88A]">
+                        <Icon aria-hidden="true" />
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="font-serif text-[2.75rem] font-bold leading-none tracking-tight text-white/25"
+                      >
+                        {number}
+                      </span>
+                    </div>
+                    <div className="mt-auto pt-14">
+                      <h3 className="text-xl font-extrabold tracking-tight text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.45)]">
+                        {title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-7 text-white/85">{description}</p>
+                      <div className="mt-5 flex items-end justify-between gap-4 border-t border-white/20 pt-4">
+                        <div className="min-w-0">
+                          <p className="text-[13.5px] font-extrabold leading-snug text-white">{photo.title}</p>
+                          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFD88A]">
+                            {photo.caption}
+                          </p>
+                        </div>
+                        <div className="mb-1 h-1 w-10 shrink-0 rounded-full bg-gradient-to-r from-[#FFD88A] to-[#F7A814] transition-all duration-300 group-hover:w-16" />
+                      </div>
+                    </div>
+                  </div>
+                </Motion.article>
+              );
+            })}
           </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {fieldPhotos.map((photo, index) => (
-              <Motion.figure
-                key={photo.src}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={fadeUp}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
-                className="group relative overflow-hidden rounded-[1.5rem] border border-[#DCE5EB] bg-[#071D34] shadow-[0_22px_55px_-35px_rgba(9,37,65,0.6)]"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.05]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(6,22,40,0.93)_0%,rgba(6,22,40,0.6)_34%,rgba(6,22,40,0.05)_70%)]"
-                />
-                <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.14em] text-white backdrop-blur-sm">
-                  0{index + 1}
-                </span>
-                <figcaption className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="text-[15px] font-extrabold leading-snug text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]">
-                    {photo.title}
-                  </p>
-                  <p className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#FFD88A]">
-                    {photo.caption}
-                  </p>
-                </figcaption>
-              </Motion.figure>
-            ))}
-          </div>
-          <p className="mt-5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A96A0]">
+          <p className="mt-6 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8A96A0]">
             All photographs: SSF field records
           </p>
         </div>
