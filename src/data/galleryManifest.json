@@ -1,5 +1,5 @@
 {
-  "count": 54,
+  "count": 59,
   "items": [
     {
       "id": "gallery_001",
@@ -689,6 +689,95 @@
         "village",
         "children",
         "community"
+      ]
+    },
+    {
+      "id": "gallery_055",
+      "src": "/gallery/ssf-brand-banner-2026.jpg",
+      "original": "ssf-brand-banner-2026.jpg",
+      "titleEn": "Swastik Srijan Foundation programme banner",
+      "titleHi": "स्वास्तिक सृजन फाउंडेशन कार्यक्रम बैनर",
+      "category": "Events",
+      "year": "2026",
+      "alt": "Swastik Srijan Foundation banner describing education, health, environment, women and child care and development work",
+      "aspect": "horizontal",
+      "keywords": [
+        "banner",
+        "brand",
+        "ssf",
+        "programmes"
+      ]
+    },
+    {
+      "id": "gallery_056",
+      "src": "/gallery/ssf-brand-poster-2026.jpg",
+      "original": "ssf-brand-poster-2026.jpg",
+      "titleEn": "SSF programme poster — together for a developed, educated and healthy India",
+      "titleHi": "एसएसएफ पोस्टर — विकसित, शिक्षित और स्वस्थ भारत के लिए",
+      "category": "Events",
+      "year": "2026",
+      "alt": "SSF poster showing students with the foundation logo and its education, health, environment and development focus areas",
+      "aspect": "horizontal",
+      "keywords": [
+        "poster",
+        "brand",
+        "education",
+        "health",
+        "ssf"
+      ]
+    },
+    {
+      "id": "gallery_057",
+      "src": "/gallery/ssf-learning-hub-distribution-2026.jpg",
+      "original": "ssf-learning-hub-distribution-2026.jpg",
+      "titleEn": "Learning material distribution at the SSF Learning Hub",
+      "titleHi": "एसएसएफ लर्निंग हब में शिक्षण सामग्री वितरण",
+      "category": "Distribution",
+      "year": "2026",
+      "alt": "Mr. Ramesh Pandey handing learning material to girl students at an SSF Learning Hub event",
+      "aspect": "horizontal",
+      "keywords": [
+        "learning hub",
+        "distribution",
+        "students",
+        "rewa",
+        "ssf event"
+      ]
+    },
+    {
+      "id": "gallery_058",
+      "src": "/gallery/ssf-nutrition-relief-collage-2026.jpg",
+      "original": "ssf-nutrition-relief-collage-2026.jpg",
+      "titleEn": "Nutrition and relief support with village families",
+      "titleHi": "ग्रामीण परिवारों के साथ पोषण एवं राहत सहयोग",
+      "category": "Health",
+      "year": "2026",
+      "alt": "SSF team distributing nutrition material to women and families at a village meeting, alongside a sapling plantation",
+      "aspect": "horizontal",
+      "keywords": [
+        "nutrition",
+        "relief",
+        "village",
+        "women",
+        "health"
+      ]
+    },
+    {
+      "id": "gallery_059",
+      "src": "/gallery/ssf-sapling-plantation-drive-2026.jpg",
+      "original": "ssf-sapling-plantation-drive-2026.jpg",
+      "titleEn": "Sapling plantation drive with community volunteers",
+      "titleHi": "सामुदायिक स्वयंसेवकों के साथ पौधरोपण अभियान",
+      "category": "Community",
+      "year": "2026",
+      "alt": "Volunteers planting saplings in a village field during an SSF plantation drive",
+      "aspect": "horizontal",
+      "keywords": [
+        "plantation",
+        "sapling",
+        "environment",
+        "volunteers",
+        "rewa"
       ]
     }
   ]

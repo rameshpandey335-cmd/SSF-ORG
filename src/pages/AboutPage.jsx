@@ -16,7 +16,7 @@ import {
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
 import PledgeCarousel from "../components/PledgeCarousel";
-import aboutHeroPhoto from "../assets/community-collage-2026-12.jpg";
+import aboutHeroPhoto from "../assets/about-hero-2026-12.jpg";
 
 const organizationFacts = [
   {

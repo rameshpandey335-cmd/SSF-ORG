@@ -65,10 +65,11 @@ export default function Volunteer() {
     <div className="w-full bg-white font-sans text-zinc-900 overflow-hidden">
       {/* ================= HERO ================= */}
       <PageHero
-        image="/images/volunteers.png"
+        image="/images/real/ssf-classroom-2026-12.jpg"
         title="Volunteer With Us"
         subtitle="Join a community of over 500+ volunteers across Bharat who are dedicated to the wellness of every human being."
         hindiSubtitle="सेवा ही परमो धर्म:"
+        overlayOpacity="bg-[#071B32]/55"
       />
 
       {/* ================= VOLUNTEER CATEGORIES ================= */}
