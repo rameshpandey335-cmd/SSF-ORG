@@ -942,7 +942,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/30" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.08]" />
         <div className="container mx-auto max-w-7xl">
-          <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="max-w-3xl">
               <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
                 <FaNewspaper className="text-[#B88728]" />
@@ -963,7 +963,7 @@ export default function Home() {
                 Read the field stories <FaArrowRight className="text-[10px]" />
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+            <div className="flex flex-wrap items-center gap-3 lg:justify-end lg:pt-1">
               <span className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#12345A]/15 bg-white/85 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#12345A] shadow-sm sm:inline-flex">
                 <FaFileAlt className="text-[#B88728]" />
                 {String(pressItems.length).padStart(2, "0")} archived clippings
@@ -987,7 +987,7 @@ export default function Home() {
                 aria-label={`View clipping: ${item.label}`}
                 className="group relative flex flex-col overflow-hidden rounded-[1.65rem] border border-white bg-white/90 p-2 text-left shadow-[0_14px_40px_-24px_rgba(18,52,90,0.42)] ring-1 ring-[#12345A]/[0.05] transition-all duration-500 hover:-translate-y-2 hover:border-[#D8BC79] hover:shadow-[0_24px_55px_-25px_rgba(18,52,90,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
               >
-                <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-[1.2rem] border border-[#E6E0D2] bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-3 sm:h-56 sm:p-4">
+                <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-[1.2rem] border border-[#E6E0D2] bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-2.5 sm:h-52 sm:p-3">
                   <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-xl border border-white/80" />
                   <img
                     src={item.image}
