@@ -186,15 +186,24 @@ export default function AboutPage() {
           <img
             src={aboutHeroPhoto}
             alt=""
-            className="h-full w-full object-cover object-[62%_center] [filter:brightness(1.06)_contrast(1.05)_saturate(1.05)]"
+            className="h-full w-full object-cover object-[46%_38%] [filter:brightness(1.06)_contrast(1.05)_saturate(1.05)]"
             loading="eager"
             fetchPriority="high"
           />
         </div>
         {/* Keep the original photographs visible; use a restrained neutral overlay only for text contrast. */}
         <div className="pointer-events-none absolute inset-0 bg-[#F4F7F8]/[0.035]" aria-hidden="true" />
+   
+        <div
+          className="absolute inset-x-0 top-0 h-32 sm:h-44 lg:h-64"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, #071D34 0%, #071D34 60%, rgba(7,29,52,0.9) 72%, rgba(7,29,52,0.5) 85%, rgba(7,29,52,0) 100%)",
+          }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,24,43,0.72)_0%,rgba(9,37,65,0.56)_32%,rgba(9,37,65,0.30)_58%,rgba(9,37,65,0.12)_78%,rgba(9,37,65,0.04)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,29,52,0.42)_0%,rgba(7,29,52,0.08)_30%,transparent_58%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(7,29,52,0.96)_0%,rgba(7,29,52,0.8)_10%,rgba(7,29,52,0.46)_26%,rgba(7,29,52,0.14)_44%,transparent_58%)]" />
         <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#87CEEB]/12 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#87CEEB]/10 blur-3xl" aria-hidden="true" />
 
@@ -204,7 +213,7 @@ export default function AboutPage() {
             animate="visible"
             variants={fadeUp}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="grid w-full items-center gap-9 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 xl:gap-20"
+            className="grid w-full items-center gap-9 lg:grid-cols-[1.14fr_0.86fr] lg:gap-12 xl:gap-16"
           >
             <div className="max-w-3xl">
               <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#FFD88A]/60 bg-gradient-to-r from-[#092541]/90 via-[#12345A]/85 to-[#176447]/80 px-3 py-2 text-[10px] font-extrabold tracking-[0.02em] text-white shadow-[0_10px_35px_-12px_rgba(247,168,20,0.65)] backdrop-blur-md sm:gap-3 sm:px-5 sm:py-2.5 sm:text-sm sm:tracking-[0.04em]">
@@ -226,29 +235,29 @@ export default function AboutPage() {
               </h1>
             </div>
 
-            <div className="max-w-2xl rounded-3xl border border-white/25 bg-[#071D34]/55 p-5 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-7 lg:ml-auto lg:p-8">
-              <p className="text-base font-semibold leading-7 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] sm:text-lg sm:leading-8">
+            <div className="max-w-xl rounded-3xl border border-white/25 bg-[#071D34]/35 p-4 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] backdrop-blur-[6px] sm:p-5 lg:ml-auto lg:p-6">
+              <p className="text-[15px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-base sm:leading-7">
                 Empowering communities through education, health, awareness and sustainable development—with dignity, participation and care.
               </p>
-              <div className="my-5 h-px w-16 bg-[#FFC56D]/80" />
-              <p lang="hi" className="text-base font-medium leading-8 text-white/95 sm:text-lg">
+              <div className="my-4 h-px w-14 bg-[#FFC56D]/80" />
+              <p lang="hi" className="text-sm font-medium leading-7 text-white/95 sm:text-[15px]">
                 शिक्षा, स्वास्थ्य, जागरूकता और सतत विकास के माध्यम से समुदायों के साथ मिलकर सकारात्मक बदलाव की दिशा में प्रयास।
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
                   to="/Mission"
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#FFC247] to-[#F7A814] px-6 py-3 text-sm font-black text-[#092541] shadow-[0_16px_35px_-15px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-[#F7A814]/45 sm:px-7"
+                  className="inline-flex min-h-10 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FFC247] to-[#F7A814] px-5 py-2.5 text-[13px] font-black text-[#092541] shadow-[0_16px_35px_-15px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-[#F7A814]/45 sm:px-6"
                 >
                   Discover our purpose <FaArrowRight aria-hidden="true" />
                 </Link>
                 <Link
                   to="/GetInvolved"
-                  className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-white/55 bg-white/10 px-6 py-3 text-sm font-extrabold text-white shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#092541] focus:outline-none focus:ring-4 focus:ring-white/35 sm:px-7"
+                  className="inline-flex min-h-10 items-center justify-center gap-2.5 rounded-full border border-white/55 bg-white/10 px-5 py-2.5 text-[13px] font-extrabold text-white shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#092541] focus:outline-none focus:ring-4 focus:ring-white/35 sm:px-6"
                 >
                   Be part of the journey <FaHeart aria-hidden="true" />
                 </Link>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-xs font-bold tracking-wide text-white/90 sm:text-sm">
+              <div className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[11px] font-bold tracking-wide text-white/90 sm:text-xs">
                 <span className="inline-flex items-center gap-2"><FaShieldAlt className="text-[#FFC56D]" /> Registered society</span>
                 <span className="hidden h-1 w-1 rounded-full bg-white/45 sm:block" />
                 <span className="inline-flex items-center gap-2"><FaGlobeAsia className="text-[#FFC56D]" /> Pan-India area of work</span>
