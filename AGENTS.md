@@ -422,3 +422,11 @@ About page journey band (`#journey-phases`) uses `/images/journey-collage-2026-1
 - The About pledges gallery shows eight representative certificates out of the 16
   recorded in `src/data/pledges.js`; entries carry `featured: true` and the module
   exports `pledges` (featured) plus `pledgeCount` (total) so the copy stays accurate.
+- Share cards should show the same banner the page opens with: `/OurInitiatives`,
+  `/Campaign` and `/Contact` use `public/images/og-*-2026-12c.jpg` composed from
+  their hero banners (1200×630 JPEG on `#0B2740`, banner fitted so nothing is
+  cropped). When a hero banner changes, regenerate its card under a new dated
+  filename, because platforms cache previews per URL.
+- Pages whose preview artwork changed get a `/Share/<Name>` twin in
+  `scripts/generate-share-pages.mjs`: same card, noindex, meta-refresh to the real
+  page, for platforms still showing the cached preview.
