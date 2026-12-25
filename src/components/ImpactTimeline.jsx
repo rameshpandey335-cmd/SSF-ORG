@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion as Motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import {
@@ -34,7 +35,9 @@ const palettes = {
   cyan: "border-cyan-300 bg-cyan-50 text-cyan-700",
 };
 
-export default function ImpactTimeline({ showHeader = true, showCta = true }) {
+export default function ImpactTimeline({ showHeader = true, showCta = true, variant = "timeline" }) {
+  const isGrid = variant === "grid";
+  const [showAllMilestones, setShowAllMilestones] = useState(false);
   return (
     <section className={showHeader
       ? "relative isolate overflow-hidden border-y border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24"
@@ -56,6 +59,49 @@ export default function ImpactTimeline({ showHeader = true, showCta = true }) {
         </header>
         )}
 
+        {isGrid && (
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+            {milestones.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <Motion.article
+                  key={item.year}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35 }}
+                  className={`flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_28px_rgba(18,52,90,0.06)] transition hover:-translate-y-0.5 hover:shadow-lg ${index >= 6 && !showAllMilestones ? "max-xl:hidden" : ""}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`flex h-9 w-9 items-center justify-center rounded-xl border text-[13px] ${palettes[item.color]}`}>
+                      <Icon />
+                    </span>
+                    <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-black tracking-wider ${palettes[item.color]}`}>
+                      {item.year}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-[15px] font-bold leading-snug text-[#12345A]">{item.title}</h3>
+                  <p className="font-hindi mt-0.5 text-[13px] font-semibold text-[#176447]">{item.hi}</p>
+                  <p className="mt-1.5 text-[13px] leading-5 text-slate-600">{item.desc}</p>
+                </Motion.article>
+              );
+            })}
+          </div>
+        )}
+
+        {isGrid && !showAllMilestones && (
+          <div className="mt-4 text-center xl:hidden">
+            <button
+              type="button"
+              onClick={() => setShowAllMilestones(true)}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#12345A]/20 bg-white px-5 py-2.5 text-[13px] font-bold text-[#12345A] shadow-sm transition hover:border-[#176447] hover:text-[#176447]"
+            >
+              Show all 14 milestones <FaArrowRight className="text-[11px]" />
+            </button>
+          </div>
+        )}
+
+        {!isGrid && (
         <div className="relative mx-auto max-w-4xl">
           <div aria-hidden="true" className="absolute bottom-6 left-[23px] top-6 w-px bg-gradient-to-b from-amber-300 via-emerald-400 to-violet-400 md:left-1/2 md:-translate-x-1/2" />
           <div className="space-y-4 md:space-y-4">
@@ -88,8 +134,9 @@ export default function ImpactTimeline({ showHeader = true, showCta = true }) {
             })}
           </div>
         </div>
+        )}
 
-        <div className="mx-auto mt-9 max-w-3xl rounded-3xl border border-emerald-100 bg-white/90 p-5 text-center shadow-sm md:p-6">
+        <div className={`mx-auto max-w-3xl rounded-3xl border border-emerald-100 bg-white/90 p-5 text-center shadow-sm md:p-6 ${isGrid ? "mt-6" : "mt-9"}`}>
           <p className="text-sm leading-6 text-slate-600">This timeline reflects the Foundation's growth journey and focus areas as presented in its institutional record. It does not represent audited annual outcome figures.</p>
           <p className="font-hindi mt-2 text-sm leading-6 text-slate-600">यह समयरेखा संस्था के विकास-क्रम और कार्यक्षेत्रों का परिचय है; इसे प्रत्येक वर्ष के प्रमाणित परिणामों या लाभार्थियों के आँकड़ों के रूप में न समझें।</p>
           {showCta && (

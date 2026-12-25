@@ -887,7 +887,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-6 rounded-3xl border border-white/10 bg-[#0F2C4A] px-6 py-6 text-white shadow-[0_18px_45px_-25px_rgba(7,25,44,0.75)] sm:px-8 xl:flex-row xl:items-center xl:justify-between">
+          <div className="mt-8 flex flex-col gap-6 rounded-3xl border border-white/10 bg-[#0F2C4A] px-6 py-6 text-white shadow-[0_18px_45px_-25px_rgba(7,25,44,0.75)] sm:px-8 xl:flex-row xl:items-center xl:justify-between">
             <div className="grid gap-4 sm:grid-cols-3 sm:gap-8">
               {[
                 [String(annualReports.length).padStart(2, "0"), "Annual reports", "2013–14 onwards"],
@@ -941,7 +941,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/30" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.08]" />
         <div className="container mx-auto max-w-7xl">
-          <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
                 <FaNewspaper className="text-[#B88728]" />
@@ -986,7 +986,7 @@ export default function Home() {
                 aria-label={`View clipping: ${item.label}`}
                 className="group relative flex flex-col overflow-hidden rounded-[1.65rem] border border-white bg-white/90 p-2 text-left shadow-[0_14px_40px_-24px_rgba(18,52,90,0.42)] ring-1 ring-[#12345A]/[0.05] transition-all duration-500 hover:-translate-y-2 hover:border-[#D8BC79] hover:shadow-[0_24px_55px_-25px_rgba(18,52,90,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
               >
-                <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-[1.2rem] border border-[#E6E0D2] bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-4 sm:h-72">
+                <div className="relative flex h-56 items-center justify-center overflow-hidden rounded-[1.2rem] border border-[#E6E0D2] bg-gradient-to-br from-[#F6F2E9] via-[#F9FAFB] to-[#EAF0F6] p-4 sm:h-64">
                   <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-xl border border-white/80" />
                   <img
                     src={item.image}
@@ -1122,7 +1122,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {focusAreas.map((item) => (
               <Link
                 to={item.path}
@@ -1151,7 +1151,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col items-center gap-3">
+          <div className="mt-8 flex flex-col items-center gap-3">
             <Link
               to="/Objectives"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg"
@@ -1235,7 +1235,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-22 -z-10 h-72 w-72 rounded-full border border-[#12345A]/[0.07]" />
         <div aria-hidden="true" className="pointer-events-none absolute -left-24 bottom-10 -z-10 h-72 w-72 rounded-full bg-[#176447]/[0.035] blur-3xl" />
         <div className="container relative mx-auto max-w-7xl">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
             <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#D9C99F] bg-white/85 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#12345A] shadow-sm sm:px-4 sm:py-2 sm:text-[12px] sm:tracking-[0.16em]">
               <FaCompass className="text-[#B88728]" />
               <span>Purpose &amp; Direction</span>
@@ -1308,7 +1308,7 @@ export default function Home() {
           </div>
 
           {/* Core values — four distinct institutional principles */}
-          <div className="mt-16">
+          <div className="mt-10">
             <div className="mb-7 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <span className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#176447]">The Principles We Stand By</span>
@@ -1347,7 +1347,7 @@ export default function Home() {
         
         <div className="container relative mx-auto max-w-7xl">
           
-          <div className="mb-10 grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+          <div className="mb-8 grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
             <div>
               <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full bg-amber-400/20 px-3.5 py-1 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] text-amber-300 sm:text-[13px] sm:tracking-widest">
                 <span>Work Together</span>
@@ -1569,7 +1569,7 @@ export default function Home() {
       <section className="bg-gradient-to-br from-[#07192C] via-[#0B2542] to-[#0E355D] px-5 py-14 text-white md:px-8 md:py-20">
         <div className="container mx-auto max-w-7xl">
           
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
             <span className="rounded-full bg-amber-400/20 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-300">
               <span>Get Involved</span>
                 <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">जुड़िए</span>
@@ -1645,9 +1645,9 @@ export default function Home() {
             </ul>
           </div>
 
-          <ImpactTimeline showHeader={false} showCta={false} />
+          <ImpactTimeline showHeader={false} showCta={false} variant="grid" />
 
-          <div className="mt-12 text-center">
+          <div className="mt-8 text-center">
             <Link 
               to="/Journey" 
               className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-[15px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-slate-50 hover:shadow-md"
