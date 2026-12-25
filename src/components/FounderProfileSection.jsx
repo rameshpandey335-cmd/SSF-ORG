@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { FaArrowRight, FaCalendarAlt, FaMapMarkerAlt, FaShieldAlt } from "react-icons/fa";
+import { FaArrowRight, FaCalendarAlt, FaMapMarkerAlt, FaShieldAlt, FaYoutube } from "react-icons/fa";
 import OptimizedImage from "./OptimizedImage";
 
 const philosophy = [
@@ -81,6 +81,16 @@ const personSchema = {
     "Founder and President of Swastik Srijan Foundation Samiti, established in December 2013 in Rewa, Madhya Pradesh.",
 };
 
+const profileNav = [
+  { id: "journey", label: "Journey" },
+  { id: "outlook", label: "Outlook" },
+  { id: "mission", label: "Mission" },
+  { id: "leadership-philosophy", label: "Philosophy" },
+  { id: "institutional-leadership", label: "Leadership" },
+  { id: "vision", label: "Vision" },
+  { id: "personal-belief", label: "Belief" },
+];
+
 const facts = [
   { icon: FaShieldAlt, label: "Role", value: "Founder & President" },
   { icon: FaMapMarkerAlt, label: "Born", value: "Dadar, Rewa, Madhya Pradesh" },
@@ -147,7 +157,19 @@ export default function FounderProfileSection() {
           </div>
         </div>
 
-        <article className="mt-10 max-w-3xl">
+        <nav aria-label="Founder profile sections" className="mt-6 flex flex-wrap gap-2">
+          {profileNav.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="rounded-full border border-[#E1E6EA] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#53616C] transition hover:border-[#176447] hover:text-[#176447] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176447]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <article className="mt-8 max-w-3xl">
           {chapters.map((chapter, index) => (
             <div
               key={chapter.id}
@@ -220,17 +242,28 @@ export default function FounderProfileSection() {
             </blockquote>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E7EBEF] bg-white px-5 py-4">
+          <div className="mt-8 rounded-2xl border border-[#E7EBEF] bg-white px-5 py-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#176447]">
               Service · Dignity · Integrity · Collective Progress
             </p>
-            <Link
-              to="/"
-              hash="leadership"
-              className="inline-flex items-center gap-2 text-[13px] font-bold text-[#12345A] transition hover:text-[#176447]"
-            >
-              Leadership overview on the homepage <FaArrowRight className="text-[11px]" aria-hidden="true" />
-            </Link>
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link
+                to="/"
+                hash="voice-of-thought"
+                className="inline-flex items-center gap-2 text-[13px] font-bold text-[#12345A] transition hover:text-[#176447]"
+              >
+                <FaYoutube className="text-[15px] text-[#E6530E]" aria-hidden="true" /> Watch his reflections
+                <FaArrowRight className="text-[11px]" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/"
+                hash="leadership"
+                className="inline-flex items-center gap-2 text-[13px] font-bold text-[#53616C] transition hover:text-[#176447]"
+              >
+                Leadership overview on the homepage
+                <FaArrowRight className="text-[11px]" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </article>
       </div>

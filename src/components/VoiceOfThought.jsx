@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FaExternalLinkAlt, FaPlay, FaTimes, FaYoutube } from "react-icons/fa";
+import { FaExternalLinkAlt, FaPlay, FaRegCalendarAlt, FaTimes, FaYoutube } from "react-icons/fa";
 
 const FOUNDER_VIDEOS = [
   {
@@ -8,6 +8,7 @@ const FOUNDER_VIDEOS = [
     title: "सच्ची कहानी | मेरी ज़ुबानी",
     subtitle: "एक ऐसी कहानी, जो आपको खुद से जोड़ देगी।",
     subtitleLang: "hi",
+    published: "2026-02-09",
     url: "https://youtu.be/xy3yHxioYO8",
     thumbnail: "https://i.ytimg.com/vi/xy3yHxioYO8/hqdefault.jpg",
   },
@@ -16,6 +17,7 @@ const FOUNDER_VIDEOS = [
     title: "एक समर्थ भारत की ओर",
     subtitle: "जाति नहीं, विवेक से।",
     subtitleLang: "hi",
+    published: "2026-02-01",
     url: "https://youtu.be/QNGiXqitqhY",
     thumbnail: "https://i.ytimg.com/vi/QNGiXqitqhY/maxresdefault.jpg",
   },
@@ -24,10 +26,39 @@ const FOUNDER_VIDEOS = [
     title: "न्याय मतलब संतुलन!",
     subtitle: "Justice Needs Balance",
     subtitleLang: "en",
+    published: "2026-02-01",
     url: "https://youtu.be/ZwKNNoo9AmY",
     thumbnail: "https://i.ytimg.com/vi/ZwKNNoo9AmY/maxresdefault.jpg",
   },
 ];
+
+const DATE_FORMAT = new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric", timeZone: "UTC" });
+
+const formatPublished = (isoDate) => DATE_FORMAT.format(new Date(`${isoDate}T00:00:00Z`));
+
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "A Voice of Thought — reflections by Mr. Ramesh Pandey",
+  itemListElement: FOUNDER_VIDEOS.map((video, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "VideoObject",
+      name: video.title,
+      description: video.subtitle,
+      thumbnailUrl: video.thumbnail,
+      uploadDate: video.published,
+      contentUrl: video.url,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+      publisher: {
+        "@type": "Organization",
+        name: "Swastik Srijan Foundation Samiti (SSF)",
+        url: "https://swastiksrijan.org/",
+      },
+    },
+  })),
+};
 
 function VideoModal({ video, onClose }) {
   const closeRef = useRef(null);
@@ -95,7 +126,7 @@ function VideoModal({ video, onClose }) {
 
         <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
           <iframe
-            src={`https://www.youtube.com/embed/${video.id}?rel=0&modestbranding=1`}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1`}
             title={`${video.title} — Mr. Ramesh Pandey`}
             className="h-full w-full"
             allow="encrypted-media; picture-in-picture; web-share; fullscreen"
@@ -131,6 +162,8 @@ export default function VoiceOfThought() {
       className="relative isolate overflow-hidden border-t border-[#D8E2EA] bg-[#EAF0F6] px-5 py-14 sm:px-8 md:py-20"
       aria-labelledby="voice-of-thought-heading"
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }} />
+
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -left-24 top-10 h-64 w-64 rounded-full border border-[#12345A]/[0.06]" />
         <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full border border-[#176447]/[0.08]" />
@@ -197,6 +230,10 @@ export default function VoiceOfThought() {
                 </h3>
                 <p lang={video.subtitleLang} className="font-hindi mt-1.5 text-[13px] font-semibold leading-relaxed text-[#176447]">
                   {video.subtitle}
+                </p>
+                <p className="mt-2.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#8A96A0]">
+                  <FaRegCalendarAlt className="text-[10px] text-[#176447]" aria-hidden="true" />
+                  Published {formatPublished(video.published)}
                 </p>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                   <button

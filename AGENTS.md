@@ -344,3 +344,10 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   `personal-belief`. Sticky columns do not work inside the app shell (`main`
   has `overflow-hidden`), so the profile uses a header card plus a single
   reading column.
+- Video cards show the real YouTube publish month (`published` field, taken from
+  the watch page). The section ships an `ItemList` of `VideoObject` JSON-LD, so
+  dates/thumbnails must stay accurate. Embeds use `youtube-nocookie.com`; the
+  iframe only mounts after a click.
+- `Header.jsx` About dropdown links to `/About#founder-profile`; the profile has
+  chip navigation (`nav[aria-label="Founder profile sections"]`) and a footer
+  bar linking to `/#voice-of-thought` and `/#leadership`.
