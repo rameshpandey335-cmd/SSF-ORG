@@ -14,7 +14,6 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
-import FounderProfileSection from "../components/FounderProfileSection";
 import aboutHeroPhoto from "../assets/community-collage-2026-12.jpg";
 
 const organizationFacts = [
@@ -336,7 +335,7 @@ export default function AboutPage() {
       </section>
 
       {/* Founder message */}
-      <section className="relative overflow-hidden border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
+      <section id="founder-message" className="relative scroll-mt-28 overflow-hidden border-y border-[#E7EBEF] bg-[linear-gradient(135deg,#FBFAF6_0%,#F3F6F3_55%,#F8F4EC_100%)] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[50px] border-[#176447]/[0.04]" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl">
@@ -349,15 +348,15 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#12345A] via-[#0D2B49] to-[#176447]" aria-hidden="true" />
               <div className="relative w-full max-w-[230px] overflow-hidden rounded-[1.5rem] border border-white/20 bg-white/10 p-2 shadow-2xl">
                 <OptimizedImage
-                  src="/Teams_Images/ramesh_pandey.jpg?v=4"
-                  alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation"
+                  src="/Teams_Images/ramesh_pandey_square.jpg?v=1"
+                  alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation Samiti (SSF)"
                   className="block aspect-square w-full rounded-[1rem] object-cover"
                 />
               </div>
               <h3 className="relative mt-6 text-2xl font-extrabold">Mr. Ramesh Pandey</h3>
               <p className="relative mt-2 text-sm font-bold text-[#FFC56D]">Founder & President</p>
               <div className="relative mt-5 h-px w-16 bg-white/30" />
-              <p className="relative mt-4 text-xs font-semibold uppercase tracking-[0.17em] text-white/65">Swastik Srijan Foundation Samiti</p>
+              <p className="relative mt-4 text-xs font-semibold uppercase tracking-[0.17em] text-white/65">Swastik Srijan Foundation Samiti (SSF)</p>
             </div>
             <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
               <FaQuoteLeft className="text-3xl text-[#F7A814]" aria-hidden="true" />
@@ -365,7 +364,7 @@ export default function AboutPage() {
                 <p>
                   “Social development becomes meaningful when people come together
                   with a spirit of cooperation, learning and responsibility.
-                  Swastik Srijan Foundation was established with the belief that
+                  Swastik Srijan Foundation Samiti (SSF) was established with the belief that
                   every person deserves dignity, opportunity and a chance to contribute.”
                 </p>
                 <p>
@@ -389,8 +388,54 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Founder profile — detailed biography */}
-      <FounderProfileSection />
+      {/* Founder profile teaser — full biography lives on /Founder */}
+      <section id="founder-profile" className="scroll-mt-28 bg-[#FBFAF6] px-5 py-16 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-8 overflow-hidden rounded-[1.75rem] border border-[#E7EBEF] bg-white p-5 shadow-[0_24px_70px_-50px_rgba(9,37,65,0.5)] sm:p-8 lg:grid-cols-[240px_1fr] lg:gap-10">
+            <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-2xl border border-[#E7EBEF] bg-[#E9ECE8] lg:mx-0">
+              <OptimizedImage
+                src="/Teams_Images/ramesh_pandey_square.jpg?v=1"
+                alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation Samiti (SSF)"
+                className="aspect-square w-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#D94C13]">Founder Profile · संस्थापक परिचय</p>
+              <h2 className="mt-3 font-serif text-2xl font-bold leading-snug text-[#12345A] sm:text-3xl">
+                A journey rooted in values and social responsibility
+              </h2>
+              <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#53616C] sm:text-base">
+                Mr. Ramesh Pandey, Founder &amp; President of Swastik Srijan Foundation Samiti (SSF), comes from
+                an agricultural family in Dadar village, Rewa district. His biography, leadership philosophy and
+                personal belief are documented in full on a dedicated page.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["Born · Dadar, Rewa", "Founded SSF · December 2013", "Service · Dignity · Integrity"].map((chip) => (
+                  <span key={chip} className="rounded-full border border-[#E1E6EA] bg-[#FBFAF6] px-3 py-1 text-[11.5px] font-semibold text-[#53616C]">
+                    {chip}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/Founder"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#12345A] px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#176447]"
+                >
+                  Read the full founder profile
+                  <FaArrowRight className="text-[11px]" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/"
+                  hash="voice-of-thought"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#12345A]/20 bg-white px-5 py-2.5 text-[13.5px] font-bold text-[#12345A] transition hover:-translate-y-0.5 hover:border-[#176447] hover:text-[#176447]"
+                >
+                  Watch his reflections
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Journey */}
       <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
@@ -583,7 +628,7 @@ export default function AboutPage() {
                 <a href="/images/integrity-pledge-mp-2021.jpg" target="_blank" rel="noreferrer" aria-label="Open the Madhya Pradesh Integrity Pledge certificate">
                   <OptimizedImage
                     src="/images/integrity-pledge-mp-2021.jpg"
-                    alt="Integrity Pledge certificate of the Government of Madhya Pradesh, 2 March 2021, signed by Ramesh Pandey, President, Swastik Srijan Foundation"
+                    alt="Integrity Pledge certificate of the Government of Madhya Pradesh, 2 March 2021, signed by Ramesh Pandey, Founder & President, Swastik Srijan Foundation Samiti (SSF)"
                     className="block h-auto w-full rounded-2xl"
                   />
                 </a>

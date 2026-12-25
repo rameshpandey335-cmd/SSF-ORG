@@ -101,13 +101,13 @@ export default function JourneyPage() {
                   {/* Coordinator Signature with SMALL Image */}
                   <div className="flex items-center gap-4 pt-4 border-t border-zinc-50">
                     <img
-                      src="/Teams_Images/ramesh_pandey.jpg?v=4"
-                      alt="Ramesh Pandey"
+                      src="/Teams_Images/ramesh_pandey_square.jpg?v=1"
+                      alt="Mr. Ramesh Pandey, Founder & President of Swastik Srijan Foundation Samiti (SSF)"
                       className="w-16 h-16 rounded-full border-2 border-[#176447]/20 object-cover shadow-sm"
                     />
                     <div>
                       <p className="font-bold text-[#12345A]">Ramesh Pandey</p>
-                      <p className="text-xs text-[#176447] font-bold uppercase tracking-wider">Foundation Coordinator</p>
+                      <p className="text-xs text-[#176447] font-bold uppercase tracking-wider">Founder &amp; President</p>
                     </div>
                   </div>
                 </div>

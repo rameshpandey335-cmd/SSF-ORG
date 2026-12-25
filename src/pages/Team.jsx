@@ -31,12 +31,12 @@ const POST_ICON = {
 };
 
 const PRESIDENT_INTRO =
-  "Founder of Swastik Srijan Foundation and its first President, guiding the Foundation’s mission, governance and community work since inception.";
+  "Founder & President of Swastik Srijan Foundation Samiti (SSF), guiding the Foundation’s mission, governance and community work since December 2013.";
 
 // Mirrors backend_node/data/managingCommittee.js — the single source of truth
 // for the current committee.
 const committee = [
-  { name: "Mr. Ramesh Pandey", designation: "President", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/ramesh_pandey_avatar.jpg?v=1" },
+  { name: "Mr. Ramesh Pandey", designation: "Founder & President", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/ramesh_pandey_square.jpg?v=1" },
   { name: "Ms. Preeti Shukla", designation: "Vice President", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/image_19.jpg" },
   { name: "Mr. Amit Kumar Pandey", designation: "Secretary", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/image_15.jpg" },
   { name: "Ms. Divya Sharma", designation: "Treasurer", location: "Rewa, Madhya Pradesh", img: "/Teams_Images/divya_sharma.jpg" },

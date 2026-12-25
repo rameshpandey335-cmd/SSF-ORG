@@ -337,13 +337,23 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   inside a portal modal (Esc/backdrop close, body scroll lock, focus trap) and
   every card keeps a plain `youtu.be` fallback link. These are personal
   reflections, not Foundation programmes — keep the disclaimer note.
-- `src/components/FounderProfileSection.jsx` (`id="founder-profile"`,
-  `scroll-mt-28`, Person JSON-LD) holds the long biography on /About after the
-  founder message. Section ids: `journey`, `outlook`, `mission`,
-  `leadership-philosophy`, `institutional-leadership`, `vision`,
-  `personal-belief`. Sticky columns do not work inside the app shell (`main`
-  has `overflow-hidden`), so the profile uses a header card plus a single
-  reading column.
+- The founder biography is its own page: `src/pages/FounderPage.jsx` at
+  `/Founder` (hero with `ssf-hero-offset`, quick-fact strip, chip nav
+  `nav[aria-label="Founder profile sections"]`, chapters `journey`, `outlook`,
+  `mission`, `philosophy`, `institutional-leadership`, `vision`,
+  `personal-belief`, Person + BreadcrumbList JSON-LD). /About keeps only the
+  message section (`#founder-message`) plus a compact teaser (`#founder-profile`)
+  that links to /Founder. Sticky columns do not work inside the app shell
+  (`main` has `overflow-hidden`), so long pages use chip nav, not a sticky rail.
+- One photograph of the founder is used everywhere: `ramesh_pandey_home.jpg`
+  (portrait, 4:5-ish) and its square derivative
+  `ramesh_pandey_square.jpg` (same photo, 1:1 crop) for cards, avatars and grids.
+  Do not reintroduce `ramesh_pandey.jpg` / `ramesh_pandey_avatar.jpg`.
+- Naming is uniform in founder content: role `Founder & President`, organisation
+  `Swastik Srijan Foundation Samiti (SSF)`, and the labels `Leadership` /
+  `A message from our Founder` + `संस्थापक का संदेश` wherever founder content
+  appears. Team data (`teamData.js`, `TeamProfileSection.jsx`, `pages/Team.jsx`)
+  and `JourneyPage.jsx` must keep the same role and photo.
 - Video cards show the real YouTube publish month (`published` field, taken from
   the watch page). The section ships an `ItemList` of `VideoObject` JSON-LD, so
   dates/thumbnails must stay accurate. Embeds use `youtube-nocookie.com`; the

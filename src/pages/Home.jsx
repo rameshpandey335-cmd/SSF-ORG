@@ -1497,7 +1497,8 @@ export default function Home() {
           {/* A. Leadership & institutional purpose */}
           <div className="mb-8 flex flex-wrap items-center gap-3 md:mb-12">
             <span className="h-px w-10 bg-[#176447]" />
-            <h2 className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#176447]">Leadership &amp; Institutional Purpose</h2>
+            <h2 className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#176447]">Leadership</h2>
+            <span className="font-hindi text-[13px] font-semibold text-[#52616A]">नेतृत्व</span>
             <span className="rounded-full border border-[#D9DFD9] bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#52616A]">ESTABLISHED: DECEMBER 2013</span>
           </div>
 
@@ -1517,7 +1518,7 @@ export default function Home() {
                   <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">Institutional Leadership</p>
-                      <p className="mt-1 text-[15px] font-semibold text-white sm:text-base">Swastik Srijan Foundation</p>
+                      <p className="mt-1 text-[13.5px] font-semibold leading-tight text-white sm:text-sm">Swastik Srijan Foundation Samiti (SSF)</p>
                     </div>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/35 bg-white/15 text-[#F7D88A] backdrop-blur-md">
                       <FaSeedling className="text-lg" />
@@ -1548,13 +1549,12 @@ export default function Home() {
                   A graduate by education, his journey through rural life and different social environments has contributed to an independent outlook grounded in humanity, dignity, respect and practical social responsibility.
                 </p>
                 <p>
-                  He founded Swastik Srijan Foundation in December 2013 with the belief that meaningful social progress begins when people come together and contribute sincerely wherever there is a genuine need.
+                  He founded Swastik Srijan Foundation Samiti (SSF) in December 2013 with the belief that meaningful social progress begins when people come together and contribute sincerely wherever there is a genuine need.
                 </p>
               </div>
 
               <Link
-                to="/About"
-                hash="founder-profile"
+                to="/Founder"
                 className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#12345A]/25 bg-white px-6 py-3 text-[14px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:text-[#176447] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
               >
                 Read Full Founder Profile
@@ -1568,13 +1568,14 @@ export default function Home() {
             <div className="mx-auto max-w-4xl">
               <div className="flex items-center gap-2.5 text-[#176447]">
                 <FaQuoteLeft className="text-base opacity-80" />
-                <h3 className="text-[12px] font-bold uppercase tracking-[0.22em]">A Message from Our Founder</h3>
+                <h3 className="text-[12px] font-bold uppercase tracking-[0.22em]">A message from our Founder</h3>
               </div>
+              <p className="font-hindi mt-1.5 text-[14px] font-semibold text-[#8A96A0]">संस्थापक का संदेश</p>
 
               <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#EDE9DE] pb-5">
                 <div>
                   <p className="font-serif text-2xl font-bold leading-tight text-[#12345A] sm:text-[1.65rem]">Mr. Ramesh Pandey</p>
-                  <p className="mt-1 text-[14px] font-semibold text-[#52616A]">Founder &amp; President, Swastik Srijan Foundation</p>
+                  <p className="mt-1 text-[14px] font-semibold text-[#52616A]">Founder &amp; President, Swastik Srijan Foundation Samiti (SSF)</p>
                 </div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A8355]">Service · Dignity · Accountability</p>
               </div>
@@ -1584,7 +1585,7 @@ export default function Home() {
               </blockquote>
 
               <p className="mt-6 max-w-2xl text-[15px] leading-8 text-[#52616A] sm:text-base">
-                Swastik Srijan Foundation was conceived in December 2013 on the conviction that positive societal progress thrives when people unite, learn together, and take accountable action at the grassroots. We welcome institutional partners, CSR teams, and compassionate citizens to review our work and walk together.
+                Swastik Srijan Foundation Samiti (SSF) was conceived in December 2013 on the conviction that positive societal progress thrives when people unite, learn together, and take accountable action at the grassroots. We welcome institutional partners, CSR teams, and compassionate citizens to review our work and walk together.
               </p>
 
               <Link

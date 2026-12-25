@@ -40,6 +40,7 @@ const pages = {
   // Fresh URL for sharing the home page: "/" keeps whatever card a platform
   // scraped first, this one renders the same tags and stays canonical to "/".
   '/home': ['Swastik Srijan Foundation | A Pan-India Social Development Organization | Since 2013', 'Empowering Lives Across India — Swastik Srijan Foundation, a pan-India social development organization working since 2013 across education, health and skills.', homeImage, null, { canonical: '/' }],
+  '/Founder': ['Mr. Ramesh Pandey — Founder & President | SSF', 'Full founder profile of Mr. Ramesh Pandey, Founder & President of Swastik Srijan Foundation Samiti (SSF): biography, leadership philosophy, vision and personal belief.', '/Teams_Images/ramesh_pandey_square.jpg?v=1'],
   '/About': ['About Swastik Srijan Foundation | Our Mission & Vision', 'Learn about Swastik Srijan Foundation Samiti and its work in education, health and community empowerment across India since 2013.', '/images/uploads/footer-gallery-1.jpg?v=20260913'],
   '/Mission': ['Mission & Vision | Swastik Srijan Foundation', 'Discover our mission to empower communities through education, health, livelihood development and sustainable social change.', '/images/uploads/mission_vision.jpeg'],
   '/Vision': ['Our Vision | Swastik Srijan Foundation', 'Our vision for a nation built on service, truth, dedication and sustainable community development.', '/images/uploads/vision-mission-goals.jpg'],

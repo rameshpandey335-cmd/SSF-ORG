@@ -58,6 +58,7 @@ import { Route as HumanityChar38TruthRouteImport } from './routes/Humanity&Truth
 import { Route as HelpCentreRouteImport } from './routes/HelpCentre'
 import { Route as GetInvolvedRouteImport } from './routes/GetInvolved'
 import { Route as FundingPartnershipsRouteImport } from './routes/FundingPartnerships'
+import { Route as FounderRouteImport } from './routes/Founder'
 import { Route as DonorRouteImport } from './routes/Donor'
 import { Route as DonationRefundPolicyRouteImport } from './routes/DonationRefundPolicy'
 import { Route as DonateAndSupportRouteImport } from './routes/DonateAndSupport'
@@ -397,6 +398,11 @@ const GetInvolvedRoute = GetInvolvedRouteImport.update({
 const FundingPartnershipsRoute = FundingPartnershipsRouteImport.update({
   id: '/FundingPartnerships',
   path: '/FundingPartnerships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FounderRoute = FounderRouteImport.update({
+  id: '/Founder',
+  path: '/Founder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonorRoute = DonorRouteImport.update({
@@ -897,6 +903,7 @@ export interface FileRoutesByFullPath {
   '/DonateAndSupport': typeof DonateAndSupportRoute
   '/DonationRefundPolicy': typeof DonationRefundPolicyRoute
   '/Donor': typeof DonorRoute
+  '/Founder': typeof FounderRoute
   '/FundingPartnerships': typeof FundingPartnershipsRoute
   '/GetInvolved': typeof GetInvolvedRoute
   '/HelpCentre': typeof HelpCentreRoute
@@ -1042,6 +1049,7 @@ export interface FileRoutesByTo {
   '/DonateAndSupport': typeof DonateAndSupportRoute
   '/DonationRefundPolicy': typeof DonationRefundPolicyRoute
   '/Donor': typeof DonorRoute
+  '/Founder': typeof FounderRoute
   '/FundingPartnerships': typeof FundingPartnershipsRoute
   '/GetInvolved': typeof GetInvolvedRoute
   '/HelpCentre': typeof HelpCentreRoute
@@ -1187,6 +1195,7 @@ export interface FileRoutesById {
   '/DonateAndSupport': typeof DonateAndSupportRoute
   '/DonationRefundPolicy': typeof DonationRefundPolicyRoute
   '/Donor': typeof DonorRoute
+  '/Founder': typeof FounderRoute
   '/FundingPartnerships': typeof FundingPartnershipsRoute
   '/GetInvolved': typeof GetInvolvedRoute
   '/HelpCentre': typeof HelpCentreRoute
@@ -1334,6 +1343,7 @@ export interface FileRouteTypes {
     | '/DonateAndSupport'
     | '/DonationRefundPolicy'
     | '/Donor'
+    | '/Founder'
     | '/FundingPartnerships'
     | '/GetInvolved'
     | '/HelpCentre'
@@ -1479,6 +1489,7 @@ export interface FileRouteTypes {
     | '/DonateAndSupport'
     | '/DonationRefundPolicy'
     | '/Donor'
+    | '/Founder'
     | '/FundingPartnerships'
     | '/GetInvolved'
     | '/HelpCentre'
@@ -1623,6 +1634,7 @@ export interface FileRouteTypes {
     | '/DonateAndSupport'
     | '/DonationRefundPolicy'
     | '/Donor'
+    | '/Founder'
     | '/FundingPartnerships'
     | '/GetInvolved'
     | '/HelpCentre'
@@ -1769,6 +1781,7 @@ export interface RootRouteChildren {
   DonateAndSupportRoute: typeof DonateAndSupportRoute
   DonationRefundPolicyRoute: typeof DonationRefundPolicyRoute
   DonorRoute: typeof DonorRoute
+  FounderRoute: typeof FounderRoute
   FundingPartnershipsRoute: typeof FundingPartnershipsRoute
   GetInvolvedRoute: typeof GetInvolvedRoute
   HelpCentreRoute: typeof HelpCentreRoute
@@ -2232,6 +2245,13 @@ declare module '@tanstack/react-router' {
       path: '/FundingPartnerships'
       fullPath: '/FundingPartnerships'
       preLoaderRoute: typeof FundingPartnershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Founder': {
+      id: '/Founder'
+      path: '/Founder'
+      fullPath: '/Founder'
+      preLoaderRoute: typeof FounderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Donor': {
@@ -2945,6 +2965,7 @@ const rootRouteChildren: RootRouteChildren = {
   DonateAndSupportRoute: DonateAndSupportRoute,
   DonationRefundPolicyRoute: DonationRefundPolicyRoute,
   DonorRoute: DonorRoute,
+  FounderRoute: FounderRoute,
   FundingPartnershipsRoute: FundingPartnershipsRoute,
   GetInvolvedRoute: GetInvolvedRoute,
   HelpCentreRoute: HelpCentreRoute,
