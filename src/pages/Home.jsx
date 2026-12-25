@@ -10,6 +10,7 @@ import {
   FaTimes, FaSearchPlus, FaExternalLinkAlt
 } from "react-icons/fa";
 import ImpactTimeline from "../components/ImpactTimeline";
+import VoiceOfThought from "../components/VoiceOfThought";
 import EliteDonationCard from "../components/EliteDonationCard";
 import AuthModal from "../components/AuthModal";
 import OptimizedImage from "../components/OptimizedImage";
@@ -1484,8 +1485,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= FOUNDER'S MESSAGE — SIGNATURE LEADERSHIP ================= */}
-      <section className="relative isolate overflow-hidden border-y border-[#E2E7E8] bg-[#F8F7F2] px-5 py-14 sm:px-8 md:py-20">
+      {/* ================= LEADERSHIP & FOUNDER ================= */}
+      <section id="leadership" className="relative isolate scroll-mt-24 overflow-hidden border-y border-[#E2E7E8] bg-[#F8F7F2] px-5 py-14 sm:px-8 md:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -right-32 -top-28 h-[28rem] w-[28rem] rounded-full border border-[#12345A]/[0.07] md:h-[42rem] md:w-[42rem]" />
           <div className="absolute -right-16 -top-12 h-[21rem] w-[21rem] rounded-full border border-[#176447]/[0.07] md:h-[32rem] md:w-[32rem]" />
@@ -1493,13 +1494,15 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-wrap items-center gap-3 md:mb-14">
+          {/* A. Leadership & institutional purpose */}
+          <div className="mb-8 flex flex-wrap items-center gap-3 md:mb-12">
             <span className="h-px w-10 bg-[#176447]" />
-            <span className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#176447]">Leadership & Institutional Purpose</span>
-            <span className="rounded-full border border-[#D9DFD9] bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#52616A]">EST. DECEMBER 2013</span>
+            <h2 className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#176447]">Leadership &amp; Institutional Purpose</h2>
+            <span className="rounded-full border border-[#D9DFD9] bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#52616A]">ESTABLISHED: DECEMBER 2013</span>
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+          {/* B. Founder introduction */}
+          <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="relative mx-auto w-full max-w-[390px] lg:mx-0">
               <div aria-hidden="true" className="absolute -left-3 -top-3 h-24 w-24 rounded-tl-[2rem] border-l-2 border-t-2 border-[#D5B66A] sm:-left-5 sm:-top-5 sm:h-32 sm:w-32" />
               <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-24 w-24 rounded-br-[2rem] border-b-2 border-r-2 border-[#176447]/70 sm:-bottom-5 sm:-right-5 sm:h-32 sm:w-32" />
@@ -1507,7 +1510,7 @@ export default function Home() {
                 <div className="relative aspect-[4/4.7] overflow-hidden rounded-[1.15rem] bg-[#E9ECE8] sm:rounded-[1.45rem]">
                   <OptimizedImage
                     src="/Teams_Images/ramesh_pandey_home.jpg?v=1"
-                    alt="Ramesh Pandey, Founder and President of Swastik Srijan Foundation"
+                    alt="Mr. Ramesh Pandey, Founder and President of Swastik Srijan Foundation Samiti, photographed at the SSF office"
                     className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.025]"
                   />
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07192C]/75 via-[#07192C]/20 to-transparent" />
@@ -1522,48 +1525,82 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="relative mx-auto mt-5 flex w-fit items-center gap-3 rounded-full border border-[#E0E4DF] bg-white/90 px-5 py-2.5 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[#176447]" />
-                <span className="text-[12px] font-bold uppercase tracking-[0.15em] text-[#12345A]">Founder & President</span>
-              </div>
             </div>
 
-            <div className="relative pt-2 lg:py-5">
-              <div className="flex items-center gap-2 text-[#176447]">
-                <FaQuoteLeft className="text-lg opacity-80" />
-                <span className="text-[12px] font-bold uppercase tracking-[0.22em]">A Message from Our Founder</span>
+            <div className="pt-1 lg:py-2">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#D5B66A]" />
+                <span className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#176447]">Founder &amp; President</span>
+              </div>
+              <h3 className="mt-4 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#12345A] sm:text-5xl">
+                Mr. Ramesh <span className="text-[#176447]">Pandey</span>
+              </h3>
+              <div className="mt-3">
+                <p className="text-[15px] font-bold text-[#12345A]">Founder &amp; President</p>
+                <p className="text-[14px] font-semibold text-[#52616A]">Swastik Srijan Foundation Samiti (SSF)</p>
               </div>
 
-              <h2 className="mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#12345A] sm:text-5xl md:text-6xl">
-                Mr. Ramesh <span className="text-[#176447]">Pandey</span>
-              </h2>
-              <p className="mt-4 flex flex-wrap items-center gap-3 text-[15px] font-semibold text-[#52616A] sm:text-base">
-                <span className="h-px w-8 bg-[#D5B66A]" />
-                Founder & President, Swastik Srijan Foundation
-              </p>
+              <div className="mt-6 space-y-4 text-[15px] leading-7 text-[#52616A] sm:text-base sm:leading-8">
+                <p>
+                  Born and brought up in Dadar village, Rewa district, Madhya Pradesh, Mr. Ramesh Pandey’s outlook towards society has been shaped by family values, agricultural roots, personal experiences and a longstanding commitment to helping others.
+                </p>
+                <p>
+                  A graduate by education, his journey through rural life and different social environments has contributed to an independent outlook grounded in humanity, dignity, respect and practical social responsibility.
+                </p>
+                <p>
+                  He founded Swastik Srijan Foundation in December 2013 with the belief that meaningful social progress begins when people come together and contribute sincerely wherever there is a genuine need.
+                </p>
+              </div>
 
-              <blockquote className="relative mt-8 max-w-3xl border-l-[3px] border-[#D5B66A] pl-5 font-serif text-xl font-medium leading-relaxed text-[#12345A] sm:pl-7 sm:text-2xl md:text-[1.75rem] md:leading-[1.55]">
+              <Link
+                to="/About"
+                hash="founder-profile"
+                className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#12345A]/25 bg-white px-6 py-3 text-[14px] font-bold text-[#12345A] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:text-[#176447] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
+              >
+                Read Full Founder Profile
+                <FaArrowRight className="text-[12px] transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+
+          {/* C. A message from our founder */}
+          <div className="mt-10 rounded-[1.75rem] border border-[#E4E0D2] bg-white px-5 py-8 shadow-[0_28px_70px_-48px_rgba(18,52,90,0.55)] sm:px-10 sm:py-10 md:mt-14">
+            <div className="mx-auto max-w-4xl">
+              <div className="flex items-center gap-2.5 text-[#176447]">
+                <FaQuoteLeft className="text-base opacity-80" />
+                <h3 className="text-[12px] font-bold uppercase tracking-[0.22em]">A Message from Our Founder</h3>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#EDE9DE] pb-5">
+                <div>
+                  <p className="font-serif text-2xl font-bold leading-tight text-[#12345A] sm:text-[1.65rem]">Mr. Ramesh Pandey</p>
+                  <p className="mt-1 text-[14px] font-semibold text-[#52616A]">Founder &amp; President, Swastik Srijan Foundation</p>
+                </div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A8355]">Service · Dignity · Accountability</p>
+              </div>
+
+              <blockquote className="mt-6 border-l-[3px] border-[#D5B66A] pl-5 font-serif text-xl font-medium leading-relaxed text-[#12345A] sm:pl-6 sm:text-2xl sm:leading-[1.5]">
                 “Service becomes truly transformative when it reaches the community with dignity, ethical cooperation, and lasting hope.”
               </blockquote>
 
-              <p className="mt-7 max-w-2xl text-[15px] leading-8 text-[#52616A] sm:text-base sm:leading-8">
+              <p className="mt-6 max-w-2xl text-[15px] leading-8 text-[#52616A] sm:text-base">
                 Swastik Srijan Foundation was conceived in December 2013 on the conviction that positive societal progress thrives when people unite, learn together, and take accountable action at the grassroots. We welcome institutional partners, CSR teams, and compassionate citizens to review our work and walk together.
               </p>
 
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Link
-                  to="/About"
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_28px_-12px_rgba(18,52,90,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
-                >
-                  Explore Foundation Profile
-                  <FaArrowRight className="text-[13px] transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-                <span className="text-[13px] font-medium tracking-wide text-[#748087]">Service · Dignity · Accountability</span>
-              </div>
+              <Link
+                to="/About"
+                className="group mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_28px_-12px_rgba(18,52,90,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#176447]"
+              >
+                Explore Foundation Profile
+                <FaArrowRight className="text-[13px] transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ================= A VOICE OF THOUGHT ================= */}
+      <VoiceOfThought />
 
       {/* ================= GET INVOLVED CARDS ================= */}
       <section className="bg-gradient-to-br from-[#07192C] via-[#0B2542] to-[#0E355D] px-5 py-14 text-white md:px-8 md:py-20">

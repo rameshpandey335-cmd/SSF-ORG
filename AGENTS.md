@@ -326,3 +326,21 @@ block, and a single-line duty prints as a sentence rather than a numbered list.
   /Impact and /About, `grid` compact cards for the homepage). Home passes
   `showHeader={false} showCta={false} variant="grid"`; below `xl` the grid shows
   the first six milestones plus a show-all button.
+
+## Founder content (Home.jsx + AboutPage.jsx)
+- Homepage `#leadership` section: header (A), founder introduction with
+  `Read Full Founder Profile` → `/About#founder-profile` (B), and the
+  `A Message from Our Founder` panel (C). Keep the existing quote, institutional
+  paragraph and motto in C; do not duplicate them elsewhere on the page.
+- `src/components/VoiceOfThought.jsx` renders the three founder video
+  reflections. Cards render a YouTube thumbnail only; the iframe mounts on click
+  inside a portal modal (Esc/backdrop close, body scroll lock, focus trap) and
+  every card keeps a plain `youtu.be` fallback link. These are personal
+  reflections, not Foundation programmes — keep the disclaimer note.
+- `src/components/FounderProfileSection.jsx` (`id="founder-profile"`,
+  `scroll-mt-28`, Person JSON-LD) holds the long biography on /About after the
+  founder message. Section ids: `journey`, `outlook`, `mission`,
+  `leadership-philosophy`, `institutional-leadership`, `vision`,
+  `personal-belief`. Sticky columns do not work inside the app shell (`main`
+  has `overflow-hidden`), so the profile uses a header card plus a single
+  reading column.

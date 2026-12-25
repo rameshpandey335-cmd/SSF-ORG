@@ -14,6 +14,7 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
+import FounderProfileSection from "../components/FounderProfileSection";
 import aboutHeroPhoto from "../assets/community-collage-2026-12.jpg";
 
 const organizationFacts = [
@@ -387,6 +388,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Founder profile — detailed biography */}
+      <FounderProfileSection />
 
       {/* Journey */}
       <section className="px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
