@@ -601,7 +601,7 @@ export default function AboutPage() {
             <div className="absolute -bottom-4 -right-4 h-2/3 w-2/3 rounded-[2rem] bg-[#F7A814]/25" aria-hidden="true" />
             <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-[0_25px_70px_-35px_rgba(9,37,65,0.45)]">
               <OptimizedImage
-                src="/images/ssf-team.jpg"
+                src="/images/ssf-team-2026-12b.jpg"
                 alt="SSF team and core members"
                 className="block aspect-[4/3] w-full object-cover"
               />
