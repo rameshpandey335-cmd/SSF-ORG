@@ -4,10 +4,10 @@ import MemberForm from "../components/MemberForm";
 import VolunteerForm from "../components/VolunteerForm";
 import DonorForm from "../components/DonorForm";
 import GetInvolvedInterestForm from "../components/GetInvolvedInterestForm";
-import footerImg1 from "../assets/footer-gallery-1.jpg";
-import footerImg2 from "../assets/footer-gallery-2.jpg";
-import footerImg3 from "../assets/footer-gallery-3.jpg";
-import footerImg4 from "../assets/footer-gallery-4.png";
+import footerImg1 from "../assets/footer-gallery-1.webp";
+import footerImg2 from "../assets/footer-gallery-2.webp";
+import footerImg3 from "../assets/footer-gallery-3.webp";
+import footerImg4 from "../assets/footer-gallery-4.webp";
 
 const ROLES = [
   { id: "member", title: "MEMBER / सदस्य", text: "I want to be part of the Swastik Srijan Foundation journey. / मैं Swastik Srijan Foundation की यात्रा का हिस्सा बनना चाहता हूँ।", icon: FaUsers, color: "blue" },

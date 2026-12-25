@@ -2,7 +2,7 @@ import Heart from "../assets/Heart.png";
 import { IoCopyOutline } from "react-icons/io5";
 import toast from "react-hot-toast";
 import { Toaster } from "react-hot-toast";
-import Scanner from "../assets/paytm-upi-scanner.jpg";
+import Scanner from "../assets/paytm-upi-scanner.webp";
 import { CONTACT_INFO } from "../config/contact";
 function Supportour() {
   const handleCopy = (text) => {

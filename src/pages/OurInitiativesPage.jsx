@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import WorkEvidenceBanner from '../components/WorkEvidenceBanner'
 import OptimizedImage from '../components/OptimizedImage'
-import pageHeader from '../assets/page-header.jpg'
+import pageHeader from '../assets/page-header.webp'
 import { FaArrowRight, FaBookOpen, FaBullhorn, FaChild, FaFemale, FaHandsHelping, FaHeartbeat, FaLeaf, FaMapMarkerAlt, FaPeopleCarry, FaSeedling, FaUserFriends, FaLaptop, FaCertificate, FaGlobeAsia, FaShieldAlt } from 'react-icons/fa'
 import { BRAND } from '../data/brandAssets'
 
@@ -68,15 +68,15 @@ export default function OurInitiativesPage() {
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           <figure className="overflow-hidden rounded-2xl border border-[#EAF0F6] bg-white shadow-sm">
-            <img src="/images/real/education_girls.jpg" alt="Girls participating in an educational activity" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <img src="/images/real/education_girls.webp" alt="Girls participating in an educational activity" loading="lazy" className="aspect-[16/10] w-full object-cover" />
             <figcaption className="px-4 py-3 text-sm font-bold text-[#12345A]">Education & child development</figcaption>
           </figure>
           <figure className="overflow-hidden rounded-2xl border border-[#EAF0F6] bg-white shadow-sm">
-            <img src="/images/real/optical-health-camp.png" alt="Community optical health awareness camp" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <img src="/images/real/optical-health-camp.webp" alt="Community optical health awareness camp" loading="lazy" className="aspect-[16/10] w-full object-cover" />
             <figcaption className="px-4 py-3 text-sm font-bold text-[#12345A]">Health awareness & preventive support</figcaption>
           </figure>
           <figure className="overflow-hidden rounded-2xl border border-[#EAF0F6] bg-white shadow-sm">
-            <img src="/images/real/rural-awareness.jpg" alt="Rural community awareness and participation" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+            <img src="/images/real/rural-awareness.webp" alt="Rural community awareness and participation" loading="lazy" className="aspect-[16/10] w-full object-cover" />
             <figcaption className="px-4 py-3 text-sm font-bold text-[#12345A]">Rural & community participation</figcaption>
           </figure>
         </div>
@@ -89,7 +89,7 @@ export default function OurInitiativesPage() {
           <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
             <div className="flex min-h-64 flex-col items-center justify-center bg-[#176447] px-7 py-10 text-center text-white">
               <FaSeedling className="text-5xl text-[#F7A814]" />
-              <img src="/images/real/ssf-nursery-plantation.jpg" alt="SSF Nursery drive that planted more than 50 saplings" loading="lazy" className="mt-5 h-44 w-full rounded-2xl object-cover" />
+              <img src="/images/real/ssf-nursery-plantation.webp" alt="SSF Nursery drive that planted more than 50 saplings" loading="lazy" className="mt-5 h-44 w-full rounded-2xl object-cover" />
               <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.22em] text-[#EAF0F6]">Green Initiative</p>
               <h2 className="mt-2 text-3xl font-black md:text-4xl">SSF NURSERY</h2>
               <span className="mt-4 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold">50+ पौधों की व्यवस्था हेतु पहल</span>

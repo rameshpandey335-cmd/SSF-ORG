@@ -7,7 +7,7 @@
 // networks that block Google Fonts.
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import logoImg from '../assets/new-logo.png';
+import logoImg from '../assets/new-logo.webp';
 import latinUrl from '../assets/fonts/PlusJakartaSans-Variable.ttf?url';
 import devaRegularUrl from '../assets/fonts/NotoSansDevanagari-Regular.ttf?url';
 import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';

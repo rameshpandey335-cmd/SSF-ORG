@@ -14,7 +14,7 @@ export default function UpcomingProjects() {
 
       {/* ================= HERO ================= */}
       <PageHero
-        image="/images/real/academy_banner_wide.jpg"
+        image="/images/real/academy_banner_wide.webp"
         title="Building The Future"
         subtitle="Our vision for 2026 and beyond. Expanding our footprint, embracing technology, and deepening our impact across Bharat."
         hindiSubtitle="भविष्य का निर्माण - 2026 और उससे आगे की हमारी दृष्टि।"
@@ -67,7 +67,7 @@ export default function UpcomingProjects() {
             <div className="absolute -inset-4 bg-[#176447]/12 rounded-[3rem] blur-2xl"></div>
             <div className="relative bg-white rounded-[2.5rem] p-4 shadow-2xl border border-[#EAF0F6] overflow-hidden">
               <img
-                src="/images/academy/academy-expansion.jpg"
+                src="/images/academy/academy-expansion.webp"
                 alt="SSF National Academy Plan"
                 className="w-full h-full object-cover rounded-[1.5rem]"
               />
@@ -82,7 +82,7 @@ export default function UpcomingProjects() {
                     <div className="order-2 lg:order-1 relative">
                         <div className="bg-white rounded-[3rem] p-6 shadow-2xl border border-zinc-50 transform -rotate-2 hover:rotate-0 transition duration-700">
                             <img
-                                src="/images/ssf-youth-career.png"
+                                src="/images/ssf-youth-career.webp"
                                 alt="SSF Youth Career Network"
                                 className="w-full h-full object-contain rounded-[2rem]"
                             />
@@ -394,14 +394,14 @@ export default function UpcomingProjects() {
           <div className="grid lg:grid-cols-2 gap-10 items-center bg-[#EAF0F6] p-10 rounded-[3rem] border border-[#EAF0F6] shadow-sm">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="/images/academy/academy-roadmap.jpg"
+                src="/images/academy/academy-roadmap.webp"
                 alt="SSF National Academy Future Roadmap"
                 className="w-full h-auto"
               />
             </div>
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="/images/academy/academy-mission-hindi.jpg"
+                src="/images/academy/academy-mission-hindi.webp"
                 alt="SSF National Academy Mission"
                 className="w-full h-auto"
               />

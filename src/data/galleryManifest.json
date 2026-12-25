@@ -3,7 +3,8 @@
   "items": [
     {
       "id": "gallery_001",
-      "src": "/gallery/children-learning-pledge.jpg",
+      "src": "/gallery/children-learning-pledge.webp",
+      "thumb": "/gallery/thumbs/children-learning-pledge.webp",
       "original": "children-learning-pledge.png",
       "titleEn": "Children with books at a learning pledge",
       "titleHi": "शिक्षा संकल्प में पुस्तकों के साथ बच्चे",
@@ -20,7 +21,8 @@
     },
     {
       "id": "gallery_002",
-      "src": "/gallery/image10.jpg",
+      "src": "/gallery/image10.webp",
+      "thumb": "/gallery/thumbs/image10.webp",
       "original": "image10.jpg",
       "titleEn": "Programme Activity 2",
       "titleHi": "कार्यक्रम गतिविधि 2",
@@ -32,7 +34,8 @@
     },
     {
       "id": "gallery_003",
-      "src": "/gallery/image11.jpg",
+      "src": "/gallery/image11.webp",
+      "thumb": "/gallery/thumbs/image11.webp",
       "original": "image11.jpg",
       "titleEn": "Programme Activity 3",
       "titleHi": "कार्यक्रम गतिविधि 3",
@@ -44,7 +47,8 @@
     },
     {
       "id": "gallery_004",
-      "src": "/gallery/image12.jpg",
+      "src": "/gallery/image12.webp",
+      "thumb": "/gallery/thumbs/image12.webp",
       "original": "image12.jpg",
       "titleEn": "Programme Activity 4",
       "titleHi": "कार्यक्रम गतिविधि 4",
@@ -56,7 +60,8 @@
     },
     {
       "id": "gallery_005",
-      "src": "/gallery/image13.jpg",
+      "src": "/gallery/image13.webp",
+      "thumb": "/gallery/thumbs/image13.webp",
       "original": "image13.jpg",
       "titleEn": "Programme Activity 5",
       "titleHi": "कार्यक्रम गतिविधि 5",
@@ -68,7 +73,8 @@
     },
     {
       "id": "gallery_006",
-      "src": "/gallery/image14.jpg",
+      "src": "/gallery/image14.webp",
+      "thumb": "/gallery/thumbs/image14.webp",
       "original": "image14.jpg",
       "titleEn": "Programme Activity 6",
       "titleHi": "कार्यक्रम गतिविधि 6",
@@ -80,7 +86,8 @@
     },
     {
       "id": "gallery_007",
-      "src": "/gallery/image15.jpg",
+      "src": "/gallery/image15.webp",
+      "thumb": "/gallery/thumbs/image15.webp",
       "original": "image15.jpg",
       "titleEn": "Programme Activity 7",
       "titleHi": "कार्यक्रम गतिविधि 7",
@@ -92,7 +99,8 @@
     },
     {
       "id": "gallery_008",
-      "src": "/gallery/image16.jpg",
+      "src": "/gallery/image16.webp",
+      "thumb": "/gallery/thumbs/image16.webp",
       "original": "image16.jpg",
       "titleEn": "Programme Activity 8",
       "titleHi": "कार्यक्रम गतिविधि 8",
@@ -104,7 +112,8 @@
     },
     {
       "id": "gallery_009",
-      "src": "/gallery/image17.jpg",
+      "src": "/gallery/image17.webp",
+      "thumb": "/gallery/thumbs/image17.webp",
       "original": "image17.jpg",
       "titleEn": "Programme Activity 9",
       "titleHi": "कार्यक्रम गतिविधि 9",
@@ -116,7 +125,8 @@
     },
     {
       "id": "gallery_010",
-      "src": "/gallery/image18.jpg",
+      "src": "/gallery/image18.webp",
+      "thumb": "/gallery/thumbs/image18.webp",
       "original": "image18.jpg",
       "titleEn": "Programme Activity 10",
       "titleHi": "कार्यक्रम गतिविधि 10",
@@ -128,7 +138,8 @@
     },
     {
       "id": "gallery_011",
-      "src": "/gallery/image19.jpg",
+      "src": "/gallery/image19.webp",
+      "thumb": "/gallery/thumbs/image19.webp",
       "original": "image19.jpg",
       "titleEn": "Programme Activity 11",
       "titleHi": "कार्यक्रम गतिविधि 11",
@@ -140,7 +151,8 @@
     },
     {
       "id": "gallery_012",
-      "src": "/gallery/image2.jpg",
+      "src": "/gallery/image2.webp",
+      "thumb": "/gallery/thumbs/image2.webp",
       "original": "image2.jpg",
       "titleEn": "Programme Activity 12",
       "titleHi": "कार्यक्रम गतिविधि 12",
@@ -152,7 +164,8 @@
     },
     {
       "id": "gallery_013",
-      "src": "/gallery/image20.jpg",
+      "src": "/gallery/image20.webp",
+      "thumb": "/gallery/thumbs/image20.webp",
       "original": "image20.jpg",
       "titleEn": "Programme Activity 13",
       "titleHi": "कार्यक्रम गतिविधि 13",
@@ -164,7 +177,8 @@
     },
     {
       "id": "gallery_014",
-      "src": "/gallery/image21.jpg",
+      "src": "/gallery/image21.webp",
+      "thumb": "/gallery/thumbs/image21.webp",
       "original": "image21.jpg",
       "titleEn": "Programme Activity 14",
       "titleHi": "कार्यक्रम गतिविधि 14",
@@ -176,7 +190,8 @@
     },
     {
       "id": "gallery_015",
-      "src": "/gallery/image22.jpg",
+      "src": "/gallery/image22.webp",
+      "thumb": "/gallery/thumbs/image22.webp",
       "original": "image22.jpg",
       "titleEn": "Programme Activity 15",
       "titleHi": "कार्यक्रम गतिविधि 15",
@@ -188,7 +203,8 @@
     },
     {
       "id": "gallery_016",
-      "src": "/gallery/image23.jpg",
+      "src": "/gallery/image23.webp",
+      "thumb": "/gallery/thumbs/image23.webp",
       "original": "image23.jpg",
       "titleEn": "Programme Activity 16",
       "titleHi": "कार्यक्रम गतिविधि 16",
@@ -200,7 +216,8 @@
     },
     {
       "id": "gallery_017",
-      "src": "/gallery/image24.jpg",
+      "src": "/gallery/image24.webp",
+      "thumb": "/gallery/thumbs/image24.webp",
       "original": "image24.jpg",
       "titleEn": "Programme Activity 17",
       "titleHi": "कार्यक्रम गतिविधि 17",
@@ -212,7 +229,8 @@
     },
     {
       "id": "gallery_018",
-      "src": "/gallery/image25.jpg",
+      "src": "/gallery/image25.webp",
+      "thumb": "/gallery/thumbs/image25.webp",
       "original": "image25.jpg",
       "titleEn": "Programme Activity 18",
       "titleHi": "कार्यक्रम गतिविधि 18",
@@ -224,7 +242,8 @@
     },
     {
       "id": "gallery_019",
-      "src": "/gallery/image26.jpg",
+      "src": "/gallery/image26.webp",
+      "thumb": "/gallery/thumbs/image26.webp",
       "original": "image26.jpg",
       "titleEn": "Programme Activity 19",
       "titleHi": "कार्यक्रम गतिविधि 19",
@@ -236,7 +255,8 @@
     },
     {
       "id": "gallery_020",
-      "src": "/gallery/image27.jpg",
+      "src": "/gallery/image27.webp",
+      "thumb": "/gallery/thumbs/image27.webp",
       "original": "image27.jpg",
       "titleEn": "Programme Activity 20",
       "titleHi": "कार्यक्रम गतिविधि 20",
@@ -248,7 +268,8 @@
     },
     {
       "id": "gallery_021",
-      "src": "/gallery/image28.jpg",
+      "src": "/gallery/image28.webp",
+      "thumb": "/gallery/thumbs/image28.webp",
       "original": "image28.jpg",
       "titleEn": "Programme Activity 21",
       "titleHi": "कार्यक्रम गतिविधि 21",
@@ -260,7 +281,8 @@
     },
     {
       "id": "gallery_022",
-      "src": "/gallery/image29.jpg",
+      "src": "/gallery/image29.webp",
+      "thumb": "/gallery/thumbs/image29.webp",
       "original": "image29.jpg",
       "titleEn": "Programme Activity 22",
       "titleHi": "कार्यक्रम गतिविधि 22",
@@ -272,7 +294,8 @@
     },
     {
       "id": "gallery_023",
-      "src": "/gallery/image3.jpg",
+      "src": "/gallery/image3.webp",
+      "thumb": "/gallery/thumbs/image3.webp",
       "original": "image3.jpg",
       "titleEn": "Programme Activity 23",
       "titleHi": "कार्यक्रम गतिविधि 23",
@@ -284,7 +307,8 @@
     },
     {
       "id": "gallery_024",
-      "src": "/gallery/image30.jpg",
+      "src": "/gallery/image30.webp",
+      "thumb": "/gallery/thumbs/image30.webp",
       "original": "image30.jpg",
       "titleEn": "Programme Activity 24",
       "titleHi": "कार्यक्रम गतिविधि 24",
@@ -296,7 +320,8 @@
     },
     {
       "id": "gallery_025",
-      "src": "/gallery/image31.jpg",
+      "src": "/gallery/image31.webp",
+      "thumb": "/gallery/thumbs/image31.webp",
       "original": "image31.jpg",
       "titleEn": "Programme Activity 25",
       "titleHi": "कार्यक्रम गतिविधि 25",
@@ -308,7 +333,8 @@
     },
     {
       "id": "gallery_026",
-      "src": "/gallery/image33.jpg",
+      "src": "/gallery/image33.webp",
+      "thumb": "/gallery/thumbs/image33.webp",
       "original": "image33.jpg",
       "titleEn": "Programme Activity 26",
       "titleHi": "कार्यक्रम गतिविधि 26",
@@ -320,7 +346,8 @@
     },
     {
       "id": "gallery_027",
-      "src": "/gallery/image34.jpg",
+      "src": "/gallery/image34.webp",
+      "thumb": "/gallery/thumbs/image34.webp",
       "original": "image34.jpg",
       "titleEn": "Programme Activity 27",
       "titleHi": "कार्यक्रम गतिविधि 27",
@@ -332,7 +359,8 @@
     },
     {
       "id": "gallery_028",
-      "src": "/gallery/image35.jpg",
+      "src": "/gallery/image35.webp",
+      "thumb": "/gallery/thumbs/image35.webp",
       "original": "image35.jpg",
       "titleEn": "Programme Activity 28",
       "titleHi": "कार्यक्रम गतिविधि 28",
@@ -344,7 +372,8 @@
     },
     {
       "id": "gallery_029",
-      "src": "/gallery/image36.jpg",
+      "src": "/gallery/image36.webp",
+      "thumb": "/gallery/thumbs/image36.webp",
       "original": "image36.jpg",
       "titleEn": "Programme Activity 29",
       "titleHi": "कार्यक्रम गतिविधि 29",
@@ -356,7 +385,8 @@
     },
     {
       "id": "gallery_030",
-      "src": "/gallery/image37.jpg",
+      "src": "/gallery/image37.webp",
+      "thumb": "/gallery/thumbs/image37.webp",
       "original": "image37.jpg",
       "titleEn": "Programme Activity 30",
       "titleHi": "कार्यक्रम गतिविधि 30",
@@ -368,7 +398,8 @@
     },
     {
       "id": "gallery_031",
-      "src": "/gallery/image38.jpg",
+      "src": "/gallery/image38.webp",
+      "thumb": "/gallery/thumbs/image38.webp",
       "original": "image38.jpg",
       "titleEn": "Programme Activity 31",
       "titleHi": "कार्यक्रम गतिविधि 31",
@@ -380,7 +411,8 @@
     },
     {
       "id": "gallery_032",
-      "src": "/gallery/image39.jpg",
+      "src": "/gallery/image39.webp",
+      "thumb": "/gallery/thumbs/image39.webp",
       "original": "image39.jpg",
       "titleEn": "Programme Activity 32",
       "titleHi": "कार्यक्रम गतिविधि 32",
@@ -392,7 +424,8 @@
     },
     {
       "id": "gallery_033",
-      "src": "/gallery/image4.jpg",
+      "src": "/gallery/image4.webp",
+      "thumb": "/gallery/thumbs/image4.webp",
       "original": "image4.jpg",
       "titleEn": "Programme Activity 33",
       "titleHi": "कार्यक्रम गतिविधि 33",
@@ -404,7 +437,8 @@
     },
     {
       "id": "gallery_034",
-      "src": "/gallery/image40.jpg",
+      "src": "/gallery/image40.webp",
+      "thumb": "/gallery/thumbs/image40.webp",
       "original": "image40.jpg",
       "titleEn": "Programme Activity 34",
       "titleHi": "कार्यक्रम गतिविधि 34",
@@ -416,7 +450,8 @@
     },
     {
       "id": "gallery_035",
-      "src": "/gallery/image42.jpg",
+      "src": "/gallery/image42.webp",
+      "thumb": "/gallery/thumbs/image42.webp",
       "original": "image42.jpg",
       "titleEn": "Programme Activity 35",
       "titleHi": "कार्यक्रम गतिविधि 35",
@@ -428,7 +463,8 @@
     },
     {
       "id": "gallery_036",
-      "src": "/gallery/image43.jpg",
+      "src": "/gallery/image43.webp",
+      "thumb": "/gallery/thumbs/image43.webp",
       "original": "image43.jpg",
       "titleEn": "Programme Activity 36",
       "titleHi": "कार्यक्रम गतिविधि 36",
@@ -440,7 +476,8 @@
     },
     {
       "id": "gallery_037",
-      "src": "/gallery/image44.jpg",
+      "src": "/gallery/image44.webp",
+      "thumb": "/gallery/thumbs/image44.webp",
       "original": "image44.jpg",
       "titleEn": "Programme Activity 37",
       "titleHi": "कार्यक्रम गतिविधि 37",
@@ -452,7 +489,8 @@
     },
     {
       "id": "gallery_038",
-      "src": "/gallery/image45.jpg",
+      "src": "/gallery/image45.webp",
+      "thumb": "/gallery/thumbs/image45.webp",
       "original": "image45.jpg",
       "titleEn": "Programme Activity 38",
       "titleHi": "कार्यक्रम गतिविधि 38",
@@ -464,7 +502,8 @@
     },
     {
       "id": "gallery_039",
-      "src": "/gallery/image46.jpg",
+      "src": "/gallery/image46.webp",
+      "thumb": "/gallery/thumbs/image46.webp",
       "original": "image46.jpg",
       "titleEn": "Programme Activity 39",
       "titleHi": "कार्यक्रम गतिविधि 39",
@@ -476,7 +515,8 @@
     },
     {
       "id": "gallery_040",
-      "src": "/gallery/image47.jpg",
+      "src": "/gallery/image47.webp",
+      "thumb": "/gallery/thumbs/image47.webp",
       "original": "image47.jpg",
       "titleEn": "Programme Activity 40",
       "titleHi": "कार्यक्रम गतिविधि 40",
@@ -488,7 +528,8 @@
     },
     {
       "id": "gallery_041",
-      "src": "/gallery/image5.jpg",
+      "src": "/gallery/image5.webp",
+      "thumb": "/gallery/thumbs/image5.webp",
       "original": "image5.jpg",
       "titleEn": "Programme Activity 41",
       "titleHi": "कार्यक्रम गतिविधि 41",
@@ -500,7 +541,8 @@
     },
     {
       "id": "gallery_042",
-      "src": "/gallery/image6.jpg",
+      "src": "/gallery/image6.webp",
+      "thumb": "/gallery/thumbs/image6.webp",
       "original": "image6.jpg",
       "titleEn": "Programme Activity 42",
       "titleHi": "कार्यक्रम गतिविधि 42",
@@ -512,7 +554,8 @@
     },
     {
       "id": "gallery_043",
-      "src": "/gallery/image7.jpg",
+      "src": "/gallery/image7.webp",
+      "thumb": "/gallery/thumbs/image7.webp",
       "original": "image7.jpg",
       "titleEn": "Programme Activity 43",
       "titleHi": "कार्यक्रम गतिविधि 43",
@@ -524,7 +567,8 @@
     },
     {
       "id": "gallery_044",
-      "src": "/gallery/image8.jpg",
+      "src": "/gallery/image8.webp",
+      "thumb": "/gallery/thumbs/image8.webp",
       "original": "image8.jpg",
       "titleEn": "Programme Activity 44",
       "titleHi": "कार्यक्रम गतिविधि 44",
@@ -536,7 +580,8 @@
     },
     {
       "id": "gallery_045",
-      "src": "/gallery/image9.jpg",
+      "src": "/gallery/image9.webp",
+      "thumb": "/gallery/thumbs/image9.webp",
       "original": "image9.jpg",
       "titleEn": "Programme Activity 45",
       "titleHi": "कार्यक्रम गतिविधि 45",
@@ -548,7 +593,8 @@
     },
     {
       "id": "gallery_046",
-      "src": "/gallery/ssf.jpg",
+      "src": "/gallery/ssf.webp",
+      "thumb": "/gallery/thumbs/ssf.webp",
       "original": "ssf.jpg",
       "titleEn": "Programme Activity 46",
       "titleHi": "कार्यक्रम गतिविधि 46",
@@ -560,7 +606,8 @@
     },
     {
       "id": "gallery_047",
-      "src": "/gallery/cultural-program.jpg",
+      "src": "/gallery/cultural-program.webp",
+      "thumb": "/gallery/thumbs/cultural-program.webp",
       "original": "cultural-program.jpg",
       "titleEn": "Cultural programme with children",
       "titleHi": "बच्चों के साथ सांस्कृतिक कार्यक्रम",
@@ -576,7 +623,8 @@
     },
     {
       "id": "gallery_048",
-      "src": "/gallery/education-outdoor-class.jpg",
+      "src": "/gallery/education-outdoor-class.webp",
+      "thumb": "/gallery/thumbs/education-outdoor-class.webp",
       "original": "education-outdoor-class.jpg",
       "titleEn": "Outdoor community learning session",
       "titleHi": "खुले में सामुदायिक शिक्षण सत्र",
@@ -593,7 +641,8 @@
     },
     {
       "id": "gallery_049",
-      "src": "/gallery/foundation-banner-wide.jpg",
+      "src": "/gallery/foundation-banner-wide.webp",
+      "thumb": "/gallery/thumbs/foundation-banner-wide.webp",
       "original": "foundation-banner-wide.png",
       "titleEn": "Swastik Srijan Foundation at a glance",
       "titleHi": "स्वस्तिक सृजन फाउंडेशन एक नजर में",
@@ -609,7 +658,8 @@
     },
     {
       "id": "gallery_050",
-      "src": "/gallery/foundation-welcome-banner.jpg",
+      "src": "/gallery/foundation-welcome-banner.webp",
+      "thumb": "/gallery/thumbs/foundation-welcome-banner.webp",
       "original": "foundation-welcome-banner.png",
       "titleEn": "Welcome to Swastik Srijan Foundation",
       "titleHi": "स्वस्तिक सृजन फाउंडेशन में आपका स्वागत",
@@ -625,7 +675,8 @@
     },
     {
       "id": "gallery_051",
-      "src": "/gallery/sonauri-livelihood-training.jpg",
+      "src": "/gallery/sonauri-livelihood-training.webp",
+      "thumb": "/gallery/thumbs/sonauri-livelihood-training.webp",
       "original": "sonauri-livelihood-training.jpg",
       "titleEn": "Livelihood training for rural families, Sonauri (Rewa)",
       "titleHi": "ग्राम सोनौरी (रीवा) में स्वरोजगार प्रशिक्षण",
@@ -643,7 +694,8 @@
     },
     {
       "id": "gallery_052",
-      "src": "/gallery/sonauri-training-poster.jpg",
+      "src": "/gallery/sonauri-training-poster.webp",
+      "thumb": "/gallery/thumbs/sonauri-training-poster.webp",
       "original": "sonauri-training-poster.jpg",
       "titleEn": "Skill development and self-employment programme, Sonauri",
       "titleHi": "कौशल विकास एवं स्वरोजगार प्रशिक्षण कार्यक्रम, सोनौरी",
@@ -660,7 +712,8 @@
     },
     {
       "id": "gallery_053",
-      "src": "/gallery/ssf-nursery-plantation-drive.jpg",
+      "src": "/gallery/ssf-nursery-plantation-drive.webp",
+      "thumb": "/gallery/thumbs/ssf-nursery-plantation-drive.webp",
       "original": "ssf-nursery-plantation-drive.png",
       "titleEn": "More than 50 saplings planted for the SSF Nursery",
       "titleHi": "एसएसएफ नर्सरी हेतु 50 से अधिक पौधों का रोपण",
@@ -677,7 +730,8 @@
     },
     {
       "id": "gallery_054",
-      "src": "/gallery/village-children-group.jpg",
+      "src": "/gallery/village-children-group.webp",
+      "thumb": "/gallery/thumbs/village-children-group.webp",
       "original": "village-children-group.jpg",
       "titleEn": "Children from a village community",
       "titleHi": "ग्राम समुदाय के बच्चे",
@@ -693,7 +747,8 @@
     },
     {
       "id": "gallery_055",
-      "src": "/gallery/ssf-brand-banner-2026.jpg",
+      "src": "/gallery/ssf-brand-banner-2026.webp",
+      "thumb": "/gallery/thumbs/ssf-brand-banner-2026.webp",
       "original": "ssf-brand-banner-2026.jpg",
       "titleEn": "Swastik Srijan Foundation programme banner",
       "titleHi": "स्वास्तिक सृजन फाउंडेशन कार्यक्रम बैनर",
@@ -710,7 +765,8 @@
     },
     {
       "id": "gallery_056",
-      "src": "/gallery/ssf-brand-poster-2026.jpg",
+      "src": "/gallery/ssf-brand-poster-2026.webp",
+      "thumb": "/gallery/thumbs/ssf-brand-poster-2026.webp",
       "original": "ssf-brand-poster-2026.jpg",
       "titleEn": "SSF programme poster — together for a developed, educated and healthy India",
       "titleHi": "एसएसएफ पोस्टर — विकसित, शिक्षित और स्वस्थ भारत के लिए",
@@ -728,7 +784,8 @@
     },
     {
       "id": "gallery_057",
-      "src": "/gallery/ssf-learning-hub-distribution-2026.jpg",
+      "src": "/gallery/ssf-learning-hub-distribution-2026.webp",
+      "thumb": "/gallery/thumbs/ssf-learning-hub-distribution-2026.webp",
       "original": "ssf-learning-hub-distribution-2026.jpg",
       "titleEn": "Learning material distribution at the SSF Learning Hub",
       "titleHi": "एसएसएफ लर्निंग हब में शिक्षण सामग्री वितरण",
@@ -746,7 +803,8 @@
     },
     {
       "id": "gallery_058",
-      "src": "/gallery/ssf-nutrition-relief-collage-2026.jpg",
+      "src": "/gallery/ssf-nutrition-relief-collage-2026.webp",
+      "thumb": "/gallery/thumbs/ssf-nutrition-relief-collage-2026.webp",
       "original": "ssf-nutrition-relief-collage-2026.jpg",
       "titleEn": "Nutrition and relief support with village families",
       "titleHi": "ग्रामीण परिवारों के साथ पोषण एवं राहत सहयोग",
@@ -764,7 +822,8 @@
     },
     {
       "id": "gallery_059",
-      "src": "/gallery/ssf-sapling-plantation-drive-2026.jpg",
+      "src": "/gallery/ssf-sapling-plantation-drive-2026.webp",
+      "thumb": "/gallery/thumbs/ssf-sapling-plantation-drive-2026.webp",
       "original": "ssf-sapling-plantation-drive-2026.jpg",
       "titleEn": "Sapling plantation drive with community volunteers",
       "titleHi": "सामुदायिक स्वयंसेवकों के साथ पौधरोपण अभियान",

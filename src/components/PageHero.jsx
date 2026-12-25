@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import OptimizedImage from "./OptimizedImage";
-import pageHeader from "../assets/page-header.jpg";
+import pageHeader from "../assets/page-header.webp";
 
 /**
  * PageHero Component
@@ -37,13 +37,13 @@ export default function PageHero({
     // Some legacy policy pages used one shared image. Give those pages
     // meaningful, page-specific visuals while keeping the caller API intact.
     const legacyHeroImages = {
-        "Cookie Policy": "/images/real/awareness-poster-viewing.jpg",
-        "Donation & Refund Policy": "/images/real/online-food-support-clipping.jpg",
-        "Privacy Policy": "/images/uploads/integrity-pledge.jpg",
-        "Terms & Conditions": "/images/real/academy-board-compliance.jpg",
-        "Transparency & Reports": "/images/real/ncw_pledge_certificate.jpg",
+        "Cookie Policy": "/images/real/awareness-poster-viewing.webp",
+        "Donation & Refund Policy": "/images/real/online-food-support-clipping.webp",
+        "Privacy Policy": "/images/uploads/integrity-pledge.webp",
+        "Terms & Conditions": "/images/real/academy-board-compliance.webp",
+        "Transparency & Reports": "/images/real/ncw_pledge_certificate.webp",
         "Registration Details": "/images/uploads/ngo-darpan.jpg",
-        "Our Campaigns": "/images/real/community-rally-children.jpg"
+        "Our Campaigns": "/images/real/community-rally-children.webp"
     };
 
     const heroImage = legacyHeroImages[title] || image || pageHeader;

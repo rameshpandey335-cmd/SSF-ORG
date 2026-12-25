@@ -9,7 +9,7 @@ export default function SkillPrograms() {
 
             {/* ================= HERO ================= */}
             <PageHero
-                image="/images/real/community-education-meeting.jpg"
+                image="/images/real/community-education-meeting.webp"
                 title="Skill & Career Programs"
                 subtitle="Bridging the gap between education and employment. Transforming youth into industry-ready professionals."
                 hindiSubtitle="कौशल और करियर कार्यक्रम - शिक्षा और रोजगार के बीच की दूरी कम करना।"
@@ -21,7 +21,7 @@ export default function SkillPrograms() {
                 <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
                     <div className="order-2 md:order-1 relative rounded-2xl overflow-hidden shadow-2xl group">
                         <img
-                            src="/images/real/women_empowerment_tailoring.jpg"
+                            src="/images/real/women_empowerment_tailoring.webp"
                             alt="Women receiving tailoring training"
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
@@ -105,7 +105,7 @@ export default function SkillPrograms() {
                     </div>
                     <figure className="overflow-hidden rounded-2xl bg-white shadow-lg">
                         <img
-                            src="/images/real/computer-donation-clean-v2.png"
+                            src="/images/real/computer-donation-clean-v2.webp"
                             alt="Computer equipment supporting digital learning opportunities"
                             loading="lazy"
                             className="h-full min-h-[400px] w-full object-cover"
@@ -121,7 +121,7 @@ export default function SkillPrograms() {
             <section className="bg-[#F7FAF8] px-4 py-20">
                 <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-3xl border border-[#DCE9E1] bg-white p-6 shadow-sm md:grid-cols-2 md:p-10">
                     <div className="overflow-hidden rounded-2xl bg-[#EAF0F6]">
-                        <img src="/images/real/sonauri-livelihood-training.jpg" alt="Livelihood training session with rural families in Sonauri, Rewa" loading="lazy" className="h-full min-h-64 w-full object-cover" />
+                        <img src="/images/real/sonauri-livelihood-training.webp" alt="Livelihood training session with rural families in Sonauri, Rewa" loading="lazy" className="h-full min-h-64 w-full object-cover" />
                     </div>
                     <div>
                         <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#176447]">Rural Skill Development · Rewa</p>

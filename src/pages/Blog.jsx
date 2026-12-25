@@ -11,7 +11,7 @@ const BLOG_POSTS = [
       hi: "जीवन का उपहार: प्लाज्मा दान पहल"
     },
     date: "May 2021",
-    image: "/images/real/news_media_1.jpg",
+    image: "/images/real/news_media_1.webp",
     short: {
       en: "A historical account of plasma-donation awareness and donor coordination during the COVID-19 period.",
       hi: "प्लाज्मा दान मरीजों को महत्वपूर्ण एंटीबॉडी प्रदान करके जीवन बचाता है। जानें कि SSF ने इस नेक कार्य में कैसे सहयोग किया।"
@@ -63,7 +63,7 @@ The archived coverage and activity records document the Foundation’s contribut
       hi: "दादर स्कूल सुधार कार्यक्रम"
     },
     date: "Jan 2022",
-    image: "/images/uploads/learning-hub-1.jpg",
+    image: "/images/uploads/learning-hub-1.webp",
     short: {
       en: "SSF provided computer support to a school. The initiative was covered in the news, and subsequent school results included individual students scoring 98 and 95 marks.",
       hi: "SSF ने एक स्कूल को कंप्यूटर सहायता दी। इस पहल की खबर प्रकाशित हुई और इसके बाद स्कूल के परिणामों में कुछ विद्यार्थियों ने 98 और 95 अंक प्राप्त किए।"
@@ -84,7 +84,7 @@ Following the support, the school’s results improved; some students subsequent
       hi: "नोएडा सेक्टर 53 शिक्षा पहल"
     },
     date: "March 2022",
-    image: "/images/uploads/learning-hub-2.jpg",
+    image: "/images/uploads/learning-hub-2.webp",
     short: {
       en: "Modern teaching tools transformed student engagement and learning outcomes.",
       hi: "आधुनिक शिक्षण उपकरणों ने छात्र जुड़ाव और सीखने के परिणामों को बदल दिया।"
@@ -147,7 +147,7 @@ Essential supplies, hygiene kits, and educational materials were distributed. Vo
       hi: "महिला सशक्तिकरण: परिवर्तन की एक सिम्फनी"
     },
     date: "Jan 2024",
-    image: "/images/real/ncw_pledge_certificate.jpg",
+    image: "/images/real/ncw_pledge_certificate.webp",
     short: {
       en: "Empowering women through self-defense, entrepreneurship support, and legal advocacy.",
       hi: "आत्मरक्षा, उद्यमिता समर्थन और कानूनी वकालत के माध्यम से महिलाओं को सशक्त बनाना।"
@@ -168,7 +168,7 @@ Our medical outreach programs focus on holistic well-being, while self-defense w
       hi: "प्रत्यक्ष सहायता: ग्रामीण महिलाओं का समर्थन"
     },
     date: "Feb 2024",
-    image: "/images/direct-relief-women.jpg",
+    image: "/images/direct-relief-women.webp",
     short: {
       en: "SSF reaches the doorsteps of rural families with direct material and financial support.",
       hi: "SSF प्रत्यक्ष सामग्री और वित्तीय सहायता के साथ ग्रामीण परिवारों के दरवाजे तक पहुँचता है।"
@@ -189,7 +189,7 @@ This direct interaction helps us build a deeper bond with the community and unde
       hi: "मिशन करुणा: स्थानीय पशु बचाव"
     },
     date: "March 2024",
-    image: "/images/cow-rescue-mission.jpg",
+    image: "/images/cow-rescue-mission.webp",
     short: {
       en: "Rescuing animals in distress is a core part of our commitment to a balanced ecosystem.",
       hi: "संकट में फंसे पशुओं को बचाना संतुलित पारिस्थितिकी तंत्र के प्रति हमारी प्रतिबद्धता का एक मुख्य हिस्सा है।"
@@ -210,7 +210,7 @@ Our animal welfare wing works to protect strays and wildlife, providing medical 
       hi: "फिट भारत: शारीरिक स्वास्थ्य को बढ़ावा देना"
     },
     date: "April 2024",
-    image: "/images/children-exercise-session.jpg",
+    image: "/images/children-exercise-session.webp",
     short: {
       en: "Starting the day with fitness programs ensures a healthy mind in a healthy body for our students.",
       hi: "फिटनेस कार्यक्रमों के साथ दिन की शुरुआत हमारे छात्रों के लिए स्वस्थ शरीर में स्वस्थ दिमाग सुनिश्चित करती है।"
@@ -231,7 +231,7 @@ From yoga to group exercises, our students learn the importance of maintaining a
       hi: "विरासत: सांस्कृतिक जड़ों का उत्सव"
     },
     date: "May 2024",
-    image: "/images/cultural-event-children.jpg",
+    image: "/images/cultural-event-children.webp",
     short: {
       en: "Cultural performances by our students help preserve local traditions and build stage confidence.",
       hi: "हमारे छात्रों द्वारा सांस्कृतिक प्रदर्शन स्थानीय परंपराओं को संरक्षित करने और मंच पर आत्मविश्वास बढ़ाने में मदद करते हैं।"
@@ -253,7 +253,7 @@ Events like 'Virasat' (Heritage) encourage creative expression and help in the a
       hi: "कौशल विकास से स्वरोजगार तक – मशरूम एवं गोबर आधारित प्रशिक्षण"
     },
     date: "Sonauri, Rewa · Programme Update",
-    image: "/images/real/sonauri-livelihood-training.jpg",
+    image: "/images/real/sonauri-livelihood-training.webp",
     short: {
       en: "A rural training and guidance initiative on mushroom cultivation and cow-dung-based self-employment opportunities in Sonauri, Rewa.",
       hi: "ग्राम सोनौरी, रीवा में ग्रामीण परिवारों को मशरूम की खेती एवं गोबर आधारित स्वरोजगार के संबंध में प्रशिक्षण और मार्गदर्शन दिया गया।"
@@ -270,7 +270,7 @@ Events like 'Virasat' (Heritage) encourage creative expression and help in the a
       hi: "SSF NURSERY – 50+ पौधों की व्यवस्था हेतु पहल"
     },
     date: "Rewa · Programme Update",
-    image: "/images/real/ssf-nursery-plantation.jpg",
+    image: "/images/real/ssf-nursery-plantation.webp",
     short: {
       en: "An initiative has been taken to make more than 50 plants available for the proposed SSF Nursery. Establishment work is in progress.",
       hi: "प्रस्तावित SSF नर्सरी के लिए 50 से अधिक पौधे उपलब्ध कराने की पहल की गई है। नर्सरी की स्थापना की दिशा में कार्य प्रगति पर है।"

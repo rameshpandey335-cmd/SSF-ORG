@@ -4,7 +4,7 @@ import {
   FaGlobeAmericas
 } from "react-icons/fa";
 import { Link } from "@tanstack/react-router";
-import pageHeader from "../assets/page-header.jpg";
+import pageHeader from "../assets/page-header.webp";
 
 export default function MissionPage() {
   return (
@@ -66,7 +66,7 @@ export default function MissionPage() {
             <div className="relative mt-8 lg:mt-0">
               <div className="absolute -inset-2 md:-inset-4 bg-[#176447]/10 rounded-[2rem] md:rounded-[3rem] -rotate-3"></div>
               <img
-                src="/images/real/girls-study-group-mat.jpg"
+                src="/images/real/girls-study-group-mat.webp"
                 alt="Community Engagement"
                 className="relative z-10 w-full aspect-[4/3] md:h-[450px] object-cover rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl"
               />

@@ -3,7 +3,7 @@
 export const pledges = [
   {
     id: "cvc-integrity",
-    src: "/images/cvc-certificate.jpg",
+    src: "/images/cvc-certificate.webp",
     title: "Central Vigilance Commission Pledge",
     hindi: "केन्द्रीय सतर्कता आयोग · प्रतिज्ञा प्रमाणपत्र",
     issuer: "Central Vigilance Commission",
@@ -12,7 +12,7 @@ export const pledges = [
   },
   {
     id: "human-rights",
-    src: "/images/pledges/pledge-01-human-rights-pledge.jpg",
+    src: "/images/pledges/pledge-01-human-rights-pledge.webp",
     title: "Human Rights Pledge",
     hindi: "मानव अधिकार शपथ",
     issuer: "National Human Rights Commission",
@@ -21,7 +21,7 @@ export const pledges = [
   },
   {
     id: "anti-dowry",
-    src: "/images/pledges/pledge-02-anti-dowry-pledge.jpg",
+    src: "/images/pledges/pledge-02-anti-dowry-pledge.webp",
     title: "Pledge for Anti-Dowry",
     hindi: "दहेज विरोधी शपथ",
     issuer: "National Commission for Women",
@@ -30,7 +30,7 @@ export const pledges = [
   },
   {
     id: "world-soil-day",
-    src: "/images/pledges/pledge-03-world-soil-day.jpg",
+    src: "/images/pledges/pledge-03-world-soil-day.webp",
     title: "World Soil Day Pledge",
     hindi: "विश्व मृदा दिवस शपथ",
     issuer: "MyGov · Save Soil",
@@ -39,7 +39,7 @@ export const pledges = [
   },
   {
     id: "data-privacy",
-    src: "/images/pledges/pledge-04-data-privacy.jpg",
+    src: "/images/pledges/pledge-04-data-privacy.webp",
     title: "Data Privacy Pledge",
     hindi: "डेटा गोपनीयता शपथ",
     issuer: "Data Privacy Week · MyGov",
@@ -48,7 +48,7 @@ export const pledges = [
   },
   {
     id: "swachh-bharat",
-    src: "/images/pledges/pledge-05-swachh-bharat.jpg",
+    src: "/images/pledges/pledge-05-swachh-bharat.webp",
     title: "Swachh Bharat Mission (Grameen) Pledge",
     hindi: "स्वच्छ भारत मिशन शपथ",
     issuer: "Swachh Bharat Mission · MyGov",
@@ -57,7 +57,7 @@ export const pledges = [
   },
   {
     id: "cyber-safety-women",
-    src: "/images/pledges/pledge-06-cyber-safety-women.jpg",
+    src: "/images/pledges/pledge-06-cyber-safety-women.webp",
     title: "Cyber Safety for Women Pledge",
     hindi: "महिलाओं की साइबर सुरक्षा शपथ",
     issuer: "Ministry of Women & Child Development",
@@ -66,7 +66,7 @@ export const pledges = [
   },
   {
     id: "shoonya-mobility",
-    src: "/images/pledges/pledge-07-shoonya-mobility.jpg",
+    src: "/images/pledges/pledge-07-shoonya-mobility.webp",
     title: "Shoonya Pollution-Free Mobility Pledge",
     hindi: "शून्य प्रदूषण गतिशीलता शपथ",
     issuer: "Shoonya · MyGov",
@@ -75,7 +75,7 @@ export const pledges = [
   },
   {
     id: "uttam-poshan",
-    src: "/images/pledges/pledge-08-uttam-poshan.jpg",
+    src: "/images/pledges/pledge-08-uttam-poshan.webp",
     title: "Uttam Poshan, Uttam Jeevan",
     hindi: "उत्तम पोषण, उत्तम जीवन",
     issuer: "MyGov",
@@ -102,7 +102,7 @@ export const pledges = [
   },
   {
     id: "amrit-bhoomi",
-    src: "/images/pledges/pledge-11-amrit-bhoomi.jpg",
+    src: "/images/pledges/pledge-11-amrit-bhoomi.webp",
     title: "Amrit Bhoomi e-Pledge",
     hindi: "अमृत भूमि ई-शपथ",
     issuer: "MyGov",
@@ -111,7 +111,7 @@ export const pledges = [
   },
   {
     id: "women-rights",
-    src: "/images/pledges/pledge-12-women-rights.jpg",
+    src: "/images/pledges/pledge-12-women-rights.webp",
     title: "Women's Rights Pledge",
     hindi: "महिला अधिकार शपथ",
     issuer: "MyGov",
@@ -120,7 +120,7 @@ export const pledges = [
   },
   {
     id: "constitution-preamble",
-    src: "/images/pledges/pledge-13-constitution-preamble.jpg",
+    src: "/images/pledges/pledge-13-constitution-preamble.webp",
     title: "Preamble of the Constitution",
     hindi: "संविधान की उद्देशिका",
     issuer: "MyGov",
@@ -138,7 +138,7 @@ export const pledges = [
   },
   {
     id: "disaster-preparedness",
-    src: "/images/pledges/pledge-15-disaster-preparedness.jpg",
+    src: "/images/pledges/pledge-15-disaster-preparedness.webp",
     title: "Disaster Preparedness Pledge",
     hindi: "आपदा पूर्व तैयारी शपथ",
     issuer: "National Disaster Management Authority · MyGov",

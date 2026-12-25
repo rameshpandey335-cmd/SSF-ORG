@@ -17,8 +17,8 @@ import OptimizedImage from "../components/OptimizedImage";
 import { CONTACT_INFO } from "../config/contact";
 import { annualReports, publicDocuments } from "../data/transparencyRecords";
 import logoImg from "../assets/new-logo.webp";
-import heroPhoto from "../assets/hero-srijan-2026-12.jpg";
-import eventPhoto from "../assets/impact-hero-2026-12.jpg";
+import heroPhoto from "../assets/hero-srijan-2026-12.webp";
+import eventPhoto from "../assets/impact-hero-2026-12.webp";
 
 const values = [
   { 
@@ -51,7 +51,7 @@ const focusAreas = [
   { 
     title: "Education & Learning", 
     hi: "शिक्षा एवं सीखना", 
-    image: "/images/real/children-mat-session.jpg", 
+    image: "/images/real/children-mat-session.webp", 
     icon: <FaBookOpen />, 
     path: "/OurInitiatives", 
     text: "Remedial learning, community study sessions, and academic assistance to lower rural dropout rates." 
@@ -59,7 +59,7 @@ const focusAreas = [
   { 
     title: "Skills & Livelihoods", 
     hi: "कौशल एवं आजीविका", 
-    image: "/images/real/women_empowerment_tailoring.jpg", 
+    image: "/images/real/women_empowerment_tailoring.webp", 
     icon: <FaGraduationCap />, 
     path: "/SkillPrograms", 
     text: "Practical vocational training, tailoring, and micro-enterprise pathways to self-reliance." 
@@ -67,7 +67,7 @@ const focusAreas = [
   { 
     title: "Health & Well-being", 
     hi: "स्वास्थ्य एवं कल्याण", 
-    image: "/images/real/vision-health-camp.jpg", 
+    image: "/images/real/vision-health-camp.webp", 
     icon: <FaHeart />, 
     path: "/OurInitiatives#health", 
     text: "Preventive health camps, vision screening drives, hygiene literacy, and maternal health guidance." 
@@ -75,7 +75,7 @@ const focusAreas = [
   { 
     title: "Women & Child Welfare", 
     hi: "महिला एवं बाल कल्याण", 
-    image: "/images/real/women_community_meeting.jpg", 
+    image: "/images/real/women_community_meeting.webp", 
     icon: <FaUsers />, 
     path: "/OurInitiatives", 
     text: "Self-help group mobilization, women rights awareness, dignity, nutrition, and child safety." 
@@ -83,7 +83,7 @@ const focusAreas = [
   { 
     title: "Digital Learning", 
     hi: "डिजिटल शिक्षा", 
-    image: "/images/real/computer-donation-clean-v2.png", 
+    image: "/images/real/computer-donation-clean-v2.webp", 
     icon: <FaLaptop />, 
     path: "/LearningHub", 
     text: "Modern computer literacy, responsible technology orientation, and digital learning assets." 
@@ -91,7 +91,7 @@ const focusAreas = [
   { 
     title: "Environment & Awareness", 
     hi: "पर्यावरण एवं जागरूकता", 
-    image: "/images/real/tree_plantation.jpg", 
+    image: "/images/real/tree_plantation.webp", 
     icon: <FaLeaf />, 
     path: "/OurInitiatives#awareness", 
     text: "Community tree afforestation drives, water conservation drives, and eco-responsibility rallies." 
@@ -121,7 +121,7 @@ const proofItems = [
 
 const activityCards = [
   {
-    image: "/images/real/children-learning-pledge.jpg",
+    image: "/images/real/children-learning-pledge.webp",
     alt: "Children raising their hands with books at a learning session",
     label: "Education",
     title: "Learning with the Community",
@@ -132,7 +132,7 @@ const activityCards = [
     link: "/Media"
   },
   {
-    image: "/images/real/skills-participation-collage-2026-12.jpg",
+    image: "/images/real/skills-participation-collage-2026-12.webp",
     alt: "Women at a community meeting, a tailoring session and a mushroom training session",
     label: "Women & Skills",
     title: "Skills, Confidence & Participation",
@@ -143,7 +143,7 @@ const activityCards = [
     link: "/Media"
   },
   {
-    image: "/images/real/tree_plantation.jpg",
+    image: "/images/real/tree_plantation.webp",
     alt: "Tree plantation activity",
     label: "Environment",
     title: "Awareness Through Direct Action",
@@ -154,7 +154,7 @@ const activityCards = [
     link: "/Media"
   },
   {
-    image: "/images/real/sonauri-training-2026-12.jpg",
+    image: "/images/real/sonauri-training-2026-12.webp",
     alt: "Mushroom and vermicompost livelihood training with rural families in Sonauri, Rewa",
     label: "Skills & Livelihood",
     title: "Mushroom & Vermicompost Livelihood Training",
@@ -166,7 +166,7 @@ const activityCards = [
     link: "/Blog"
   },
   {
-    image: "/images/real/ssf-nursery-rahat-2026-12.jpg",
+    image: "/images/real/ssf-nursery-rahat-2026-12.webp",
     alt: "Mango and other fruit saplings being planted at the Rahat nursery site, Rewa",
     label: "Environment",
     title: "Rahat & Sonauri Nursery Initiative",
@@ -181,7 +181,7 @@ const activityCards = [
 
 const pressItems = [
   {
-    image: "/images/real/newspaper-clipping.jpg",
+    image: "/images/real/newspaper-clipping.webp",
     alt: "Star Samachar newspaper page reporting masks and sanitiser distribution by SSF in Dadar, Rewa",
     label: "Mask & Sanitiser Distribution",
     hi: "मास्क एवं सैनिटाइज़र वितरण",
@@ -190,7 +190,7 @@ const pressItems = [
     caption: "Star Samachar report on masks, sanitiser and Covid-19 awareness work carried out in Dadar, Rewa."
   },
   {
-    image: "/images/real/news_media_1.jpg",
+    image: "/images/real/news_media_1.webp",
     alt: "Newspaper report on a computer set and printer handed to a government school in Rewa",
     label: "Computers for a Government School",
     hi: "स्कूल को कम्प्यूटर भेंट",
@@ -199,7 +199,7 @@ const pressItems = [
     caption: "Report on a computer set and printer handed to Government High School, Dadar, Rewa, for digital learning."
   },
   {
-    image: "/images/real/online-food-support-clipping.jpg",
+    image: "/images/real/online-food-support-clipping.webp",
     alt: "Newspaper report on ration arranged online for a migrant worker's family in Rewa",
     label: "Online Ration for a Migrant Family",
     hi: "प्रवासी परिवार को ऑनलाइन राहत",
@@ -730,7 +730,7 @@ export default function Home() {
               </article>
             ))}
             <Link to="/Media" className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#12345A]/15 bg-[#12345A] p-8 text-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-              <img src="/images/real/documented-activities-2026-12.jpg" alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60 transition duration-700 group-hover:scale-105" />
+              <img src="/images/real/documented-activities-2026-12.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60 transition duration-700 group-hover:scale-105" />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#12345A]/88 via-[#12345A]/72 to-[#176447]/82" />
               <div className="relative z-10 flex flex-1 flex-col justify-center gap-6">
                 <div>

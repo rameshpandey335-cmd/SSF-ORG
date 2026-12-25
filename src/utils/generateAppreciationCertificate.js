@@ -2,7 +2,7 @@
 // guest. It is deliberately more decorative than the participation certificate
 // because it is handed over on stage and photographed.
 import jsPDF from 'jspdf';
-import officialLogo from '../assets/new-logo.png';
+import officialLogo from '../assets/new-logo.webp';
 
 const QR_API = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=6&data=';
 const SIGNATURE_URL = '/images/signature.png';

@@ -1,5 +1,5 @@
 import jsPDF from "jspdf";
-import officialLogo from "../assets/new-logo.png";
+import officialLogo from "../assets/new-logo.webp";
 
 const QR_CODE_API = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=";
 const SIGNATURE_URL = "/images/signature.png";

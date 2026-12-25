@@ -16,7 +16,7 @@ import {
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
 import PledgeCarousel from "../components/PledgeCarousel";
-import aboutHeroPhoto from "../assets/about-hero-2026-12.jpg";
+import aboutHeroPhoto from "../assets/about-hero-2026-12.webp";
 
 const organizationFacts = [
   {
@@ -123,19 +123,19 @@ const journey = [
 
 const fieldPhotos = [
   {
-    src: "/images/what-guides-education-2026-12.jpg",
+    src: "/images/what-guides-education-2026-12.webp",
     alt: "Girls holding school books and learning material in an SSF education support session",
     title: "शिक्षा एवं कौशल विकास",
     caption: "Education and learning support",
   },
   {
-    src: "/images/what-guides-nutrition-2026-12.jpg",
+    src: "/images/what-guides-nutrition-2026-12.webp",
     alt: "Children receiving a cooked meal served during an SSF nutrition support activity",
     title: "स्वास्थ्य एवं पोषण सहयोग",
     caption: "Health and nutrition support",
   },
   {
-    src: "/images/what-guides-livelihood-2026-12.jpg",
+    src: "/images/what-guides-livelihood-2026-12.webp",
     alt: "A woman working at a sewing machine during an SSF skill-development session",
     title: "महिला सशक्तिकरण एवं आजीविका",
     caption: "Women's skills and livelihoods",
@@ -377,7 +377,7 @@ export default function AboutPage() {
             >
               <div className="relative overflow-hidden rounded-[1.45rem] bg-[#12345A]">
                 <img
-                  src="/images/real/education-outdoor-class.jpg"
+                  src="/images/real/education-outdoor-class.webp"
                   alt="Children in an outdoor learning session with a teacher"
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
@@ -521,7 +521,7 @@ export default function AboutPage() {
       >
         <div className="absolute inset-0" aria-hidden="true">
           <img
-            src="/images/journey-collage-2026-12.jpg"
+            src="/images/journey-collage-2026-12.webp"
             alt=""
             className="h-full w-full object-cover object-center"
             loading="lazy"
@@ -589,7 +589,7 @@ export default function AboutPage() {
       >
         <div className="absolute inset-0 hidden lg:block" aria-hidden="true">
           <img
-            src="/images/ssf-team-collage-2026-12.jpg"
+            src="/images/ssf-team-collage-2026-12.webp"
             alt=""
             className="h-full w-full object-cover object-center [filter:saturate(0.94)_contrast(1.02)]"
             loading="lazy"
@@ -612,7 +612,7 @@ export default function AboutPage() {
         <div className="relative mx-auto w-full max-w-7xl">
           <div className="mb-8 overflow-hidden rounded-[1.75rem] border border-white/25 shadow-[0_25px_60px_-30px_rgba(0,0,0,0.75)] lg:hidden">
             <img
-              src="/images/ssf-team-collage-2026-12.jpg"
+              src="/images/ssf-team-collage-2026-12.webp"
               alt="SSF team members and field activities"
               className="aspect-[12/5] w-full object-cover"
               loading="lazy"
@@ -746,9 +746,9 @@ export default function AboutPage() {
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="space-y-4">
               <figure className="overflow-hidden rounded-3xl border border-[#E1E5E2] bg-white p-3 shadow-[0_25px_70px_-45px_rgba(9,37,65,0.4)]">
-                <a href="/images/integrity-pledge-mp-2021.jpg" target="_blank" rel="noreferrer" aria-label="Open the Madhya Pradesh Integrity Pledge certificate">
+                <a href="/images/integrity-pledge-mp-2021.webp" target="_blank" rel="noreferrer" aria-label="Open the Madhya Pradesh Integrity Pledge certificate">
                   <OptimizedImage
-                    src="/images/integrity-pledge-mp-2021.jpg"
+                    src="/images/integrity-pledge-mp-2021.webp"
                     alt="Integrity Pledge certificate of the Government of Madhya Pradesh, 2 March 2021, signed by Ramesh Pandey, Founder & President, Swastik Srijan Foundation Samiti (SSF)"
                     className="block h-auto w-full rounded-2xl"
                   />

@@ -14,14 +14,14 @@ const KNOWLEDGE_STORIES = [
     id: 123,
     title: "मोबाइल Battery को सुरक्षित कैसे रखें?",
     hi: "खराब charger और गर्म होती battery को नजरअंदाज न करें",
-    image: "/images/real/news_media_1.jpg",
+    image: "/images/real/news_media_1.webp",
     text: "क्षतिग्रस्त cable या charger का उपयोग न करें और असामान्य रूप से गर्म होने वाली battery को नजरअंदाज न करें। फोन को तेज गर्मी से दूर रखें और charging के लिए manufacturer की सुरक्षित accessories व instructions का पालन करें।"
   },
   {
     id: 124,
     title: "जरूरी Documents की Digital Copy क्यों रखें?",
     hi: "जरूरत के समय महत्वपूर्ण जानकारी आसानी से उपलब्ध रहे",
-    image: "/images/uploads/learning-hub-2.jpg",
+    image: "/images/uploads/learning-hub-2.webp",
     text: "पहचान और अन्य महत्वपूर्ण दस्तावेजों की सुरक्षित digital copy जरूरत के समय उपयोगी हो सकती है। इन्हें सुरक्षित storage में रखें, मजबूत password और two-factor authentication का उपयोग करें और संवेदनशील documents अनजान लोगों से साझा न करें।"
   },
   {

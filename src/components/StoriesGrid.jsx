@@ -6,7 +6,7 @@ import { stories } from "../data/stories";
 import StoryModal from "./StoryModal";
 import { useLanguage } from "../context/LanguageContext";
 
-const FALLBACK_STORY_IMAGE = "/images/real/foundation_banner.jpg";
+const FALLBACK_STORY_IMAGE = "/images/real/foundation_banner.webp";
 
 const CardContent = ({ story, lang }) => (
     <>

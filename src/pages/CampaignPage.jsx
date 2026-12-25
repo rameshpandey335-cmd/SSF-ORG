@@ -81,7 +81,7 @@ export default function Campaign() {
       shareSlug: "education",
       title: "Education for Every Child | शिक्षा",
       icon: <FaBook />,
-      image: "/images/real/education-outdoor-class.jpg",
+      image: "/images/real/education-outdoor-class.webp",
       description:
         "Supporting access to learning, educational awareness and opportunities for children and young people. Activities will be planned around verified local needs, available resources and implementation capacity.",
       accent: "text-[#F7A814]",
@@ -91,7 +91,7 @@ export default function Campaign() {
       shareSlug: "digital-learning",
       title: "Digital Experiential Learning | डिजिटल शिक्षा",
       icon: <FaLaptop />,
-      image: "/images/real/computer-donation-clean-v2.png",
+      image: "/images/real/computer-donation-clean-v2.webp",
       description:
         "Exploring appropriate digital and experiential learning, including demonstrations or shared-use technology where feasible. Buying VR equipment is not a prerequisite for the first pilot.",
       accent: "text-[#12345A]",
@@ -101,7 +101,7 @@ export default function Campaign() {
       shareSlug: "health",
       title: "Health Awareness | स्वास्थ्य जागरूकता",
       icon: <FaStethoscope />,
-      image: "/images/real/vision-health-camp.jpg",
+      image: "/images/real/vision-health-camp.webp",
       description:
         "Community health information, awareness activities and health camps developed with suitable local support and responsible technical partners.",
       accent: "text-[#176447]",
@@ -111,7 +111,7 @@ export default function Campaign() {
       shareSlug: "women-empowerment",
       title: "Women Empowerment & Skill Development | महिला सशक्तिकरण",
       icon: <FaGraduationCap />,
-      image: "/images/real/women_community_meeting.jpg",
+      image: "/images/real/women_community_meeting.webp",
       description:
         "A proposed area for practical skill development, learning opportunities and community participation for women. Activities, training partners and budgets will be defined before launch.",
       accent: "text-[#176447]",
@@ -121,7 +121,7 @@ export default function Campaign() {
       shareSlug: "rural-development",
       title: "Rural Development | ग्रामीण विकास",
       icon: <FaHandsHelping />,
-      image: "/images/real/sonauri-livelihood-training.jpg",
+      image: "/images/real/sonauri-livelihood-training.webp",
       description:
         "Community-led initiatives based on local priorities, field assessment and available resources, with a focus on dignity, participation and access to opportunities.",
       accent: "text-[#12345A]",
@@ -131,7 +131,7 @@ export default function Campaign() {
       shareSlug: "environment",
       title: "Environment | पर्यावरण",
       icon: <FaSeedling />,
-      image: "/images/real/tree_plantation.jpg",
+      image: "/images/real/tree_plantation.webp",
       description:
         "Promoting environmental awareness and responsible local participation in practical efforts for cleaner and greener communities.",
       accent: "text-[#176447]",
@@ -151,7 +151,7 @@ export default function Campaign() {
       shareSlug: "direct-assistance",
       title: "Direct Assistance | प्रत्यक्ष सहायता",
       icon: <FaHeart />,
-      image: "/images/real/service-without-asking.jpg",
+      image: "/images/real/service-without-asking.webp",
       description:
         "Responding to identified needs through responsible assistance. The nature and scale of support depend on field assessment and available resources.",
       accent: "text-[#F7A814]",
@@ -207,7 +207,7 @@ export default function Campaign() {
   return (
     <section className="bg-white font-inria min-h-screen">
       <PageHero
-        image="/images/real/foundation-banner.jpg"
+        image="/images/real/foundation-banner.webp"
         altTitle="Swastik Srijan Foundation — community development"
         title="समाज के समग्र विकास की ओर"
         subtitle="Education, health, livelihoods, environment and community well-being"
@@ -285,7 +285,7 @@ export default function Campaign() {
                 </p>
                 <figure className="mt-6 overflow-hidden rounded-2xl border border-[#DCE5EC] bg-[#F4F7FA]">
                   <img
-                    src="/images/real/news_media_1.jpg"
+                    src="/images/real/news_media_1.webp"
                     alt="शासकीय हाईस्कूल दादर को कंप्यूटर एवं प्रिंटर सहयोग से संबंधित पुरानी समाचार-कतरन"
                     loading="lazy"
                     className="w-full max-h-[520px] object-contain bg-white"

@@ -23,7 +23,10 @@ const MANIFEST = path.join(SRC_DIR, 'gallery.manifest.json');
 const HASHES = path.join(SRC_DIR, 'gallery.hashes.json');
 const WEB_MANIFEST = path.join(ROOT, 'public', 'gallery', 'gallery.json');
 const SRC_MANIFEST = path.join(ROOT, 'src', 'data', 'galleryManifest.json');
+const THUMB_DIR = path.join(OUT_DIR, 'thumbs');
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
+const FULL_WIDTH = 1200;
+const THUMB_WIDTH = 640;
 
 // slug from a file name -> stable public path gallery/<slug>.jpg
 const slugify = (name) =>
@@ -86,6 +89,7 @@ async function main() {
     process.exit(1);
   }
   await mkdir(OUT_DIR, { recursive: true });
+  await mkdir(THUMB_DIR, { recursive: true });
   const manifest = await loadManifest();
 
   const files = (await readdir(SRC_DIR)).filter((f) => IMG_RE.test(f)).sort();
@@ -156,16 +160,24 @@ async function main() {
     let slug = slugify(file);
     while (used.has(slug)) slug += '-2';
     used.add(slug);
-    outSlugs.add(`${slug}.jpg`);
+    outSlugs.add(`${slug}.webp`);
 
-    const outName = `${slug}.jpg`;
+    const outName = `${slug}.webp`;
     const outPath = path.join(OUT_DIR, outName);
     try {
-      await sharp(src)
-        .rotate() // honour EXIF orientation
-        .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
-        .jpeg({ quality: 78, mozjpeg: true })
+      const photo = sharp(src).rotate(); // honour EXIF orientation
+      // Full size opens in the lightbox; the thumbnail is what the grid paints,
+      // so a page of 24 tiles costs a fraction of the old JPEG payload.
+      await photo
+        .clone()
+        .resize({ width: FULL_WIDTH, height: FULL_WIDTH, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 72, effort: 5 })
         .toFile(outPath);
+      await photo
+        .clone()
+        .resize({ width: THUMB_WIDTH, height: THUMB_WIDTH, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 68, effort: 5 })
+        .toFile(path.join(THUMB_DIR, outName));
     } catch (e) {
       console.warn(`⚠️  Skipped ${file}: ${e.message}`);
       idx -= 1;
@@ -177,6 +189,7 @@ async function main() {
     items.push({
       id,
       src: `/gallery/${outName}`,
+      thumb: `/gallery/thumbs/${outName}`,
       original: file,
       titleEn: meta.titleEn || `Programme Activity ${display}`,
       titleHi: meta.titleHi || `कार्यक्रम गतिविधि ${display}`,
@@ -204,8 +217,12 @@ async function main() {
   try {
     const existing = await readdir(OUT_DIR);
     for (const f of existing) {
-      if (f === 'gallery.json') continue;
+      if (f === 'gallery.json' || f === 'thumbs') continue;
       if (!outSlugs.has(f)) await rm(path.join(OUT_DIR, f), { force: true });
+    }
+    const thumbs = await readdir(THUMB_DIR);
+    for (const f of thumbs) {
+      if (!outSlugs.has(f)) await rm(path.join(THUMB_DIR, f), { force: true });
     }
   } catch { /* OUT_DIR may be empty on first run */ }
 

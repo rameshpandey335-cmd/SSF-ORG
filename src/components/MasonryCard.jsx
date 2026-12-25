@@ -21,21 +21,21 @@ export default function MasonryCards() {
     {
       title: "Health",
       desc: "Providing essential healthcare and nutrition to combat disease.",
-      img: "/images/real/nutrition_program.jpg",
+      img: "/images/real/nutrition_program.webp",
       color: "border-l-4 border-[#12345A]",
       link: "/Campaign#health"
     },
     {
       title: "Livelihood",
       desc: "Creating sustainable opportunities for families to thrive.",
-      img: "/images/community-meeting.jpg",
+      img: "/images/community-meeting.webp",
       color: "border-l-4 border-black",
       link: "/Campaign#skills"
     },
     {
       title: "Participation",
       desc: "Giving children a voice in decisions affecting their lives.",
-      img: "/images/real/community-rally-children.jpg",
+      img: "/images/real/community-rally-children.webp",
       color: "border-l-4 border-zinc-400",
       link: "/Volunteer"
     }

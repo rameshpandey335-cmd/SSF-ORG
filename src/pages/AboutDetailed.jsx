@@ -1,9 +1,9 @@
-const ABFrame = "/images/real/academy_banner_wide.jpg";
-const ABFrame1 = "/images/health.png";
-const ABFrame2 = "/images/real/women_community_meeting.jpg";
-const ABFrame3 = "/images/real/girls-study-group-mat.jpg";
-const ABFrame4 = "/images/real/awareness-poster-viewing.jpg";
-const ABFrame5 = "/images/people_help.png";
+const ABFrame = "/images/real/academy_banner_wide.webp";
+const ABFrame1 = "/images/health.webp";
+const ABFrame2 = "/images/real/women_community_meeting.webp";
+const ABFrame3 = "/images/real/girls-study-group-mat.webp";
+const ABFrame4 = "/images/real/awareness-poster-viewing.webp";
+const ABFrame5 = "/images/people_help.webp";
 
 import { IoIosCheckmarkCircle } from "react-icons/io";
 
@@ -97,7 +97,7 @@ function AbtDetailed() {
 
           <div className="grid grid-cols-2 gap-4">
             <img src={ABFrame2} alt="Rural development" className="w-full h-full object-cover rounded-xl" />
-            <img src="/images/real/tree_planting_2.jpg" alt="Environmental initiative" className="w-full h-full object-cover rounded-xl" />
+            <img src="/images/real/tree_planting_2.webp" alt="Environmental initiative" className="w-full h-full object-cover rounded-xl" />
           </div>
         </div>
 
@@ -105,7 +105,7 @@ function AbtDetailed() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div className="grid grid-cols-2 gap-4">
             <img src={ABFrame3} alt="Youth study group" className="w-full h-full object-cover rounded-xl shadow-sm hidden md:block" />
-            <img src="/images/real/cricket-child.jpg" alt="Child playing cricket" className="w-full h-full object-cover rounded-xl shadow-sm hidden md:block" />
+            <img src="/images/real/cricket-child.webp" alt="Child playing cricket" className="w-full h-full object-cover rounded-xl shadow-sm hidden md:block" />
           </div>
 
           <div className="space-y-4">
@@ -133,7 +133,7 @@ function AbtDetailed() {
 
           <div className="grid grid-cols-2 gap-4 md:hidden">
             <img src={ABFrame3} alt="Youth study group" className="w-full h-full object-cover rounded-xl shadow-sm" />
-            <img src="/images/real/cricket-child.jpg" alt="Child playing cricket" className="w-full h-full object-cover rounded-xl shadow-sm" />
+            <img src="/images/real/cricket-child.webp" alt="Child playing cricket" className="w-full h-full object-cover rounded-xl shadow-sm" />
           </div>
         </div>
 
@@ -164,7 +164,7 @@ function AbtDetailed() {
 
           <div className="grid grid-cols-2 gap-4">
             <img src={ABFrame4} alt="Health awareness poster viewing" className="w-full h-full object-cover rounded-xl shadow-sm" />
-            <img src="/images/real/vision-health-camp.jpg" alt="Vision & Eye Care Camp" className="w-full h-full object-cover rounded-xl shadow-sm" />
+            <img src="/images/real/vision-health-camp.webp" alt="Vision & Eye Care Camp" className="w-full h-full object-cover rounded-xl shadow-sm" />
           </div>
         </div>
 

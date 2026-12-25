@@ -6,7 +6,7 @@ export default function Donor() {
   return (
     <div className="w-full bg-white font-sans text-zinc-900 overflow-hidden">
       <PageHero
-        image="/images/uploads/donate-hero.jpg"
+        image="/images/uploads/donate-hero.webp"
         title="Become a Donor"
         subtitle="Support meaningful work in education, health, livelihood, women empowerment and community welfare."
         hindiSubtitle="दाता बनें • सेवा और सामाजिक परिवर्तन में अपना योगदान दें"

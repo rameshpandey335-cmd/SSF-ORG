@@ -7,7 +7,7 @@ export default function DonationRefundPolicy() {
     <div className="w-full bg-zinc-50 font-inria">
 
       <PageHero
-        image="/images/real/academy-board-compliance.jpg"
+        image="/images/real/academy-board-compliance.webp"
         title="Donation & Refund Policy"
         subtitle="Guidelines on donations, refund requests, and how we handle exceptional cases."
         hindiSubtitle="दान और धन-वापसी नीति"

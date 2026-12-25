@@ -18,7 +18,7 @@ export default function Internship() {
     <section className="ssf-hero-offset relative min-h-[68vh] flex items-center overflow-hidden bg-[#12345A] text-white pb-20 px-6">
       <div className="absolute inset-0">
         <OptimizedImage
-          src="/images/real/education_girls.jpg"
+          src="/images/real/education_girls.webp"
           alt="Students learning and participating in community education"
           className="w-full h-full"
           objectFit="cover"

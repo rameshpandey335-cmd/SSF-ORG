@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;700&family=Mukta:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;700&family=Merriweather:wght@400;700&display=swap");
 /* Scan only real front-end source. Without source(none) Tailwind v4 also scans
    docs and backend files, emitting dead CSS with off-palette colours. */
 @import "tailwindcss" source(none);
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'SSF Devanagari';
-  src: url('./assets/fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
+  src: url('./assets/fonts/NotoSansDevanagari-Regular.woff2') format('woff2');
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 }
 @font-face {
   font-family: 'SSF Devanagari';
-  src: url('./assets/fonts/NotoSansDevanagari-Bold.ttf') format('truetype');
+  src: url('./assets/fonts/NotoSansDevanagari-Bold.woff2') format('woff2');
   font-weight: 600 800;
   font-style: normal;
   font-display: swap;
@@ -312,7 +312,7 @@
 body { font-family:"Plus Jakarta Sans","SSF Devanagari",sans-serif; color:var(--ssf-charcoal); background-color:var(--ssf-ivory); overflow-x:hidden; line-height:1.6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
 * { overflow-wrap:break-word; word-wrap:break-word; }
 .break-all { word-break:break-all !important; } .break-words { overflow-wrap:break-word !important; word-wrap:break-word !important; } @layer base { img { max-width:100%; height:auto; } }
-.font-serif { font-family:"Playfair Display",serif; } .font-display { font-family:"Lora",serif; } .font-hindi { font-family:"Noto Serif Devanagari",serif; } .font-merriweather { font-family:"Merriweather",serif; } .font-mukta { font-family:"Mukta",sans-serif; }
+.font-serif { font-family:"Playfair Display",serif; } .font-display { font-family:"Playfair Display",serif; } .font-hindi { font-family:"Noto Serif Devanagari",serif; } .font-merriweather { font-family:"Merriweather",serif; } .font-mukta { font-family:"Plus Jakarta Sans","SSF Devanagari",sans-serif; }
 .glass-effect { background:var(--glass); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.3); }
 .text-gradient { background:linear-gradient(135deg,var(--ssf-navy) 0%,#12345A 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .bg-gradient-premium { background:linear-gradient(135deg,var(--ssf-navy) 0%,#12345A 100%); }

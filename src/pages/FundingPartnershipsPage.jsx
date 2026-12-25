@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import qrCode from "../assets/barcode.jpg";
+import qrCode from "../assets/barcode.webp";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, Landmark, HandHeart, Factory, GraduationCap, HeartPulse, Sprout, Users, FileText, ShieldCheck, ClipboardList, PackageCheck, Handshake, IndianRupee, BriefcaseBusiness, BadgeCheck } from "lucide-react";
 

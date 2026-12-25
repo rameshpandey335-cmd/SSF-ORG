@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import pageHeader from "../assets/page-header.jpg";
+import pageHeader from "../assets/page-header.webp";
 import { FaArrowRight, FaHandsHelping, FaHeart, FaHandshake, FaUsers, FaClock, FaLightbulb, FaTools, FaNetworkWired, FaBuilding, FaGraduationCap, FaStethoscope, FaLaptopCode, FaUserTie, FaPeopleCarry, FaCheckCircle } from "react-icons/fa";
 
 const roles = [

@@ -13,7 +13,7 @@ function VisionPage() {
       <section className="relative w-full bg-[#EAF0F6] pt-24 pb-12 flex justify-center min-h-[40vh]">
         <div className="container mx-auto px-4 flex justify-center">
           <img
-            src="/images/uploads/mission_vision.jpeg"
+            src="/images/uploads/mission_vision.webp"
             alt="Our Vision"
             className="w-full h-auto max-h-[70vh] object-contain rounded-2xl shadow-xl border border-[#EAF0F6]"
           />

@@ -1,7 +1,7 @@
 import { FaHandHoldingHeart, FaCheckCircle, FaShieldAlt, FaGraduationCap, FaHeartbeat, FaBriefcase, FaRunning, FaTree, FaClipboardCheck, FaChevronDown } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import qrCode from "../assets/paytm-upi-scanner.jpg";
+import qrCode from "../assets/paytm-upi-scanner.webp";
 import DonorForm from "../components/DonorForm";
 
 import { CONTACT_INFO } from "../config/contact";
@@ -55,7 +55,7 @@ export default function DonatePage() {
             </div>
             <div className="relative">
               <div className="absolute -inset-3 rounded-[2rem] bg-[#176447]/25 blur-2xl" />
-              <img src="/images/uploads/donate-hero.jpg" alt="Donate - Children holding signs" className="relative w-full max-h-[520px] object-cover rounded-[2rem] shadow-2xl border border-white/10" />
+              <img src="/images/uploads/donate-hero.webp" alt="Donate - Children holding signs" className="relative w-full max-h-[520px] object-cover rounded-[2rem] shadow-2xl border border-white/10" />
             </div>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function DonatePage() {
             </div>
             <div className="relative">
               <div className="absolute -inset-2 bg-[#12345A] rounded-[2rem] rotate-2" />
-              <img src="/images/real/community-education-meeting.jpg" alt="Community education meeting" className="relative w-full h-[300px] md:h-[410px] object-cover rounded-[1.7rem] shadow-xl" />
+              <img src="/images/real/community-education-meeting.webp" alt="Community education meeting" className="relative w-full h-[300px] md:h-[410px] object-cover rounded-[1.7rem] shadow-xl" />
             </div>
           </div>
         </div>

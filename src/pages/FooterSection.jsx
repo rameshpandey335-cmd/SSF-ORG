@@ -6,15 +6,15 @@ import {
 } from "react-icons/fa";
 import { CONTACT_INFO } from "../config/contact";
 import logoImg from "../assets/new-logo.webp";
-import footerImg1 from "../assets/footer-gallery-1.jpg";
-import footerImg2 from "../assets/footer-gallery-2.jpg";
-import footerImg3 from "../assets/footer-gallery-3.jpg";
+import footerImg1 from "../assets/footer-gallery-1.webp";
+import footerImg2 from "../assets/footer-gallery-2.webp";
+import footerImg3 from "../assets/footer-gallery-3.webp";
 
 const recentMedia = [
   { src: footerImg1, label: "Felicitation", alt: "Guest felicitating students at a Swastik Srijan Foundation community event" },
   { src: footerImg2, label: "Village Meeting", alt: "Residents gathered for a village meeting outside a community building" },
   { src: footerImg3, label: "Children & Youth", alt: "Children from a village community standing together" },
-  { src: "/images/real/sonauri-training-2026-12.jpg", label: "Skills Training", alt: "Women attending a livelihood training session in Sonauri, Rewa" },
+  { src: "/images/real/sonauri-training-2026-12.webp", label: "Skills Training", alt: "Women attending a livelihood training session in Sonauri, Rewa" },
 ];
 
 const socialItems = [

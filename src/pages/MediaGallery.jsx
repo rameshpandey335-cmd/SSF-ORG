@@ -18,7 +18,7 @@ const GALLERY_UPLOADS = (galleryManifest.items || []).map((p) => ({
 const ALL_IMAGES = [
   {
     id: "footer_gallery_01",
-    src: "/images/uploads/footer-gallery-1.jpg",
+    src: "/images/uploads/footer-gallery-1.webp",
     category: "Events",
     year: "2024",
     alt: "SSF Team and rural women in a field",
@@ -26,7 +26,7 @@ const ALL_IMAGES = [
   },
   {
     id: "footer_gallery_02",
-    src: "/images/uploads/footer-gallery-2.jpg",
+    src: "/images/uploads/footer-gallery-2.webp",
     category: "Events",
     year: "2024",
     alt: "Community gathering at village service center",
@@ -34,23 +34,15 @@ const ALL_IMAGES = [
   },
   {
     id: "footer_gallery_03",
-    src: "/images/uploads/footer-gallery-3.jpg",
+    src: "/images/uploads/footer-gallery-3.webp",
     category: "Education",
     year: "2024",
     alt: "Children praying and participating in session",
     aspect: "horizontal"
   },
   {
-    id: "footer_gallery_04",
-    src: "/images/uploads/footer-gallery-4.png",
-    category: "Events",
-    year: "2024",
-    alt: "Support Our Cause - Volunteer, Donate, Member",
-    aspect: "horizontal"
-  },
-  {
     id: "new_upload_01",
-    src: "/images/classroom-session.png",
+    src: "/images/classroom-session.webp",
     category: "Education",
     year: "2024",
     alt: "Classroom interactive session with students",
@@ -58,7 +50,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_02",
-    src: "/images/village-outreach.png",
+    src: "/images/village-outreach.webp",
     category: "Events",
     year: "2024",
     alt: "Village outreach and community engagement",
@@ -82,7 +74,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_05",
-    src: "/images/community-meeting.jpg",
+    src: "/images/community-meeting.webp",
     category: "Women Empowerment",
     year: "2024",
     alt: "Village community meeting and SHG discussion",
@@ -114,23 +106,15 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_20",
-    src: "/images/real/children-mat-session.jpg",
+    src: "/images/real/children-mat-session.webp",
     category: "Education",
     year: "2024",
     alt: "Grassroots Outdoor Study Session on Mat",
     aspect: "vertical"
   },
   {
-    id: "new_upload_21",
-    src: "/images/real/academy-board-compliance.jpg",
-    category: "Events",
-    year: "2024",
-    alt: "SSF National Academy Official Board and Compliance",
-    aspect: "horizontal"
-  },
-  {
     id: "new_upload_12",
-    src: "/images/real/awareness-poster-viewing.jpg",
+    src: "/images/real/awareness-poster-viewing.webp",
     category: "Events",
     year: "2024",
     alt: "Community Awareness Poster Campaign",
@@ -138,7 +122,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_13",
-    src: "/images/real/girls-study-group-mat.jpg",
+    src: "/images/real/girls-study-group-mat.webp",
     category: "Education",
     year: "2024",
     alt: "Girls Study Group Session on Mat",
@@ -146,7 +130,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_14",
-    src: "/images/real/girls-group-learning-close.jpg",
+    src: "/images/real/girls-group-learning-close.webp",
     category: "Education",
     year: "2024",
     alt: "Girls Group Learning Activity",
@@ -154,7 +138,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_15",
-    src: "/images/real/village-community-center.jpg",
+    src: "/images/real/village-community-center.webp",
     category: "Events",
     year: "2024",
     alt: "Village Community Center Gathering",
@@ -162,7 +146,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_16",
-    src: "/images/real/student-leadership-recitation.jpg",
+    src: "/images/real/student-leadership-recitation.webp",
     category: "Education",
     year: "2024",
     alt: "Student Leadership and Recitation Program",
@@ -186,7 +170,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_10",
-    src: "/images/real/midday-meal-gathering.jpg",
+    src: "/images/real/midday-meal-gathering.webp",
     category: "Health",
     year: "2024",
     alt: "Midday Meal Gathering",
@@ -194,7 +178,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_11",
-    src: "/images/real/community-rally-children.jpg",
+    src: "/images/real/community-rally-children.webp",
     category: "Events",
     year: "2024",
     alt: "Community Awareness Rally",
@@ -209,30 +193,6 @@ const ALL_IMAGES = [
     aspect: "vertical"
   },
   {
-    id: "new_upload_4",
-    src: "/images/uploads/railway-initiative.jpg",
-    category: "Events",
-    year: "2025",
-    alt: "Institutional Initiative for Railway Reforms",
-    aspect: "vertical"
-  },
-  {
-    id: "new_upload_5",
-    src: "/images/uploads/learning-hub-1.jpg",
-    category: "Education",
-    year: "2024",
-    alt: "SSF Learning Hub - Classroom Session",
-    aspect: "horizontal"
-  },
-  {
-    id: "new_upload_6",
-    src: "/images/uploads/learning-hub-2.jpg",
-    category: "Education",
-    year: "2024",
-    alt: "SSF Learning Hub - Study Group",
-    aspect: "horizontal"
-  },
-  {
     id: "new_upload_7",
     src: "/images/uploads/community-banner.jpg",
     category: "Events",
@@ -242,7 +202,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_1",
-    src: "/images/uploads/community-gathering.jpg",
+    src: "/images/uploads/community-gathering.webp",
     category: "Events",
     year: "2024",
     alt: "Community Gathering and Cultural Event",
@@ -250,7 +210,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_2",
-    src: "/images/uploads/tree-planting.jpg",
+    src: "/images/uploads/tree-planting.webp",
     category: "Distribution",
     year: "2024",
     alt: "Tree Plantation Drive for Environmental Sustainability",
@@ -258,7 +218,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real1",
-    src: "/images/real/ngo_event_1.jpg",
+    src: "/images/real/ngo_event_1.webp",
     category: "Events",
     year: "2024",
     alt: "Swastik Srijan Foundation Event",
@@ -266,7 +226,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real2",
-    src: "/images/real/tree_plantation.jpg",
+    src: "/images/real/tree_plantation.webp",
     category: "Distribution",
     year: "2024",
     alt: "Tree Plantation Drive",
@@ -274,7 +234,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real3",
-    src: "/images/real/ngo_event_2.jpg",
+    src: "/images/real/ngo_event_2.webp",
     category: "Events",
     year: "2024",
     alt: "Community Gathering",
@@ -290,7 +250,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real5",
-    src: "/images/real/education_girls.jpg",
+    src: "/images/real/education_girls.webp",
     category: "Education",
     year: "2024",
     alt: "Girl Child Education Program",
@@ -298,7 +258,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real6",
-    src: "/images/real/tree_planting_2.jpg",
+    src: "/images/real/tree_planting_2.webp",
     category: "Distribution",
     year: "2024",
     alt: "Community Environmental Awareness Drive",
@@ -306,23 +266,15 @@ const ALL_IMAGES = [
   },
   {
     id: "real7",
-    src: "/images/real/news_media_1.jpg",
+    src: "/images/real/news_media_1.webp",
     category: "Events",
     year: "2023",
     alt: "News coverage of our digital initiative in Rewa",
     aspect: "square"
   },
   {
-    id: "real8",
-    src: "/images/real/ncw_pledge_certificate.jpg",
-    category: "Women Empowerment",
-    year: "2021",
-    alt: "National Commission for Women Pledge Certificate",
-    aspect: "horizontal"
-  },
-  {
     id: "real9",
-    src: "/images/real/coaching_center_1.jpg",
+    src: "/images/real/coaching_center_1.webp",
     category: "Education",
     year: "2023",
     alt: "SSF Coaching Center Students",
@@ -330,7 +282,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real10",
-    src: "/images/real/women_empowerment_tailoring.jpg",
+    src: "/images/real/women_empowerment_tailoring.webp",
     category: "Women Empowerment",
     year: "2024",
     alt: "Tailoring workshop for village women",
@@ -338,7 +290,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real11",
-    src: "/images/real/women_community_meeting.jpg",
+    src: "/images/real/women_community_meeting.webp",
     category: "Women Empowerment",
     year: "2024",
     alt: "Village Women Community Meeting",
@@ -346,7 +298,7 @@ const ALL_IMAGES = [
   },
   {
     id: "real12",
-    src: "/images/real/nutrition_program.jpg",
+    src: "/images/real/nutrition_program.webp",
     category: "Health",
     year: "2024",
     alt: "Swastik Poshan Sankalp Nutrition Program",
@@ -361,14 +313,6 @@ const ALL_IMAGES = [
     aspect: "vertical"
   },
   {
-    id: "real14",
-    src: "/images/real/academy_banner_wide.jpg",
-    category: "Education",
-    year: "2024",
-    alt: "SSF National Academy Banner",
-    aspect: "horizontal"
-  },
-  {
     id: "real15",
     src: "/images/real/ssf_event_members.jpg",
     category: "Events",
@@ -378,31 +322,15 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_355_1",
-    src: "/images/rural-education.jpg",
+    src: "/images/rural-education.webp",
     category: "Education",
     year: "2024",
     alt: "Rural education session with children and workbooks",
     aspect: "horizontal"
   },
   {
-    id: "integrity_pledge_mp_2021",
-    src: "/images/integrity-pledge-mp-2021.jpg",
-    category: "Events",
-    year: "2021",
-    alt: "Integrity Pledge certificate, Government of Madhya Pradesh, 2 March 2021",
-    aspect: "vertical"
-  },
-  {
-    id: "new_upload_355_2",
-    src: "/images/cvc-certificate.jpg",
-    category: "Events",
-    year: "2024",
-    alt: "Central Vigilance Commission Pledge Certificate for SSF",
-    aspect: "horizontal"
-  },
-  {
     id: "new_upload_355_3",
-    src: "/images/ssf-team.jpg",
+    src: "/images/ssf-team.webp",
     category: "Events",
     year: "2024",
     alt: "SSF Team members and core working group",
@@ -410,7 +338,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_355_4",
-    src: "/images/tree-planting-1.jpg",
+    src: "/images/tree-planting-1.webp",
     category: "Distribution",
     year: "2024",
     alt: "Volunteer planting a sapling with protective cage",
@@ -418,7 +346,7 @@ const ALL_IMAGES = [
   },
   {
     id: "new_upload_355_5",
-    src: "/images/tree-planting-2.jpg",
+    src: "/images/tree-planting-2.webp",
     category: "Distribution",
     year: "2024",
     alt: "A growing sapling in the field",
@@ -426,7 +354,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch2_01",
-    src: "/images/community-team-group.jpg",
+    src: "/images/community-team-group.webp",
     category: "Events",
     year: "2024",
     alt: "SSF Community members and team group photo during field visit",
@@ -442,7 +370,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch2_03",
-    src: "/images/education-material-exchange.jpg",
+    src: "/images/education-material-exchange.webp",
     category: "Education",
     year: "2024",
     alt: "Children exchanging educational materials at SSF center",
@@ -450,7 +378,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch2_04",
-    src: "/images/village-outreach-children.jpg",
+    src: "/images/village-outreach-children.webp",
     category: "Events",
     year: "2024",
     alt: "Village outreach with local children in rural setting",
@@ -458,7 +386,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch2_05",
-    src: "/images/merit-scholarship-distribution.jpg",
+    src: "/images/merit-scholarship-distribution.webp",
     category: "Education",
     year: "2024",
     alt: "Scholarship and merit award distribution to students",
@@ -466,7 +394,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch3_01",
-    src: "/images/direct-relief-women.jpg",
+    src: "/images/direct-relief-women.webp",
     category: "Women Empowerment",
     year: "2024",
     alt: "Direct material support distribution to rural women",
@@ -474,7 +402,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch3_02",
-    src: "/images/cow-rescue-mission.jpg",
+    src: "/images/cow-rescue-mission.webp",
     category: "Events",
     year: "2024",
     alt: "SSF volunteers rescuing a cow from a ditch - Animal welfare in action",
@@ -482,7 +410,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch3_03",
-    src: "/images/children-exercise-session.jpg",
+    src: "/images/children-exercise-session.webp",
     category: "Health",
     year: "2024",
     alt: "Morning exercise and physical health session for rural students",
@@ -490,7 +418,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch3_04",
-    src: "/images/cultural-event-children.jpg",
+    src: "/images/cultural-event-children.webp",
     category: "Events",
     year: "2024",
     alt: "Children participating in a cultural performance on stage",
@@ -498,7 +426,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch4_01",
-    src: "/images/children-unity-park.jpg",
+    src: "/images/children-unity-park.webp",
     category: "Events",
     year: "2024",
     alt: "Children holding hands in a park - Unity and teamwork",
@@ -530,7 +458,7 @@ const ALL_IMAGES = [
   },
   {
     id: "batch4_05",
-    src: "/images/classroom-mat-session.jpg",
+    src: "/images/classroom-mat-session.webp",
     category: "Education",
     year: "2024",
     alt: "Interative learning session on mats with a teacher",
@@ -548,22 +476,34 @@ const YEARS = ["All", "2014-2025"];
 const DUPLICATE_SRCS = new Set([
   "/images/uploads/community-banner.jpg",          // same file as disaster-relief.jpg
   "/images/rural-children-raising-hands.jpg",      // 480x360, community-rally-children.jpg is 960x720
-  "/gallery/image10.jpg",                          // student-leadership-recitation.jpg is larger
+  "/gallery/image10.webp",                          // student-leadership-recitation.jpg is larger
   "/images/women-learning-session.png",            // 259x194, gallery/image37.jpg is 804x497
-  "/images/uploads/footer-gallery-2.jpg",          // village-community-center.jpg is the same scene
+  "/images/uploads/footer-gallery-2.webp",          // village-community-center.jpg is the same scene
   "/images/slum-outreach-children.jpg",            // 180x240, footer-gallery-3.jpg is 1024x1024
-  "/gallery/image23.jpg",                          // children-unity-park.jpg is larger
+  "/gallery/image23.webp",                          // children-unity-park.jpg is larger
 ]);
 
 // Photos the team asked to remove from the gallery — they do not show SSF's
 // own work. Hidden from the grid only; some (ngo-darpan) are still used by
 // other pages, so the files themselves are kept.
 const EXCLUDED_SRCS = new Set([
-  "/gallery/image2.jpg",
-  "/gallery/image3.jpg",
-  "/gallery/image36.jpg",
-  "/gallery/image4.jpg",
-  "/images/village-outreach.png",
+  // Posters, banners, artwork and certificates are not field photographs, so
+  // they stay out of the photo gallery.
+  "/gallery/image5.webp",
+  "/gallery/image35.webp",
+  "/gallery/cultural-program.webp",
+  "/gallery/ssf.webp",
+  "/gallery/foundation-banner-wide.webp",
+  "/gallery/foundation-welcome-banner.webp",
+  "/gallery/sonauri-training-poster.webp",
+  "/gallery/ssf-nursery-plantation-drive.webp",
+  "/gallery/ssf-brand-banner-2026.webp",
+  "/gallery/ssf-brand-poster-2026.webp",
+  "/gallery/image2.webp",
+  "/gallery/image3.webp",
+  "/gallery/image36.webp",
+  "/gallery/image4.webp",
+  "/images/village-outreach.webp",
   "/images/sthaniya-yojana-portal.png",
   "/images/uploads/ngo-darpan.jpg",
   "/images/real/leadership.jpg",
@@ -575,7 +515,7 @@ const EXCLUDED_SRCS = new Set([
 const VIDEO_GALLERY = [
   {
     id: "video_agro_mushroom_training",
-    src: "/images/real/agro-mushroom-training-video.jpg",
+    src: "/images/real/agro-mushroom-training-video.webp",
     category: "Agro Training",
     year: "2026",
     alt: "Trainer explaining mushroom cultivation to village women, from the SSF Agro Mushroom Training video",
@@ -586,6 +526,10 @@ const VIDEO_GALLERY = [
     desc: "जैविक खेती एवं मशरूम उत्पादन से स्वरोजगार की ओर एक प्रशिक्षण।"
   },
 ];
+
+// The grid paints a 640px thumbnail; the full photo only loads in the
+// lightbox. Thumbnails live in a `thumbs/` folder beside their source.
+const thumbFor = (src) => src.replace(/^(.*\/)([^/]+)$/, "$1thumbs/$2");
 
 const ALL_GALLERY = [...VIDEO_GALLERY, ...GALLERY_UPLOADS, ...ALL_IMAGES]
   .filter((img) => !DUPLICATE_SRCS.has(img.src) && !EXCLUDED_SRCS.has(img.src));
@@ -828,9 +772,11 @@ export default function MediaGallery() {
                 onClick={() => setSelectedImg(img)}
               >
                 <img
-                  src={img.src}
+                  src={img.thumb || thumbFor(img.src)}
                   alt={img.alt}
                   loading="lazy"
+                  decoding="async"
+                  onError={(e) => { if (e.currentTarget.src !== img.src) e.currentTarget.src = img.src; }}
                   className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-110"
                 />
 

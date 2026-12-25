@@ -1,6 +1,6 @@
 export const stories = [
     {
-        img: "/images/uploads/railway-initiative.jpg",
+        img: "/images/uploads/railway-initiative.webp",
         category: "ADVOCACY",
         title: {
             en: "Institutional Initiative for Railway Reforms",
@@ -64,7 +64,7 @@ export const stories = [
         }
     },
     {
-        img: "/images/real/dreams-taking-flight.png",
+        img: "/images/real/dreams-taking-flight.webp",
         category: "EDUCATION",
         title: {
             en: "Dreams Taking Flight",
@@ -93,7 +93,7 @@ export const stories = [
         }
     },
     {
-        img: "/images/real/green-warriors-students.jpg",
+        img: "/images/real/green-warriors-students.webp",
         category: "ENVIRONMENT",
         title: {
             en: "Green Warriors",
@@ -122,7 +122,7 @@ export const stories = [
         }
     },
     {
-        img: "/images/real/expelled-child-readmission.jpg",
+        img: "/images/real/expelled-child-readmission.webp",
         category: "EDUCATION",
         title: {
             en: "When Education Was About to Stop",
@@ -151,7 +151,7 @@ Today, this initiative is not limited to just one child—it has become a suppor
         }
     },
     {
-        img: "/images/real/cow-rescue.jpg",
+        img: "/images/real/cow-rescue.webp",
         category: "ANIMAL WELFARE",
         title: {
             en: "Compassion Before Commitment",
@@ -184,7 +184,7 @@ For us, humanity, compassion, and the protection of life are above every circums
         }
     },
     {
-        img: "/images/real/labor-rights-success.png",
+        img: "/images/real/labor-rights-success.webp",
         category: "LABOR RIGHTS",
         title: {
             en: "Standing Up for the Invisible Workers",
@@ -209,7 +209,7 @@ This incident reminds us that service is not limited to giving aid, but is also 
         }
     },
     {
-        img: "/images/real/bank-account-success.jpg",
+        img: "/images/real/bank-account-success.webp",
         category: "FINANCIAL INCLUSION",
         title: {
             en: "Access to Dignity Begins with a Bank Account",
@@ -234,7 +234,7 @@ A simple bank account was not just a paper formality for him, but the first step
         }
     },
     {
-        img: "/images/real/online-food-support-cropped.jpg",
+        img: "/images/real/online-food-support-cropped.webp",
         category: "COVID RELIEF",
         title: {
             en: "Service in a Time of Distance",
@@ -263,7 +263,7 @@ This initiative shows that when circumstances close paths, intention and compass
         }
     },
     {
-        img: "/images/real/gorakhpur-woman-aid.jpg",
+        img: "/images/real/gorakhpur-woman-aid.webp",
         category: "HUMANITY",
         title: {
             en: "Helping a Stranger When No One Could Come Close",
@@ -298,7 +298,7 @@ It was based only on the belief that every human being in crisis deserves help.`
         }
     },
     {
-        img: "/images/real/child-protection-support.jpg",
+        img: "/images/real/child-protection-support.webp",
         category: "CHILD PROTECTION",
         title: {
             en: "Intervening When a Child Needed Support",
@@ -325,7 +325,7 @@ Because Swastik Srijan Foundation believes that when it comes to children, even 
         }
     },
     {
-        img: "/images/real/medical-support-effort.jpg",
+        img: "/images/real/medical-support-effort.webp",
         category: "MEDICAL SUPPORT",
         title: {
             en: "When Effort Continued Even Without a Happy Ending",
@@ -368,7 +368,7 @@ Standing by till the end, whether the result is in our hands or not.`,
         }
     },
     {
-        img: "/images/real/ngo_event_2.jpg",
+        img: "/images/real/ngo_event_2.webp",
         category: "HOUSING",
         title: {
             en: "When the Dream of a Home Became Possible",
@@ -405,7 +405,7 @@ People who could never even think that they would have a home in their name, tod
         }
     },
     {
-        img: "/images/real/sparrow-rescue-realistic.png",
+        img: "/images/real/sparrow-rescue-realistic.webp",
         category: "ANIMAL WELFARE",
         title: {
             en: "Protecting Life, Even in Its Smallest Form",
@@ -436,7 +436,7 @@ People who could never even think that they would have a home in their name, tod
         }
     },
     {
-        img: "/images/real/plasma-donation-real.jpg",
+        img: "/images/real/plasma-donation-real.webp",
         category: "HEALTHCARE",
         title: {
             en: "When Persistence Became Hope",
@@ -467,7 +467,7 @@ People who could never even think that they would have a home in their name, tod
         }
     },
     {
-        img: "/images/real/computer-donation-original.jpg",
+        img: "/images/real/computer-donation-original.webp",
         category: "EDUCATION",
         title: {
             en: "When Access to Technology Changed Outcomes",
@@ -496,7 +496,7 @@ People who could never even think that they would have a home in their name, tod
         }
     },
     {
-        img: "/images/real/service-without-asking.jpg",
+        img: "/images/real/service-without-asking.webp",
         category: "COMMUNITY",
         title: {
             en: "Service Without Being Asked",
@@ -531,7 +531,7 @@ People who could never even think that they would have a home in their name, tod
         }
     },
     {
-        img: "/images/real/education-barriers.jpg",
+        img: "/images/real/education-barriers.webp",
         category: "EDUCATION",
         title: {
             en: "Ensuring Education Without Barriers",
@@ -561,7 +561,7 @@ People who could never even think that they would have a home in their name, tod
     },
 
     {
-        img: "/images/real/student-leadership-recitation.jpg",
+        img: "/images/real/student-leadership-recitation.webp",
         category: "EDUCATION",
         title: {
             en: "Evening Learning Circles for Rural Children",
@@ -590,7 +590,7 @@ This story reflects SSF's core belief — no child should be left behind because
         }
     },
     {
-        img: "/images/real/medical-support-effort.jpg",
+        img: "/images/real/medical-support-effort.webp",
         category: "COMMUNITY HEALTH",
         title: {
             en: "Grassroots Health & Dignity Support Camps",

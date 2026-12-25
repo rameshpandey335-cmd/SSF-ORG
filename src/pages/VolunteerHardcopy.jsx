@@ -23,7 +23,7 @@ export default function VolunteerHardcopy() {
 
       <article className="volunteer-paper mx-auto max-w-[850px] bg-white p-6 shadow-xl sm:p-10">
         <header className="border-b-2 border-[#176447] pb-4 text-center">
-          <img src="/brand/logo/ssf-logo-wordmark.png" alt="Swastik Srijan Foundation logo" className="mx-auto mb-2 h-auto max-h-[78px] max-w-[270px] object-contain" />
+          <img src="/brand/logo/ssf-logo-wordmark.webp" alt="Swastik Srijan Foundation logo" className="mx-auto mb-2 h-auto max-h-[78px] max-w-[270px] object-contain" />
           <h1 className="text-xl font-extrabold text-[#12345A] sm:text-2xl">स्वयंसेवक पंजीकरण आवेदन पत्र</h1>
           <p className="mt-1 text-sm font-bold">VOLUNTEER REGISTRATION APPLICATION FORM</p>
           <p className="mt-1 text-xs">Swastik Srijan Foundation Samiti · सेवा • समर्पण • सामाजिक विकास</p>

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import impactHeroPhoto from "../assets/impact-hero-2026-12.jpg";
+import impactHeroPhoto from "../assets/impact-hero-2026-12.webp";
 import { FaGraduationCap, FaHeartbeat, FaBriefcase, FaSeedling, FaFutbol, FaChild, FaPaw, FaUsers, FaArrowRight, FaQuoteLeft, FaUniversity } from "react-icons/fa";
 import { useState } from "react";
 import ImpactStories from "../components/ImpactStories";
 import WorkEvidenceBanner from "../components/WorkEvidenceBanner";
 import PageHero from "../components/PageHero";
-import pageHeader from "../assets/page-header.jpg";
+import pageHeader from "../assets/page-header.webp";
 
 export default function ImpactPage() {
     const [showAllPrograms, setShowAllPrograms] = useState(false);
@@ -28,7 +28,7 @@ export default function ImpactPage() {
     const programs = [
         {
             icon: <FaUsers />,
-            image: "/images/real/children-mat-session.jpg",
+            image: "/images/real/children-mat-session.webp",
             title: "SSF Learning Hub",
             titleHi: "एसएसएफ लर्निंग हब",
             desc: "An active community-driven education initiative offering both online and offline classes for holistic learning.",
@@ -42,7 +42,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaUniversity />,
-            image: "/images/academy/academy-roadmap.jpg",
+            image: "/images/academy/academy-roadmap.webp",
             title: "The SSF National Academy",
             titleHi: "एसएसएफ नेशनल अकादमी",
             desc: "Our flagship knowledge hub for future leaders, focusing on academic excellence and professional growth.",
@@ -56,7 +56,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaGraduationCap />,
-            image: "/images/real/education_girls.jpg",
+            image: "/images/real/education_girls.webp",
             title: "Education for Underprivileged Children",
             titleHi: "वंचित बच्चों के लिए शिक्षा",
             desc: "Direct support for school fees, materials, and digital learning for children in need.",
@@ -65,7 +65,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaHeartbeat />,
-            image: "/images/real/nutrition_program.jpg",
+            image: "/images/real/nutrition_program.webp",
             title: "Health & Nutrition Initiative",
             titleHi: "स्वास्थ्य और पोषण पहल",
             desc: "Free health camps, medicine distribution, and nutrition kits for women and children.",
@@ -83,7 +83,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaChild />,
-            image: "/images/real/women_empowerment_tailoring.jpg",
+            image: "/images/real/women_empowerment_tailoring.webp",
             title: "Women & Child Empowerment",
             titleHi: "महिला एवं बाल सशक्तिकरण",
             desc: "Vocational training and protection programs for social and economic independence.",
@@ -92,7 +92,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaSeedling />,
-            image: "/images/real/tree_plantation.jpg",
+            image: "/images/real/tree_plantation.webp",
             title: "Environment & Sustainability",
             titleHi: "पर्यावरण और स्थिरता",
             desc: "Tree plantation drives, waste management awareness, and clean energy advocacy.",
@@ -101,7 +101,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaPaw />,
-            image: "/images/real/mural_humanity_first.jpg",
+            image: "/images/real/mural_humanity_first.webp",
             title: "Animal & Bird Welfare",
             titleHi: "पशु और पक्षी कल्याण",
             desc: "Rescuing injured strays and creating awareness for wildlife protection.",
@@ -110,7 +110,7 @@ export default function ImpactPage() {
         },
         {
             icon: <FaUsers />,
-            image: "/images/real/community-education-meeting.jpg",
+            image: "/images/real/community-education-meeting.webp",
             title: "Community Development",
             titleHi: "सामुदायिक विकास",
             desc: "Infrastructure support and awareness campaigns for clean and self-reliant villages.",
@@ -404,7 +404,7 @@ export default function ImpactPage() {
                         >
                             <div className="relative rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white group">
                                 <img
-                                    src="/images/real/vision-health-camp.jpg"
+                                    src="/images/real/vision-health-camp.webp"
                                     alt="Health Camp Impact"
                                     className="w-full aspect-[4/5] object-cover group-hover:scale-110 transition-transform duration-1000"
                                 />
@@ -510,7 +510,7 @@ export default function ImpactPage() {
                                 whileHover={{ scale: 1.05 }}
                             >
                                 <img
-                                    src="/images/real/cricket-child.jpg"
+                                    src="/images/real/cricket-child.webp"
                                     alt="Child playing cricket"
                                     className="w-full h-full object-cover"
                                 />
@@ -552,21 +552,21 @@ export default function ImpactPage() {
                             whileInView={{ opacity: 1, scale: 1 }}
                             className="rounded-3xl overflow-hidden shadow-lg h-[400px]"
                         >
-                            <img src="/images/community-team-group.jpg" alt="SSF Community Group" className="w-full h-full object-cover" />
+                            <img src="/images/community-team-group.webp" alt="SSF Community Group" className="w-full h-full object-cover" />
                         </motion.div>
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             className="rounded-3xl overflow-hidden shadow-lg h-[400px]"
                         >
-                            <img src="/images/children-exercise-session.jpg" alt="Health & Fitness" className="w-full h-full object-cover" />
+                            <img src="/images/children-exercise-session.webp" alt="Health & Fitness" className="w-full h-full object-cover" />
                         </motion.div>
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             className="rounded-3xl overflow-hidden shadow-lg h-[400px]"
                         >
-                            <img src="/images/cultural-event-children.jpg" alt="Cultural Enrichment" className="w-full h-full object-cover" />
+                            <img src="/images/cultural-event-children.webp" alt="Cultural Enrichment" className="w-full h-full object-cover" />
                         </motion.div>
                     </div>
                 </div>

@@ -22,7 +22,7 @@ export const BLOG_CATEGORIES = [
 export const JOURNEY_POSTS = [
   {
     id: 'j2013a', year: 2013, date: 'Dec 2013', category: 'documentation',
-    image: '/images/real/foundation_banner.jpg',
+    image: '/images/real/foundation_banner.webp',
     title: { en: 'A Foundation is Born — 30 December 2013', hi: 'एक संस्था का जन्म — 30 दिसंबर 2013' },
     short: { en: 'Swastik Srijan Foundation Samiti was registered in Rewa, Madhya Pradesh, with a simple resolve: serve people with dignity.', hi: 'स्वास्तिक सृजन फाउंडेशन समिति का पंजीयन रीवा, मध्य प्रदेश में हुआ — एक सरल संकल्प के साथ: गरिमा के साथ सेवा।' },
     full: {
@@ -32,7 +32,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2013b', year: 2013, date: 'Rewa, M.P.', category: 'community',
-    image: '/images/real/village-community-center.jpg',
+    image: '/images/real/village-community-center.webp',
     title: { en: 'Roots in Rewa, Reach Across India', hi: 'जड़ें रीवा में, पहुँच पूरे भारत में' },
     short: { en: 'The Foundation began in a small district of Madhya Pradesh but kept its vision open for all of India.', hi: 'संस्था की शुरुआत मध्य प्रदेश के एक छोटे जिले से हुई, पर दृष्टि पूरे भारत के लिए खुली रही।' },
     full: {
@@ -42,7 +42,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2014a', year: 2014, date: '2014', category: 'education',
-    image: '/images/classroom-session.png',
+    image: '/images/classroom-session.webp',
     title: { en: 'Learning Begins in Earnest', hi: 'सीखने की सच्ची शुरुआत' },
     short: { en: 'Early years focused on education, community connections and groundwork for social awareness.', hi: 'शुरुआती वर्षों में शिक्षा, सामुदायिक जुड़ाव और सामाजिक जागरूकता की नींव पर काम हुआ।' },
     full: {
@@ -52,7 +52,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2014b', year: 2014, date: '2014', category: 'awareness',
-    image: '/images/real/awareness-poster-viewing.jpg',
+    image: '/images/real/awareness-poster-viewing.webp',
     title: { en: 'Awareness Reaches the Neighbourhood', hi: 'जागरूकता मोहल्ले तक पहुँची' },
     short: { en: 'Simple awareness sessions on hygiene, safety and education helped families make better daily decisions.', hi: 'स्वच्छता, सुरक्षा और शिक्षा पर सरल जागरूकता सत्रों ने परिवारों को बेहतर निर्णय लेने में मदद की।' },
     full: {
@@ -62,7 +62,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2015a', year: 2015, date: '2015', category: 'community',
-    image: '/images/community-meeting.jpg',
+    image: '/images/community-meeting.webp',
     title: { en: 'The Community Becomes the Partner', hi: 'समुदाय बना साथी' },
     short: { en: 'Participation grew as local people joined planning and social initiatives themselves.', hi: 'स्थानीय लोगों के स्वयं जुड़ने से सहभागिता बढ़ी।' },
     full: {
@@ -72,7 +72,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2015b', year: 2015, date: '2015', category: 'education',
-    image: '/images/real/girls-study-group-mat.jpg',
+    image: '/images/real/girls-study-group-mat.webp',
     title: { en: 'Girls Stay in School', hi: 'बालिकाएँ स्कूल में बनी रहीं' },
     short: { en: 'Special attention to girls\' education — because educating a girl educates a whole family.', hi: 'बालिका शिक्षा पर विशेष ध्यान — क्योंकि एक बालिका को पढ़ाना पूरे परिवार को पढ़ाना है।' },
     full: {
@@ -92,7 +92,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2016b', year: 2016, date: '2016', category: 'health',
-    image: '/images/real/health-center-visit.jpg',
+    image: '/images/real/health-center-visit.webp',
     title: { en: 'Health Support Reaches Those Left Behind', hi: 'स्वास्थ्य सहयोग उन तक पहुँचा जो पीछे रह गए' },
     short: { en: 'Basic health guidance and support for families who could not easily reach a doctor.', hi: 'जो परिवार आसानी से डॉक्टर तक नहीं पहुँच सकते, उनके लिए बुनियादी स्वास्थ्य मार्गदर्शन।' },
     full: {
@@ -102,7 +102,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2017a', year: 2017, date: '2017', category: 'community',
-    image: '/images/real/community-rally-children.jpg',
+    image: '/images/real/community-rally-children.webp',
     title: { en: 'Stronger Connections, Wider Reach', hi: 'मजबूत जुड़ाव, व्यापक पहुँच' },
     short: { en: 'Outreach strengthened around inclusive development and community participation.', hi: 'समावेशी विकास और सामुदायिक सहभागिता के इर्द-गिर्द पहुँच मजबूत हुई।' },
     full: {
@@ -112,7 +112,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2017b', year: 2017, date: '2017', category: 'awareness',
-    image: '/images/real/rural-awareness.jpg',
+    image: '/images/real/rural-awareness.webp',
     title: { en: 'Taking Awareness to the Villages', hi: 'जागरूकता गाँवों तक ले गए' },
     short: { en: 'Door-to-door awareness on education, hygiene and government schemes.', hi: 'शिक्षा, स्वच्छता और सरकारी योजनाओं पर घर-घर जागरूकता।' },
     full: {
@@ -122,7 +122,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2018a', year: 2018, date: '2018', category: 'environment',
-    image: '/images/real/tree_plantation.jpg',
+    image: '/images/real/tree_plantation.webp',
     title: { en: 'For the Environment — Plant, Protect, Preserve', hi: 'पर्यावरण के लिए — लगाओ, बचाओ, सहेजो' },
     short: { en: 'Tree plantation and cleanliness drives involved students and community members.', hi: 'वृक्षारोपण और स्वच्छता अभियानों में विद्यार्थी व समुदाय शामिल हुए।' },
     full: {
@@ -132,7 +132,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2018b', year: 2018, date: '2018', category: 'youth',
-    image: '/images/uploads/academy-activities-facilities.jpg',
+    image: '/images/uploads/academy-activities-facilities.webp',
     title: { en: 'Skills, Sports and Youth Energy', hi: 'कौशल, खेल और युवा ऊर्जा' },
     short: { en: 'Skills, sports and welfare activities widened the Foundation\'s work with young people.', hi: 'कौशल, खेल और कल्याण गतिविधियों ने युवाओं के साथ काम का दायरा बढ़ाया।' },
     full: {
@@ -142,7 +142,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2019a', year: 2019, date: '2019', category: 'women',
-    image: '/images/real/women_empowerment_tailoring.jpg',
+    image: '/images/real/women_empowerment_tailoring.webp',
     title: { en: 'Women Learning, Women Earning', hi: 'महिलाएँ सीखीं, महिलाएँ कमाईं' },
     short: { en: 'Skill support for women opened doors to respect, income and independence.', hi: 'महिलाओं के कौशल सहयोग ने सम्मान, आय और आत्मनिर्भरता के द्वार खोले।' },
     full: {
@@ -152,7 +152,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2019b', year: 2019, date: '2019', category: 'health',
-    image: '/images/real/vision-health-camp.jpg',
+    image: '/images/real/vision-health-camp.webp',
     title: { en: 'Health and Wellness Camps', hi: 'स्वास्थ्य एवं कल्याण शिविर' },
     short: { en: 'Awareness, check-ups and wellbeing support for the community.', hi: 'समुदाय के लिए जागरूकता, जाँच और कल्याण सहयोग।' },
     full: {
@@ -162,7 +162,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2020a', year: 2020, date: '2020', category: 'health',
-    image: '/images/real/rural-mask-distribution.jpg',
+    image: '/images/real/rural-mask-distribution.webp',
     title: { en: 'Standing With Communities During COVID-19', hi: 'कोविड-19 में समुदायों के साथ' },
     short: { en: 'Masks, relief, awareness and support during the pandemic — service without asking.', hi: 'महामारी के दौरान मास्क, राहत, जागरूकता और सहयोग — बिना माँगे सेवा।' },
     full: {
@@ -172,7 +172,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2020b', year: 2020, date: '2020', category: 'education',
-    image: '/images/uploads/education-class.jpg',
+    image: '/images/uploads/education-class.webp',
     title: { en: 'Learning Did Not Stop', hi: 'सीखना नहीं रुका' },
     short: { en: 'Education continued through online and technical support while schools stayed shut.', hi: 'स्कूल बंद रहने पर ऑनलाइन और तकनीकी सहयोग से शिक्षा जारी रही।' },
     full: {
@@ -182,7 +182,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2021a', year: 2021, date: '2021', category: 'health',
-    image: '/images/real/plasma-donation-real.jpg',
+    image: '/images/real/plasma-donation-real.webp',
     title: { en: 'Plasma and Blood Donation Support', hi: 'प्लाज्मा एवं रक्तदान सहयोग' },
     short: { en: 'Connecting verified donors with families in urgent need during the pandemic.', hi: 'महामारी में ज़रूरतमंद परिवारों को सत्यापित दाताओं से जोड़ना।' },
     full: {
@@ -202,7 +202,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2022a', year: 2022, date: 'Jan 2022', category: 'education',
-    image: '/images/real/computer-donation-final.png',
+    image: '/images/real/computer-donation-final.webp',
     title: { en: 'Computers for a Government School', hi: 'एक सरकारी स्कूल के लिए कंप्यूटर' },
     short: { en: 'Computers and printers donated to improve classroom efficiency and student exposure.', hi: 'कक्षा की दक्षता और विद्यार्थियों के अनुभव के लिए कंप्यूटर व प्रिंटर दान।' },
     full: {
@@ -212,7 +212,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2022b', year: 2022, date: 'Mar 2022', category: 'environment',
-    image: '/images/real/green-warriors-students.jpg',
+    image: '/images/real/green-warriors-students.webp',
     title: { en: 'Green Warriors — Students Lead Change', hi: 'हरित योद्धा — विद्यार्थियों ने बदलाव किया' },
     short: { en: 'Students planted saplings and took a pledge to protect the green around them.', hi: 'विद्यार्थियों ने पौधे लगाए और हरियाली की रक्षा का संकल्प लिया।' },
     full: {
@@ -222,7 +222,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2023a', year: 2023, date: 'Aug 2023', category: 'women',
-    image: '/images/real/women_community_meeting.jpg',
+    image: '/images/real/women_community_meeting.webp',
     title: { en: 'Women\'s Voices in the Community', hi: 'समुदाय में महिलाओं की आवाज़' },
     short: { en: 'Meetings that gave women a platform to speak, decide and lead.', hi: 'ऐसी बैठकें जिन्होंने महिलाओं को बोलने, निर्णय और नेतृत्व का मंच दिया।' },
     full: {
@@ -232,7 +232,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2023b', year: 2023, date: 'Oct 2023', category: 'education',
-    image: '/images/uploads/academy-banner-main.jpg',
+    image: '/images/uploads/academy-banner-main.webp',
     title: { en: 'A Vision for the SSF Academy', hi: 'SSF अकादमी का संकल्प' },
     short: { en: 'Planning began for a learning space where education, skills and values grow together.', hi: 'एक शिक्षण स्थान की योजना शुरू, जहाँ शिक्षा, कौशल और संस्कार साथ बढ़ें।' },
     full: {
@@ -242,7 +242,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2024a', year: 2024, date: '2024', category: 'education',
-    image: '/images/uploads/academy-hero-children.jpg',
+    image: '/images/uploads/academy-hero-children.webp',
     title: { en: 'Building Skills for Real Life', hi: 'असल जीवन के लिए कौशल' },
     short: { en: 'Career readiness, digital skills and practical learning moved forward.', hi: 'करियर तैयारी, डिजिटल कौशल और व्यावहारिक शिक्षा आगे बढ़ी।' },
     full: {
@@ -252,7 +252,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2024b', year: 2024, date: 'May 2024', category: 'community',
-    image: '/images/real/cloth-distribution.jpg',
+    image: '/images/real/cloth-distribution.webp',
     title: { en: 'Relief With Dignity', hi: 'गरिमा के साथ राहत' },
     short: { en: 'Clothes, food and essentials for families who needed them most.', hi: 'जिन परिवारों को सबसे ज़्यादा ज़रूरत थी, उनके लिए वस्त्र, भोजन और आवश्यक वस्तुएँ।' },
     full: {
@@ -262,7 +262,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2025a', year: 2025, date: '2025', category: 'education',
-    image: '/images/real/girls-group-learning-close.jpg',
+    image: '/images/real/girls-group-learning-close.webp',
     title: { en: 'The SSF Learning Hub Takes Shape', hi: 'SSF लर्निंग हब ने आकार लिया' },
     short: { en: 'A full learning hub — subjects, skills and mentorship for every learner.', hi: 'एक पूर्ण लर्निंग हब — हर शिक्षार्थी के लिए विषय, कौशल और मार्गदर्शन।' },
     full: {
@@ -272,7 +272,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2025b', year: 2025, date: '2025', category: 'documentation',
-    image: '/images/real/academy-board-compliance.jpg',
+    image: '/images/real/academy-board-compliance.webp',
     title: { en: 'One Organisation, One Record', hi: 'एक संस्था, एक रिकॉर्ड' },
     short: { en: 'A digital office to keep every record accountable, transparent and permanent.', hi: 'हर रिकॉर्ड को जवाबदेह, पारदर्शी और स्थायी रखने के लिए डिजिटल कार्यालय।' },
     full: {
@@ -282,7 +282,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2026a', year: 2026, date: '2026', category: 'youth',
-    image: '/images/real/student-leadership-recitation.jpg',
+    image: '/images/real/student-leadership-recitation.webp',
     title: { en: 'Awareness That Reaches Every Phone', hi: 'जागरूकता जो हर फोन तक पहुँचे' },
     short: { en: 'Daily bilingual awareness posts — positive, practical, example-based.', hi: 'रोज़ के द्विभाषी जागरूकता संदेश — सकारात्मक, व्यावहारिक, उदाहरण सहित।' },
     full: {
@@ -292,7 +292,7 @@ export const JOURNEY_POSTS = [
   },
   {
     id: 'j2026b', year: 2026, date: '2026', category: 'community',
-    image: '/images/community-team-group.jpg',
+    image: '/images/community-team-group.webp',
     title: { en: 'A Journey That Continues', hi: 'एक यात्रा जो जारी है' },
     short: { en: 'From a single registration to a Pan-India mission — with people always at the centre.', hi: 'एक पंजीयन से पूरे भारत के मिशन तक — हमेशा लोगों को केंद्र में रखते हुए।' },
     full: {

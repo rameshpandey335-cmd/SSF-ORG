@@ -22,15 +22,15 @@ const kv = (len, hen, lv, hv) => ({ l: T(len, hen), v: T(lv, hv) });
 // not a beneficiary count or outcome.
 const PHOTO = (src, capEn, capHi) => ({ src, caption: T(capEn, capHi) });
 const GALLERY = [
-  PHOTO('/images/real/education_girls.jpg', 'Education & Learning Support', 'शिक्षा एवं अध्ययन सहयोग'),
-  PHOTO('/images/real/nutrition_program.jpg', 'Health & Nutrition Programme', 'स्वास्थ्य एवं पोषण कार्यक्रम'),
-  PHOTO('/images/real/computer-donation-final.png', 'Digital & Computer Education', 'डिजिटल एवं कंप्यूटर शिक्षा'),
-  PHOTO('/images/real/women_empowerment_tailoring.jpg', 'Women Empowerment & Skill Training', 'महिला सशक्तिकरण एवं कौशल प्रशिक्षण'),
-  PHOTO('/images/real/tree_plantation.jpg', 'Environment & Tree Plantation', 'पर्यावरण एवं वृक्षारोपण'),
-  PHOTO('/images/real/cow-rescue.jpg', 'Animal & Bird Welfare', 'पशु एवं पक्षी कल्याण'),
+  PHOTO('/images/real/education_girls.webp', 'Education & Learning Support', 'शिक्षा एवं अध्ययन सहयोग'),
+  PHOTO('/images/real/nutrition_program.webp', 'Health & Nutrition Programme', 'स्वास्थ्य एवं पोषण कार्यक्रम'),
+  PHOTO('/images/real/computer-donation-final.webp', 'Digital & Computer Education', 'डिजिटल एवं कंप्यूटर शिक्षा'),
+  PHOTO('/images/real/women_empowerment_tailoring.webp', 'Women Empowerment & Skill Training', 'महिला सशक्तिकरण एवं कौशल प्रशिक्षण'),
+  PHOTO('/images/real/tree_plantation.webp', 'Environment & Tree Plantation', 'पर्यावरण एवं वृक्षारोपण'),
+  PHOTO('/images/real/cow-rescue.webp', 'Animal & Bird Welfare', 'पशु एवं पक्षी कल्याण'),
   PHOTO('/images/real/scholarship_distribution.jpg', 'Scholarship Distribution', 'छात्रवृत्ति वितरण'),
-  PHOTO('/images/real/cricket-child.jpg', 'Sports & Youth Development', 'खेल एवं युवा विकास'),
-  PHOTO('/images/real/village-community-center.jpg', 'Village & Community Outreach', 'ग्रामीण एवं सामुदायिक पहुँच'),
+  PHOTO('/images/real/cricket-child.webp', 'Sports & Youth Development', 'खेल एवं युवा विकास'),
+  PHOTO('/images/real/village-community-center.webp', 'Village & Community Outreach', 'ग्रामीण एवं सामुदायिक पहुँच'),
 ];
 
 // Public documents the Foundation already publishes on its Transparency page.

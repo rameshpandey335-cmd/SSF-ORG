@@ -29,9 +29,9 @@
 
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import logoImg from '../assets/new-logo.png';
-import signatureImg from '../assets/brand/signature-secretary.png';
-import sealImg from '../assets/brand/seal-sanstha.png';
+import logoImg from '../assets/new-logo.webp';
+import signatureImg from '../assets/brand/signature-secretary.webp';
+import sealImg from '../assets/brand/seal-sanstha.webp';
 import latinUrl from '../assets/fonts/PlusJakartaSans-Variable.ttf?url';
 import devaRegularUrl from '../assets/fonts/NotoSansDevanagari-Regular.ttf?url';
 import devaBoldUrl from '../assets/fonts/NotoSansDevanagari-Bold.ttf?url';

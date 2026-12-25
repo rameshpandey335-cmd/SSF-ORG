@@ -264,7 +264,7 @@ export const TREES_FORESTS_COURSE = {
               ["👨‍👩‍👧‍👦 Livelihood", "अनेक communities forest resources और forest-based activities से जुड़ी हैं"],
             ] },
             { t: "note", k: "info", x: "FAO forests को food, fibre, fuel, livelihoods और ecosystem benefits से जोड़ता है।" },
-            { t: "img", src: "/images/tree-planting-1.jpg", cap: "SSF वृक्षारोपण अभियान — पेड़ लगाना ecosystem की रक्षा की दिशा में एक कदम है।" },
+            { t: "img", src: "/images/tree-planting-1.webp", cap: "SSF वृक्षारोपण अभियान — पेड़ लगाना ecosystem की रक्षा की दिशा में एक कदम है।" },
           ],
         },
         {
@@ -367,7 +367,7 @@ export const TREES_FORESTS_COURSE = {
           blocks: [
             { t: "p", x: "अब learner को textbook छोड़कर बाहर जाना है। Project: “मेरे आसपास का Tree & Forest Study”।" },
             { t: "note", k: "goal", title: "एक green area चुनो", x: "school, park, village, colony, farm boundary, urban green space या nearby natural area।" },
-            { t: "img", src: "/images/tree-planting-2.jpg", cap: "SSF टीम के साथ field observation — पेड़ों और हरियाली का असली अध्ययन बाहर जाकर ही होता है।" },
+            { t: "img", src: "/images/tree-planting-2.webp", cap: "SSF टीम के साथ field observation — पेड़ों और हरियाली का असली अध्ययन बाहर जाकर ही होता है।" },
             { t: "h", x: "Part A — Tree Census" },
             { t: "p", x: "कम से कम 10 trees observe करो। हर tree के लिए:" },
             { t: "table", head: ["जानकारी", "Observation"], rows: [["Local name", ""], ["English name", ""], ["Approx. height", ""], ["Leaf shape", ""], ["Bark", ""], ["Flower", ""], ["Fruit", ""], ["Seed", ""], ["Shade", ""], ["Nearby organisms", ""]] },
