@@ -1,8 +1,9 @@
 // Voluntary public pledges taken in the Foundation's name on government portals
 // (MyGov and partner departments). These are commitments, not statutory registrations.
-export const pledges = [
+const allPledges = [
   {
     id: "cvc-integrity",
+    featured: true,
     src: "/images/cvc-certificate.webp",
     title: "Central Vigilance Commission Pledge",
     hindi: "केन्द्रीय सतर्कता आयोग · प्रतिज्ञा प्रमाणपत्र",
@@ -12,6 +13,7 @@ export const pledges = [
   },
   {
     id: "human-rights",
+    featured: true,
     src: "/images/pledges/pledge-01-human-rights-pledge.webp",
     title: "Human Rights Pledge",
     hindi: "मानव अधिकार शपथ",
@@ -21,6 +23,7 @@ export const pledges = [
   },
   {
     id: "anti-dowry",
+    featured: true,
     src: "/images/pledges/pledge-02-anti-dowry-pledge.webp",
     title: "Pledge for Anti-Dowry",
     hindi: "दहेज विरोधी शपथ",
@@ -30,6 +33,7 @@ export const pledges = [
   },
   {
     id: "world-soil-day",
+    featured: true,
     src: "/images/pledges/pledge-03-world-soil-day.webp",
     title: "World Soil Day Pledge",
     hindi: "विश्व मृदा दिवस शपथ",
@@ -48,6 +52,7 @@ export const pledges = [
   },
   {
     id: "swachh-bharat",
+    featured: true,
     src: "/images/pledges/pledge-05-swachh-bharat.webp",
     title: "Swachh Bharat Mission (Grameen) Pledge",
     hindi: "स्वच्छ भारत मिशन शपथ",
@@ -75,6 +80,7 @@ export const pledges = [
   },
   {
     id: "uttam-poshan",
+    featured: true,
     src: "/images/pledges/pledge-08-uttam-poshan.webp",
     title: "Uttam Poshan, Uttam Jeevan",
     hindi: "उत्तम पोषण, उत्तम जीवन",
@@ -120,6 +126,7 @@ export const pledges = [
   },
   {
     id: "constitution-preamble",
+    featured: true,
     src: "/images/pledges/pledge-13-constitution-preamble.webp",
     title: "Preamble of the Constitution",
     hindi: "संविधान की उद्देशिका",
@@ -138,6 +145,7 @@ export const pledges = [
   },
   {
     id: "disaster-preparedness",
+    featured: true,
     src: "/images/pledges/pledge-15-disaster-preparedness.webp",
     title: "Disaster Preparedness Pledge",
     hindi: "आपदा पूर्व तैयारी शपथ",
@@ -146,3 +154,9 @@ export const pledges = [
     focus: "Disaster readiness",
   },
 ];
+
+// The about page keeps a short, representative set: eight certificates that
+// cover distinct themes and issuers. The remaining pledges stay in the record
+// above so the full list is still available for verification.
+export const pledges = allPledges.filter((pledge) => pledge.featured);
+export const pledgeCount = allPledges.length;

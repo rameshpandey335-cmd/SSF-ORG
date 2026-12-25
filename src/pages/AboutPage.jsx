@@ -16,6 +16,7 @@ import {
 } from "react-icons/fa";
 import OptimizedImage from "../components/OptimizedImage";
 import PledgeCarousel from "../components/PledgeCarousel";
+import { pledgeCount, pledges } from "../data/pledges";
 import aboutHeroPhoto from "../assets/about-hero-2026-12.webp";
 
 const organizationFacts = [
@@ -847,8 +848,9 @@ export default function AboutPage() {
             </p>
           </div>
           <p className="mt-3 max-w-2xl text-[12px] leading-6 text-[#8A96A0]">
-            These are voluntary public commitments. They are shown as a record of participation and are not
-            statutory registrations or audited outcome figures.
+            {pledges.length} representative certificates are shown from {pledgeCount} recorded commitments. These are
+            voluntary public pledges — a record of participation, not statutory registrations or audited outcome figures.
+            <span lang="hi"> पूरा रिकॉर्ड अनुरोध पर उपलब्ध है।</span>
           </p>
           <div className="mt-8">
             <PledgeCarousel />

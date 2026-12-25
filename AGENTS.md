@@ -414,3 +414,11 @@ About page journey band (`#journey-phases`) uses `/images/journey-collage-2026-1
   edge to edge, under the headline, because `object-cover` cropped the artwork's
   own text. Current users: `/Contact`, `/OurInitiatives`, `/Campaign`
   (`foundation-banner.webp`). Banner sources live in `src/assets/*-hero-banner.webp`.
+- No stock/placeholder imagery on the site: `/SocialEnterprises` sector cards are
+  text-only (their Unsplash hotlinks were removed), and the two Home sections that
+  used `HomeSymbolicPhotoBand` ("software" stock photos badged प्रतीकात्मक चित्र) are
+  now text + panel layouts. `public/images/stock/` is deleted; do not re-introduce
+  generic stock photography — use real SSF photographs or no image.
+- The About pledges gallery shows eight representative certificates out of the 16
+  recorded in `src/data/pledges.js`; entries carry `featured: true` and the module
+  exports `pledges` (featured) plus `pledgeCount` (total) so the copy stays accurate.

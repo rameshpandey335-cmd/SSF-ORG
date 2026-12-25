@@ -246,29 +246,6 @@ const communityPhotoStrip = [
 ];
 
 
-function HomeSymbolicPhotoBand({ items, className = "" }) {
-  return (
-    <div className={`grid grid-cols-2 gap-3 sm:gap-5 ${className}`}>
-      {items.map((item) => (
-        <figure key={item.label} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="aspect-[4/3] overflow-hidden bg-slate-100">
-            <img
-              src={item.src}
-              alt={item.alt}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-          <figcaption className="flex flex-col gap-1.5 px-3 py-2.5">
-            <span className="font-hindi text-[13px] font-semibold leading-snug text-[#12345A]">{item.label}</span>
-            <span className="w-fit rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">प्रतीकात्मक चित्र</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-}
-
 export default function Home() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [authMode, setAuthMode] = useState("signup");
@@ -1183,27 +1160,19 @@ export default function Home() {
             <p className="mt-4 max-w-2xl rounded-2xl border-l-2 border-amber-400 bg-amber-50/80 px-4 py-3 font-hindi text-[13px] leading-6 text-amber-900">
               यह सभी विकल्पों की योजना-सूची है; इन्हें वर्तमान में संचालित व्यवसाय नहीं बताया जा रहा। प्रत्येक कार्य बाजार, लागत, अनुमति और वित्तीय व्यवहार्यता जाँचने के बाद ही शुरू होगा।
             </p>
+            <Link
+              to="/SocialEnterprises"
+              className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg"
+            >
+              सभी व्यवसाय और अवसर देखें <FaArrowRight className="text-[13px]" />
+            </Link>
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.02fr_.98fr] lg:items-start lg:gap-10">
-            <div>
-              <HomeSymbolicPhotoBand className="mt-6" items={[
-                { src: "/images/stock/fresh-produce.webp", alt: "Fresh produce from agriculture", label: "कृषि एवं खाद्य उत्पादन" },
-                { src: "/images/stock/market-produce.webp", alt: "Fresh produce arranged for retail and distribution", label: "प्रसंस्करण एवं विपणन" },
-              ]} />
-              <Link
-                to="/SocialEnterprises"
-                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#12345A] px-7 py-3.5 text-[15px] font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#176447] hover:shadow-lg"
-              >
-                सभी व्यवसाय और अवसर देखें <FaArrowRight className="text-[13px]" />
-              </Link>
-            </div>
-
-            <div className="rounded-3xl border border-[#D7E3DC] bg-white/70 p-4 sm:p-5">
-              <p className="mb-3 font-hindi text-[12px] font-bold uppercase tracking-[0.14em] text-[#176447]">
-                प्रस्तावित आठ क्षेत्र
-              </p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-8 rounded-3xl border border-[#D7E3DC] bg-white/70 p-4 sm:p-5">
+            <p className="mb-3 font-hindi text-[12px] font-bold uppercase tracking-[0.14em] text-[#176447]">
+              प्रस्तावित आठ क्षेत्र
+            </p>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   ["कृषि एवं खाद्य प्रसंस्करण","/SocialEnterprises#agriculture"],
                   ["पेपर एवं पैकेजिंग","/SocialEnterprises#paper-packaging"],
@@ -1220,10 +1189,9 @@ export default function Home() {
                     className="group flex min-h-[54px] items-center justify-between gap-2 rounded-xl border border-[#D7E3DC] bg-white px-3.5 py-2.5 font-hindi text-[14px] font-bold leading-6 text-[#12345A] shadow-sm transition hover:-translate-y-0.5 hover:border-[#176447] hover:shadow-md"
                   >
                     <span>{label}</span>
-                    <FaArrowRight className="shrink-0 text-[11px] text-[#176447] transition-transform group-hover:translate-x-1" />
-                  </Link>
-                ))}
-              </div>
+                  <FaArrowRight className="shrink-0 text-[11px] text-[#176447] transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -1368,10 +1336,33 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <HomeSymbolicPhotoBand items={[
-              { src: "/images/stock/team-collaboration.webp", alt: "Team members collaborating around a table", label: "साझेदारी एवं सहयोग" },
-              { src: "/images/stock/planning-review.webp", alt: "Planning and reviewing project documents", label: "योजना एवं जवाबदेही" },
-            ]} />
+
+            <div className="rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md sm:p-7">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-300">How a partnership begins</p>
+              <ol className="mt-4 space-y-4">
+                {[
+                  ["Share the requirement", "Tell us the theme, location and budget range you have in mind."],
+                  ["Verify compliance", "We share the CSR-1, 12AB and 80G status, registration details and the record of past work."],
+                  ["Agree scope and reporting", "Project scope, item-wise budget and the reporting format are confirmed in writing before work starts."],
+                ].map(([title, text], i) => (
+                  <li key={title} className="flex gap-3.5">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/10 text-[12px] font-black text-amber-300">
+                      {i + 1}
+                    </span>
+                    <span>
+                      <span className="block text-[14.5px] font-bold text-white">{title}</span>
+                      <span className="mt-1 block text-[13px] leading-6 text-slate-300">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <Link
+                to="/CSRPartnership"
+                className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-[14px] font-extrabold text-[#0B2740] transition hover:-translate-y-0.5 hover:bg-amber-300"
+              >
+                Partnership details <FaArrowRight className="text-[12px]" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
