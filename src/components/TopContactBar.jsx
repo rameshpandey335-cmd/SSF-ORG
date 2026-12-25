@@ -33,10 +33,10 @@ export default function TopContactBar({ lang, onToggleLang, onJoin }) {
             <FaPhoneAlt className="text-[#F7A814]" />
             <span>{CONTACT_INFO.phones.primaryFormatted}</span>
           </a>
-          <span className="ssf-contact-email text-white/25">|</span>
+          <span className="ssf-contact-email hidden text-white/25 sm:inline">|</span>
           <a
             href={`tel:${CONTACT_INFO.phones.international.replace(/[^0-9+]/g, "")}`}
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F7A814]"
+            className="hidden items-center gap-1.5 transition-colors hover:text-[#F7A814] sm:inline-flex"
             title={CONTACT_INFO.phones.internationalLabel}
           >
             <FaPhoneAlt className="text-[#F7A814]" />

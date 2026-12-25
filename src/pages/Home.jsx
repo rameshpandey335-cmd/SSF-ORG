@@ -248,10 +248,10 @@ const communityPhotoStrip = [
 
 function HomeSymbolicPhotoBand({ items }) {
   return (
-    <div className="my-9 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+    <div className="my-9 grid grid-cols-2 gap-3 sm:gap-5">
       {items.map((item) => (
         <figure key={item.label} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="aspect-[16/9] overflow-hidden bg-slate-100">
+          <div className="aspect-[4/3] overflow-hidden bg-slate-100">
             <img
               src={item.src}
               alt={item.alt}
@@ -259,9 +259,9 @@ function HomeSymbolicPhotoBand({ items }) {
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
-          <figcaption className="flex items-center justify-between gap-2 px-3.5 py-3">
-            <span className="text-[15px] font-semibold text-[#12345A]">{item.label}</span>
-            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-500">प्रतीकात्मक चित्र</span>
+          <figcaption className="flex flex-col gap-1.5 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-3.5 sm:py-3">
+            <span className="text-[13px] font-semibold leading-snug text-[#12345A] sm:text-[15px]">{item.label}</span>
+            <span className="w-fit shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 sm:px-2.5 sm:py-1 sm:text-[11px]">प्रतीकात्मक चित्र</span>
           </figcaption>
         </figure>
       ))}
@@ -646,8 +646,9 @@ export default function Home() {
           
           <div className="mb-8 flex flex-col justify-between gap-6 md:mb-10 md:flex-row md:items-end">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#12345A]/5 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#12345A]">
-                Work & Community · कार्य और समुदाय
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#12345A]/5 px-3.5 py-1 flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#12345A]">
+                <span>Work & Community</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">कार्य और समुदाय</span>
               </div>
               <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
                 The work matters. So does the evidence.
@@ -750,8 +751,9 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl px-5 md:px-8">
           <div className="mb-7 flex flex-col items-start gap-5 md:mb-9 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <span className="rounded-full bg-amber-500/10 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.2em] text-amber-700">
-                Glimpses of SSF · संस्था की झलकियाँ
+              <span className="rounded-full bg-amber-500/10 px-4 py-1.5 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-[0.2em] text-amber-700">
+                <span>Glimpses of SSF</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">संस्था की झलकियाँ</span>
               </span>
               <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
                 Real moments. Shared purpose.
@@ -852,7 +854,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {accountabilityCards.map((item) => (
                 <Link
                   key={item.title}
@@ -865,7 +867,7 @@ export default function Home() {
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#12345A]/[0.06] text-xl text-[#12345A] transition-colors duration-300 group-hover:bg-[#12345A] group-hover:text-amber-400">
                         {item.icon}
                       </span>
-                      <span className="rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#176447]">
+                      <span className="whitespace-nowrap rounded-full bg-[#176447]/[0.08] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#176447]">
                         {item.tag}
                       </span>
                     </div>
@@ -886,7 +888,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-6 rounded-3xl border border-white/10 bg-[#0F2C4A] px-6 py-6 text-white shadow-[0_18px_45px_-25px_rgba(7,25,44,0.75)] sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-12 flex flex-col gap-6 rounded-3xl border border-white/10 bg-[#0F2C4A] px-6 py-6 text-white shadow-[0_18px_45px_-25px_rgba(7,25,44,0.75)] sm:px-8 xl:flex-row xl:items-center xl:justify-between">
             <div className="grid gap-4 sm:grid-cols-3 sm:gap-8">
               {[
                 [String(annualReports.length).padStart(2, "0"), "Annual reports", "2013–14 onwards"],
@@ -902,7 +904,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 xl:justify-end">
               <Link
                 to="/Transparency"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-extrabold text-[#12345A] shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300"
@@ -940,7 +942,7 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border border-[#D5B66A]/30" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 -z-10 h-56 w-56 rounded-full border border-[#12345A]/[0.08]" />
         <div className="container mx-auto max-w-7xl">
-          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-[#D8C79D] bg-white/80 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
                 <FaNewspaper className="text-[#B88728]" />
@@ -961,21 +963,21 @@ export default function Home() {
                 Read the field stories <FaArrowRight className="text-[10px]" />
               </Link>
             </div>
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center md:flex-col md:items-end">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#12345A]/15 bg-white/85 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#12345A] shadow-sm">
+            <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-end">
+              <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#12345A]/15 bg-white/85 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#12345A] shadow-sm">
                 <FaFileAlt className="text-[#B88728]" />
                 {String(pressItems.length).padStart(2, "0")} archived clippings
               </span>
               <Link
                 to="/Media"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-[#12345A] bg-[#12345A] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#12345A]/15 transition duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#176447] hover:shadow-xl"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#12345A] bg-[#12345A] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#12345A]/15 transition duration-300 hover:-translate-y-0.5 hover:border-[#176447] hover:bg-[#176447] hover:shadow-xl"
               >
                 Explore photo archive <FaArrowRight className="text-xs" />
               </Link>
             </div>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3 md:gap-6">
             {pressItems.map((item, index) => (
               <button
                 type="button"
@@ -1102,8 +1104,9 @@ export default function Home() {
           
           <div className="mb-14">
             <div className="max-w-3xl">
-              <span className="rounded-full bg-[#176447]/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#176447]">
-                Our Focus Areas · हमारे कार्यक्षेत्र
+              <span className="rounded-full bg-[#176447]/10 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#176447]">
+                <span>Our Focus Areas</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">हमारे कार्यक्षेत्र</span>
               </span>
               <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
                 Where we focus our efforts
@@ -1112,8 +1115,8 @@ export default function Home() {
                 These core pillars reflect the Foundation’s statutory objectives. Programs are custom-tailored to local community requirements and aligned with UN Sustainable Development Goals.
               </p>
               <HomeSymbolicPhotoBand items={[
-                { src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80", alt: "Healthcare professional supporting preventive health", label: "स्वास्थ्य एवं जागरूकता" },
-                { src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80", alt: "Green agricultural fields and food production", label: "कृषि एवं आजीविका" },
+                { src: "/images/stock/healthcare-professional.webp", alt: "Healthcare professional supporting preventive health", label: "स्वास्थ्य एवं जागरूकता" },
+                { src: "/images/stock/agriculture-fields.webp", alt: "Green agricultural fields and food production", label: "कृषि एवं आजीविका" },
               ]} />
             </div>
           </div>
@@ -1168,13 +1171,14 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
-              <span className="inline-flex rounded-full bg-[#176447]/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#176447]">Self-reliance · आत्मनिर्भरता</span>
+              <span className="inline-flex rounded-full bg-[#176447]/10 px-3.5 py-1 flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#176447]"><span>Self-reliance</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">आत्मनिर्भरता</span></span>
               <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">Social Enterprises & Livelihoods</h2>
               <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700">SSF के प्रस्तावित व्यवसाय, उत्पादन इकाइयाँ, सेवाएँ, सप्लाई और रोजगार-सृजन के अवसर—एक ही जगह। पहले एक व्यवहार्य कारोबार, फिर चरणबद्ध विस्तार।</p>
               <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-600">यह सभी विकल्पों की योजना-सूची है; इन्हें वर्तमान में संचालित व्यवसाय नहीं बताया जा रहा। प्रत्येक कार्य बाजार, लागत, अनुमति और वित्तीय व्यवहार्यता जाँचने के बाद ही शुरू होगा।</p>
               <HomeSymbolicPhotoBand items={[
-                { src: "https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=900&q=80", alt: "Fresh produce from agriculture", label: "कृषि एवं खाद्य उत्पादन" },
-                { src: "https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=900&q=80", alt: "Food products arranged for retail and distribution", label: "प्रसंस्करण एवं विपणन" },
+                { src: "/images/stock/fresh-produce.webp", alt: "Fresh produce from agriculture", label: "कृषि एवं खाद्य उत्पादन" },
+                { src: "/images/stock/market-produce.webp", alt: "Fresh produce arranged for retail and distribution", label: "प्रसंस्करण एवं विपणन" },
               ]} />
               <Link to="/SocialEnterprises" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#fb8500] px-7 py-3.5 text-[15px] font-extrabold text-[#17212b] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffad4d]">सभी व्यवसाय और अवसर देखें <FaArrowRight /></Link>
             </div>
@@ -1202,9 +1206,10 @@ export default function Home() {
         <div aria-hidden="true" className="pointer-events-none absolute -left-24 bottom-10 -z-10 h-72 w-72 rounded-full bg-[#176447]/[0.035] blur-3xl" />
         <div className="container relative mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D9C99F] bg-white/85 px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#12345A] shadow-sm">
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#D9C99F] bg-white/85 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#12345A] shadow-sm sm:px-4 sm:py-2 sm:text-[12px] sm:tracking-[0.16em]">
               <FaCompass className="text-[#B88728]" />
-              Purpose & Direction • उद्देश्य एवं दिशा
+              <span>Purpose &amp; Direction</span>
+              <span className="font-hindi text-xs font-semibold normal-case tracking-normal text-[#176447]">उद्देश्य एवं दिशा</span>
             </span>
             <h2 className="mt-5 font-serif text-3xl font-bold leading-tight tracking-tight text-[#12345A] sm:text-4xl md:text-5xl">
               A clear purpose. <span className="text-[#176447]">A shared future.</span>
@@ -1274,14 +1279,14 @@ export default function Home() {
 
           {/* Core values — four distinct institutional principles */}
           <div className="mt-16">
-            <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-7 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <span className="text-[13px] font-extrabold uppercase tracking-[0.18em] text-[#176447]">The Principles We Stand By</span>
                 <h3 className="mt-2 font-serif text-2xl font-bold text-[#12345A] sm:text-3xl">Our Core Values <span className="font-hindi text-lg font-semibold text-slate-500">· हमारे मूल मूल्य</span></h3>
               </div>
               <p className="max-w-xl text-[15px] leading-relaxed text-slate-500">The standards that shape how we serve, collaborate, and remain accountable.</p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {values.map((value, index) => (
                 <article
                   key={value.title}
@@ -1292,7 +1297,7 @@ export default function Home() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF0F6] font-serif text-lg font-bold text-[#12345A] transition-colors group-hover:bg-[#12345A] group-hover:text-amber-300">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="rounded-full border border-[#E7DAB8] bg-[#FBF7EC] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#8B6825]">
+                    <span className="whitespace-nowrap rounded-full border border-[#E7DAB8] bg-[#FBF7EC] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#8B6825] sm:text-[11px]">
                       {value.tag}
                     </span>
                   </div>
@@ -1313,8 +1318,9 @@ export default function Home() {
         <div className="container relative mx-auto max-w-7xl">
           
           <div className="mb-12 max-w-3xl">
-            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-300">
-              Work Together · साथ मिलकर
+            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-300">
+              <span>Work Together</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">साथ मिलकर</span>
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               Partnership starts with a conversation.
@@ -1323,8 +1329,8 @@ export default function Home() {
               For corporate CSR committees, government departments, donor trusts, and institutional partners, we invite direct engagement to explore project scope, compliance verification, and practical execution.
             </p>
             <HomeSymbolicPhotoBand items={[
-              { src: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80", alt: "Team members collaborating around a table", label: "साझेदारी एवं सहयोग" },
-              { src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80", alt: "Planning and reviewing project documents", label: "योजना एवं जवाबदेही" },
+              { src: "/images/stock/team-collaboration.webp", alt: "Team members collaborating around a table", label: "साझेदारी एवं सहयोग" },
+              { src: "/images/stock/planning-review.webp", alt: "Planning and reviewing project documents", label: "योजना एवं जवाबदेही" },
             ]} />
           </div>
 
@@ -1392,8 +1398,9 @@ export default function Home() {
         <div className="container mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] items-center">
           
           <div className="space-y-5">
-            <span className="rounded-full bg-slate-100 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#12345A]">
-              Trust & Transparency · पारदर्शिता
+            <span className="rounded-full bg-slate-100 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#12345A]">
+              <span>Trust & Transparency</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">पारदर्शिता</span>
             </span>
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#12345A] sm:text-4xl md:text-5xl">
               Trust should be supported by records.
@@ -1526,8 +1533,9 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl">
           
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-300">
-              Get Involved · जुड़िए
+            <span className="rounded-full bg-amber-400/20 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-300">
+              <span>Get Involved</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">जुड़िए</span>
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl md:text-5xl">
               Be Part of the Journey
@@ -1547,7 +1555,7 @@ export default function Home() {
               <Link 
                 key={item.title} 
                 to={item.path} 
-                className="group flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/[0.06] p-7 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:bg-white/[0.12] hover:shadow-2xl"
+                className="group flex h-full flex-col justify-between rounded-3xl border border-white/15 bg-white/[0.06] p-5 shadow-xl backdrop-blur-md md:p-7 transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:bg-white/[0.12] hover:shadow-2xl"
               >
                 <div>
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400/15 text-2xl text-amber-300 group-hover:bg-amber-400 group-hover:text-[#12345A] transition-colors">
@@ -1558,7 +1566,7 @@ export default function Home() {
                   <p className="mt-4 text-[15px] leading-relaxed text-slate-300">{item.text}</p>
                 </div>
                 
-                <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[13px] font-black uppercase tracking-wider text-amber-300 group-hover:text-white">
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[13px] font-black uppercase tracking-wider text-amber-300 group-hover:text-white md:mt-8">
                   <span>JOIN / EXPLORE</span>
                   <FaArrowRight className="text-[13px] transition-transform group-hover:translate-x-1" />
                 </div>
@@ -1573,8 +1581,9 @@ export default function Home() {
       <section className="bg-white px-5 py-16 md:px-8 md:py-20">
         <div className="container mx-auto max-w-7xl">
           <div className="mb-10 text-center">
-            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-800">
-              Support SSF • सहयोग करें
+            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-800">
+              <span>Support SSF</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">सहयोग करें</span>
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">
               Help Meaningful Grassroots Work Move Forward
@@ -1592,8 +1601,9 @@ export default function Home() {
         <div className="container mx-auto max-w-7xl">
           
           <div className="mb-14 text-center">
-            <span className="rounded-full bg-slate-100 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-[#12345A]">
-              Institutional Journey • संस्थागत यात्रा
+            <span className="rounded-full bg-slate-100 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-[#12345A]">
+              <span>Institutional Journey</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">संस्थागत यात्रा</span>
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl md:text-5xl">
               A Continuing Journey of Service Since 2013
@@ -1622,8 +1632,9 @@ export default function Home() {
         <div className="container mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-slate-200/90 bg-gradient-to-br from-slate-50 via-white to-amber-50/30 p-8 shadow-xl md:flex-row md:items-center md:justify-between md:p-14">
           
           <div className="max-w-2xl">
-            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 text-[13px] font-bold uppercase tracking-widest text-amber-800">
-              Take the Next Step · अगला कदम
+            <span className="rounded-full bg-amber-500/10 px-3.5 py-1 inline-flex flex-wrap items-center gap-x-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.14em] sm:text-[13px] sm:tracking-widest text-amber-800">
+              <span>Take the Next Step</span>
+                <span className="font-hindi text-xs font-semibold normal-case tracking-normal opacity-80">अगला कदम</span>
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold text-[#12345A] sm:text-4xl">
               Every meaningful partnership starts somewhere.

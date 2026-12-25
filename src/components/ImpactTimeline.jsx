@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import {
   FaSeedling, FaHeartbeat, FaAppleAlt, FaHandsHelping, FaGraduationCap,
@@ -59,27 +59,27 @@ export default function ImpactTimeline() {
               const Icon = item.icon;
               const right = index % 2 === 1;
               return (
-                <motion.article
+                <Motion.article
                   key={item.year}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.18 }}
                   transition={{ duration: 0.45, delay: 0.03 }}
-                  className={`relative grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3 md:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] md:gap-4 ${right ? "md:[&>div:last-child]:col-start-3" : ""}`}
+                  className="relative grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:gap-5"
                 >
                   <div className="relative z-10 col-start-1 flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-[#12345A] text-lg text-white shadow-md md:col-start-2 md:row-start-1 md:mx-auto">
                     <Icon />
                   </div>
-                  <div className={`col-start-2 min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_28px_rgba(18,52,90,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg md:row-start-1 md:p-5 ${right ? "md:col-start-3" : "md:col-start-1 md:text-right"}`}>
-                    <div className={`mb-2 inline-flex rounded-full border px-3 py-1 text-xs font-black tracking-wider ${palettes[item.color]}`}>{item.year}</div>
+                  <div className={`col-start-2 min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_28px_rgba(18,52,90,0.07)] transition hover:-translate-y-0.5 hover:shadow-lg md:row-start-1 md:p-5 ${right ? "md:col-start-3" : "md:col-start-1"}`}>
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-black tracking-wider ${palettes[item.color]}`}>{item.year}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">{String(index + 1).padStart(2, "0")} / 14</span>
+                    </div>
                     <h3 className="text-base font-bold leading-snug text-[#12345A] md:text-lg">{item.title}</h3>
                     <p className="font-hindi mt-1 text-sm font-semibold text-[#176447]">{item.hi}</p>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{item.desc}</p>
                   </div>
-                  <div className={`hidden items-center md:row-start-1 md:flex ${right ? "md:col-start-1 md:justify-end" : "md:col-start-3"}`}>
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-300">{String(index + 1).padStart(2, "0")} / 14</span>
-                  </div>
-                </motion.article>
+                </Motion.article>
               );
             })}
           </div>

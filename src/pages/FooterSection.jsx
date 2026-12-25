@@ -9,7 +9,13 @@ import logoImg from "../assets/new-logo.webp";
 import footerImg1 from "../assets/footer-gallery-1.jpg";
 import footerImg2 from "../assets/footer-gallery-2.jpg";
 import footerImg3 from "../assets/footer-gallery-3.jpg";
-import footerImg4 from "../assets/footer-gallery-4.png";
+
+const recentMedia = [
+  { src: footerImg1, label: "Felicitation", alt: "Guest felicitating students at a Swastik Srijan Foundation community event" },
+  { src: footerImg2, label: "Village Meeting", alt: "Residents gathered for a village meeting outside a community building" },
+  { src: footerImg3, label: "Children & Youth", alt: "Children from a village community standing together" },
+  { src: "/images/real/sonauri-training-2026-12.jpg", label: "Skills Training", alt: "Women attending a livelihood training session in Sonauri, Rewa" },
+];
 
 const socialItems = [
   { icon: FaFacebookF, href: CONTACT_INFO.social.facebook, label: "Facebook" },
@@ -55,10 +61,24 @@ export default function FooterSection() {
             <Link to="/Media" className="inline-flex items-center gap-2 text-xs font-bold text-white/75 transition hover:text-[#ffc46b]">Explore media gallery <FaArrowRight /></Link>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            {[footerImg1, footerImg2, footerImg3, footerImg4].map((img, idx) => (
-              <Link key={idx} to="/Media" aria-label={`Open SSF media gallery, image ${idx + 1}`} className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-white/5">
-                <img src={img} alt={`Swastik Srijan Foundation community activity ${idx + 1}`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06182a]/90 to-transparent px-3 pb-2 pt-8 text-[9px] font-bold uppercase tracking-[.16em] text-white/90">SSF · Community Work</span>
+            {recentMedia.map((item) => (
+              <Link
+                key={item.label}
+                to="/Media"
+                aria-label={`Open the SSF media gallery — ${item.label}`}
+                className="group block rounded-xl border border-white/10 bg-white/5 p-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc46b]"
+              >
+                <span className="block aspect-[4/3] overflow-hidden rounded-lg bg-white/5">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                  />
+                </span>
+                <span className="mt-2 block truncate px-1 pb-0.5 text-[11px] font-bold uppercase tracking-[.12em] text-white/70 transition group-hover:text-[#ffc46b]">
+                  {item.label}
+                </span>
               </Link>
             ))}
           </div>
