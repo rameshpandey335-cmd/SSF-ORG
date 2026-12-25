@@ -13,7 +13,14 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const site = 'https://swastiksrijan.org';
-const NOINDEX_ROUTES = new Set(['/MembershipHardcopy', '/VolunteerHardcopy', '/Share/Team']);
+const NOINDEX_ROUTES = new Set([
+  '/MembershipHardcopy',
+  '/VolunteerHardcopy',
+  '/Share/Team',
+  '/Share/Initiatives',
+  '/Share/Campaign',
+  '/Share/Contact',
+]);
 // Social previews cache by URL, and some crawlers drop query strings, so the
 // artwork lives under a dated filename. New artwork means a new file name.
 const homeImage = '/images/og-home-2026-12b.jpg';
@@ -53,10 +60,16 @@ const pages = {
   // link that has already been scraped keeps its old card; this fresh URL
   // renders the same card and forwards the visitor to the real page.
   '/Share/Team': ['Our Team & Leadership | Swastik Srijan Foundation', 'Meet the leadership and team behind Swastik Srijan Foundation and our commitment to accountable social development.', '/images/og-team-2026-12.jpg', '/Team'],
+  // Share twins of the pages whose preview artwork changed. Platforms keep a
+  // scraped card for days, so a fresh URL shows the new picture and forwards the
+  // visitor to the real page.
+  '/Share/Initiatives': ['Our Initiatives & Impact | Swastik Srijan Foundation', 'Explore Swastik Srijan Foundation initiatives across education, health awareness, skills, women empowerment, environment, rural development and social awareness.', '/images/og-initiatives-2026-12c.jpg', '/OurInitiatives'],
+  '/Share/Campaign': ['Education for Every Child — Learning Without Barriers | Swastik Srijan Foundation Samiti', 'SSF’s priority public campaign is in preparation. The Rewa pilot will invite project-specific public support only after local permission, beneficiary assessment, item-wise budget and payment/receipt checks are complete.', '/images/og-campaign-2026-12c.jpg', '/Campaign'],
+  '/Share/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh 486446, India.', '/images/og-contact-2026-12c.jpg', '/Contact'],
   '/Journey': ['Our Journey Since 2013 | Swastik Srijan Foundation', 'Explore the journey, milestones and social initiatives of Swastik Srijan Foundation since its establishment in 2013.', '/images/real/journey-seeds.jpg'],
   '/Humanity&Truth': ['Humanity & Truth | Swastik Srijan Foundation', 'Read the values and public-interest philosophy that guide Swastik Srijan Foundation in service, integrity and community development.', '/images/real/mural_humanity_first.jpg'],
   '/Impact': ['Impact Stories & Results | Swastik Srijan Foundation', 'See the impact created through education, health initiatives, livelihoods, women empowerment and rural community development.', '/images/real/community-education-meeting.jpg?v=20260913'],
-  '/OurInitiatives': ['Our Initiatives & Impact | Swastik Srijan Foundation', 'Explore Swastik Srijan Foundation initiatives across education, health awareness, skills, women empowerment, environment, rural development and social awareness.', '/images/real/foundation_banner.jpg'],
+  '/OurInitiatives': ['Our Initiatives & Impact | Swastik Srijan Foundation', 'Explore Swastik Srijan Foundation initiatives across education, health awareness, skills, women empowerment, environment, rural development and social awareness.', '/images/og-initiatives-2026-12c.jpg'],
   '/GetInvolved': ['Join Us | Get Involved With Swastik Srijan Foundation', 'Volunteer, become a member, donate, support our mission or partner with us for social impact.', '/images/uploads/get-involved-banner.jpg'],
   '/Signup': ['Create an SSF Account | Swastik Srijan Foundation', 'Create your SSF account to apply for membership, volunteer work or internship and to track your application status.', '/images/uploads/members-group.jpg'],
   '/JoinUs': ['Join SSF | Create Your Swastik Srijan Foundation Account', 'Create your account as a Member, Volunteer, Leadership member, Intern, Donor or Partner of Swastik Srijan Foundation and get your digital ID card and certificates.', '/images/join-ssf-share.png'],
@@ -71,7 +84,7 @@ const pages = {
   '/Donor': ['Become a Donor | Swastik Srijan Foundation', 'Support transparent giving and help strengthen education, health and community development initiatives.', '/images/real/direct-relief-women.jpg'],
   '/CSRPartnership': ['CSR Partnership | Corporate Social Responsibility', 'Partner with Swastik Srijan Foundation for meaningful CSR initiatives and sustainable community impact.', '/images/csr-hero.png'],
   '/PartnerWithUs': ['Partner With Us | Swastik Srijan Foundation', 'Explore partnership opportunities for institutions, NGOs, healthcare organizations, companies and community initiatives.', '/images/uploads/csr-unity.jpg'],
-  '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh 486446, India.', '/images/real/foundation_banner.jpg'],
+  '/Contact': ['Contact Us | Swastik Srijan Foundation', 'Call +91 97183 46691 or email info@swastiksrijan.org. Registered office: Ward No. 1, Dadar, Post Office Rahat, District Rewa, Madhya Pradesh 486446, India.', '/images/og-contact-2026-12c.jpg'],
   '/Blog': ['Blog & Impact Stories | Swastik Srijan Foundation', 'Read real stories about education, health, community support, volunteering and social impact across India.', homeImage],
   '/Blog/awareness': ['Awareness / जागरूकता | SSF Knowledge & Awareness', 'Practical public-interest awareness, responsible information sharing and everyday civic learning from SSF.', '/images/real/awareness-poster-viewing.jpg'],
   '/Blog/education-and-skill': ['Education & Skill (शिक्षा और कौशल) | SSF Blog', 'Learning, English, communication, digital skills and practical career development resources.', '/images/uploads/learning-hub-1.jpg'],
@@ -86,7 +99,7 @@ const pages = {
   '/Blog/learning-and-responsibility': ['Learning & Responsibility (सीख) | SSF Blog', 'Continuous learning, discipline, teamwork, leadership and responsibility in everyday life.', '/images/og-academy-2026-12.jpg'],
   '/Blog/public-awareness': ['Public Awareness / जन-जागरूकता | SSF Knowledge & Awareness', 'Responsible public-interest information, safety messages, campaigns and community participation.', '/images/real/community-education-meeting.jpg'],
   '/Media': ['Media Gallery | Swastik Srijan Foundation', 'Photos and videos from our programs, events and community impact work.', '/images/gallery.png'],
-  '/Campaign': ['Education for Every Child — Learning Without Barriers | Swastik Srijan Foundation Samiti', 'SSF’s priority public campaign is in preparation. The Rewa pilot will invite project-specific public support only after local permission, beneficiary assessment, item-wise budget and payment/receipt checks are complete. SSF continues to work across wider social-development priorities.', '/images/share/campaign-hub.jpg'],
+  '/Campaign': ['Education for Every Child — Learning Without Barriers | Swastik Srijan Foundation Samiti', 'SSF’s priority public campaign is in preparation. The Rewa pilot will invite project-specific public support only after local permission, beneficiary assessment, item-wise budget and payment/receipt checks are complete. SSF continues to work across wider social-development priorities.', '/images/og-campaign-2026-12c.jpg'],
   '/Campaigns': ['Education for Every Child — Learning Without Barriers | Swastik Srijan Foundation Samiti', 'SSF’s priority public campaign is in preparation. The Rewa pilot will invite project-specific public support only after local permission, beneficiary assessment, item-wise budget and payment/receipt checks are complete. SSF continues to work across wider social-development priorities.', '/images/share/campaign-hub.jpg'],
   // Every campaign card has a dedicated URL with its own Open Graph image and preview.
   '/Campaign/education': ['शिक्षा अभियान | Swastik Srijan Foundation Samiti', 'बच्चों और युवाओं की सीखने की यात्रा में जिम्मेदार सहयोग करें। यह प्रस्तावित कार्यक्षेत्र स्थानीय जरूरत, अनुमति और वास्तविक बजट के आधार पर आगे बढ़ेगा।', '/images/share/campaign-education.jpg', '/Campaign#education'],
