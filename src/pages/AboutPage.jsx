@@ -216,14 +216,17 @@ export default function AboutPage() {
             className="grid w-full items-center gap-9 lg:grid-cols-[1.14fr_0.86fr] lg:gap-12 xl:gap-16"
           >
             <div className="max-w-3xl">
-              <div className="lg:relative lg:-top-12 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#FFD88A]/60 bg-gradient-to-r from-[#092541]/90 via-[#12345A]/85 to-[#176447]/80 px-3 py-2 text-[10px] font-extrabold tracking-[0.02em] text-white shadow-[0_10px_35px_-12px_rgba(247,168,20,0.65)] backdrop-blur-md sm:gap-3 sm:px-5 sm:py-2.5 sm:text-sm sm:tracking-[0.04em]">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFC56D]/60" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#FFE3A0] to-[#F7A814] shadow-[0_0_12px_rgba(247,168,20,0.8)]" />
+              <div className="relative -top-5 inline-flex max-w-full flex-col items-center rounded-2xl border border-[#FFD88A]/60 bg-gradient-to-r from-[#092541]/90 via-[#12345A]/85 to-[#176447]/80 px-3 py-1.5 text-center shadow-[0_10px_35px_-12px_rgba(247,168,20,0.65)] backdrop-blur-md sm:rounded-full sm:px-5 sm:py-2 lg:-top-12 lg:px-6 lg:py-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.06em] text-white sm:text-[11px] sm:tracking-[0.08em] lg:text-[13px]">
+                  <span className="relative flex h-1.5 w-1.5 shrink-0 sm:h-2 sm:w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFC56D]/60" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gradient-to-br from-[#FFE3A0] to-[#F7A814] shadow-[0_0_12px_rgba(247,168,20,0.8)] sm:h-2 sm:w-2" />
+                  </span>
+                  Swastik Srijan Foundation Samiti
                 </span>
-                <span className="text-center uppercase tracking-[0.1em] text-white">Swastik Srijan Foundation Samiti (SSF)</span>
-                <span className="hidden h-4 w-px bg-gradient-to-b from-transparent via-[#FFD88A]/80 to-transparent sm:block" />
-                <span className="whitespace-nowrap font-black text-[#FFD88A]">स्थापना 2013</span>
+                <span className="mt-0.5 whitespace-nowrap text-[9px] font-black tracking-[0.16em] text-[#FFD88A] sm:text-[10px] lg:text-[11px]">
+                  स्थापना 2013
+                </span>
               </div>
               <p className="mt-7 text-[11px] font-extrabold uppercase tracking-[0.22em] text-white/70">
                 About us · हमारे बारे में
@@ -235,29 +238,29 @@ export default function AboutPage() {
               </h1>
             </div>
 
-            <div className="max-w-xl rounded-3xl border border-white/25 bg-[#071D34]/35 p-4 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] backdrop-blur-[6px] sm:p-5 lg:relative lg:top-12 lg:ml-auto lg:p-6">
-              <p className="text-[15px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-base sm:leading-7">
+            <div className="relative top-2 max-w-xl rounded-3xl border border-white/20 bg-[#071D34]/[0.26] p-3.5 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.5)] backdrop-blur-[5px] sm:p-4 lg:relative lg:top-14 lg:ml-auto lg:max-w-lg lg:p-5">
+              <p className="text-[13.5px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] lg:text-[15px] lg:leading-7">
                 Empowering communities through education, health, awareness and sustainable development—with dignity, participation and care.
               </p>
-              <div className="my-4 h-px w-14 bg-[#FFC56D]/80" />
-              <p lang="hi" className="text-sm font-medium leading-7 text-white/95 sm:text-[15px]">
+              <div className="my-3 h-px w-12 bg-[#FFC56D]/80" />
+              <p lang="hi" className="text-[12.5px] font-medium leading-6 text-white/95 lg:text-sm lg:leading-7">
                 शिक्षा, स्वास्थ्य, जागरूकता और सतत विकास के माध्यम से समुदायों के साथ मिलकर सकारात्मक बदलाव की दिशा में प्रयास।
               </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   to="/Mission"
-                  className="inline-flex min-h-10 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FFC247] to-[#F7A814] px-5 py-2.5 text-[13px] font-black text-[#092541] shadow-[0_16px_35px_-15px_rgba(0,0,0,0.55)] transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-[#F7A814]/45 sm:px-6"
+                  className="inline-flex min-h-9 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FFC247] to-[#F7A814] px-4 py-2 text-[12px] font-black text-[#092541] shadow-[0_16px_35px_-15px_rgba(0,0,0,0.5)] transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-105 focus:outline-none focus:ring-4 focus:ring-[#F7A814]/45 lg:min-h-10 lg:px-5 lg:text-[13px]"
                 >
                   Discover our purpose <FaArrowRight aria-hidden="true" />
                 </Link>
                 <Link
                   to="/GetInvolved"
-                  className="inline-flex min-h-10 items-center justify-center gap-2.5 rounded-full border border-white/55 bg-white/10 px-5 py-2.5 text-[13px] font-extrabold text-white shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#092541] focus:outline-none focus:ring-4 focus:ring-white/35 sm:px-6"
+                  className="inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 px-4 py-2 text-[12px] font-extrabold text-white shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#092541] focus:outline-none focus:ring-4 focus:ring-white/35 lg:min-h-10 lg:px-5 lg:text-[13px]"
                 >
                   Be part of the journey <FaHeart aria-hidden="true" />
                 </Link>
               </div>
-              <div className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[11px] font-bold tracking-wide text-white/90 sm:text-xs">
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-bold tracking-wide text-white/85 lg:text-[11px]">
                 <span className="inline-flex items-center gap-2"><FaShieldAlt className="text-[#FFC56D]" /> Registered society</span>
                 <span className="hidden h-1 w-1 rounded-full bg-white/45 sm:block" />
                 <span className="inline-flex items-center gap-2"><FaGlobeAsia className="text-[#FFC56D]" /> Pan-India area of work</span>
