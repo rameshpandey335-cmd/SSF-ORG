@@ -7,7 +7,7 @@ export const pledges = [
     title: "Human Rights Pledge",
     hindi: "मानव अधिकार शपथ",
     issuer: "National Human Rights Commission",
-    date: "9 March 2021",
+    date: "6 March 2021",
     focus: "Human rights",
   },
   {
