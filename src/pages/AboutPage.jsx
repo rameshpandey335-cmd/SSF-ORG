@@ -216,7 +216,7 @@ export default function AboutPage() {
             className="grid w-full items-center gap-9 lg:grid-cols-[1.14fr_0.86fr] lg:gap-12 xl:gap-16"
           >
             <div className="max-w-3xl">
-              <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#FFD88A]/60 bg-gradient-to-r from-[#092541]/90 via-[#12345A]/85 to-[#176447]/80 px-3 py-2 text-[10px] font-extrabold tracking-[0.02em] text-white shadow-[0_10px_35px_-12px_rgba(247,168,20,0.65)] backdrop-blur-md sm:gap-3 sm:px-5 sm:py-2.5 sm:text-sm sm:tracking-[0.04em]">
+              <div className="lg:relative lg:-top-12 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#FFD88A]/60 bg-gradient-to-r from-[#092541]/90 via-[#12345A]/85 to-[#176447]/80 px-3 py-2 text-[10px] font-extrabold tracking-[0.02em] text-white shadow-[0_10px_35px_-12px_rgba(247,168,20,0.65)] backdrop-blur-md sm:gap-3 sm:px-5 sm:py-2.5 sm:text-sm sm:tracking-[0.04em]">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFC56D]/60" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#FFE3A0] to-[#F7A814] shadow-[0_0_12px_rgba(247,168,20,0.8)]" />
@@ -235,7 +235,7 @@ export default function AboutPage() {
               </h1>
             </div>
 
-            <div className="max-w-xl rounded-3xl border border-white/25 bg-[#071D34]/35 p-4 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] backdrop-blur-[6px] sm:p-5 lg:ml-auto lg:p-6">
+            <div className="max-w-xl rounded-3xl border border-white/25 bg-[#071D34]/35 p-4 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)] backdrop-blur-[6px] sm:p-5 lg:relative lg:top-12 lg:ml-auto lg:p-6">
               <p className="text-[15px] font-semibold leading-6 text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-base sm:leading-7">
                 Empowering communities through education, health, awareness and sustainable development—with dignity, participation and care.
               </p>
