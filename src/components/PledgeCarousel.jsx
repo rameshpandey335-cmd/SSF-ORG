@@ -35,7 +35,7 @@ export default function PledgeCarousel() {
 
   useEffect(() => {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (paused || lightbox || reduced) return undefined;
+    if (paused || lightbox !== null || reduced) return undefined;
     const timer = window.setInterval(() => {
       setIndex((current) => (current >= maxIndex ? 0 : current + 1));
     }, AUTOPLAY_MS);
@@ -43,7 +43,7 @@ export default function PledgeCarousel() {
   }, [paused, lightbox, maxIndex]);
 
   useEffect(() => {
-    if (!lightbox) return undefined;
+    if (lightbox === null) return undefined;
     closeRef.current?.focus();
     const onKey = (event) => {
       if (event.key === "Escape") setLightbox(null);
