@@ -165,7 +165,7 @@ function SectionHead({ index, eyebrow, title, titleAccent, hindi, lede, align = 
       <div className={`flex items-center gap-3 ${centered ? "justify-center" : ""}`}>
         {index ? <span className="font-serif text-[13px] font-bold text-[#D5B66A]">{index}</span> : null}
         <span className="h-px w-8 bg-[#D5B66A]" aria-hidden="true" />
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#D94C13]">{eyebrow}</p>
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#176447]">{eyebrow}</p>
       </div>
       <h2 className="mt-4 font-serif text-[1.9rem] font-bold leading-[1.12] tracking-[-0.01em] text-[#12345A] sm:text-4xl lg:text-[2.85rem]">
         {title}
@@ -281,11 +281,11 @@ export default function AboutPage() {
                 index > 0 ? "border-t border-[#E8EDF1] sm:border-t-0 lg:border-l" : ""
               } ${index === 2 ? "sm:border-l sm:border-[#E8EDF1] lg:border-l" : ""}`}
             >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFF3DE] to-[#FFE5B8] text-xl text-[#C74713] shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E7F2EC] to-[#CFE7DA] text-xl text-[#176447] shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
                 <Icon aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#D94C13]">{label}</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#176447]">{label}</p>
                 <p className={`mt-1 break-words font-black leading-tight tracking-tight text-[#12345A] ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>
                   {value}
                 </p>
@@ -406,7 +406,7 @@ export default function AboutPage() {
                   to={item.to}
                   className="group flex h-full min-h-[205px] flex-col rounded-3xl border border-[#E7EBEF] bg-gradient-to-br from-[#FBFAF7] to-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D9E3EA] hover:shadow-[0_24px_55px_-30px_rgba(9,37,65,0.45)] focus:outline-none focus:ring-4 focus:ring-[#12345A]/15 sm:p-7"
                 >
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.17em] text-[#D94C13]">{item.eyebrow}</span>
+                  <span className="text-[11px] font-extrabold uppercase tracking-[0.17em] text-[#176447]">{item.eyebrow}</span>
                   <h3 className="mt-3 text-xl font-extrabold text-[#12345A] sm:text-2xl">{item.title}</h3>
                   <p className="mt-2 max-w-lg text-sm leading-6 text-[#64727D]">{item.description}</p>
                   <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold text-[#176447]">
@@ -524,7 +524,7 @@ export default function AboutPage() {
             align="center"
           />
           <div className="relative mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-[#E6530E]/30 via-[#F7A814] to-[#176447]/30 md:block" aria-hidden="true" />
+            <div className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-gradient-to-r from-[#176447]/25 via-[#D5B66A] to-[#176447]/25 md:block" aria-hidden="true" />
             {journey.map((item, index) => (
               <Motion.div
                 key={item.years}
@@ -535,10 +535,10 @@ export default function AboutPage() {
                 transition={{ duration: 0.45, delay: index * 0.1 }}
                 className="relative rounded-3xl border border-[#E7EBEF] bg-gradient-to-br from-white to-[#FBFCFD] p-6 shadow-[0_16px_42px_-28px_rgba(9,37,65,0.42)] transition duration-300 hover:-translate-y-1 hover:border-[#D6E2E9] sm:p-8"
               >
-                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-[#FFF1DE] text-xl text-[#D94C13] shadow-sm">
+                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-[#E7F2EC] text-xl text-[#176447] shadow-sm">
                   {index === 0 ? <FaHeart aria-hidden="true" /> : index === 1 ? <FaUsers aria-hidden="true" /> : <FaGlobeAsia aria-hidden="true" />}
                 </div>
-                <p className="mt-6 text-sm font-extrabold tracking-wide text-[#D94C13]">{item.years}</p>
+                <p className="mt-6 text-sm font-extrabold tracking-wide text-[#176447]">{item.years}</p>
                 <h3 className="mt-2 text-xl font-extrabold text-[#12345A]">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#64727D]">{item.description}</p>
               </Motion.div>
@@ -668,7 +668,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="mt-6 text-xl font-extrabold text-[#12345A]">{title}</h3>
                 <p className="mt-3 text-sm leading-7 text-[#64727D]">{description}</p>
-                <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-[#E6530E] to-[#F7A814] transition-all duration-300 group-hover:w-20" />
+                <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-[#176447] to-[#D5B66A] transition-all duration-300 group-hover:w-20" />
               </Motion.article>
             ))}
           </div>
